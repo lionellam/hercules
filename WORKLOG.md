@@ -2461,3 +2461,34 @@ Last updated: 29 November 2026
 4. `CLAUDE.md`'s rules for experimental features now name Loading Screen's own code (`web/components/loading-screen.tsx`, the `.splash` styles, and the switch check in the page-head script), alongside Intelligent Merchant Selection's.
 - Documents only, so the app version doesn't change.
 
+
+---
+
+## 29 November 2026 — Version 1.11.0: Press Enter to Parse
+
+### What Was Done
+- At the owner's request: in the Log screen's text box, pressing **Enter** does the same as tapping **Parse**, on a computer or a phone. It follows the same rule as the button (text present, online, no parse running, no review card open) and otherwise does nothing.
+- **Shift + Enter** starts a new line on a computer. The box stays multi-line, so pasted text with line breaks is kept.
+- On a phone, the keyboard's Enter key is labelled **Go** (`enterKeyHint="go"`). When Enter parses, the box loses focus, so a phone keyboard closes before the review card opens.
+- While an input method is composing a word (Chinese, Japanese, Korean), Enter confirms the word and doesn't parse (`isComposing`, or key code 229 on Safari).
+- Code: `web/components/screens/log.tsx`. The button and Enter share one condition, `canParse`.
+- Documents: Specification 0.68 (step 1), Architecture 0.54 (new decision 48), Test Plan 1.51 (new B-28 to B-31, numbered after B-27). Version 1.11.0 (a new feature), with a CHANGELOG entry.
+- **Public pages**, each proposed separately and approved by the owner:
+  - User guide, "How to record an expense" step 2: "**Tap Parse,** or press Enter (**Go** on a phone keyboard)." The guide's "Updated" date became 29 November 2026.
+  - Expense Flow: step 1 adds "or press Enter (**Go** on a phone keyboard)"; the No internet row adds "and Enter does nothing"; the version label became 1.11.0.
+  - Application Screens caption 2.2: left as it is, at the owner's choice.
+
+### Options and the Owner's Choices
+- The phone key's label: **Go** (chosen, as recommended), Send, or leaving Return.
+- New lines: Shift + Enter on a computer (chosen, as recommended), or none at all.
+- No mockup page: the only visible change is the label on the phone's own keyboard, which a mockup can't show accurately. The owner agreed.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with real key presses in the browser pane: Enter on an empty box did nothing; "[TEST] lunch", Shift + Enter, "5.50" gave two lines with no parse; Enter then parsed them together into a 5.50 Food & Dining review card, with no extra line added and the box no longer focused; Enter with the review card open did nothing; the card was discarded, nothing saved.
+- A simulated Enter while composing (both `isComposing` and key code 229) was left alone and didn't parse. The box carries `enterkeyhint="go"`.
+- Not tested here: offline (the browser pane can't go offline; Enter uses the same condition as the button, which is disabled offline), and a real phone's keyboard label.
+- The Expense Flow page previewed locally: the new text fits in step 1's box, with no console errors.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 1 parse entry the test created; no `[TEST]` expenses or `zz-test-` categories exist. The demo account was signed out and removed from the allow-list, and the test browser was left signed out, as it was before. The Expense Flow preview copy was deleted.

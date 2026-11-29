@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.50 · Draft
-Last Reviewed: 28 November 2026
+Version 1.51 · Draft
+Last Reviewed: 29 November 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -61,6 +61,7 @@ Produced with AI Assistance (Claude Code)
 | 1.48 | 2026-11-28 | Lionel Lam | New M-10 to M-18: the experimental loading screen; M-07 runs with it off; Q-10 counts two experimental features; Q-09 matches the reworded note |
 | 1.49 | 2026-11-28 | Lionel Lam | B-22 and B-23: the notes start with a "!" in a filled circle |
 | 1.50 | 2026-11-28 | Lionel Lam | Today by category: "Today's budget", "Today's budget stays the same all day" and "Exactly at today's budget" check the new "Daily budget · $X left" and "Daily budget used · $0.00 left" notes; the Today by category tests renumbered B-21 to B-27 (they had been numbered B-20 to B-26 in 1.47, reusing B-20), and placed after the Intelligent Merchant Selection test B-20 |
+| 1.51 | 2026-11-29 | Lionel Lam | New B-28 to B-31: Enter parses in the Log screen's text box, Shift + Enter for a new line, when Enter does nothing, and the phone keyboard's Go key |
 
 ---
 
@@ -157,6 +158,10 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-25 | Exactly at today's budget | Make `zz-test-exact` with a budget of 10 × (days in this month − today's date + 1), with nothing spent in it before today. Save a `[TEST]` expense of 10.00 in it today | The row reads "10.00 of 10.00", the bar is full in the usual colour, and "Daily budget used · $0.00 left" shows under it, with no "!" |
 | B-26 | No budget | Make `zz-test-nobudget` with no budget and save a `[TEST]` expense in it today. Tap its yellow line, then **Set a budget for zz-test-nobudget**; enter 100 and **Save** | Before: no bar, the amount on its own, and the yellow pill "Budget not set for this category" with an "i". Tapping the line opens the same bubble as on Summary (H-11), and the link slides up the category's Edit category card over the Log screen. After Save, the card closes and the row shows a bar and "… of" today's budget |
 | B-27 | Retired category | Retire `zz-test-nobudget` from B-26 | Its row shows its name, number of expenses and amount only: no bar and no note |
+| B-28 | Enter parses | On a computer, type `[TEST] lunch 5.50` in the Log screen's box and press **Enter** | The review card opens, as after tapping **Parse**, with no new line added to the text |
+| B-29 | Shift + Enter | On a computer, type `[TEST] lunch`, press **Shift + Enter**, then type `5.50` | A new line starts in the box and nothing is parsed. Pressing **Enter** then parses the two lines together |
+| B-30 | When Enter does nothing | Press **Enter**: with the box empty; with the review card open; and, with the computer's Wi-Fi off, with text in the box | Nothing happens each time: no parse, no new line, and the text stays as it was |
+| B-31 | Phone keyboard **[Phone]** | On a phone, tap the box and look at the keyboard's Enter key; type `[TEST] kopi 1.80` and tap that key | The key reads **Go** (or a "go" arrow, depending on the keyboard). Tapping it parses: the keyboard closes and the review card opens in full view. With an input method that composes words, such as Chinese pinyin, Enter confirms the word without parsing |
 
 ### C. The Review Card
 

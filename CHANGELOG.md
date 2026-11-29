@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.11.0 — 29 November 2026
+
+**New**
+- **Press Enter to parse.** On the **Log** screen, pressing Enter in the text box does the same as tapping **Parse**. On a phone, the keyboard's key reads **Go**, and the keyboard closes so the review card shows in full. On a computer, Shift + Enter still starts a new line. If you type in a language where the keyboard builds up words, such as Chinese or Japanese, Enter still just confirms the word.
+
+---
+
 ## 1.10.2 — 28 November 2026
 
 **Improved**

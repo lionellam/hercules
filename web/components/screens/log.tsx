@@ -116,6 +116,9 @@ export default function LogScreen({
   // Intelligent Merchant Selection, if switched on on this device (Architecture decision 40)
   const knownMerchants = useExperiment("known-merchants");
 
+  // When Parse can be used; Enter in the box follows the same rule
+  const canParse = !!text.trim() && !busy && online && !parsed;
+
   async function parse() {
     setBusy(true);
     setError("");
@@ -165,6 +168,18 @@ export default function LogScreen({
             ref={box}
             value={text}
             onChange={(e) => setText(e.target.value)}
+            // Enter parses, as Parse does; Shift + Enter keeps its new line (Specification step 1, Architecture decision 48)
+            enterKeyHint="go"
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.shiftKey) return;
+              // While an input method is composing a word (Chinese, Japanese…), Enter confirms the word
+              if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+              e.preventDefault();
+              if (!canParse) return;
+              // Closes a phone keyboard, so the review card opens in full view
+              e.currentTarget.blur();
+              parse();
+            }}
             placeholder="e.g. Lunch at LJS for $4.50 yesterday"
             maxLength={500}
             aria-label="Expense to log"
@@ -182,7 +197,7 @@ export default function LogScreen({
             </button>
           )}
           <div className="row-end">
-            <button className="btn btn-primary" disabled={!text.trim() || busy || !online || !!parsed} onClick={parse}>
+            <button className="btn btn-primary" disabled={!canParse} onClick={parse}>
               {busy ? "Parsing…" : "Parse"}
             </button>
           </div>

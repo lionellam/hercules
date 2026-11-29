@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.67 · Draft 
+Version 0.68 · Draft 
 Last Reviewed: 29 November 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -77,6 +77,7 @@ Produced with AI Assistance (Claude Code)
 | 0.65 | 2026-11-28 | Lionel Lam | The Log screen's "Daily budget exceeded" and "Monthly budget exceeded" notes start with a "!" in a filled circle of the note's colour (Section 4.9) |
 | 0.66 | 2026-11-28 | Lionel Lam | A category within today's budget shows "Daily budget · $X left" under its bar, and "Daily budget used · $0.00 left" when exactly at it, worded as on Summary (Section 4.9) |
 | 0.67 | 2026-11-29 | Lionel Lam | Document integrity check: Section 4.8 lists the experimental loading screen's use of the ship picture |
+| 0.68 | 2026-11-29 | Lionel Lam | Enter in the Log screen's text box parses, as Parse does; Shift + Enter adds a new line on a computer, and the phone keyboard's key reads "Go" (step 1) |
 
 ---
 
@@ -114,7 +115,7 @@ This spec exists to align the team before the process flow diagram (UPN) and fea
 
 ## 4. Process Flow (Narrative)
 
-1. **User enters expense** — free text, e.g. *"spent $12 on lunch at McDonald's yesterday"*. The heading and text input stay fixed at the top of the Log screen while the content below scrolls, so a new expense can be entered from anywhere in the list. Once there is text in the box, an "×" button at its top right clears it in one tap, without asking. Text typed but not yet saved stays in the box when switching to another tab and back, online or offline, until it is cleared with the "×" or the expense is saved. It is held only while the app is open, and is never stored on the device, so closing or reloading the app, or signing out, clears it. Directly below the input, this section also shows today's total spend (counting only the default currency; other currencies are listed under it as not included, Section 4.6)
+1. **User enters expense** — free text, e.g. *"spent $12 on lunch at McDonald's yesterday"*. The heading and text input stay fixed at the top of the Log screen while the content below scrolls, so a new expense can be entered from anywhere in the list. Once there is text in the box, an "×" button at its top right clears it in one tap, without asking. Pressing **Enter** in the box does the same as tapping **Parse**, and only when Parse can be used (there is text, the device is online, no parse is running and the review card isn't open); otherwise it does nothing. On a computer, **Shift + Enter** starts a new line instead. On a phone, the keyboard's Enter key is labelled **Go** and parses, so a new line can't be typed there; pasted text with line breaks is kept. When Enter parses, the keyboard closes, so the review card isn't hidden behind it. While a keyboard is still composing a word (for example in Chinese or Japanese), Enter confirms the word as usual and doesn't parse. Text typed but not yet saved stays in the box when switching to another tab and back, online or offline, until it is cleared with the "×" or the expense is saved. It is held only while the app is open, and is never stored on the device, so closing or reloading the app, or signing out, clears it. Directly below the input, this section also shows today's total spend (counting only the default currency; other currencies are listed under it as not included, Section 4.6)
 2. **Application fetches active categories** — before calling the language model, the application queries the Category table for the user's active categories and injects the list into the prompt. This is an application-side step; no AI is involved.
 3. **Language model parses input** — the AI step. Produces structured fields (amount, category, merchant, date, etc.) from the raw text, returned via structured outputs so the response is always valid JSON in the expected shape. The currency is returned only when the text names one; otherwise the application uses the default currency from Settings (Section 4.6). For category, the language model is instructed to return exactly one name from the injected category list, or "Other" if nothing fits. No free-text category invention. With the experimental **Intelligent Merchant Selection** switched on, the application also injects the merchant names from this month's and last month's expenses, and the model returns a listed name when the text clearly refers to it (Section 4.7).
 4. **Application resolves `category_id`** — the returned category name is matched via exact lookup against the Category table. If the name doesn't match, the application falls back to the category named "Other", which always sorts last and can't be renamed (Section 5.2). No fuzzy matching required.
