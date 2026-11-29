@@ -2527,3 +2527,18 @@ Last updated: 29 November 2026
 
 ### Checks
 - Previewed locally; the caption is identical on the guide and Application Screens 2.9. The preview copy was deleted.
+
+---
+
+## 29 November 2026 — User Guide: Tracking Daily Budgets (Owner's Wording)
+
+### What Was Done
+- The owner supplied their own wording for the start of the guide's Today by category section, and Claude applied it as written:
+  - The heading, and its Contents entry, became **Tracking daily budgets** (was "Today by category"); the link target is unchanged.
+  - The three paragraphs before the table were replaced with the owner's: the **Today by Category** section on the **Log** screen groups the day's spending by category, with each budgeted bar showing how much of **today's budget** has been consumed; the daily budget is the monthly budget remaining at the start of the day divided by the days remaining, including the current day; spending less today gives a little more each day after, and spending more a little less.
+  - Removed with them: the "$100 left and 5 days to go" example, and the line that today's budget doesn't drop as you spend (the callout still says it stays the same all day).
+- Kept as they were: the table and its lead-in, the picture and its caption (Application Screens 2.9), and the callout.
+- Straight apostrophes were used to match the rest of the guide. Documents only, so the app version doesn't change.
+
+### Checks
+- Previewed locally; the preview copy was deleted.

@@ -383,7 +383,7 @@ html { scroll-behavior: smooth; }
       <li><a href="#about">What Hercules is, and what makes it different</a></li>
       <li><a href="#start">Getting started with Hercules</a></li>
       <li><a href="#log">How to record an expense</a></li>
-      <li><a href="#today">Today by category</a></li>
+      <li><a href="#today">Tracking daily budgets</a></li>
       <li><a href="#writing">Natural language inputs</a></li>
       <li><a href="#fix">Editing and deleting expense records</a></li>
       <li><a href="#history">History</a></li>
@@ -470,10 +470,10 @@ html { scroll-behavior: smooth; }
       </figure>
     </div>
 
-    <h2 id="today">Today by category</h2>
-    <p>Under <b>Today</b>, the Log screen lists each category you've spent in today. If a category has a budget, its bar shows how much of <b>today's budget</b> you've used.</p>
-    <p><b>Today's budget</b> is how much you can spend in that category today and still stay on track for the month. Hercules takes what's left of the monthly budget and splits it evenly across the rest of the month, today included. For example, if you have $100 left and 5 days to go, today's budget is $20.</p>
-    <p>It's worked out once at the start of the day, so it doesn't drop as you spend. If you spend less today, you'll have a little more each day after. If you spend more, you'll have a little less.</p>
+    <h2 id="today">Tracking daily budgets</h2>
+    <p>The <b>Today by Category</b> section on the <b>Log</b> screen groups your day's spending by expense categories. If a category has a defined budget, its bar shows how much of <b>today's budget</b> you've consumed, against the budget calculated for the day.</p>
+    <p>The daily budget is calculated by dividing the monthly budget remaining at the start of the day (for that expense category) against the number of days remaining in the month (including the current day).</p>
+    <p>If you spend less today, you'll have a little more to your daily budget each day after. Conversely, if you spend more, then you'll have a little less.</p>
     <p>The line under each bar tells you how you're doing:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Note</th><th>What it means</th></tr></thead>
