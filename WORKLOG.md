@@ -2552,3 +2552,13 @@ Last updated: 29 November 2026
   1. The first paragraph ends at "…how much of **today's budget** you've consumed." (", against the budget calculated for the day" removed).
   2. The second paragraph starts "**Today's budget** is calculated by dividing…" (was "The daily budget is calculated…"), matching the term used in the first paragraph.
 - Documents only, so the app version doesn't change.
+
+---
+
+## 29 November 2026 — User Guide: Summary, Minor Edits
+
+### What Was Done
+- Edits by the owner to the guide's **Summary** list, applied as written:
+  1. "**The total** amount spent so far in the current month." ("amount" added).
+  2. "**No budget yet?**" now ends "…to set one without leaving the Summary screen." (was "without leaving Summary"), followed on a new line by: "Note: The budget for each expense category can also be configured at **Settings → Categories & budgets**."
+- The rest of the list already matched the owner's text. Documents only, so the app version doesn't change.
