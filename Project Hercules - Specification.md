@@ -1,8 +1,8 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.66 · Draft 
-Last Reviewed: 28 November 2026
+Version 0.67 · Draft 
+Last Reviewed: 29 November 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -76,6 +76,7 @@ Produced with AI Assistance (Claude Code)
 | 0.64 | 2026-11-28 | Lionel Lam | New Section 4.10: an experimental loading screen with the ship picture, shown while the app starts until the Log screen's figures have arrived; listed in Section 4.7, and step 8 points to it; the Experimental features page's note reworded (Section 4.7) |
 | 0.65 | 2026-11-28 | Lionel Lam | The Log screen's "Daily budget exceeded" and "Monthly budget exceeded" notes start with a "!" in a filled circle of the note's colour (Section 4.9) |
 | 0.66 | 2026-11-28 | Lionel Lam | A category within today's budget shows "Daily budget · $X left" under its bar, and "Daily budget used · $0.00 left" when exactly at it, worded as on Summary (Section 4.9) |
+| 0.67 | 2026-11-29 | Lionel Lam | Document integrity check: Section 4.8 lists the experimental loading screen's use of the ship picture |
 
 ---
 
@@ -283,6 +284,7 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 
 - **Sign-in screen:** the whole picture, 180 pixels square on a white card with rounded corners, sits above "Hercules" and "Log expenses the way you'd say them.". On the light theme the card can't be told apart from the white screen; on the dark theme it shows as a white card. The picture is decoration only: screen readers skip it and read "Hercules" next.
 - **App icon:** a close-up of the same picture (the ship and the waves under it, leaving out most of the stars), on white. It's the icon on the home screen (180 pixels on iPhone; 192 and 512 pixels for Android and installed apps) and, with rounded corners, in the browser tab (64 pixels).
+- **Loading screen** (experimental, Section 4.10): the whole picture, 160 pixels square on white, from a 320-pixel copy.
 - **Phones keep their icon:** a phone that already has Hercules on its home screen keeps the icon it was added with. Removing Hercules from the home screen and adding it again shows the current icon.
 
 ### 4.9 Today by Category (Log Screen)

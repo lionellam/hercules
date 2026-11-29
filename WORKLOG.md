@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 28 November 2026
+Last updated: 29 November 2026
 ```
 
 ---
@@ -2441,3 +2441,23 @@ Last updated: 28 November 2026
 
 ### Clean-up
 - Deleted the 8 `[TEST]` expenses and the 4 `zz-test-` categories directly in the local database; none remain. No parse entries were created. The demo account was signed out and removed from the allow-list, and the test browser was left signed out, as it was before. The preview copies of the public pages were deleted.
+
+---
+
+## 29 November 2026 — Document Integrity Check After 1.10.2
+
+### What Was Checked
+- Changes since the last check (commit 55d8ba5): versions 1.9.0, 1.10.0, 1.10.1 and 1.10.2, and their Confirmed lines.
+- Version headers against the last Version History row: Specification 0.66, Architecture 0.53, Test Plan 1.50, Charter 0.16 and Project Plan 0.16 all matched. The Go-Live Checklist has no version, only "Last updated: 2 November 2026", unchanged since go-live.
+- `web/package.json` (1.10.2), the newest CHANGELOG entry (1.10.2) and the tags v1.9.0 to v1.10.2, locally and on GitHub, agreed.
+- The Specification, Architecture, Test Plan, Charter and Project Plan describe the daily budget bars, the "!" notes, "Daily budget · $X left" and the experimental loading screen as they are now. The Charter's privacy note needs no change, since the loading screen sends nothing.
+- No test number or decision number is used twice (the second "A-01" is the blank template row in the Results Record).
+- All 13 user guide pictures are identical to their Application Screens drawings; no public page names the owner or a competitor app; the four live Pages matched the repository.
+
+### Findings and Fixes (all four applied at the owner's request)
+1. The Expense Flow page still said "VERSION 1.8.0" (and "(version 1.8.0)" in a code comment); now 1.10.2. The flow itself was still accurate: nothing from 1.9.0 to 1.10.2 changed how an expense is logged.
+2. `web/README.md`'s steps for experimental features only described checking a switch with `useExperiment`; a sentence now says that a feature needed before the app starts, as Loading Screen is, is read by the page-head script in `app/layout.tsx`, using the same id.
+3. Specification Section 4.8 (the ship picture) didn't mention the loading screen; it now has a bullet for it (Specification 0.67).
+4. `CLAUDE.md`'s rules for experimental features now name Loading Screen's own code (`web/components/loading-screen.tsx`, the `.splash` styles, and the switch check in the page-head script), alongside Intelligent Merchant Selection's.
+- Documents only, so the app version doesn't change.
+
