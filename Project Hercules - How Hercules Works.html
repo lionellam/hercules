@@ -471,17 +471,18 @@ html { scroll-behavior: smooth; }
     </div>
 
     <h2 id="today">Today by category</h2>
-    <p>Below <b>Today</b>, the Log screen shows what you've spent today in each category. For a category with a budget, the bar shows how much of <b>today's budget</b> you've used.</p>
-    <p><b>Today's budget</b> is what's left of the category's monthly budget, shared evenly over the days left in the month, including today. It's set at the start of each day, so it doesn't shrink as you spend. Spend less than planned and the next day's budget grows; spend more and it shrinks.</p>
-    <p>The note under each bar tells you where you stand:</p>
+    <p>Under <b>Today</b>, the Log screen lists each category you've spent in today. If a category has a budget, its bar shows how much of <b>today's budget</b> you've used.</p>
+    <p><b>Today's budget</b> is how much you can spend in that category today and still stay on track for the month. Hercules takes what's left of the monthly budget and splits it evenly across the rest of the month, today included. For example, if you have $100 left and 5 days to go, today's budget is $20.</p>
+    <p>It's worked out once at the start of the day, so it doesn't drop as you spend. If you spend less today, you'll have a little more each day after. If you spend more, you'll have a little less.</p>
+    <p>The line under each bar tells you how you're doing:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Note</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td><b>Daily budget</b> · $X left</td><td>You're within today's budget, with $X still to spend today.</td></tr>
-        <tr><td><b>Daily budget used</b> · $0.00 left</td><td>You've spent exactly today's budget.</td></tr>
-        <tr><td><span class="amber">! Daily budget exceeded</span></td><td>You've spent more than today's budget, but the category is still within its budget for the month.</td></tr>
-        <tr><td><span class="red">! Monthly budget exceeded</span></td><td>You've gone past the category's budget for the whole month.</td></tr>
-        <tr><td>Budget not set for this category</td><td>The category has no budget, so there's no bar. Tap it to set one.</td></tr>
+        <tr><td><b>Daily budget</b> · $X left</td><td>You can still spend $X today.</td></tr>
+        <tr><td><b>Daily budget used</b> · $0.00 left</td><td>You've spent all of today's budget.</td></tr>
+        <tr><td><span class="amber">! Daily budget exceeded</span></td><td>You've spent more than today's budget, but you're still within the month's budget.</td></tr>
+        <tr><td><span class="red">! Monthly budget exceeded</span></td><td>You've spent more than the whole month's budget for this category.</td></tr>
+        <tr><td>Budget not set for this category</td><td>This category has no budget, so there's no bar. Tap the line to set one.</td></tr>
       </tbody>
     </table></div>
     <div class="figure-row">
@@ -503,10 +504,10 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="log"></div>
       </div></div>
-        <figcaption><b>Today by category.</b> Each bar shows how much of the category's budget for today you've used, with a note under it saying where you stand.</figcaption>
+        <figcaption><b>Today by category.</b> Each bar shows how much of today's budget you've used in that category. The line under it tells you how you're doing.</figcaption>
       </figure>
     </div>
-    <div class="callout"><b>Why is it different from Summary's "about $X/day"?</b> Summary's figure is what you can spend on each of the days after today, once today's spending is counted. Today's budget is for today, and stays the same all day.</div>
+    <div class="callout"><b>Why doesn't this match Summary's "about $X/day"?</b> They answer different questions. Today's budget is what you can spend <b>today</b>, and it stays the same all day. Summary's figure is what you can spend on <b>each day after today</b>, after counting what you've already spent today.</div>
 
     <h2 id="writing">Natural language inputs</h2>
     <p>Type out your expense just the way you'd say it. Include the amount, and any supporting details, such as (but not necessarily limited to) the merchant/retailer where the purchase was made, reason for the purchase, and date of transaction, if applicable. </p>

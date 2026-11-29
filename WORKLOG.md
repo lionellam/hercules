@@ -2510,3 +2510,20 @@ Last updated: 29 November 2026
 ### Checks
 - Previewed locally: Application Screens has 34 phones, all 613 pixels tall with nothing cut off; the guide's 14 pictures are identical to their Application Screens drawings. The new section was checked in the guide's dark theme.
 - The preview copies were deleted.
+
+---
+
+## 29 November 2026 — User Guide: Today by Category Reworded
+
+### What Was Done
+- At the owner's request, the guide's **Today by category** section was reworded to read more easily for someone new to it. Each change was proposed as Now / Proposed, and the owner approved all six:
+  1. The opening paragraph: "Under **Today**, the Log screen lists each category you've spent in today…"
+  2. Today's budget: explained as how much can be spent today and still stay on track, with a worked example ("if you have $100 left and 5 days to go, today's budget is $20"), and a separate paragraph on it being worked out once at the start of the day.
+  3. The table's lead-in: "The line under each bar tells you how you're doing:"
+  4. The table's five meanings, in shorter words (for example "You can still spend $X today.").
+  5. The picture's caption, also on Application Screens 2.9: "**Today by category.** Each bar shows how much of today's budget you've used in that category. The line under it tells you how you're doing."
+  6. The callout: "**Why doesn't this match Summary's "about $X/day"?** They answer different questions…"
+- The heading, the Contents entry, the picture and the note names in the table (which match the app) are unchanged. Documents only, so the app version doesn't change.
+
+### Checks
+- Previewed locally; the caption is identical on the guide and Application Screens 2.9. The preview copy was deleted.
