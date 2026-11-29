@@ -2489,6 +2489,7 @@ Last updated: 29 November 2026
 - Not tested here: offline (the browser pane can't go offline; Enter uses the same condition as the button, which is disabled offline), and a real phone's keyboard label.
 - The Expense Flow page previewed locally: the new text fits in step 1's box, with no console errors.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (29 November 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.11.0, and that tapping the keyboard's **Go** key in the Log screen's text box parses the expense, as **Parse** does.
 
 ### Clean-up
 - Deleted the 1 parse entry the test created; no `[TEST]` expenses or `zz-test-` categories exist. The demo account was signed out and removed from the allow-list, and the test browser was left signed out, as it was before. The Expense Flow preview copy was deleted.
