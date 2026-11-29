@@ -2562,3 +2562,10 @@ Last updated: 29 November 2026
   1. "**The total** amount spent so far in the current month." ("amount" added).
   2. "**No budget yet?**" now ends "…to set one without leaving the Summary screen." (was "without leaving Summary"), followed on a new line by: "Note: The budget for each expense category can also be configured at **Settings → Categories & budgets**."
 - The rest of the list already matched the owner's text. Documents only, so the app version doesn't change.
+
+---
+
+## 29 November 2026 — User Guide: Summary, Bold Screen Name
+
+### What Was Done
+- At the owner's request, "Summary" in the guide's **No budget yet?** line is now bold ("…without leaving the **Summary** screen."), as screen names are elsewhere in the guide. Documents only, so the app version doesn't change.
