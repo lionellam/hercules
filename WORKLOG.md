@@ -2569,3 +2569,11 @@ Last updated: 29 November 2026
 
 ### What Was Done
 - At the owner's request, "Summary" in the guide's **No budget yet?** line is now bold ("…without leaving the **Summary** screen."), as screen names are elsewhere in the guide. Documents only, so the app version doesn't change.
+
+---
+
+## 29 November 2026 — Pages Publish: Fresh Run After Failed Re-runs
+
+### What Happened
+- The Pages publish for commit f891568 (the bold "Summary") failed at the deploy step with GitHub's temporary error, "No artifacts named github-pages were found". Two re-runs of the same run failed the same way, while GitHub's status page reported no problems. A fresh run started with `gh workflow run guide-pages.yml` succeeded first time, and the live user guide was checked against the repository: it matches.
+- At the owner's request, `CLAUDE.md` now says to start a fresh run when re-runs keep failing this way.
