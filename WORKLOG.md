@@ -2542,3 +2542,13 @@ Last updated: 29 November 2026
 
 ### Checks
 - Previewed locally; the preview copy was deleted.
+
+---
+
+## 29 November 2026 — User Guide: Tracking Daily Budgets, Minor Edit
+
+### What Was Done
+- Two small edits by the owner to the guide's **Tracking daily budgets** section, applied as written:
+  1. The first paragraph ends at "…how much of **today's budget** you've consumed." (", against the budget calculated for the day" removed).
+  2. The second paragraph starts "**Today's budget** is calculated by dividing…" (was "The daily budget is calculated…"), matching the term used in the first paragraph.
+- Documents only, so the app version doesn't change.
