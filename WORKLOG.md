@@ -2493,3 +2493,20 @@ Last updated: 29 November 2026
 
 ### Clean-up
 - Deleted the 1 parse entry the test created; no `[TEST]` expenses or `zz-test-` categories exist. The demo account was signed out and removed from the allow-list, and the test browser was left signed out, as it was before. The Expense Flow preview copy was deleted.
+
+---
+
+## 29 November 2026 — User Guide: Today by Category
+
+### What Was Done
+- At the owner's request, after discussing whether the user guide should explain the Log screen's bars: since 1.9.0 they measure **today's budget**, which the guide didn't mention, while it explained Summary's bars in detail under **Spending pace**.
+- **User guide:** a new section, **Today by category**, after "How to record an expense", with an entry in Contents. It says what the bar shows; what today's budget is (what's left of the month's budget, shared over the days left including today, set at the start of the day); a table of the five notes (**Daily budget** · $X left, **Daily budget used** · $0.00 left, the amber "! Daily budget exceeded", the red "! Monthly budget exceeded", and "Budget not set for this category"), each with what it means; a picture; and a callout on why it differs from Summary's "about $X/day". A new `--amber` colour, with a lighter shade for the guide's dark theme, colours the amber note.
+- **Application Screens:** new drawing **2.9**, "**Today by category.** Each bar shows how much of the category's budget for today you've used, with a note under it saying where you stand." It shows one row of each kind on 7 November, using budgets from the other drawings (Entertainment 120.00 over its 100 budget; Food & Dining 34.50 of 16.67; Groceries 12.50 of 12.50; Health & Medical with no budget; Transport 2.10 of 5.00, $2.90 left). The guide's picture is a copy of it (`data-screen="2.9"`), with the same caption.
+- Documents only, so the app version doesn't change.
+
+### Options and the Owner's Choices
+- Option A, a section of its own with a table (recommended), or Option B, one sentence in "How to record an expense". The owner chose A, then asked for a picture of the app in the section. It replaced a line pointing to the Log picture above. The owner kept the same caption for 2.9 on Application Screens.
+
+### Checks
+- Previewed locally: Application Screens has 34 phones, all 613 pixels tall with nothing cut off; the guide's 14 pictures are identical to their Application Screens drawings. The new section was checked in the guide's dark theme.
+- The preview copies were deleted.
