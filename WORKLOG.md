@@ -2728,3 +2728,20 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
 
+---
+
+## 6 December 2026 — Version 1.13.2: Glass Top Band Across Wide Windows
+
+### What Was Done
+- The owner asked that, on wider screens, the Glass Theme's frosted top band span the entire window. On a tablet or computer the app's column is capped (820 to 1,000 pixels) and centred, and the band stopped at that column's edges.
+- **Fix** (`web/app/glass.css`): the band reaches out to the window's edges with negative side margins of `50% - 50vw` and pads back in by the same amount, so its contents still line up with the centred column; sideways overflow is clipped on the page body while the theme is on, so a scrollbar's width never causes sideways scrolling. Only the Glass Theme changed.
+- Documents: Specification 0.72 (Section 4.12), Architecture 0.58 (decision 50), Test Plan 1.55 (M-27). Version 1.13.2 (a fix), with a CHANGELOG entry. No mockup: the owner described the change exactly. Application Screens 9.5 is a phone, so it's unchanged.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with the Glass Theme on, measured on Log and Settings: at 1,280 pixels the band ran from 0 to 1,280 with the title at 172, lined up with the content column (172); at 600 pixels, 0 to 600 with both at 80; at 375 pixels, 0 to 375 with both at 20, as before. The page's width equalled the window's at every size, so nothing scrolled sideways.
+- Not tested here: a real tablet, or a browser with a scrollbar that takes up width (Windows).
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
+

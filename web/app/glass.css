@@ -68,7 +68,12 @@ html:root[data-glass] .confirm-sheet {
 /* The top of each screen: a full-width frosted band, flush with the top and sides as in the normal look (1.13.1), with a fine
    line and a soft shadow along its bottom edge. The content scrolls under it. Its size and padding are the normal look's */
 html:root[data-glass] .pinned-top { border: none; border-bottom: 1px solid var(--g-edge); border-radius: 0;
-  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.12); }
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.12);
+  /* The band spans the whole window at every size, while its contents stay lined up with the centred column below
+     (1.13.2): it reaches out to the window's edges, and pads back in by the same amount */
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+/* No sideways scrolling from the band reaching the window's edges, where a scrollbar takes up width */
+html:root[data-glass] body { overflow-x: clip; }
 
 /* The tab bar floats as a capsule above the bottom of the screen; the screens get room below so nothing stays hidden */
 html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);

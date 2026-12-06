@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.2 — 6 December 2026
+
+**Fixed**
+- With the experimental **Glass Theme** on a tablet or computer, the frosted band at the top of each screen now spans the whole window, instead of stopping at the edges of the app's centred column.
+
+---
+
 ## 1.13.1 — 6 December 2026
 
 **Improved**

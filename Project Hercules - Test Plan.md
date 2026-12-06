@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.54 · Draft
+Version 1.55 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -65,6 +65,7 @@ Produced with AI Assistance (Claude Code)
 | 1.52 | 2026-12-06 | Lionel Lam | New M-19 to M-26: the experimental Glossy Theme; Q-10 counts three experimental features |
 | 1.53 | 2026-12-06 | Lionel Lam | New M-27 to M-35: the experimental Glass Theme; Q-10 counts four experimental features |
 | 1.54 | 2026-12-06 | Lionel Lam | M-27 and M-28: the top of each screen is a full-width frosted band (1.13.1) |
+| 1.55 | 2026-12-06 | Lionel Lam | M-27: on a computer, the top band spans the whole window (1.13.2) |
 
 ---
 
@@ -353,7 +354,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards are glossy panels with the details in an inset white box; text boxes are white and inset; the undo bar is a dark glossy capsule, and **Undo** works |
 | M-25 | Switched off | Switch Glossy Theme off. Compare Log, Summary, History, Settings and Categories & budgets with screenshots taken before 1.12.0, in light and dark | Every screen looks exactly as it did before, including Settings and Categories & budgets |
 | M-26 | Other screens and devices | With it on, sign out; reopen with Loading Screen on; open the app on another device | The sign-in screen and the loading screen look as with it off. On another device or browser where it was never switched on, it is off |
-| M-27 | Glass Theme | Switch **Glass Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: a soft colourful backdrop, a full-width frosted band across the top of each screen (flush with the top and sides, a fine line along its bottom edge) and a floating capsule tab bar with the current tab lit in blue, content in see-through cards, solid blue **Parse**. The Settings row reads "1 of 4 on" |
+| M-27 | Glass Theme | Switch **Glass Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: a soft colourful backdrop, a full-width frosted band across the top of each screen (flush with the top and sides, a fine line along its bottom edge) and a floating capsule tab bar with the current tab lit in blue, content in see-through cards, solid blue **Parse**. The Settings row reads "1 of 4 on". In computer windows 600, 1,024 and 1,280 pixels wide, the top band spans the whole window edge to edge, its title lines up with the content below, and the page never scrolls sideways |
 | M-28 | Top band and floating tab bar | With it on, scroll Log, History and Summary to the bottom and back | The content scrolls under the top band and the tab bar and shows through them, blurred. The last row of each screen can be scrolled clear of the tab bar; nothing is hidden for good |
 | M-29 | Light and dark | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in dark mode | The glass follows the choice: bright frosted glass in light, smoky glass over a dark backdrop in dark, and the status bar matches |
 | M-30 | Only one theme | With Glass Theme on, switch **Glossy Theme** on; then switch Glass Theme on again | Switching Glossy on turns Glass off at once (its switch flips), and the glossy look shows; switching Glass on turns Glossy off. The Settings row reads "1 of 4 on" each time |
