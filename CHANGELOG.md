@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.12.1 — 6 December 2026
+
+**Fixed**
+- With the experimental **Glossy Theme** on, the tab bar on iPhones without a home button showed a separate grey band below the labels. The bar's shine now sits behind the icons, and the strip below them is one even grey.
+
+---
+
 ## 1.12.0 — 6 December 2026
 
 **New (experimental)**

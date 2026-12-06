@@ -2624,3 +2624,21 @@ Last updated: 6 December 2026
 ### Clean-up
 - Deleted the 7 `[TEST]` expenses and 4 `zz-test-` categories directly in the local database; none remain. The demo account's sample expenses were already there before this session and were left alone. The test browser's saved switches and Appearance choice were cleared (none were saved before); the demo account was signed out and removed from the allow-list, and the test browser was left signed out.
 
+---
+
+## 6 December 2026 — Version 1.12.1: Glossy Tab Bar on iPhone
+
+### What Was Done
+- The owner reported, with a screenshot from their phone, that the Glossy Theme's tab bar looked off at the bottom.
+- **Cause:** the bar's gel shine was split at the middle of the whole bar (50%). On an iPhone without a home button, the bar also covers the strip behind the swipe-up line (`env(safe-area-inset-bottom)`, about 34 pixels), so the split fell just under the labels, and the darker half filled that strip as a separate grey band. The browser used for testing has no such strip, so 1.12.0's checks didn't show it.
+- **Fix** (`web/app/glossy.css`): the split is now at a fixed distance from the top, behind the middle of the icons, and below the labels the bar is one even light grey down to the edge. Only the Glossy Theme's tab bar changed.
+- Mocked up first, with the strip simulated (`design/glossy-tabbar-fix-mockups.html`), Now against Fixed; the owner chose the fix. Version 1.12.1 (a fix), with a CHANGELOG entry. The Specification and Architecture already describe "a glossy light-grey bar", so they're unchanged; Application Screens 9.4 has no bottom strip and is unchanged.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with the Glossy Theme switched on and the iPhone's strip simulated (the tab bar's bottom padding set to 44 pixels in the page): the shine split sits behind the icons, and the strip below the labels is one even grey.
+- Not tested here: a real iPhone.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list, and the test browser was left signed out.
+
