@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.56 · Draft
+Version 1.57 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -67,6 +67,7 @@ Produced with AI Assistance (Claude Code)
 | 1.54 | 2026-12-06 | Lionel Lam | M-27 and M-28: the top of each screen is a full-width frosted band (1.13.1) |
 | 1.55 | 2026-12-06 | Lionel Lam | M-27: on a computer, the top band spans the whole window (1.13.2) |
 | 1.56 | 2026-12-06 | Lionel Lam | M-19: on a computer, the Glossy Theme's top band and tab bar span the whole window (1.13.3); its Settings count corrected to "1 of 4 on", which 1.53 missed when the fourth feature was added |
+| 1.57 | 2026-12-06 | Lionel Lam | New M-36: screens don't shift sideways where scroll bars are always shown (1.13.4) |
 
 ---
 
@@ -364,6 +365,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-33 | Readability and Reduce Transparency **[Phone]** | With it on, read each screen in bright light; then turn on the phone's Reduce Transparency setting | Text is readable over everything that passes behind the glass. Where the browser reports Reduce Transparency, the glass becomes solid |
 | M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |
 | M-35 | Switched off | Switch Glass Theme off. Compare Log, Summary, History, Settings, Categories & budgets and Currency with screenshots taken before 1.13.0, in light and dark | Every screen looks exactly as it did before |
+| M-36 | Always-visible scroll bars | On a Mac, set System Settings → Appearance → **Show scroll bars** to **Always**. In a browser window about 1,280 pixels wide, switch between a screen that doesn't scroll (Log with few expenses) and one that does (Settings in a short window, or a full History month), in the normal look and with each theme | The title and the tab buttons stay in exactly the same place on every screen; nothing shifts sideways when moving between screens that scroll and screens that don't |
 
 ### N. Phones
 

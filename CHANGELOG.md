@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.4 — 6 December 2026
+
+**Fixed**
+- On a computer that always shows scroll bars (for example a Mac set to show them always, or with a mouse plugged in), the screens and the tab bar no longer shift slightly sideways when moving between a screen that scrolls and one that doesn't. Phones, iPads and other Macs weren't affected and look the same as before.
+
+---
+
 ## 1.13.3 — 6 December 2026
 
 **Fixed**

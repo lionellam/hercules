@@ -28,6 +28,11 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--text); }
+/* Where scroll bars are always visible (macOS set to show them always, or with a mouse plugged in), keep their space on every
+   screen, so the centred content and tab bar don't shift between screens that scroll and screens that don't (1.13.4).
+   No effect where scroll bars overlay the page (phones, iPads, most Macs). Older browsers always show the track instead */
+html { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
 body { font-family: var(--font-inter), -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font-family: inherit; }
 

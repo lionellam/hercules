@@ -2769,3 +2769,23 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
 
+---
+
+## 6 December 2026 — Version 1.13.4: No Sideways Shift with Always-Visible Scroll Bars
+
+### What Was Done
+- The owner noticed, on a MacBook Pro in Firefox and Safari (not on an iPad Air or a MacBook Air), that the row of tab buttons shifted slightly when moving between screens, in the normal look and both themes.
+- **Cause:** that Mac shows scroll bars all the time (System Settings → Appearance → Show scroll bars set to "Always", or "Automatically" with a mouse plugged in). Such scroll bars take about 15 pixels of the page's width when a screen is long enough to scroll, and none when it isn't, so the centred content and tab bar moved by about 7 pixels between the two. Overlay scroll bars, as on the other two devices, take no width.
+- **Reproduced** in the browser pane by giving it a 15-pixel always-visible scroll bar: on Settings (the one screen that scrolled with the test data) the tab buttons and title sat 7 pixels left of where they were on Log, History and Summary.
+- **Fix** (`web/app/globals.css`): the page always reserves the scroll bar's space (`scrollbar-gutter: stable`), falling back to always drawing the scroll bar's track (`overflow-y: scroll`) in browsers without that setting.
+- Documents: Specification 0.74 (step 8), Architecture 0.60 (decision 24), Test Plan 1.57 (new M-36). Version 1.13.4 (a fix), with a CHANGELOG entry.
+
+### Checks
+- In the simulation, the fallback (`overflow-y: scroll`) put the tab buttons and title in the same place on all four tabs (133 and 165 pixels).
+- The main fix couldn't be proven there: the pane's browser treats its scroll bars as overlay ones underneath the simulated styling, so it didn't reserve the space. It needs the owner's MacBook Pro to confirm (M-36).
+- With overlay scroll bars (the pane's own), the per-screen style hashes of Log, History, Summary, Settings (without its count), Categories & budgets and Currency, in light and dark, matched this morning's baseline exactly, so phones, iPads and other Macs see no change.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created; the simulation's styles were removed. The demo account was signed out and removed from the allow-list.
+
