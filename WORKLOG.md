@@ -2644,3 +2644,64 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list, and the test browser was left signed out.
 
+---
+
+## 6 December 2026 — Version 1.13.0: Glass Theme (Experimental)
+
+### What Was Done
+- At the owner's request, after feasibility mockups (`design/glass-history-mockups.html`, then every screen in `design/glass-theme-mockups.html`): a fourth experimental feature, **Glass Theme** ("Show the app with frosted glass surfaces."), off until switched on, on each device.
+- **The look:**
+  - Frosted, see-through surfaces over a soft, colourful backdrop.
+  - The heading block floats, inset and rounded, and the content scrolls under it. The tab bar is a floating capsule with the current tab lit.
+  - Content sits in see-through cards; History draws each day as a card.
+  - Main and red actions are solid capsules; other buttons are glass.
+  - Segments are a glass track with a lit thumb, and switches are capsules.
+  - Bars sit on a glass track and glow.
+  - Cards that slide up are floating glass sheets; confirmations are a glass dialog in the middle of the screen; the undo bar is a glass pill.
+  - It follows Appearance, in light or dark.
+- **How it's built** (Architecture decision 50):
+  - A separate stylesheet, `web/app/glass.css`, whose rules apply only under `:root[data-glass]`. The page-head script sets `data-glass` before drawing, on the app and not on the sign-in page; `GlassSync` keeps it in step. `GlossySync` and `GlassSync` now share one helper.
+  - The frosted blur is only on floating surfaces; the content cards have none, for smooth scrolling.
+  - The backdrop is a fixed layer behind the app.
+  - Surfaces turn solid where the browser reports Reduce Transparency, and are drawn more solid where blur isn't supported.
+  - No new markup: it reuses the Glossy Theme's containers.
+- **Only one theme at a time** (option A): each theme lists the other in a new `excludes` field in `web/lib/experiments.ts`, and switching one on removes the other's saved switch (`setSwitch` in `web/components/experiments.tsx`). If both were somehow saved, the head script applies Glass only.
+- Documents: Specification 0.70 (new Section 4.12; Sections 4.7 and 4.11), Architecture 0.56 (new decision 50; decisions 39 and 49), Test Plan 1.53 (new M-27 to M-35; Q-10). Version 1.13.0 (a new feature), with a CHANGELOG entry.
+- **Public pages**, each change proposed separately and approved by the owner:
+  - Application Screens 9.1: a fourth row, **Glass Theme** with its description, switched off (so the drawing keeps the normal look).
+  - The Settings drawing 6.1 and its copy in the user guide: "2 of 3 on" became "2 of 4 on".
+  - Application Screens, new drawing **9.5**: the Log screen with the Glass Theme on, in light (a floating glass heading block over the colourful backdrop, a glass text box with typed text and a solid blue **Parse**, a see-through Today by category card with red, amber and blue bars, a floating capsule tab bar), captioned "**Experimental Feature - Glass Theme.** Gives the app frosted, see-through surfaces that float over your expenses, in light or dark." It uses a compact copy of the glass styles scoped to that drawing, and stays light in the page's dark App theme.
+
+### Options and the Owner's Choices
+- The owner accepted every recommendation:
+  - the name and description;
+  - following Appearance;
+  - option A (switching one theme on switches the other off) over letting Glass win;
+  - blur only on floating surfaces;
+  - the floating layout by styles alone;
+  - a fixed backdrop;
+  - Reduce Transparency and fallbacks;
+  - every in-app screen, with sign-in and the loading screen unchanged.
+
+### Checks
+- **The switch-off look is unchanged:**
+  - Each screen's elements were hashed (position, size, colours, borders, shadows, text, position type) in light and dark, on the code before the change (a fresh page), then again with the new stylesheet loaded and the switch off.
+  - Log, History, Summary, Settings (leaving out its count), Categories & budgets and Currency matched exactly, in both themes.
+- **With the switch on,** on the demo account (confirmed with `/api/auth/session`), with three `zz-test-` categories and five `[TEST]` expenses:
+  - Switching Glossy on and then Glass on left only Glass on: Glossy's switch flipped off, and the saved switches held only `glass-theme`.
+  - Log: the content scrolled under the floating heading block, blurred; the last row cleared the capsule tab bar; the bars were amber, red and blue, with "Daily budget · $15.00 left".
+  - History: one card per day. In dark, an expense's edit card was a floating glass sheet. Its inner card first drew a solid background over the glass; that was fixed and checked. **Delete expense** was a solid red capsule in a glass dialog, the undo pill appeared, and **Undo** restored the expense.
+  - Summary in dark: the bars, pace marker and pie chart showed correctly.
+  - Settings in light: the cards, the lit Appearance thumb and "1 of 4 on" showed correctly.
+  - It stayed on after a reload. The sign-in page had no glass and no backdrop.
+  - A 1,280-pixel window showed the two columns and a centred capsule tab bar.
+- Application Screens and the user guide previewed locally: all 36 phones are 613 pixels tall, and the guide's 14 pictures are identical to their Application Screens drawings.
+- **Not tested here:**
+  - a real phone (readability, Reduce Transparency, smooth scrolling: M-33 and M-34);
+  - the home-screen app;
+  - the review card after Parse, which uses the same styles as the edit card.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 5 `[TEST]` expenses and 3 `zz-test-` categories directly in the local database; none remain. No parse entries were created. The demo account's existing sample expenses were left alone. The test browser's switches and Appearance choice were cleared; the demo account was signed out and removed from the allow-list.
+

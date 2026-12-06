@@ -50,17 +50,28 @@ export function ThemeColorSync() {
   return null;
 }
 
-// Keeps data-glossy in step with the Glossy Theme switch, so switching it applies at once (Architecture decision 49).
-// The page-head script sets it before the first paint; this takes over once the app is running. Rendered once by the app shell.
-export function GlossySync() {
-  const on = useExperiment("glossy-theme");
+// Keeps a theme's attribute on the page's root element in step with its experimental switch, so switching it applies at once.
+// The page-head script sets it before the first paint; this takes over once the app is running.
+function useThemeAttribute(id: string, attribute: "glossy" | "glass") {
+  const on = useExperiment(id);
   useEffect(() => {
     const root = document.documentElement;
-    if (on === !!root.dataset.glossy) return;
-    if (on) root.dataset.glossy = "on";
-    else delete root.dataset.glossy;
+    if (on === !!root.dataset[attribute]) return;
+    if (on) root.dataset[attribute] = "on";
+    else delete root.dataset[attribute];
     window.dispatchEvent(new Event("themechange"));
-  }, [on]);
+  }, [on, attribute]);
+}
+
+// The Glossy Theme (Architecture decision 49). Rendered once by the app shell
+export function GlossySync() {
+  useThemeAttribute("glossy-theme", "glossy");
+  return null;
+}
+
+// The Glass Theme (Architecture decision 50), which follows Appearance. Rendered once by the app shell
+export function GlassSync() {
+  useThemeAttribute("glass-theme", "glass");
   return null;
 }
 

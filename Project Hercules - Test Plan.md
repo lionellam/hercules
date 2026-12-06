@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.52 · Draft
+Version 1.53 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -63,6 +63,7 @@ Produced with AI Assistance (Claude Code)
 | 1.50 | 2026-11-28 | Lionel Lam | Today by category: "Today's budget", "Today's budget stays the same all day" and "Exactly at today's budget" check the new "Daily budget · $X left" and "Daily budget used · $0.00 left" notes; the Today by category tests renumbered B-21 to B-27 (they had been numbered B-20 to B-26 in 1.47, reusing B-20), and placed after the Intelligent Merchant Selection test B-20 |
 | 1.51 | 2026-11-29 | Lionel Lam | New B-28 to B-31: Enter parses in the Log screen's text box, Shift + Enter for a new line, when Enter does nothing, and the phone keyboard's Go key |
 | 1.52 | 2026-12-06 | Lionel Lam | New M-19 to M-26: the experimental Glossy Theme; Q-10 counts three experimental features |
+| 1.53 | 2026-12-06 | Lionel Lam | New M-27 to M-35: the experimental Glass Theme; Q-10 counts four experimental features |
 
 ---
 
@@ -351,6 +352,15 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards are glossy panels with the details in an inset white box; text boxes are white and inset; the undo bar is a dark glossy capsule, and **Undo** works |
 | M-25 | Switched off | Switch Glossy Theme off. Compare Log, Summary, History, Settings and Categories & budgets with screenshots taken before 1.12.0, in light and dark | Every screen looks exactly as it did before, including Settings and Categories & budgets |
 | M-26 | Other screens and devices | With it on, sign out; reopen with Loading Screen on; open the app on another device | The sign-in screen and the loading screen look as with it off. On another device or browser where it was never switched on, it is off |
+| M-27 | Glass Theme | Switch **Glass Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: a soft colourful backdrop, a floating glass heading block and a floating capsule tab bar with the current tab lit in blue, content in see-through cards, solid blue **Parse**. The Settings row reads "1 of 4 on" |
+| M-28 | Floating heading and tab bar | With it on, scroll Log, History and Summary to the bottom and back | The content scrolls under the heading block and the tab bar and shows through them, blurred. The last row of each screen can be scrolled clear of the tab bar; nothing is hidden for good |
+| M-29 | Light and dark | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in dark mode | The glass follows the choice: bright frosted glass in light, smoky glass over a dark backdrop in dark, and the status bar matches |
+| M-30 | Only one theme | With Glass Theme on, switch **Glossy Theme** on; then switch Glass Theme on again | Switching Glossy on turns Glass off at once (its switch flips), and the glossy look shows; switching Glass on turns Glossy off. The Settings row reads "1 of 4 on" each time |
+| M-31 | Bars, buttons and cards | With it on: look at Today by category and Summary's bars; parse an expense; open an expense and tap **Delete**; delete one and use **Undo** | Rounded bars on a glass track, blue, amber over today's budget, red over budget, with the pace marker on Summary. The review and edit cards are floating glass sheets; **Save expense** is a solid blue capsule; **Delete expense** is solid red in a glass dialog; the undo bar is a glass pill and **Undo** works |
+| M-32 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glass look shows from the start; the normal look never flashes first |
+| M-33 | Readability and Reduce Transparency **[Phone]** | With it on, read each screen in bright light; then turn on the phone's Reduce Transparency setting | Text is readable over everything that passes behind the glass. Where the browser reports Reduce Transparency, the glass becomes solid |
+| M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |
+| M-35 | Switched off | Switch Glass Theme off. Compare Log, Summary, History, Settings, Categories & budgets and Currency with screenshots taken before 1.13.0, in light and dark | Every screen looks exactly as it did before |
 
 ### N. Phones
 
@@ -395,7 +405,7 @@ These need a look at the local database; ask Claude to run them.
 | Q-07 | Account | Look at the Account group | Your email address, and **Sign out**, in red and centred in its row. Sign out appears only here (signing out is tested in A-05) |
 | Q-08 | Version and last updated | Look at the bottom of Settings; compare with `CHANGELOG.md` and the latest deploy; then try a short window (for example a phone held sideways) | The line sits at the bottom of the screen, just above the tab bar (on a short window, after Sign out once scrolled). The version number matches the newest entry in the changelog (for example 1.0.0), followed by a short code for the exact version and the date and time of the latest deploy |
 | Q-09 | Experimental features, none **[when no feature is listed]** | Settings → look at the Experimental row, then tap **Experimental features**, then **‹ Settings** | The row reads "None right now". The page shows the heading, the note that the features are experimental and changes apply only to this device, and "Nothing to try right now"; "‹ Settings" returns to the list. Switching to another tab and back to Settings shows the list |
-| Q-10 | Experimental switch | Open Experimental features and switch **Intelligent Merchant Selection** on; check it works (B-15); reload the page; then switch it off | The Settings row reads "1 of 3 on" (and "0 of 3 on" when off), with **Loading Screen** and **Glossy Theme** off. The feature works straight away, is still on after the reload, and stops when switched off (merchants come back as typed, B-17). On another device or browser it is off |
+| Q-10 | Experimental switch | Open Experimental features and switch **Intelligent Merchant Selection** on; check it works (B-15); reload the page; then switch it off | The Settings row reads "1 of 4 on" (and "0 of 4 on" when off), with **Loading Screen**, **Glossy Theme** and **Glass Theme** off. The feature works straight away, is still on after the reload, and stops when switched off (merchants come back as typed, B-17). On another device or browser it is off |
 
 ### R. Downloading Expenses (CSV)
 

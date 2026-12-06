@@ -200,6 +200,26 @@ body .m.gl, body.mdark .m.gl { --m-bg: #fff; --m-text: #18181b; --m-muted: #6b6b
 .m.gl .dn .wm span { color: #fff; }
 .m.gl .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
 .m.gl .tabs .on { color: #1660c9; }
+/* 9.5: the experimental Glass Theme, as in the app's glass.css, shown in light whatever the App theme */
+body .m.gs, body.mdark .m.gs { --m-bg: #fff; --m-text: #111; --m-muted: rgba(17,17,17,.6); --m-line: rgba(0,0,0,.08); --m-soft: rgba(120,120,128,.14); --m-bar: #0a64e0; --m-bad: #d92d20; --m-warn: #e08a00; --m-warn-text: #a45a00; color-scheme: light;
+  --gs-edge: rgba(255,255,255,.7); --gs-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
+  background: radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
+              radial-gradient(60% 40% at 30% 85%, #c9f2df 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #ffe7b8 0%, transparent 70%), #f4f5f8; }
+.m.gs .top { margin: 8px 8px 0; border: 1px solid var(--gs-edge); border-radius: 22px; background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--gs-hi), 0 8px 20px rgba(30,40,70,.12); padding-top: 16px; }
+.m.gs .input { background: rgba(255,255,255,.72); border: 1px solid var(--gs-edge); border-radius: 16px; box-shadow: var(--gs-hi); }
+.m.gs .btn { border-radius: 999px; color: #fff; background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); border: 1px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 3px 10px rgba(10,100,224,.3); }
+.m.gs .gs-card { background: rgba(255,255,255,.62); border: 1px solid var(--gs-edge); border-radius: 18px; box-shadow: var(--gs-hi), 0 4px 12px rgba(30,40,70,.08); padding: 0 11px 9px; margin-top: 10px; }
+.m.gs .gs-card .h { margin-top: 9px; }
+.m.gs .track { height: 7px; border-radius: 999px; background: var(--m-soft); box-shadow: inset 0 1px 2px rgba(0,0,0,.1); }
+.m.gs .fill { border-radius: 999px; background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); box-shadow: 0 0 8px rgba(10,100,224,.16); }
+.m.gs .fill.warn { background-color: #e08a00; } .m.gs .fill.over { background-color: #d92d20; }
+.m.gs .dn .wm span { color: #fff; }
+.m.gs .tabs { margin: auto 10px 12px; border: 1px solid var(--gs-edge); border-radius: 999px; padding: 5px; background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: var(--gs-hi), 0 8px 20px rgba(30,40,70,.12); }
+.m.gs .tabs span { padding: 4px 0; border-radius: 999px; }
+.m.gs .tabs .on { color: #0a64e0; background: rgba(255,255,255,.8); box-shadow: var(--gs-hi); }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -849,7 +869,7 @@ html.wv-lock { overflow: hidden; }
           <div class="sh">APPEARANCE</div>
           <div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
           <div class="sh">EXPERIMENTAL</div>
-          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 3 on</div></span><span class="chev">›</span></div>
+          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 4 on</div></span><span class="chev">›</span></div>
           <div class="sh">ACCOUNT</div>
           <div class="srow"><span class="ic"><svg><use href="#i-user"/></svg></span><span class="tx"><div class="t">Signed in</div><div class="d">you@gmail.com</div></span></div>
           <div class="srow out"><span class="tx"><div class="t">Sign out</div></span></div>
@@ -1050,6 +1070,7 @@ html.wv-lock { overflow: hidden; }
           <div class="xrow"><div><div class="t">Intelligent Merchant Selection</div><div class="d">Infer merchant names from this month's and last month's expenses.</div></div><span class="switch on"></span></div>
           <div class="xrow"><div><div class="t">Loading Screen</div><div class="d">Show the app loading screen while the app starts.</div></div><span class="switch on"></span></div>
           <div class="xrow"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch"></span></div>
+          <div class="xrow"><div><div class="t">Glass Theme</div><div class="d">Show the app with frosted glass surfaces.</div></div><span class="switch"></span></div>
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
@@ -1104,6 +1125,26 @@ html.wv-lock { overflow: hidden; }
         <div class="tabs" data-on="log"></div>
       </div></div>
       <figcaption><span class="no">9.4</span><b>Experimental Feature - Glossy Theme.</b> Gives the app a glossy, early-2000s look, with shiny buttons and bars, pinstripes and soft panels.</figcaption>
+    </figure>
+    <figure id="s9-5">
+      <div class="phone"><div class="m gs">
+        <div class="top">
+          <div class="sub">Saturday, 7 November</div>
+          <h5>Log an expense</h5>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="gs-card">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.5</span><b>Experimental Feature - Glass Theme.</b> Gives the app frosted, see-through surfaces that float over your expenses, in light or dark.</figcaption>
     </figure>
   </div>
 

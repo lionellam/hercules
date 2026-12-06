@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Theme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 16px 80px; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 44px 0 6px; }
+  .lead { color: var(--page-muted); max-width: 900px; line-height: 1.55; margin: 0 0 10px; font-size: 15px; }
+  .lead b { color: var(--page-text); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .toc a { font-size: 13px; font-weight: 600; color: var(--page-text); background: #fff; border: 1px solid #d6d6d2; border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+  .frames { display: flex; flex-wrap: wrap; gap: 30px 26px; align-items: flex-start; margin-top: 14px; }
+  figure { margin: 0; max-width: 100%; }
+  figcaption { max-width: 375px; font-size: 13px; color: var(--page-muted); margin-top: 10px; line-height: 1.5; }
+  figcaption b { color: var(--page-text); }
+  .phone { width: 375px; max-width: 100%; height: 720px; border-radius: 40px; overflow: hidden; position: relative; border: 1px solid rgba(0,0,0,.12);
+           box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 28px rgba(0,0,0,.1); }
+
+  /* ===== The glass look ===== */
+  .scr { position: absolute; inset: 0; font-size: 15px; overflow: hidden;
+    --text: #111; --muted: rgba(17,17,17,.58); --line: rgba(0,0,0,.08); --tint: #0a64e0; --tint-soft: rgba(10,100,224,.14);
+    --amber: #e08a00; --amber-text: #a45a00; --red: #d92d20; --red-text: #b42318; --nudge-bg: rgba(255,214,102,.55); --nudge-text: #6b4a00;
+    --glass: rgba(255,255,255,.44); --glass-strong: rgba(255,255,255,.66); --edge: rgba(255,255,255,.7);
+    --hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25); --drop: 0 8px 24px rgba(30,40,70,.13);
+    color: var(--text); background:
+      radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%),
+      radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
+      radial-gradient(60% 40% at 30% 85%, #c9f2df 0%, transparent 70%),
+      radial-gradient(50% 30% at 85% 90%, #ffe7b8 0%, transparent 70%), #f4f5f8; }
+  .scr.dark {
+    --text: #f2f2f4; --muted: rgba(242,242,244,.6); --line: rgba(255,255,255,.09); --tint: #6fb0ff; --tint-soft: rgba(111,176,255,.18);
+    --amber: #f5a524; --amber-text: #fbbf24; --red: #f87171; --red-text: #fca5a5; --nudge-bg: rgba(250,204,21,.22); --nudge-text: #fcd34d;
+    --glass: rgba(38,40,50,.48); --glass-strong: rgba(44,46,58,.7); --edge: rgba(255,255,255,.16);
+    --hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06); --drop: 0 10px 28px rgba(0,0,0,.45);
+    background:
+      radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%),
+      radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+      radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%),
+      radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%), #0d0e12; }
+  .glass { -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+           background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--hi), var(--drop); }
+  .glass.strong { background: var(--glass-strong); }
+  .muted { color: var(--muted); }
+
+  /* Layout: a floating heading block and tab bar, the content scrolling underneath */
+  .content { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14px 120px; }
+  .top { position: absolute; left: 10px; right: 10px; top: 10px; border-radius: 28px; padding: 26px 14px 12px; z-index: 3; }
+  .top h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; padding-left: 4px; }
+  .top .greet { font-size: 13px; padding-left: 4px; }
+  .top .back { font-size: 13.5px; font-weight: 600; color: var(--tint); padding-left: 4px; margin-bottom: 2px; }
+  .top .psub { font-size: 13px; line-height: 1.4; padding: 2px 4px 0; }
+  .card { border-radius: 22px; padding: 4px 14px 6px; margin-top: 12px; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .06em; margin: 10px 0 2px; color: var(--muted); }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: none; }
+  .item .c { font-size: 13px; margin-top: 2px; color: var(--muted); } .item .a { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tabs { position: absolute; left: 14px; right: 14px; bottom: 22px; height: 62px; border-radius: 999px; display: flex; align-items: center; padding: 0 6px; z-index: 3; }
+  .tabs span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 500; padding: 6px 0; border-radius: 999px; }
+  .tabs span.on { color: var(--tint); background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+  .dark .tabs span.on { background: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+  .tabs svg { width: 22px; height: 22px; }
+
+  /* Controls */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #fff;
+         background: linear-gradient(180deg, rgba(60,140,255,.95), rgba(10,100,224,.95)); border: 1px solid rgba(255,255,255,.35);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+  .dark .btn { background: linear-gradient(180deg, rgba(90,160,255,.9), rgba(30,110,230,.9)); }
+  .btn.dim { opacity: .45; }
+  .btn.wide { width: 100%; height: 48px; font-size: 16px; }
+  .btn.red { background: linear-gradient(180deg, rgba(240,80,70,.95), rgba(200,35,25,.95)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(200,35,25,.3); }
+  .btn.ghost { color: var(--text); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--hi); }
+  .btn.ghost.red-text { color: var(--red-text); }
+  .btn.small { height: 30px; padding: 0 13px; font-size: 13px; }
+  .round { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
+  .round.dim { opacity: .4; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .grow { flex: 1; }
+  .center { text-align: center; font-weight: 700; font-size: 15px; }
+  .search { margin-top: 10px; height: 40px; border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .input { margin-top: 12px; border-radius: 22px; padding: 12px 14px 10px; }
+  .input .txt { font-size: 16px; min-height: 40px; }
+  .input .r { display: flex; justify-content: flex-end; }
+  .spent { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 4px; font-size: 14px; }
+  .spent b { font-size: 16px; }
+  .seg { display: flex; border-radius: 999px; padding: 3px; margin-top: 10px; }
+  .seg span { flex: 1; text-align: center; padding: 7px 0; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .seg span.on { color: var(--text); font-weight: 600; background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0,0,0,.1); }
+  .dark .seg span.on { background: rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 8px rgba(0,0,0,.3); }
+  .switch { position: relative; width: 50px; height: 30px; border-radius: 999px; flex-shrink: 0; background: rgba(120,120,128,.24); box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+  .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.95); box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 #fff; }
+  .switch.on { background: var(--tint); } .switch.on::after { transform: translateX(20px); }
+
+  /* Budget bars: a glass track and a glowing fill */
+  .cat { margin-top: 12px; }
+  .cat-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 6px; }
+  .cat-top .n { color: var(--muted); font-size: 12px; margin-left: 5px; }
+  .of { color: var(--muted); font-weight: 400; }
+  .meter { position: relative; }
+  .track { height: 9px; border-radius: 999px; background: rgba(120,120,128,.18); box-shadow: inset 0 1px 2px rgba(0,0,0,.1); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%), var(--tint); box-shadow: 0 0 10px var(--tint-soft); }
+  .fill.warn { background-color: var(--amber); background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); }
+  .fill.over { background-color: var(--red); background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); }
+  .tick { position: absolute; top: -3px; width: 3px; height: 15px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+  .note { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .note b { color: var(--text); font-weight: 600; }
+  .note.warn { color: var(--amber-text); font-weight: 600; } .note.over { color: var(--red-text); font-weight: 600; }
+  .wm { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: currentColor; }
+  .wm span { color: #fff; font-size: 10px; font-weight: 800; line-height: 1; } .dark .wm span { color: #111; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px 3px 10px; border-radius: 999px; background: var(--nudge-bg); color: var(--nudge-text); font-size: 12.5px; font-weight: 500; }
+  .pill i { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1.3px solid currentColor; font: italic 700 10px/1 Georgia, serif; }
+
+  /* Settings */
+  .srow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .srow:last-child { border-bottom: none; }
+  .srow .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+  .srow .ic svg { width: 17px; height: 17px; }
+  .srow .t { font-weight: 500; } .srow .d { font-size: 13px; color: var(--muted); margin-top: 1px; }
+  .srow .chev { color: var(--muted); font-size: 19px; }
+  .signout { justify-content: center; color: var(--red-text); font-weight: 600; }
+  .ver { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+  .xrow { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .xrow:last-child { border-bottom: none; }
+  .xrow > div { flex: 1; } .xrow .t { font-weight: 500; } .xrow .d { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .cur { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .cur:last-child { border-bottom: none; }
+  .cur .code { width: 42px; font-weight: 600; } .cur .nm { flex: 1; } .cur .ck { color: var(--tint); font-weight: 700; }
+  .cur.on .nm { font-weight: 600; }
+
+  /* Cards that slide up, and confirmations: floating glass sheets */
+  .scrim { position: absolute; inset: 0; background: rgba(10,14,30,.18); z-index: 4; }
+  .dark .scrim { background: rgba(0,0,0,.38); }
+  .sheet { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 34px; padding: 20px 18px 18px; z-index: 5; }
+  .sheet .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--muted); opacity: .5; margin: -8px auto 10px; }
+  .card-t { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+  .raw { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 4px; }
+  .amt { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; }
+  .amt .pick { border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; }
+  .amt b { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .fields { border-radius: 18px; padding: 0 14px; }
+  .fld { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .fld:last-child { border-bottom: none; } .fld span:first-child { color: var(--muted); }
+  .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .acts.stack { flex-direction: column; align-items: center; }
+  .linkbtn { color: var(--tint); font-weight: 600; padding: 8px; font-size: 15px; }
+  .confirm { position: absolute; left: 18px; right: 18px; top: 50%; transform: translateY(-50%); border-radius: 30px; padding: 22px 20px 18px; z-index: 5; }
+  .confirm h4 { font-size: 18px; font-weight: 700; }
+  .confirm p { font-size: 14px; color: var(--muted); margin: 6px 0 12px; line-height: 1.45; }
+  .ref { border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 14px; }
+  .ref .c { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .undo { position: absolute; left: 50%; transform: translateX(-50%); bottom: 98px; width: 300px; border-radius: 999px; padding: 11px 18px; display: flex; justify-content: space-between; font-size: 14px; z-index: 3; }
+  .undo b { color: var(--tint); }
+  .pie { display: flex; align-items: center; gap: 14px; padding: 8px 0 6px; }
+  .pie ul { list-style: none; flex: 1; font-size: 13px; }
+  .pie li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .pie .sw { width: 10px; height: 10px; border-radius: 3px; } .pie .pct { margin-left: auto; color: var(--muted); }
+  .chart svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Glass theme: every screen, light and dark (feasibility mockups)</h1>
+  <p class="lead">A look inspired by the recent frosted-glass style on phones: see-through, blurred surfaces floating over a soft, colourful backdrop, with a bright edge where light catches them. Drawn new, with no other company's names, logos or icons. Everything is drawn with standard web features (the blur is <code>backdrop-filter</code>, supported in Safari on iPhone, Chrome and Android); the lens-like bending at the edges of the real thing isn't attempted.</p>
+  <p class="lead">On every screen the heading block and the tab bar <b>float</b>, and the content scrolls underneath them, blurred through the glass. Cards that slide up and confirmations are floating glass sheets. Each screen is shown in <b>light</b> and <b>dark</b>.</p>
+  <div class="toc" id="toc"></div>
+  <div id="out"></div>
+</main>
+<script>
+  const ICON = {
+    Log: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    History: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    Summary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>',
+    Settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+    tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  };
+  const tabs = (on) => `<div class="tabs glass">${['Log','History','Summary','Settings'].map((k) => `<span class="${k === on ? 'on' : ''}">${ICON[k]}${k}</span>`).join('')}</div>`;
+  const wm = '<span class="wm"><span>!</span></span>';
+  const item = (n, c, a) => `<div class="item"><div><div>${n}</div><div class="c">${c}</div></div><div class="a">${a}</div></div>`;
+  const shell = (mode, top, contentTop, content, tab, extra = '') =>
+    `<div class="scr ${mode}"><div class="content" style="top:${contentTop}px">${content}</div><div class="top glass">${top}</div>${extra}${tab ? tabs(tab) : ''}</div>`;
+
+  const logTop = (typed) => `<div class="greet muted">Sunday, 6 December</div><h3>Log an expense</h3>
+    <div class="input glass strong"><div class="txt ${typed ? '' : 'muted'}">${typed || 'e.g. Lunch at LJS for $4.50 yesterday'}</div><div class="r"><span class="btn ${typed ? '' : 'dim'}">Parse</span></div></div>
+    <div class="spent"><span class="muted">Spent today</span><b>$36.60</b></div>`;
+  const logBody = `<div class="card glass"><div class="label">TODAY</div>${item('Toast Box','Food &amp; Dining','30.00')}${item('MRT','Transport','2.10')}${item('Ya Kun','Food &amp; Dining','4.50')}</div>
+    <div class="card glass"><div class="label">TODAY BY CATEGORY</div>
+      <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><p class="note warn">${wm}Daily budget exceeded</p></div>
+      <div class="cat" style="margin-bottom:6px"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><p class="note"><span><b>Daily budget</b> · $2.90 left</span></p></div></div>`;
+  const log = (m) => shell(m, logTop(''), 262, logBody, 'Log');
+
+  const review = (m) => shell(m, logTop('Lunch at Ya Kun for $4.50'), 262, logBody, 'Log', `<div class="scrim"></div>
+    <div class="sheet glass strong"><div class="grab"></div><div class="card-t">REVIEW BEFORE SAVING</div><div class="raw">“Lunch at Ya Kun for $4.50”</div>
+      <div class="amt"><span class="pick glass">SGD ▾</span><b>4.50</b></div>
+      <div class="fields glass"><div class="fld"><span>Category</span><span>Food &amp; Dining ✎</span></div><div class="fld"><span>Merchant</span><span>Ya Kun ✎</span></div><div class="fld"><span>Date</span><span>06/12/2026 ▦</span></div><div class="fld"><span>Remarks</span><span class="muted">Optional ✎</span></div></div>
+      <div class="acts stack"><span class="btn wide">Save expense</span><span class="linkbtn">Discard</span></div></div>`);
+
+  const histTop = `<h3>History</h3><div class="row"><span class="round glass">‹</span><span class="grow center">December 2026</span><span class="round glass dim">›</span></div>
+    <div class="search glass"><span class="muted">⌕</span><span class="muted">Search expenses</span></div>`;
+  const histBody = `<div class="card glass" style="margin-top:-10px"><div class="label">SUN, 6 DEC</div>${item('Toast Box','Food &amp; Dining','30.00')}${item('MRT','Transport','2.10')}${item('Ya Kun','Food &amp; Dining','4.50')}</div>
+    <div class="card glass"><div class="label">SAT, 5 DEC</div>${item('NTUC FairPrice','Groceries','64.20')}${item('Golden Village','Entertainment','20.00')}${item('Grab','Transport','14.80')}</div>
+    <div class="card glass"><div class="label">FRI, 4 DEC</div>${item('Subway','Food &amp; Dining','8.90')}${item('Guardian','Health &amp; Medical','12.35')}</div>`;
+  const history = (m) => shell(m, histTop, 160, histBody, 'History', `<div class="undo glass strong"><span>Expense deleted</span><b>Undo</b></div>`);
+
+  const edit = (m) => shell(m, histTop, 160, histBody, 'History', `<div class="scrim"></div>
+    <div class="sheet glass strong"><div class="grab"></div><div class="card-t">EDIT EXPENSE</div><div class="raw">“toast box 30”</div>
+      <div class="amt"><span class="pick glass">SGD ▾</span><b>30.00</b></div>
+      <div class="fields glass"><div class="fld"><span>Category</span><span>Food &amp; Dining ✎</span></div><div class="fld"><span>Merchant</span><span>Toast Box ✎</span></div><div class="fld"><span>Date</span><span>06/12/2026 ▦</span></div><div class="fld"><span>Remarks</span><span class="muted">Optional ✎</span></div></div>
+      <div class="acts"><span class="btn ghost red-text">Delete</span><span class="grow"></span><span class="btn ghost">Cancel</span><span class="btn">Save</span></div></div>`);
+
+  const confirmDel = (m) => shell(m, histTop, 160, histBody, 'History', `<div class="scrim"></div>
+    <div class="confirm glass strong"><h4>Delete this expense?</h4><p>It will be removed from History and Summary.</p>
+      <div class="ref glass"><div><div>Toast Box</div><div class="c">Food &amp; Dining · 6 Dec</div></div><b>30.00</b></div>
+      <div class="acts stack" style="gap:8px"><span class="btn red wide">Delete expense</span><span class="btn ghost wide">Cancel</span></div></div>`);
+
+  const sumTop = `<h3>Summary</h3><div class="seg glass"><span class="on">December</span><span>November</span></div>
+    <div class="row" style="align-items:flex-end;margin-top:12px;padding:0 4px"><div class="grow"><div class="muted" style="font-size:12.5px">Spent so far this month</div><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">$2,344.20</div></div><span class="btn ghost small">↓ CSV</span></div>
+    <div class="muted" style="font-size:12.5px;padding:2px 4px 0"><b style="color:var(--text)">Day 6 of 31</b> · Sun, 6 Dec</div>`;
+  const sumBody = `<div class="card glass" style="margin-top:-6px;padding-bottom:12px">
+      <div class="cat"><div class="cat-top"><span>Rent<span class="n">1</span></span><span><strong>2,000.00</strong> <span class="of">of 2,000.00</span></span></div><div class="meter"><div class="track"><div class="fill" style="width:100%"></div></div><div class="tick" style="left:19%"></div></div><p class="note"><span><b>Budget used</b> · $0.00 left</span></p></div>
+      <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">9</span></span><span><strong>160.20</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill" style="width:32%"></div></div><div class="tick" style="left:19%"></div></div><p class="note"><span><b>$63.43 over pace</b> · $339.80 left, about $13.59/day</span></p></div>
+      <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>120.00</strong> <span class="of">of 100.00</span></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:19%"></div></div><p class="note over">${wm}Over budget by $20.00</p></div>
+      <div class="cat"><div class="cat-top"><span>Shopping<span class="n">1</span></span><strong>64.00</strong></div><span class="pill">Budget not set for this category <i>i</i></span></div></div>
+    <div class="card glass"><div class="label">SHARE OF SPEND</div><div class="pie">
+      <svg width="96" height="96" viewBox="0 0 32 32"><circle r="16" cx="16" cy="16" fill="#2a78d6"/><path d="M16 16 L16 0 A16 16 0 0 1 31.2 11 Z" fill="#eb6834"/><path d="M16 16 L31.2 11 A16 16 0 0 1 28 27 Z" fill="#1baf7a"/><path d="M16 16 L28 27 A16 16 0 0 1 20 31.5 Z" fill="#eda100"/></svg>
+      <ul><li><span class="sw" style="background:#2a78d6"></span>Rent<span class="pct">85%</span></li><li><span class="sw" style="background:#eb6834"></span>Food &amp; Dining<span class="pct">7%</span></li><li><span class="sw" style="background:#1baf7a"></span>Entertainment<span class="pct">5%</span></li><li><span class="sw" style="background:#eda100"></span>Shopping<span class="pct">3%</span></li></ul></div></div>`;
+  const summary = (m) => shell(m, sumTop, 222, sumBody, 'Summary');
+
+  const burnup = (m) => {
+    const ink = m === 'dark' ? '#6fb0ff' : '#0a64e0', mute = m === 'dark' ? 'rgba(255,255,255,.4)' : 'rgba(0,0,0,.35)';
+    const chart = `<div class="chart"><svg viewBox="0 0 320 170"><line x1="8" y1="156" x2="312" y2="156" stroke="${mute}"/><line x1="8" y1="156" x2="312" y2="22" stroke="${mute}" stroke-dasharray="4 4"/><line x1="67" y1="14" x2="67" y2="156" stroke="${mute}"/>
+      <path d="M8 156 L18 156 L18 140 L28 140 L28 130 L48 130 L48 118 L58 118 L58 112 L67 112" fill="none" stroke="${ink}" stroke-width="2.5"/><text x="8" y="14" font-size="10" fill="${mute}">500</text></svg></div>`;
+    return shell(m, sumTop, 222, `<div class="card glass" style="margin-top:-6px;padding-bottom:12px">
+      <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">9</span></span><span><strong>160.20</strong> <span class="of">of 500.00 ⌃</span></span></div><div class="meter"><div class="track"><div class="fill" style="width:32%"></div></div><div class="tick" style="left:19%"></div></div><p class="note"><span><b>$63.43 over pace</b> · $339.80 left, about $13.59/day</span></p>
+      ${chart}<div class="note">Daily figures ▾</div></div></div>`, 'Summary');
+  };
+
+  const settings = (m) => shell(m, `<h3>Settings</h3>`, 96, `
+    <div class="card glass"><div class="label">SPENDING</div>
+      <div class="srow"><span class="ic glass">${ICON.tag}</span><span class="grow"><div class="t">Categories &amp; budgets</div><div class="d">14 categories · 5 with a budget</div></span><span class="chev">›</span></div>
+      <div class="srow"><span class="ic glass">${ICON.coin}</span><span class="grow"><div class="t">Currency</div><div class="d">SGD · Singapore dollar</div></span><span class="chev">›</span></div></div>
+    <div class="card glass" style="padding-bottom:12px"><div class="label">APPEARANCE</div><div class="seg glass"><span class="on">System</span><span>Light</span><span>Dark</span></div></div>
+    <div class="card glass"><div class="label">EXPERIMENTAL</div>
+      <div class="srow"><span class="ic glass">${ICON.flask}</span><span class="grow"><div class="t">Experimental features</div><div class="d">1 of 4 on</div></span><span class="chev">›</span></div></div>
+    <div class="card glass"><div class="label">ACCOUNT</div>
+      <div class="srow"><span class="ic glass">${ICON.user}</span><span class="grow"><div class="t">Signed in</div><div class="d">you@gmail.com</div></span></div>
+      <div class="srow signout">Sign out</div></div>
+    <div class="ver">Version X.Y.Z (abc1234)<br>Last updated DD Mon YYYY, HH:MM</div>`, 'Settings');
+
+  const catRow = (n, b) => `<div class="item"><div>${n}</div><div class="${b ? 'a' : 'c'}" style="${b ? '' : 'margin:0'}">${b || 'No budget'}</div></div>`;
+  const categories = (m) => shell(m, `<div class="back">‹ Settings</div><h3>Categories &amp; budgets</h3><p class="psub muted">Manage your expense categories and category budgets.</p>
+      <div style="margin-top:10px;padding-left:2px"><span class="btn">Add category</span></div>`, 196, `
+    <div class="card glass" style="margin-top:-6px">${catRow('Food &amp; Dining','500.00')}${catRow('Transport','150.00')}${catRow('Groceries','400.00')}${catRow('Entertainment','100.00')}${catRow('Utilities')}${catRow('Health &amp; Medical')}${catRow('Rent','2,000.00')}${catRow('Other')}</div>
+    <div class="card glass"><div class="item"><span class="label" style="margin:0">RETIRED (1)</span><span class="label" style="margin:0">SHOW</span></div></div>`, 'Settings');
+
+  const experimental = (m) => shell(m, `<div class="back">‹ Settings</div><h3>Experimental features</h3>
+      <p class="psub muted">These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device.</p>`, 184, `
+    <div class="card glass" style="margin-top:-4px">
+      <div class="xrow"><div><div class="t">Intelligent Merchant Selection</div><div class="d">Infer merchant names from this month's and last month's expenses.</div></div><span class="switch"></span></div>
+      <div class="xrow"><div><div class="t">Loading Screen</div><div class="d">Show the app loading screen while the app starts.</div></div><span class="switch"></span></div>
+      <div class="xrow"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch"></span></div>
+      <div class="xrow"><div><div class="t">Glass Theme</div><div class="d">Show the app with frosted glass surfaces.</div></div><span class="switch on"></span></div></div>`, 'Settings');
+
+  const curs = [['SGD','Singapore dollar',1],['MYR','Malaysian ringgit'],['IDR','Indonesian rupiah'],['THB','Thai baht'],['PHP','Philippine peso'],['VND','Vietnamese dong'],['CNY','Chinese yuan'],['HKD','Hong Kong dollar'],['JPY','Japanese yen'],['KRW','South Korean won']];
+  const currency = (m) => shell(m, `<div class="back">‹ Settings</div><h3>Currency</h3>
+      <p class="psub muted">Used whenever what you type doesn't name a currency.</p>`, 150, `
+    <div class="card glass">${curs.map(([c, n, on]) => `<div class="cur ${on ? 'on' : ''}"><span class="code">${c}</span><span class="nm">${n}</span>${on ? '<span class="ck">✓</span>' : ''}</div>`).join('')}</div>`, 'Settings');
+
+  const screens = [
+    ['log', 'Log', log, 'The heading, text box and <b>Spent today</b> sit in one floating glass block; the text box is a stronger, more opaque glass so typing stays easy to read. Today and Today by category are glass cards, with bars that glow in blue, amber or red.'],
+    ['review', 'Review card (after Parse)', review, 'A floating glass sheet, inset from the screen edges, with a grab handle. The details sit in a glass box; <b>Save expense</b> is a solid blue capsule so the main action is unmistakable.'],
+    ['history', 'History, with the undo bar', history, 'Round glass month arrows, a pill search box, each day a glass card. The undo bar is a glass pill floating above the tab bar.'],
+    ['edit', 'Edit expense', edit, 'The same floating sheet as the review card. <b>Delete</b> is glass with red text, <b>Cancel</b> plain glass and <b>Save</b> solid blue.'],
+    ['confirm', 'Delete confirmation', confirmDel, 'A floating glass dialog in the middle of the screen, with the expense in a small glass panel, a solid red <b>Delete expense</b> and a glass <b>Cancel</b>.'],
+    ['summary', 'Summary', summary, 'The month switcher is a glass track with a lit thumb; <b>CSV</b> is a glass capsule. The budget bars keep the pace marker; the yellow "Budget not set" pill becomes a soft translucent yellow. The pie chart sits in its own card.'],
+    ['burnup', 'Summary, burn-up chart open', burnup, 'The chart sits inside the category\'s glass card, with the running total in the accent blue.'],
+    ['settings', 'Settings', settings, 'Each group is a glass card, with glass icon tiles. The Appearance choice uses the same glass track as the month switcher.'],
+    ['categories', 'Categories &amp; budgets', categories, '<b>Add category</b> is a solid blue capsule; the categories and the Retired group are glass cards.'],
+    ['experimental', 'Experimental features', experimental, 'Shown with a possible fourth switch, <b>Glass Theme</b> (name and description only suggestions). The switches are capsule-shaped, blue when on, with a glassy knob.'],
+    ['currency', 'Currency', currency, 'The currency list in one glass card, the chosen one ticked in blue.'],
+  ];
+  document.getElementById('toc').innerHTML = screens.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('');
+  document.getElementById('out').innerHTML = screens.map(([id, name, fn, cap]) =>
+    `<h2 id="${id}">${name}</h2><div class="frames">` +
+    `<figure><div class="phone">${fn('lite')}</div><figcaption><b>Light.</b></figcaption></figure>` +
+    `<figure><div class="phone">${fn('dark')}</div><figcaption><b>Dark.</b></figcaption></figure>` +
+    `</div><p class="lead" style="margin-top:12px">${cap}</p>`).join('');
+</script>
+</body>
+</html>

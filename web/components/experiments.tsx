@@ -36,8 +36,11 @@ function parse(text: string): Record<string, boolean> {
 
 function setSwitch(id: string, on: boolean) {
   const next = parse(savedText());
-  if (on) next[id] = true;
-  else delete next[id];
+  if (on) {
+    next[id] = true;
+    // A feature that can't be on with this one is switched off (Architecture decision 50)
+    for (const other of EXPERIMENTS.find((e) => e.id === id)?.excludes ?? []) delete next[other];
+  } else delete next[id];
   try {
     if (Object.keys(next).length) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     else localStorage.removeItem(STORAGE_KEY);

@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.0 — 6 December 2026
+
+**New (experimental)**
+- **Glass Theme**, in Settings → Experimental features. When it's on, Hercules is drawn with see-through, frosted-glass surfaces over a soft, colourful backdrop: the top of each screen and the tab bar float, and your expenses scroll underneath them. It follows your Appearance setting, in light or dark, and applies straight away. Only the look changes; everything works exactly as before. It's off until you switch it on, on each device.
+- Only one theme can be on at a time: switching Glass Theme on switches Glossy Theme off, and the other way round.
+
+---
+
 ## 1.12.1 — 6 December 2026
 
 **Fixed**

@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.69 · Draft 
+Version 0.70 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -79,6 +79,7 @@ Produced with AI Assistance (Claude Code)
 | 0.67 | 2026-11-29 | Lionel Lam | Document integrity check: Section 4.8 lists the experimental loading screen's use of the ship picture |
 | 0.68 | 2026-11-29 | Lionel Lam | Enter in the Log screen's text box parses, as Parse does; Shift + Enter adds a new line on a computer, and the phone keyboard's key reads "Go" (step 1) |
 | 0.69 | 2026-12-06 | Lionel Lam | New Section 4.11: an experimental Glossy Theme (gel buttons and bars, pinstripes, glossy panels, light only), listed in Section 4.7 |
+| 0.70 | 2026-12-06 | Lionel Lam | New Section 4.12: an experimental Glass Theme (frosted, floating glass surfaces, light and dark), listed in Section 4.7; the Glossy and Glass themes can't both be on (Sections 4.11 and 4.12) |
 
 ---
 
@@ -280,6 +281,7 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
+  - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away. Only one of the Glossy and Glass themes can be on: switching one on switches the other off.
 
 ### 4.8 App Icon and Sign-in Picture
 
@@ -403,6 +405,46 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Light only:** with the switch on, the app uses its light colours whatever the Appearance setting, including the phone's status-bar colour. Switching it off brings back the chosen appearance.
 - **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the normal look first.
 - **No movement:** the bar stripes are still, so Reduce Motion needs no change.
+- **With the switch off,** the app looks exactly as it does without the feature.
+- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12) off, and the other way round.
+
+### 4.12 Glass Theme (Experimental)
+
+An experimental feature (Section 4.7), off until switched on, on each device: **Glass Theme** ("Show the app with frosted glass surfaces."). With it on, the app is shown with see-through, frosted-glass surfaces floating over a soft, colourful backdrop, in the style of recent phone software. Only the look changes: every screen, button and figure works exactly as with it off.
+
+**What changes**
+
+| Part of the app | With Glass Theme on |
+|---|---|
+| Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
+| Top of each screen | A floating glass block, inset from the screen edges with rounded corners. The content scrolls underneath it and shows through, blurred |
+| Tab bar | A floating glass capsule above the bottom of the screen; the current tab is lit, in blue. The content scrolls underneath it |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11) |
+| Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
+| Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
+| Other buttons | Glass capsules: **Cancel**, **Keep editing**, **CSV**, the round month arrows on History |
+| Selected segment | A lit glass thumb on a glass track: the month on Summary, the Appearance choice |
+| Text boxes | Glass: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), and the fields on the cards |
+| Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
+| Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |
+| Confirmations | A floating glass dialog in the middle of the screen |
+| Switches | Capsules, blue when on, with a glassy knob |
+| Undo bar | A glass pill above the tab bar, **Undo** in blue |
+
+**What stays the same**
+
+- All wording, sizes of text, icons and amounts, and the order of everything on each screen.
+- The note colours (amber, red) and the pie chart's colours. The "Budget not set" pill keeps its yellow, see-through.
+- The sign-in screen and the loading screen (Section 4.10).
+
+**How it works with the rest of the app**
+
+- **Light and dark** follow the Appearance setting (System, Light or Dark).
+- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
+- **Only one theme at a time:** switching Glass Theme on switches Glossy Theme off, and the other way round. Each switch on the Experimental features page shows its new position at once.
+- **Blur only where it floats:** the frosted blur is used on the heading block, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
+- **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is kept fairly solid anyway, so text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
+- **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
 
 ## 5. Data Model (Draft)

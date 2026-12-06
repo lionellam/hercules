@@ -1,0 +1,168 @@
+/* The experimental Glass Theme (Specification 4.12, Architecture decision 50): frosted-glass surfaces floating over a
+   soft, colourful backdrop, in light or dark as Appearance sets. Every rule here applies only while data-glass is set on
+   the page's root element, which happens only with the Glass Theme switch on, so with it off none of this file applies.
+   The blur is used only on surfaces that float over content; the scrolling content's cards are see-through without it,
+   so scrolling stays smooth. */
+
+/* Light */
+html:root[data-glass] {
+  --line: rgba(0,0,0,.08); --soft: rgba(120,120,128,.12); --muted: rgba(17,17,17,.6);
+  --bar: #0a64e0; --accent: #0a64e0; --accent-text: #fff; --switch-off: rgba(120,120,128,.24);
+  --g-base: #f4f5f8;
+  --g-backdrop: radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
+                radial-gradient(60% 40% at 30% 85%, #c9f2df 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #ffe7b8 0%, transparent 70%);
+  --g-tint: #0a64e0; --g-tint-soft: rgba(10,100,224,.16); --g-red: #d92d20;
+  --g-float: rgba(255,255,255,.5); --g-strong: rgba(255,255,255,.72); --g-card: rgba(255,255,255,.62); --g-control: rgba(255,255,255,.55);
+  --g-edge: rgba(255,255,255,.7); --g-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
+  --g-drop: 0 8px 24px rgba(30,40,70,.13); --g-thumb: rgba(255,255,255,.8); --g-scrim: rgba(10,14,30,.18);
+  --g-blur: blur(22px) saturate(180%);
+}
+/* Dark, as the Appearance setting chooses */
+@media (prefers-color-scheme: dark) {
+  html:root[data-glass]:not([data-theme="light"]) {
+    --line: rgba(255,255,255,.09); --soft: rgba(255,255,255,.1); --muted: rgba(242,242,244,.62);
+    --bar: #6fb0ff; --accent: #6fb0ff; --accent-text: #0d0e12; --switch-off: rgba(120,120,128,.36);
+    --g-base: #0d0e12;
+    --g-backdrop: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                  radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%);
+    --g-tint: #6fb0ff; --g-tint-soft: rgba(111,176,255,.2); --g-red: #f87171;
+    --g-float: rgba(38,40,50,.52); --g-strong: rgba(44,46,58,.76); --g-card: rgba(38,40,50,.62); --g-control: rgba(255,255,255,.1);
+    --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
+    --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+  }
+}
+html:root[data-glass][data-theme="dark"] {
+  --line: rgba(255,255,255,.09); --soft: rgba(255,255,255,.1); --muted: rgba(242,242,244,.62);
+  --bar: #6fb0ff; --accent: #6fb0ff; --accent-text: #0d0e12; --switch-off: rgba(120,120,128,.36);
+  --g-base: #0d0e12;
+  --g-backdrop: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%);
+  --g-tint: #6fb0ff; --g-tint-soft: rgba(111,176,255,.2); --g-red: #f87171;
+  --g-float: rgba(38,40,50,.52); --g-strong: rgba(44,46,58,.76); --g-card: rgba(38,40,50,.62); --g-control: rgba(255,255,255,.1);
+  --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
+  --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+}
+/* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  html:root[data-glass] { --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-blur: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root[data-glass] { --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); }
+}
+
+/* The backdrop: a fixed layer behind the app (Safari on iPhone ignores fixed page backgrounds) */
+html:root[data-glass] { background: var(--g-base); }
+html:root[data-glass] body { background: transparent; }
+html:root[data-glass] body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
+
+/* Floating surfaces: frosted glass */
+html:root[data-glass] .pinned-top,
+html:root[data-glass] .tabs,
+html:root[data-glass] .undo-bar,
+html:root[data-glass] .sheet,
+html:root[data-glass] .confirm-sheet {
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  background: var(--g-float); border: 1px solid var(--g-edge); box-shadow: var(--g-hi), var(--g-drop);
+}
+
+/* The heading block floats, inset from the edges, and the content scrolls under it */
+html:root[data-glass] .pinned-top { top: 8px; margin: 8px -10px 0; padding: calc(env(safe-area-inset-top) + 24px) 14px 12px; border-radius: 28px; }
+@media (min-width: 768px) { html:root[data-glass] .pinned-top { margin: 8px -16px 0; padding-left: 16px; padding-right: 16px; } }
+html:root[data-glass] .pinned-top h1, html:root[data-glass] .pinned-top .greet, html:root[data-glass] .pinned-top .back-link { padding-left: 4px; }
+
+/* The tab bar floats as a capsule above the bottom of the screen; the screens get room below so nothing stays hidden */
+html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);
+  width: min(calc(100% - 28px), 452px); border-radius: 999px; padding: 6px; z-index: 6; }
+html:root[data-glass] .tabs button { padding: 6px 0; border-radius: 999px; }
+html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi); }
+html:root[data-glass] .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+html:root[data-glass] .undo-bar { bottom: calc(env(safe-area-inset-bottom) + 86px); border-radius: 999px; color: var(--text); padding-left: 18px; }
+html:root[data-glass] .undo-bar button { color: var(--g-tint); }
+
+/* Content cards: see-through, no blur */
+html:root[data-glass] .columns > div,
+html:root[data-glass] .panel-group,
+html:root[data-glass] .currency-list,
+html:root[data-glass] .experiment-list {
+  display: block; background: var(--g-card); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), 0 4px 14px rgba(30,40,70,.08);
+  padding: 2px 14px 10px; margin-top: 12px;
+}
+html:root[data-glass] .columns > div > .recent-h:first-child,
+html:root[data-glass] .columns > div > .cat:first-child,
+html:root[data-glass] .columns > div > .pie:first-child { margin-top: 10px; }
+html:root[data-glass] .panel-group > .settings-h:first-child { margin-top: 10px; }
+html:root[data-glass] .panel-group > :last-child,
+html:root[data-glass] .columns > div > .item:last-child,
+html:root[data-glass] .currency-list li:last-child button,
+html:root[data-glass] .experiment-list li:last-child { border-bottom: none; }
+html:root[data-glass] .currency-list, html:root[data-glass] .experiment-list { padding-bottom: 2px; }
+html:root[data-glass] .settings-version { padding-top: 20px; }
+
+/* History: each day a card, drawn from its rows (h-row). (:has can't be nested, so the day's end is tested two ways) */
+html:root[data-glass] .h-row { background: var(--g-card); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding: 0 14px; }
+html:root[data-glass] .h-row:has(> .day) { border-top: 1px solid var(--g-edge); border-radius: 22px 22px 0 0; margin-top: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+html:root[data-glass] .h-row:has(> .day) > .day { margin-top: 10px; }
+html:root[data-glass] .h-row:has(+ .h-row > .day),
+html:root[data-glass] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 22px 22px; padding-bottom: 4px; box-shadow: 0 4px 14px rgba(30,40,70,.08); }
+html:root[data-glass] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 22px; }
+html:root[data-glass] .h-row:has(+ .h-row > .day) .item,
+html:root[data-glass] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; }
+
+/* Buttons: solid capsules for the main and red actions, glass for the rest */
+html:root[data-glass] .btn-primary { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+html:root[data-glass] .btn-red { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.3);
+  background: linear-gradient(180deg, rgba(240,80,70,.96), rgba(200,35,25,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(200,35,25,.3); }
+html:root[data-glass] .btn-ghost,
+html:root[data-glass] .btn-danger,
+html:root[data-glass] .btn-small,
+html:root[data-glass] .csv-button,
+html:root[data-glass] .month-switch button {
+  background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; box-shadow: var(--g-hi);
+}
+html:root[data-glass] .btn-ghost { color: var(--text); }
+html:root[data-glass] .btn-danger { color: var(--g-red); }
+html:root[data-glass] .month-switch button { border-radius: 50%; }
+
+/* Segments: a glass track with a lit thumb */
+html:root[data-glass] .seg { border-radius: 999px; background: var(--g-control); border: 1px solid var(--g-edge); box-shadow: var(--g-hi); }
+html:root[data-glass] .seg button { border-radius: 999px; }
+html:root[data-glass] .seg button.on { background: var(--g-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), 0 2px 8px rgba(0,0,0,.12); }
+
+/* Text boxes: glass, the Log box more solid so typing stays readable */
+html:root[data-glass] .input-wrap { background: var(--g-strong); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi); }
+html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .search-field:focus-within { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
+
+/* Budget bars: a glass track and a softly glowing fill */
+html:root[data-glass] .track { height: 9px; border-radius: 999px; background: var(--soft); box-shadow: inset 0 1px 2px rgba(0,0,0,.1); }
+html:root[data-glass] .fill { border-radius: 999px; background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); box-shadow: 0 0 10px var(--g-tint-soft); }
+html:root[data-glass] .tick { top: -3px; height: 15px; width: 3px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+html:root[data-glass] .cat.open { background: var(--g-control); }
+html:root[data-glass] .cat.open .track { background: var(--soft); }
+
+/* Settings icons, switches and the currency pick */
+html:root[data-glass] .settings-icon { background: var(--g-control); border: 1px solid var(--g-edge); box-shadow: var(--g-hi); }
+html:root[data-glass] .switch { width: 50px; height: 30px; border-radius: 999px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+html:root[data-glass] .switch.on { background: var(--g-tint); }
+html:root[data-glass] .switch::after,
+html:root[data-glass] .switch.on::after { top: 2px; left: 2px; width: 26px; height: 26px; background: rgba(255,255,255,.96); box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 #fff; }
+html:root[data-glass] .switch.on::after { transform: translateX(20px); }
+html:root[data-glass] .currency-pick { background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; }
+
+/* Cards that slide up: floating sheets inset from the edges; confirmations: a dialog in the middle */
+html:root[data-glass] .sheet-backdrop, html:root[data-glass] .confirm-backdrop { background: var(--g-scrim); }
+html:root[data-glass] .sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  border-radius: 34px; padding: 10px 16px 16px; }
+html:root[data-glass] .sheet .card { background: transparent; }
+html:root[data-glass] .confirm-backdrop { align-items: center; }
+html:root[data-glass] .confirm-sheet { background: var(--g-strong); width: calc(100% - 36px); max-width: 400px; border-radius: 30px; padding: 22px 20px 18px; }
+html:root[data-glass] .confirm-ref { background: var(--g-control); border-color: var(--g-edge); border-radius: 16px; }
+/* The details on a card in a glass box: the first field of a run opens it, the last closes it */
+html:root[data-glass] .field { background: var(--g-control); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding-left: 14px; padding-right: 14px; }
+html:root[data-glass] :not(.field) + .field { border-top: 1px solid var(--g-edge); border-radius: 18px 18px 0 0; }
+html:root[data-glass] .field:not(:has(+ .field)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 18px 18px; }
+html:root[data-glass] :not(.field) + .field:not(:has(+ .field)) { border-radius: 18px; }
+
+/* The yellow "Budget not set" pill, see-through */
+html:root[data-glass] .no-budget-line { background: color-mix(in srgb, var(--nudge-bg) 70%, transparent); }

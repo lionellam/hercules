@@ -9,6 +9,8 @@ export type Experiment = {
   id: string; // stays the same for as long as the feature is listed; it's the key its switch is saved under
   name: string;
   description: string; // one line
+  // Features that can't be on at the same time as this one: switching this on switches them off (Architecture decision 50)
+  excludes?: string[];
 };
 
 export const EXPERIMENTS: Experiment[] = [
@@ -31,5 +33,14 @@ export const EXPERIMENTS: Experiment[] = [
     id: "glossy-theme",
     name: "Glossy Theme",
     description: "Show the app in a glossy, early-2000s desktop style.",
+    excludes: ["glass-theme"],
+  },
+  // Architecture decision 50: frosted-glass surfaces, as a separate layer of styles (app/glass.css). Read before the first
+  // paint by the script in app/layout.tsx, which uses this id too, and kept in step by GlassSync (components/theme.tsx)
+  {
+    id: "glass-theme",
+    name: "Glass Theme",
+    description: "Show the app with frosted glass surfaces.",
+    excludes: ["glossy-theme"],
   },
 ];
