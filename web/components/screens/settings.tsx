@@ -89,6 +89,8 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <h1>Settings</h1>
       </div>
 
+      {/* Each group in a panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49) */}
+      <div className="panel-group">
       <p className="settings-h">Spending</p>
       <button
         className="settings-row"
@@ -121,9 +123,14 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <span className="settings-chev" aria-hidden="true">›</span>
       </button>
 
+      </div>
+
+      <div className="panel-group">
       <p className="settings-h">Appearance</p>
       <AppearanceChoice />
+      </div>
 
+      <div className="panel-group">
       <p className="settings-h">Experimental</p>
       <button
         className="settings-row"
@@ -140,6 +147,9 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <span className="settings-chev" aria-hidden="true">›</span>
       </button>
 
+      </div>
+
+      <div className="panel-group">
       <p className="settings-h">Account</p>
       <div className="settings-row static">
         <span className="settings-icon"><PersonIcon /></span>
@@ -151,6 +161,7 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
       <button className="settings-row danger center" onClick={() => setConfirmSignOut(true)}>
         <span className="settings-text"><span className="t">Sign out</span></span>
       </button>
+      </div>
 
       <p className="settings-version">
         Version {VERSION}

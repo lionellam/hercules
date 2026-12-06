@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 29 November 2026
+Last updated: 6 December 2026
 ```
 
 ---
@@ -2577,3 +2577,50 @@ Last updated: 29 November 2026
 ### What Happened
 - The Pages publish for commit f891568 (the bold "Summary") failed at the deploy step with GitHub's temporary error, "No artifacts named github-pages were found". Two re-runs of the same run failed the same way, while GitHub's status page reported no problems. A fresh run started with `gh workflow run guide-pages.yml` succeeded first time, and the live user guide was checked against the repository: it matches.
 - At the owner's request, `CLAUDE.md` now says to start a fresh run when re-runs keep failing this way.
+
+---
+
+## 6 December 2026 — Version 1.12.0: Glossy Theme (Experimental)
+
+### What Was Done
+- At the owner's request: an experimental user interface inspired by early-2000s glossy desktop software. It's a third experimental feature, **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."), off until switched on, on each device.
+- **The look:** blue gel buttons and selected segments; white gel for secondary buttons, red gel for delete and sign out; rounded gel budget bars with still stripes (blue, amber, red); a pinstripe background; content in white panels with soft shadows; a glossy top band and tab bar; inset text boxes; glossy cards and confirmations; gel switches; a dark glossy undo capsule. Light only, whatever the Appearance setting, including the status bar.
+- **How it's built** (Architecture decision 49):
+  - A separate stylesheet, `web/app/glossy.css`, where every rule applies only under `:root[data-glossy]`.
+  - The page-head script sets `data-glossy` before the first paint, on the app itself and not on the sign-in page. `GlossySync` (`web/components/theme.tsx`) keeps it in step when the switch changes, so it applies at once. `ThemeColorSync` treats it as light.
+  - Gel surfaces are layered backgrounds, so the shine always sits under the text.
+- **Markup that also runs with the switch off** (option A, agreed by the owner): each Settings group, the Categories list and the Retired group are wrapped in `.panel-group`, which is `display: contents` with the switch off; each History row carries a class, `h-row`, so a day can be drawn as one panel.
+- Documents: Specification 0.69 (new Section 4.11; Section 4.7), Architecture 0.55 (new decision 49, corrected after building to describe `display: contents` and `h-row`; decision 39), Test Plan 1.52 (new M-19 to M-26; Q-10). Version 1.12.0 (a new feature), with a CHANGELOG entry.
+- **Public pages**, each change proposed separately and approved by the owner:
+  - Application Screens 9.1: a third row, **Glossy Theme** with its description, switched off (so the drawing keeps the normal look).
+  - The Settings drawing 6.1 and its copy in the user guide: "2 of 2 on" became "2 of 3 on". The guide's "Updated" date became 6 December 2026.
+  - Application Screens, new drawing **9.4**: the Log screen with the Glossy Theme on (pinstripes, glossy top band, inset text box with typed text and a blue gel **Parse**, a Today by category panel with red, amber and blue gel bars, the glossy tab bar), captioned "**Experimental Feature - Glossy Theme.** Gives the app a glossy, early-2000s look, with shiny buttons and bars, pinstripes and soft panels." It uses a compact copy of the glossy styles scoped to that drawing, and stays light in the page's dark App theme. A first draft with the Today list was 746 pixels tall, so the list was left out to keep it at 613; typed text was added because the app lights up **Parse** only when there's text.
+
+### Options and the Owner's Choices
+- Discussed first: an experimental switch (chosen), light only (chosen), no Apple names, logos or icons, everything drawn new.
+- Mocked up in `design/glossy-theme-mockups.html`: Log, Summary and Settings as **Now**, **Light touch** (gel buttons, bars and segments only) and **Full**; the owner chose **Full**. A second round showed History, Categories, the review card, the delete confirmation and the burn-up chart, Now against Full.
+- Settings and Categories panels: option A (wrappers, chosen) or B (no panels there).
+
+### Checks
+- **The switch-off look is unchanged**, as `CLAUDE.md` asks for code that also runs with the switch off:
+  - Every element's position, size, colours, borders, shadows and text was hashed per screen, in light and dark, on the original code (the changes set aside with `git stash` and the page freshly reloaded), then again with the changes and the switch off.
+  - Log, History, Summary, Categories & budgets, Currency and Settings (leaving out its "x of y on" count) matched exactly in both themes.
+  - The only differences were the expected ones: the count ("0 of 3 on") and the Experimental features page's new row.
+  - A first attempt at the baseline was wrong: taken just after signing in, it included the sign-in page's elements still hidden in the page. It was redone as above.
+- **With the switch on**, on the demo account (confirmed with `/api/auth/session`), with `zz-test-` categories and `[TEST]` expenses:
+  - It applied at once when tapped, and stayed on after a reload.
+  - Log showed blue, amber and red gel bars with their notes ("Daily budget · $14.23 left" in blue).
+  - Summary showed gel bars with the pace marker, a blue gel month, a glossy **CSV**, and the pie chart in its own panel.
+  - History showed one panel per day. A first version of its selectors nested `:has()`, which browsers ignore, so the panels didn't close at the bottom; it was rewritten and checked.
+  - Settings and Categories showed their panels; Restore was a white gel button.
+  - An expense's edit card showed the inset details box and gel buttons. **Delete expense** was a red gel button, the dark undo capsule appeared, and **Undo** restored the expense.
+  - With Appearance set to Dark, the app stayed light, with the status-bar colour white. Switching the theme off turned it dark at once.
+  - The sign-in page stayed in its normal look with the switch on.
+  - A 1,280-pixel window showed the two-column layout in panels.
+- Not tested here: a real phone, the home-screen app, and the review card after Parse (it uses the same styles as the edit card).
+- Application Screens and the user guide previewed locally: all 35 phones are 613 pixels tall, and the guide's 14 pictures are identical to their Application Screens drawings.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 7 `[TEST]` expenses and 4 `zz-test-` categories directly in the local database; none remain. The demo account's sample expenses were already there before this session and were left alone. The test browser's saved switches and Appearance choice were cleared (none were saved before); the demo account was signed out and removed from the allow-list, and the test browser was left signed out.
+

@@ -128,6 +128,8 @@ textarea::placeholder { color: var(--muted); }
 .no-results span { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; }
 .item mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
 .empty { margin-top: 24px; }
+/* Groups rows for the experimental Glossy Theme's panels (Architecture decision 49); with the theme off it adds no box at all */
+.panel-group { display: contents; }
 /* Settings (Specification 4.4) */
 .settings-h { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 24px 0 6px; }
 .settings-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; background: none; border: none; border-bottom: 1px solid var(--line);

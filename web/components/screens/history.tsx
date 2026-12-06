@@ -96,7 +96,8 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
             // A day heading before the first expense of each day
             const header = i === 0 || shown[i - 1].date !== e.date;
             return (
-              <div key={e.id}>
+              // h-row: lets the experimental Glossy Theme draw each day as a panel (Architecture decision 49); no styles otherwise
+              <div className="h-row" key={e.id}>
                 {header && <div className="day">{dayLabel(e.date)}</div>}
                 <ExpenseRow e={e} onClick={() => setEditing(e)} highlight={searching ? words : undefined} />
               </div>

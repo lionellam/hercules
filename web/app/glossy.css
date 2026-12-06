@@ -1,0 +1,135 @@
+/* The experimental Glossy Theme (Specification 4.11, Architecture decision 49): a glossy early-2000s look.
+   Every rule here applies only while data-glossy is set on the page's root element, which happens only with the
+   Glossy Theme switch on, so with it off none of this file applies. It only changes looks, never layout logic.
+   Gel surfaces are built from stacked backgrounds (a shine over a two-tone body) rather than pseudo-elements,
+   so the shine always sits under the text. */
+
+/* Light colours whatever the Appearance setting, and the gel palette */
+html:root[data-glossy] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --text: #18181b; --muted: #6b6b73;
+  --line: #e2e2e2; --accent: #1660c9; --accent-text: #ffffff; --soft: #f1f1f1; --edge: #8e8e96; --switch-off: #d4d4d8; --sk: #ececee; --sk-hi: #f7f7f8;
+  --bar: #1660c9; --good: #15803d; --bad: #b91c1c; --hl: #fde68a;
+  --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309;
+  --pie-1: #2a78d6; --pie-2: #eb6834; --pie-3: #1baf7a; --pie-4: #eda100; --pie-5: #e87ba4; --pie-6: #008300; --pie-rest: #a1a1aa;
+  --shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12)) center 1px / 88% 48% no-repeat;
+  --gel-blue: linear-gradient(180deg, #8cc6ff 0%, #3b8ff0 50%, #1660c9 51%, #4aa3ff 100%);
+  --gel-amber: linear-gradient(180deg, #ffd98a 0%, #f5a623 50%, #d07f00 51%, #ffc043 100%);
+  --gel-red: linear-gradient(180deg, #ff9a90 0%, #e5483c 50%, #b3221a 51%, #ff6a5e 100%);
+  --gel-white: linear-gradient(180deg, #ffffff 0%, #f0f0f0 50%, #e0e0e0 51%, #f6f6f6 100%);
+  --stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 5px, transparent 5px 10px);
+  --panel-border: #c4c4c4;
+}
+
+/* Pinstripe background */
+html:root[data-glossy], html:root[data-glossy] body { background: repeating-linear-gradient(180deg, #ffffff 0 2px, #eeeeee 2px 4px); }
+
+/* The top of each screen: a glossy light-grey band */
+html:root[data-glossy] .pinned-top { background: linear-gradient(180deg, #fdfdfd, #ebebeb); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+/* Panels: Log and Summary's columns, History's days, Settings' groups, Categories' lists, the Currency and Experimental lists */
+html:root[data-glossy] .columns > div,
+html:root[data-glossy] .panel-group,
+html:root[data-glossy] .currency-list,
+html:root[data-glossy] .experiment-list {
+  display: block; background: rgba(255,255,255,.97); border: 1px solid var(--panel-border); border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.13); padding: 2px 12px 10px; margin-top: 12px;
+}
+html:root[data-glossy] .columns > div > .recent-h:first-child,
+html:root[data-glossy] .columns > div > .cat:first-child,
+html:root[data-glossy] .columns > div > .pie:first-child { margin-top: 10px; }
+html:root[data-glossy] .panel-group > .settings-h:first-child { margin-top: 10px; }
+html:root[data-glossy] .panel-group > :last-child,
+html:root[data-glossy] .columns > div > .item:last-child,
+html:root[data-glossy] .currency-list li:last-child button,
+html:root[data-glossy] .experiment-list li:last-child { border-bottom: none; }
+html:root[data-glossy] .currency-list, html:root[data-glossy] .experiment-list { padding-bottom: 2px; }
+
+/* History: each day drawn as a panel from its rows (h-row). A day starts at a row with a heading, and ends at the
+   row before the next heading, or at the last row */
+html:root[data-glossy] .h-row { background: rgba(255,255,255,.97); border-left: 1px solid var(--panel-border); border-right: 1px solid var(--panel-border); padding: 0 12px; }
+html:root[data-glossy] .h-row:has(> .day) { border-top: 1px solid var(--panel-border); border-radius: 12px 12px 0 0; margin-top: 12px; }
+html:root[data-glossy] .h-row:has(> .day) > .day { margin-top: 10px; }
+/* (:has can't be nested, so "the next row starts a new day" and "no rows follow" are tested separately) */
+html:root[data-glossy] .h-row:has(+ .h-row > .day),
+html:root[data-glossy] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--panel-border); border-radius: 0 0 12px 12px; padding-bottom: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.08); }
+html:root[data-glossy] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 12px; }
+html:root[data-glossy] .h-row:has(+ .h-row > .day) .item,
+html:root[data-glossy] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; }
+
+/* Main buttons: blue gel */
+html:root[data-glossy] .btn-primary {
+  background: var(--shine), var(--gel-blue); color: #fff; text-shadow: 0 1px 1px rgba(0,40,100,.45);
+  border: 1px solid #1556b0; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,40,110,.35);
+}
+/* Delete and sign out: red gel */
+html:root[data-glossy] .btn-red {
+  background: var(--shine), var(--gel-red); color: #fff; text-shadow: 0 1px 1px rgba(100,0,0,.45);
+  border: 1px solid #9f1d15; border-radius: 999px; box-shadow: 0 1px 3px rgba(110,0,0,.35);
+}
+/* Other buttons: white gel */
+html:root[data-glossy] .btn-ghost,
+html:root[data-glossy] .btn-danger,
+html:root[data-glossy] .btn-small,
+html:root[data-glossy] .csv-button,
+html:root[data-glossy] .month-switch button {
+  background: var(--shine), var(--gel-white); border: 1px solid #9e9e9e; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+html:root[data-glossy] .btn-ghost { color: #222; }
+html:root[data-glossy] .csv-button { box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+html:root[data-glossy] .month-switch button { border-radius: 50%; }
+
+/* Segments: a grey inset track, the selected one blue gel */
+html:root[data-glossy] .seg { border-radius: 999px; padding: 2px; background: linear-gradient(180deg, #f6f6f6, #dcdcdc); box-shadow: inset 0 1px 2px rgba(0,0,0,.18); }
+html:root[data-glossy] .seg button { border-radius: 999px; }
+html:root[data-glossy] .seg button.on { background: var(--shine), var(--gel-blue); color: #fff; text-shadow: 0 1px 1px rgba(0,40,100,.45); box-shadow: 0 1px 2px rgba(0,40,110,.35); }
+
+/* Text boxes: white and inset */
+html:root[data-glossy] .input-wrap { background: #fff; border: 1px solid #9c9c9c; border-radius: 10px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+html:root[data-glossy] .search-field { background: #fff; border: 1px solid #9c9c9c; border-radius: 999px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+html:root[data-glossy] .search-field:focus-within { box-shadow: inset 0 2px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(59,143,240,.45); }
+
+/* Budget bars: rounded gel bars with still stripes */
+html:root[data-glossy] .track { height: 11px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+html:root[data-glossy] .fill { border-radius: 999px; background: var(--shine), var(--stripes), var(--gel-blue); }
+html:root[data-glossy] .fill.warn { background: var(--shine), var(--stripes), var(--gel-amber); }
+html:root[data-glossy] .fill.over { background: var(--shine), var(--stripes), var(--gel-red); }
+html:root[data-glossy] .tick { top: -2px; height: 15px; background: #444; box-shadow: 0 0 0 1.5px #fff; }
+html:root[data-glossy] .cat.open { background: #f3f7fd; }
+html:root[data-glossy] .cat.open .track { background: linear-gradient(180deg, #d4d4d4, #f4f4f4); }
+html:root[data-glossy] .cat.open .tick { box-shadow: 0 0 0 1.5px #f3f7fd; }
+
+/* Settings icons: glossy tiles */
+html:root[data-glossy] .settings-icon { background: linear-gradient(180deg, #ffffff, #d9d9d9); border: 1px solid #b5b5b5; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+
+/* Switches: blue gel when on, grey inset when off */
+html:root[data-glossy] .switch { background: linear-gradient(180deg, #cfcfcf, #ededed); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); border: 1px solid #a9a9a9; }
+html:root[data-glossy] .switch.on { background: var(--gel-blue); border-color: #1556b0; }
+html:root[data-glossy] .switch::after,
+html:root[data-glossy] .switch.on::after { top: 2px; background: linear-gradient(180deg, #ffffff, #dcdcdc); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+
+/* Tab bar: glossy light grey, the current tab in blue */
+html:root[data-glossy] .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
+html:root[data-glossy] .tabs button.on { color: #1660c9; }
+
+/* Cards that slide up, and confirmations: glossy panels */
+html:root[data-glossy] .sheet,
+html:root[data-glossy] .confirm-sheet { background: linear-gradient(180deg, #fdfdfd, #f0f0f0); border: 1px solid #b5b5b5; box-shadow: 0 -8px 28px rgba(0,0,0,.28), inset 0 1px 0 #fff; }
+html:root[data-glossy] .sheet .card { background: transparent; }
+/* The details on a card in an inset white box: the first field of a run opens it, the last closes it */
+html:root[data-glossy] .field { background: #fff; border-left: 1px solid #b9b9b9; border-right: 1px solid #b9b9b9; padding-left: 12px; padding-right: 12px; }
+html:root[data-glossy] :not(.field) + .field { border-top: 1px solid #b9b9b9; border-radius: 10px 10px 0 0; box-shadow: inset 0 1px 3px rgba(0,0,0,.1); }
+html:root[data-glossy] .field:not(:has(+ .field)) { border-bottom: 1px solid #b9b9b9; border-radius: 0 0 10px 10px; }
+html:root[data-glossy] :not(.field) + .field:not(:has(+ .field)) { border-radius: 10px; }
+html:root[data-glossy] .currency-pick { background: var(--gel-white); border: 1px solid #a5a5a5; border-radius: 999px; }
+html:root[data-glossy] .confirm-ref { background: #fff; border-color: #b9b9b9; box-shadow: inset 0 1px 3px rgba(0,0,0,.1); }
+
+/* Undo bar: a dark glossy capsule, Undo in light blue */
+html:root[data-glossy] .undo-bar {
+  background: linear-gradient(180deg, rgba(90,96,110,.97) 0%, rgba(55,60,72,.97) 50%, rgba(40,44,54,.97) 51%, rgba(62,68,80,.97) 100%);
+  color: #fff; border: 1px solid #2b2f38; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.25);
+}
+html:root[data-glossy] .undo-bar button { color: #bfe0ff; }
+
+/* The "!" mark's cut-out matches the white panels */
+html:root[data-glossy] .warn-mark span { color: #fff; }

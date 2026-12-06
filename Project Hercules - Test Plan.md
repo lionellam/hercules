@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.51 · Draft
-Last Reviewed: 29 November 2026
+Version 1.52 · Draft
+Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -62,6 +62,7 @@ Produced with AI Assistance (Claude Code)
 | 1.49 | 2026-11-28 | Lionel Lam | B-22 and B-23: the notes start with a "!" in a filled circle |
 | 1.50 | 2026-11-28 | Lionel Lam | Today by category: "Today's budget", "Today's budget stays the same all day" and "Exactly at today's budget" check the new "Daily budget · $X left" and "Daily budget used · $0.00 left" notes; the Today by category tests renumbered B-21 to B-27 (they had been numbered B-20 to B-26 in 1.47, reusing B-20), and placed after the Intelligent Merchant Selection test B-20 |
 | 1.51 | 2026-11-29 | Lionel Lam | New B-28 to B-31: Enter parses in the Log screen's text box, Shift + Enter for a new line, when Enter does nothing, and the phone keyboard's Go key |
+| 1.52 | 2026-12-06 | Lionel Lam | New M-19 to M-26: the experimental Glossy Theme; Q-10 counts three experimental features |
 
 ---
 
@@ -342,6 +343,14 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-16 | Themes and Reduce Motion | With it on: set Appearance to **Dark** and reload; then turn on the device's Reduce Motion setting and reload | In Dark, the loading screen is white, and the Log screen after it is dark. With Reduce Motion on, it disappears without fading |
 | M-17 | Sizes and sign-in | With it on: reload in a computer browser window, wide and narrow; sign out, then sign in again | The white screen fills the window, with the picture and name in the middle at the same size as on a phone. The sign-in screen shows without it; after signing in, the loading screen shows, then the Log screen |
 | M-18 | Switched off | Switch **Loading Screen** off and reload | "Loading…" shows, then the Log screen with its placeholders until the data arrives (M-07). No loading screen. On another device or browser where it was never switched on, it is off |
+| M-19 | Glossy Theme | Switch **Glossy Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: pinstripe background, content in white panels, a glossy top band and tab bar with the current tab in blue, blue gel **Parse** and selected segments, gel bars. The Settings row reads "1 of 3 on" |
+| M-20 | Light only | With it on, set Appearance to **Dark**, then **System** on a device in dark mode; then switch Glossy Theme off | With it on, the app stays light, including the phone's status bar. Switched off, the app turns dark, as chosen |
+| M-21 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glossy look shows from the start; the normal look never flashes first |
+| M-22 | Bars | With it on, look at Today by category on Log (one row within today's budget, one over it, one over the month's) and at Summary's budget bars | Rounded gel bars with still diagonal stripes: blue, amber over today's budget, red over budget. Summary's pace marker sits on top. Notes and their colours are as with it off |
+| M-23 | Buttons | With it on: parse an expense; open an expense and tap **Delete**; tap **Sign out** in Settings; open **Categories & budgets** | **Parse**, **Save expense** and **Add category** are blue gel pills; **Delete expense** and **Sign out** in their confirmations are red gel pills; **Cancel** is a white gel pill. Every button works as with it off |
+| M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards are glossy panels with the details in an inset white box; text boxes are white and inset; the undo bar is a dark glossy capsule, and **Undo** works |
+| M-25 | Switched off | Switch Glossy Theme off. Compare Log, Summary, History, Settings and Categories & budgets with screenshots taken before 1.12.0, in light and dark | Every screen looks exactly as it did before, including Settings and Categories & budgets |
+| M-26 | Other screens and devices | With it on, sign out; reopen with Loading Screen on; open the app on another device | The sign-in screen and the loading screen look as with it off. On another device or browser where it was never switched on, it is off |
 
 ### N. Phones
 
@@ -386,7 +395,7 @@ These need a look at the local database; ask Claude to run them.
 | Q-07 | Account | Look at the Account group | Your email address, and **Sign out**, in red and centred in its row. Sign out appears only here (signing out is tested in A-05) |
 | Q-08 | Version and last updated | Look at the bottom of Settings; compare with `CHANGELOG.md` and the latest deploy; then try a short window (for example a phone held sideways) | The line sits at the bottom of the screen, just above the tab bar (on a short window, after Sign out once scrolled). The version number matches the newest entry in the changelog (for example 1.0.0), followed by a short code for the exact version and the date and time of the latest deploy |
 | Q-09 | Experimental features, none **[when no feature is listed]** | Settings → look at the Experimental row, then tap **Experimental features**, then **‹ Settings** | The row reads "None right now". The page shows the heading, the note that the features are experimental and changes apply only to this device, and "Nothing to try right now"; "‹ Settings" returns to the list. Switching to another tab and back to Settings shows the list |
-| Q-10 | Experimental switch | Open Experimental features and switch **Intelligent Merchant Selection** on; check it works (B-15); reload the page; then switch it off | The Settings row reads "1 of 2 on" (and "0 of 2 on" when off), with **Loading Screen** off. The feature works straight away, is still on after the reload, and stops when switched off (merchants come back as typed, B-17). On another device or browser it is off |
+| Q-10 | Experimental switch | Open Experimental features and switch **Intelligent Merchant Selection** on; check it works (B-15); reload the page; then switch it off | The Settings row reads "1 of 3 on" (and "0 of 3 on" when off), with **Loading Screen** and **Glossy Theme** off. The feature works straight away, is still on after the reload, and stops when switched off (merchants come back as typed, B-17). On another device or browser it is off |
 
 ### R. Downloading Expenses (CSV)
 

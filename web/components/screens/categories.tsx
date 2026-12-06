@@ -162,17 +162,20 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
       {categories.length === 0 ? (
         <p className="sub empty">Loading…</p>
       ) : (
-        categories.map((c) => (
-          <button className="item" key={c.id} onClick={() => setEditing(c)}>
-            <div>
-              <div className="m">{c.name}</div>
-            </div>
-            {c.monthly_budget == null ? <div className="c">No budget</div> : <div className="a">{fmt(c.monthly_budget)}</div>}
-          </button>
-        ))
+        // panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49)
+        <div className="panel-group">
+          {categories.map((c) => (
+            <button className="item" key={c.id} onClick={() => setEditing(c)}>
+              <div>
+                <div className="m">{c.name}</div>
+              </div>
+              {c.monthly_budget == null ? <div className="c">No budget</div> : <div className="a">{fmt(c.monthly_budget)}</div>}
+            </button>
+          ))}
+        </div>
       )}
       {retired.length > 0 && (
-        <>
+        <div className="panel-group">
           <button className="retired-toggle" aria-expanded={showRetired} onClick={() => setShowRetired(!showRetired)}>
             <span>Retired ({retired.length})</span>
             <span>{showRetired ? "Hide" : "Show"}</span>
@@ -192,7 +195,7 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
               <p className="sub retired-note">Retired categories aren&apos;t offered for new expenses. Past expenses keep them.</p>
             </>
           )}
-        </>
+        </div>
       )}
       {editing && (
         <CategorySheet category={editing === "new" ? null : editing} retired={retired} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />

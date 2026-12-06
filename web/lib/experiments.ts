@@ -25,4 +25,11 @@ export const EXPERIMENTS: Experiment[] = [
     name: "Loading Screen",
     description: "Show the app loading screen while the app starts.",
   },
+  // Architecture decision 49: a glossy early-2000s look, as a separate layer of styles (app/glossy.css). Read before the
+  // first paint by the script in app/layout.tsx, which uses this id too, and kept in step by GlossySync (components/theme.tsx)
+  {
+    id: "glossy-theme",
+    name: "Glossy Theme",
+    description: "Show the app in a glossy, early-2000s desktop style.",
+  },
 ];

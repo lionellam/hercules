@@ -1,8 +1,8 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.68 · Draft 
-Last Reviewed: 29 November 2026
+Version 0.69 · Draft 
+Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -78,6 +78,7 @@ Produced with AI Assistance (Claude Code)
 | 0.66 | 2026-11-28 | Lionel Lam | A category within today's budget shows "Daily budget · $X left" under its bar, and "Daily budget used · $0.00 left" when exactly at it, worded as on Summary (Section 4.9) |
 | 0.67 | 2026-11-29 | Lionel Lam | Document integrity check: Section 4.8 lists the experimental loading screen's use of the ship picture |
 | 0.68 | 2026-11-29 | Lionel Lam | Enter in the Log screen's text box parses, as Parse does; Shift + Enter adds a new line on a computer, and the phone keyboard's key reads "Go" (step 1) |
+| 0.69 | 2026-12-06 | Lionel Lam | New Section 4.11: an experimental Glossy Theme (gel buttons and bars, pinstripes, glossy panels, light only), listed in Section 4.7 |
 
 ---
 
@@ -277,7 +278,8 @@ A page for trying out features that are built and deployed but not yet switched 
 - **Adding and removing features:** each feature is added to the list in the code with its own name and description. When a feature is ready for everyone, its switch is removed and it is simply part of the app (a normal release); when one is dropped, its code and switch are removed. A saved switch for a feature no longer in the list is ignored.
 - **Features listed now:**
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
-  - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switch, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
+  - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
+  - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
 
 ### 4.8 App Icon and Sign-in Picture
 
@@ -367,6 +369,41 @@ The app never stays stuck on the loading screen.
 - **The switch is read before anything is drawn.** It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so with the switch on, "Loading…" never shows first.
 - **Switching it on or off** is saved straight away, and takes effect the next time the app is opened or reloaded.
 - **Not covered:** the blank moment before the page itself arrives, for example while the home-screen app starts. That moment is white, as set by the app's manifest.
+
+### 4.11 Glossy Theme (Experimental)
+
+An experimental feature (Section 4.7), off until switched on, on each device: **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."). With it on, the app is shown in a glossy style inspired by early-2000s desktop software. Only the look changes: every screen, button and figure works exactly as with it off.
+
+**What changes**
+
+| Part of the app | With Glossy Theme on |
+|---|---|
+| Background | Fine grey-and-white horizontal pinstripes |
+| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list |
+| Top of each screen | A glossy light-grey band with a fine shadow under it |
+| Main buttons | Blue "gel" pills with a shine across the top: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
+| Delete and sign out buttons | Red gel pills (**Delete expense**, **Sign out** in its confirmation) |
+| Other buttons | White gel pills: **Cancel**, **Keep editing**, **CSV**, the month arrows on History |
+| Selected segment | A blue gel pill: the month on Summary, the Appearance choice |
+| Budget bars | Rounded gel bars with still diagonal stripes, in blue; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
+| Text boxes | White, inset, with a thin grey border: the Log box, History's search (rounded), and the fields on the cards |
+| Cards that slide up and confirmations | Glossy panels with a soft top shine; on the review and edit cards, the details sit in an inset white box |
+| Switches | Blue gel when on, grey inset when off |
+| Tab bar | A glossy light-grey bar; the current tab in blue |
+| Undo bar | A dark glossy capsule with **Undo** in light blue |
+
+**What stays the same**
+
+- All wording, layout, sizes of text, icons and amounts.
+- The note colours (amber, red, the yellow "Budget not set" pill) and the pie chart's colours. The burn-up chart's running total is blue.
+- The sign-in screen and the loading screen (Section 4.10), which come before the theme applies.
+
+**How it works with the rest of the app**
+
+- **Light only:** with the switch on, the app uses its light colours whatever the Appearance setting, including the phone's status-bar colour. Switching it off brings back the chosen appearance.
+- **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the normal look first.
+- **No movement:** the bar stripes are still, so Reduce Motion needs no change.
+- **With the switch off,** the app looks exactly as it does without the feature.
 
 ## 5. Data Model (Draft)
 

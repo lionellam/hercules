@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossy Theme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 16px 80px; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 44px 0 6px; }
+  .lead { color: var(--page-muted); max-width: 900px; line-height: 1.55; margin: 0 0 10px; font-size: 15px; }
+  .lead b { color: var(--page-text); }
+  .frames { display: flex; flex-wrap: wrap; gap: 30px 26px; align-items: flex-start; margin-top: 16px; }
+  figure { margin: 0; max-width: 100%; }
+  figcaption { max-width: 375px; font-size: 13px; color: var(--page-muted); margin-top: 10px; line-height: 1.5; }
+  figcaption b { color: var(--page-text); }
+  .phone { width: 375px; max-width: 100%; height: 700px; border-radius: 30px; overflow: hidden; border: 1px solid rgba(0,0,0,.1);
+           box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 28px rgba(0,0,0,.08); }
+
+  /* ===== Today's app (tokens and styles from web/app/globals.css) ===== */
+  .app { --bg: #fff; --text: #18181b; --muted: #71717a; --line: #e7e7e4; --accent: #18181b; --accent-text: #fff; --soft: #f4f4f5; --bar: #18181b; --bad: #b91c1c;
+         --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309; --switch-off: #d4d4d8;
+         background: var(--bg); color: var(--text); font-size: 15px; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .scr { flex: 1; overflow: hidden; }
+  .top { padding: 26px 20px 14px; border-bottom: 1px solid var(--line); }
+  .greet { color: var(--muted); font-size: 13px; }
+  .app h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .input-wrap { background: var(--soft); border-radius: 16px; padding: 12px 14px; margin-top: 12px; }
+  .txt { font-size: 16px; min-height: 36px; }
+  .row-end { display: flex; justify-content: flex-end; }
+  .btn { height: 36px; padding: 0 18px; border-radius: 12px; border: none; font: inherit; font-size: 15px; font-weight: 600; background: var(--accent); color: var(--accent-text); display: inline-flex; align-items: center; }
+  .spent { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: 14px; }
+  .spent strong { color: var(--text); font-size: 16px; }
+  .body { padding: 0 20px 16px; }
+  .label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; margin-top: 16px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .item .c { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .item .a { font-weight: 600; }
+  .cat { margin-top: 13px; position: relative; }
+  .cat-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; margin-bottom: 5px; }
+  .cat-top .n { color: var(--muted); font-size: 11.5px; margin-left: 5px; }
+  .of { color: var(--muted); font-weight: 400; }
+  .meter { position: relative; }
+  .track { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+  .fill { height: 100%; background: var(--bar); border-radius: 3px; }
+  .fill.warn { background: var(--warn); } .fill.over { background: var(--bad); }
+  .tick { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--muted); border-radius: 1px; }
+  .note { margin-top: 5px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .note b { color: var(--text); font-weight: 600; }
+  .note.warn, .note.warn b { color: var(--warn-text); font-weight: 600; } .note.bad, .note.bad b { color: var(--bad); font-weight: 600; }
+  .wm { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .wm span { color: var(--bg); font-size: 9.5px; font-weight: 800; line-height: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px 2px 9px; border-radius: 999px; background: var(--nudge-bg); color: var(--nudge-text); font-size: 12px; font-weight: 500; }
+  .pill i { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1.2px solid currentColor; font: italic 700 9.5px/1 Georgia, serif; }
+  .seg { display: flex; background: var(--soft); border-radius: 10px; padding: 3px; margin-top: 10px; }
+  .seg > span { flex: 1; text-align: center; padding: 6px 0; font-size: 13.5px; font-weight: 500; color: var(--muted); border-radius: 8px; }
+  .seg > span.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .total { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
+  .total .sub { color: var(--muted); font-size: 12.5px; }
+  .total .big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .csv { height: 30px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .dayline { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .dayline b { color: var(--text); font-weight: 600; }
+  .sh { color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .05em; margin: 16px 0 4px; }
+  .srow { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .srow .ic { width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+  .srow .ic svg { width: 16px; height: 16px; }
+  .srow .tx { flex: 1; } .srow .d { color: var(--muted); font-size: 12px; margin-top: 1px; } .srow .chev { color: var(--muted); }
+  .signout { justify-content: center; color: var(--bad); font-weight: 600; }
+  .ver { text-align: center; color: var(--muted); font-size: 11px; margin-top: 14px; line-height: 1.4; }
+  .xrow { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .xrow .t { font-weight: 500; font-size: 14.5px; } .xrow .d { color: var(--muted); font-size: 12.5px; margin-top: 2px; line-height: 1.4; }
+  .xrow > div { flex: 1; }
+  .switch { position: relative; width: 44px; height: 27px; border-radius: 14px; background: var(--switch-off); flex-shrink: 0; margin-top: 2px; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .switch.on { background: var(--accent); } .switch.on::after { transform: translateX(17px); background: var(--accent-text); }
+  .back { color: var(--muted); font-size: 13.5px; font-weight: 500; margin-bottom: 4px; }
+  .psub { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 4px; }
+  .tabs { display: flex; border-top: 1px solid var(--line); padding: 7px 0 16px; background: var(--bg); }
+  .tabs span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; color: var(--muted); }
+  .tabs span.on { color: var(--text); font-weight: 600; }
+  .tabs svg { width: 22px; height: 22px; }
+  .new { outline: 2px dashed #1d4ed8; outline-offset: 3px; border-radius: 4px; }
+
+  /* ===== Glossy, light touch: gel buttons, gel bars, gel selected segment ===== */
+  .gloss { --gel-blue-1: #8cc6ff; --gel-blue-2: #3b8ff0; --gel-blue-3: #1660c9; --gel-blue-edge: #1556b0;
+           --gel-amb-1: #ffd98a; --gel-amb-2: #f5a623; --gel-amb-3: #d07f00; --gel-red-1: #ff9a90; --gel-red-2: #e5483c; --gel-red-3: #b3221a; }
+  .gloss .btn, .gloss .seg > span.on { position: relative; overflow: hidden; color: #fff; text-shadow: 0 1px 1px rgba(0,40,100,.45); border: 1px solid var(--gel-blue-edge);
+    background: linear-gradient(180deg, var(--gel-blue-1) 0%, var(--gel-blue-2) 50%, var(--gel-blue-3) 51%, #4aa3ff 100%);
+    box-shadow: 0 1px 3px rgba(0,40,110,.35), inset 0 -2px 4px rgba(150,215,255,.6); border-radius: 999px; }
+  .gloss .btn::before, .gloss .seg > span.on::before { content: ''; position: absolute; left: 6%; right: 6%; top: 1px; height: 48%; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)); }
+  .gloss .btn > *, .gloss .seg > span.on > * { position: relative; }
+  .gloss .btn { padding: 0 22px; }
+  .gloss .seg { border-radius: 999px; padding: 2px; background: linear-gradient(180deg, #f6f6f6, #dcdcdc); box-shadow: inset 0 1px 2px rgba(0,0,0,.18); }
+  .gloss .seg > span { border-radius: 999px; }
+  .gloss .track { height: 11px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+  .gloss .fill { position: relative; border-radius: 999px; box-shadow: inset 0 -1px 2px rgba(0,0,0,.15);
+    background: linear-gradient(180deg, var(--gel-blue-1) 0%, var(--gel-blue-2) 50%, var(--gel-blue-3) 51%, #4aa3ff 100%); }
+  .gloss .fill.warn { background: linear-gradient(180deg, var(--gel-amb-1) 0%, var(--gel-amb-2) 50%, var(--gel-amb-3) 51%, #ffc043 100%); }
+  .gloss .fill.over { background: linear-gradient(180deg, var(--gel-red-1) 0%, var(--gel-red-2) 50%, var(--gel-red-3) 51%, #ff6a5e 100%); }
+  .gloss .fill::before { content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 5px, transparent 5px 10px); }
+  .gloss .fill::after { content: ''; position: absolute; left: 4px; right: 4px; top: 1px; height: 40%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.1)); }
+  .gloss .tick { top: -2px; height: 15px; background: #555; }
+
+  /* ===== Glossy, full: also pinstripes, glossy panels, tab bar, switches, inputs ===== */
+  .full { --bg: #fff; background: repeating-linear-gradient(180deg, #ffffff 0 2px, #eeeeee 2px 4px); }
+  .full .top { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(236,236,236,.95)); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .full .input-wrap { background: #fff; border: 1px solid #9c9c9c; border-radius: 10px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+  .full .panel { background: rgba(255,255,255,.96); border: 1px solid #c4c4c4; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.14); padding: 2px 12px 12px; margin-top: 12px; }
+  .full .panel .label:first-child { margin-top: 10px; }
+  .full .panel .sh:first-child { margin-top: 8px; }
+  .full .body > .panel + .panel { margin-top: 9px; }
+  .full .ver { margin-top: 10px; }
+  .full .item:last-child { border-bottom: none; }
+  .full .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
+  .full .tabs span.on { color: #1660c9; }
+  .full .tabs span.on svg { filter: drop-shadow(0 1px 1px rgba(22,96,201,.35)); }
+  .full .switch { background: linear-gradient(180deg, #cfcfcf, #ededed); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); border: 1px solid #a9a9a9; }
+  .full .switch.on { background: linear-gradient(180deg, var(--gel-blue-1) 0%, var(--gel-blue-2) 50%, var(--gel-blue-3) 51%, #4aa3ff 100%); border-color: var(--gel-blue-edge); }
+  .full .switch::after, .full .switch.on::after { background: linear-gradient(180deg, #ffffff, #dcdcdc); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .full .srow .ic { background: linear-gradient(180deg, #ffffff, #d9d9d9); border: 1px solid #b5b5b5; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .full .csv { background: linear-gradient(180deg, #ffffff 0%, #ececec 50%, #dedede 51%, #f2f2f2 100%); border-color: #9e9e9e; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .full .signout { color: var(--bad); }
+
+  /* ===== More screens: today's styles ===== */
+  .app { position: relative; }
+  .msw { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .msw .arr { width: 34px; height: 34px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; font-size: 18px; color: var(--text); }
+  .msw .arr.dim { color: var(--switch-off); }
+  .msw .m { font-weight: 600; font-size: 15px; }
+  .search { margin-top: 10px; height: 38px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 14.5px; }
+  .day { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; margin-top: 14px; }
+  .undo { position: absolute; left: 50%; transform: translateX(-50%); bottom: 72px; width: 330px; display: flex; justify-content: space-between; align-items: center;
+          background: #18181b; color: #fff; border-radius: 12px; padding: 11px 14px; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .undo b { font-weight: 700; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.red { background: var(--bad); color: #fff; }
+  .btn.wide { width: 100%; justify-content: center; height: 44px; }
+  .crow { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .crow .b { color: var(--muted); font-size: 13.5px; } .crow .b.set { color: var(--text); font-weight: 600; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-radius: 20px 20px 0 0; padding: 18px 20px 26px; box-shadow: 0 -6px 24px rgba(0,0,0,.18); }
+  .card-t { color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .05em; }
+  .raw { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 4px; }
+  .amt { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; }
+  .amt .pick { background: var(--soft); border-radius: 8px; padding: 5px 9px; font-size: 13px; font-weight: 600; }
+  .amt b { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .fld { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .fld span:first-child { color: var(--muted); }
+  .sheet .actions { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .linkbtn { color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 6px; }
+  .confirm { position: absolute; left: 12px; right: 12px; bottom: 16px; background: var(--bg); border-radius: 18px; padding: 20px; box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+  .confirm h4 { font-size: 17px; font-weight: 700; }
+  .confirm p { color: var(--muted); font-size: 13.5px; margin: 6px 0 14px; line-height: 1.45; }
+  .confirm .stack { display: flex; flex-direction: column; gap: 8px; }
+  .chart { margin-top: 10px; background: var(--bg); }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .daily { margin-top: 8px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+
+  /* ===== More screens: Full glossy ===== */
+  .full .msw .arr { border-radius: 50%; background: linear-gradient(180deg, #ffffff 0%, #ececec 50%, #dcdcdc 51%, #f4f4f4 100%); border: 1px solid #9e9e9e; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .full .msw .arr.dim { color: #b8b8b8; }
+  .full .search { background: #fff; border: 1px solid #9c9c9c; border-radius: 999px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+  .full .undo { background: linear-gradient(180deg, rgba(90,96,110,.96) 0%, rgba(55,60,72,.96) 50%, rgba(40,44,54,.96) 51%, rgba(62,68,80,.96) 100%);
+                border: 1px solid #2b2f38; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.25); }
+  .full .undo b { color: #bfe0ff; }
+  .gloss .btn.ghost, .gloss .btn.red { text-shadow: none; }
+  .gloss .btn.ghost { color: #222; border-color: #9a9a9a; background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 50%, #e0e0e0 51%, #f6f6f6 100%); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .gloss .btn.red { color: #fff; text-shadow: 0 1px 1px rgba(100,0,0,.45); border-color: #9f1d15;
+                    background: linear-gradient(180deg, var(--gel-red-1) 0%, var(--gel-red-2) 50%, var(--gel-red-3) 51%, #ff6a5e 100%); box-shadow: 0 1px 3px rgba(110,0,0,.35); }
+  .full .sheet { border: 1px solid #b5b5b5; border-bottom: none; background: linear-gradient(180deg, #fdfdfd, #f1f1f1); box-shadow: 0 -8px 28px rgba(0,0,0,.28), inset 0 1px 0 #fff; }
+  .full .fields { background: #fff; border: 1px solid #b9b9b9; border-radius: 10px; box-shadow: inset 0 1px 3px rgba(0,0,0,.12); padding: 0 12px; margin-top: 6px; }
+  .full .fields .fld:last-child { border-bottom: none; }
+  .full .amt .pick { background: linear-gradient(180deg, #ffffff, #dedede); border: 1px solid #a5a5a5; border-radius: 999px; }
+  .full .confirm { border: 1px solid #b5b5b5; background: linear-gradient(180deg, #fdfdfd, #eeeeee); box-shadow: 0 10px 32px rgba(0,0,0,.35), inset 0 1px 0 #fff; }
+  .full .linkbtn { color: #1660c9; }
+  .full .chart { background: transparent; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Glossy theme (experimental)</h1>
+  <p class="lead">A look inspired by early-2000s glossy desktop software: shiny "gel" buttons and bars, soft shadows and fine pinstripes. It would be an experimental feature, <b>Glossy Theme</b>, off until switched on, on each device. It shows in light only, whatever the Appearance setting. Nothing about how the app works changes. All artwork is drawn new; no system icons or logos are copied.</p>
+  <p class="lead">Each screen is shown three ways: <b>Now</b>, <b>Light touch</b> (gel buttons, gel bars and the selected segment only) and <b>Full</b> (also pinstripe backgrounds, glossy panels, tab bar, switches and text box). Bar stripes are still, not moving.</p>
+  <div id="out"></div>
+</main>
+<script>
+  const ICON = {
+    log: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    summary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+    tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  };
+  const tabs = (on) => `<div class="tabs">${['log','history','summary','settings'].map(t => `<span class="${t===on?'on':''}">${ICON[t]}${t[0].toUpperCase()+t.slice(1)}</span>`).join('')}</div>`;
+  const wm = '<span class="wm"><span>!</span></span>';
+  const panel = (full, html) => full ? `<div class="panel">${html}</div>` : html;
+
+  const log = (full) => `
+    <div class="scr"><div class="top">
+      <div class="greet">Sunday, 6 December</div><h3>Log an expense</h3>
+      <div class="input-wrap"><div class="txt">Lunch at Ya Kun for $4.50</div><div class="row-end"><span class="btn"><span>Parse</span></span></div></div>
+      <div class="spent"><span>Spent today</span><strong>$36.60</strong></div>
+    </div>
+    <div class="body">
+      ${panel(full, `<div class="label">TODAY</div>
+      <div class="item"><div><div>Ya Kun</div><div class="c">Food &amp; Dining</div></div><div class="a">4.50</div></div>
+      <div class="item"><div><div>Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+      <div class="item"><div><div>MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>`)}
+      ${panel(full, `<div class="label">TODAY BY CATEGORY</div>
+      <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div>
+        <div class="track"><div class="fill warn" style="width:100%"></div></div><p class="note warn">${wm}Daily budget exceeded</p></div>
+      <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div>
+        <div class="track"><div class="fill" style="width:42%"></div></div><p class="note"><span><b>Daily budget</b> · $2.90 left</span></p></div>`)}
+    </div></div>${tabs('log')}`;
+
+  const summary = (full) => `
+    <div class="scr"><div class="top">
+      <h3>Summary</h3>
+      <div class="seg"><span class="on"><span>December</span></span><span>November</span></div>
+      <div class="total"><div><div class="sub">Spent so far this month</div><div class="big">$2,344.20</div></div><span class="csv">↓ CSV</span></div>
+      <div class="dayline"><b>Day 6 of 31</b> · Sun, 6 Dec</div>
+    </div>
+    <div class="body">${panel(full, `
+      <div class="cat" style="margin-top:12px"><div class="cat-top"><span>Rent<span class="n">1</span></span><span><strong>2,000.00</strong> <span class="of">of 2,000.00</span></span></div>
+        <div class="meter"><div class="track"><div class="fill" style="width:100%"></div></div><div class="tick" style="left:19%"></div></div><p class="note"><span><b>Budget used</b> · $0.00 left</span></p></div>
+      <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">9</span></span><span><strong>160.20</strong> <span class="of">of 500.00</span></span></div>
+        <div class="meter"><div class="track"><div class="fill" style="width:32%"></div></div><div class="tick" style="left:19%"></div></div><p class="note"><span><b>$63.43 over pace</b> · $339.80 left, about $13.59/day</span></p></div>
+      <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>120.00</strong> <span class="of">of 100.00</span></span></div>
+        <div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:19%"></div></div><p class="note bad">${wm}<b>Over budget by $20.00</b></p></div>
+      <div class="cat"><div class="cat-top"><span>Shopping<span class="n">1</span></span><strong>64.00</strong></div><span class="pill">Budget not set for this category <i>i</i></span></div>`)}
+    </div></div>${tabs('summary')}`;
+
+  const settings = (full) => `
+    <div class="scr"><div class="top"><h3>Settings</h3></div>
+    <div class="body">${panel(full, `
+      <div class="sh">SPENDING</div>
+      <div class="srow"><span class="ic">${ICON.tag}</span><span class="tx"><div>Categories &amp; budgets</div><div class="d">14 categories · 5 with a budget</div></span><span class="chev">›</span></div>
+      <div class="srow"><span class="ic">${ICON.coin}</span><span class="tx"><div>Currency</div><div class="d">SGD · Singapore dollar</div></span><span class="chev">›</span></div>`)}
+      ${panel(full, `<div class="sh">APPEARANCE</div>
+      <div class="seg" style="margin-bottom:4px"><span class="on"><span>System</span></span><span>Light</span><span>Dark</span></div>`)}
+      ${panel(full, `<div class="sh">EXPERIMENTAL</div>
+      <div class="srow"><span class="ic">${ICON.flask}</span><span class="tx"><div>Experimental features</div><div class="d">1 of 3 on</div></span><span class="chev">›</span></div>`)}
+      ${panel(full, `<div class="sh">ACCOUNT</div>
+      <div class="srow"><span class="ic">${ICON.user}</span><span class="tx"><div>Signed in</div><div class="d">you@gmail.com</div></span></div>
+      <div class="srow signout" style="border-bottom:none">Sign out</div>`)}
+      <div class="ver">Version X.Y.Z (abc1234)<br>Last updated DD Mon YYYY, HH:MM</div>
+    </div></div>${tabs('settings')}`;
+
+  const experimental = (full, isNew) => `
+    <div class="scr"><div class="top">
+      <div class="back">‹ Settings</div><h3>Experimental features</h3>
+      <p class="psub">These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device.</p>
+    </div>
+    <div class="body">${panel(full, `
+      <div class="xrow"><div><div class="t">Intelligent Merchant Selection</div><div class="d">Infer merchant names from this month's and last month's expenses.</div></div><span class="switch"></span></div>
+      <div class="xrow"><div><div class="t">Loading Screen</div><div class="d">Show the app loading screen while the app starts.</div></div><span class="switch"></span></div>
+      <div class="xrow ${isNew ? 'new' : ''}" style="border-bottom:none"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch on"></span></div>`)}
+    </div></div>${tabs('settings')}`;
+
+  const styles = [['Now', ''], ['Light touch', 'gloss'], ['Full', 'gloss full']];
+  const screens = [
+    ['Log', log, 'Light touch: <b>Parse</b> becomes a blue gel pill, and the bars become shiny gel bars, amber when over today\'s budget. Full: also a pinstripe background, the content in glossy panels with soft shadows, an inset text box and a glossy tab bar.'],
+    ['Summary', summary, 'Light touch: the selected month is a blue gel segment, and the budget bars are gel bars in blue, red over budget, with the pace marker on top. Full: also the pinstripes, a glossy panel, a glossy <b>CSV</b> button and tab bar.'],
+    ['Settings', settings, 'Light touch: only the selected Appearance segment changes. Full: each group sits in a glossy panel, with glossy icons and tab bar.'],
+  ];
+  let html = '';
+  for (const [name, fn, cap] of screens) {
+    html += `<h2>${name}</h2><div class="frames">` + styles.map(([label, cls]) =>
+      `<figure><div class="phone"><div class="app ${cls}">${fn(cls.includes('full'))}</div></div><figcaption><b>${label}.</b>${label === 'Now' ? ' As the app is today.' : ''}</figcaption></figure>`).join('') +
+      `</div><p class="lead" style="margin-top:12px">${cap}</p>`;
+  }
+  html += `<h2>The switch</h2><p class="lead">A third entry in Settings → Experimental features. The name and description are suggestions. Shown in today's style, and as it would look with the Full version on.</p><div class="frames">
+    <figure><div class="phone"><div class="app">${experimental(false, true)}</div></div><figcaption><b>Now</b>, with the new switch (dashed outline) about to be turned on.</figcaption></figure>
+    <figure><div class="phone"><div class="app gloss full">${experimental(true, false)}</div></div><figcaption><b>Full</b>, once it's on: the switch itself becomes a blue gel switch.</figcaption></figure></div>`;
+
+  const history = (full) => `
+    <div class="scr"><div class="top">
+      <h3>History</h3>
+      <div class="msw"><span class="arr">‹</span><span class="m">December 2026</span><span class="arr dim">›</span></div>
+      <div class="search">⌕ <span>Search this month</span></div>
+    </div>
+    <div class="body">
+      ${panel(full, `<div class="day" style="margin-top:12px"><span>SUN, 6 DEC</span><span>$36.60</span></div>
+      <div class="item"><div><div>Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+      <div class="item"><div><div>MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+      <div class="item"><div><div>Ya Kun</div><div class="c">Food &amp; Dining</div></div><div class="a">4.50</div></div>`)}
+      ${panel(full, `<div class="day" style="margin-top:12px"><span>SAT, 5 DEC</span><span>$84.20</span></div>
+      <div class="item"><div><div>NTUC FairPrice</div><div class="c">Groceries</div></div><div class="a">64.20</div></div>
+      <div class="item"><div><div>Golden Village</div><div class="c">Entertainment</div></div><div class="a">20.00</div></div>`)}
+    </div></div>
+    <div class="undo"><span>Expense deleted</span><b>Undo</b></div>${tabs('history')}`;
+
+  const categories = (full) => `
+    <div class="scr"><div class="top">
+      <div class="back">‹ Settings</div><h3>Categories &amp; budgets</h3>
+      <p class="psub">Manage your expense categories and category budgets.</p>
+      <div style="margin-top:12px"><span class="btn"><span>Add category</span></span></div>
+    </div>
+    <div class="body">${panel(full, `
+      <div class="crow"><span>Food &amp; Dining</span><span class="b set">500.00</span></div>
+      <div class="crow"><span>Transport</span><span class="b set">150.00</span></div>
+      <div class="crow"><span>Groceries</span><span class="b set">400.00</span></div>
+      <div class="crow"><span>Entertainment</span><span class="b set">100.00</span></div>
+      <div class="crow"><span>Utilities</span><span class="b">No budget</span></div>
+      <div class="crow"><span>Health &amp; Medical</span><span class="b">No budget</span></div>
+      <div class="crow"><span>Rent</span><span class="b set">2,000.00</span></div>
+      <div class="crow" style="border-bottom:none"><span>Other</span><span class="b">No budget</span></div>`)}
+      ${panel(full, `<div class="crow" style="border-bottom:none"><span class="b" style="font-weight:600;letter-spacing:.04em;font-size:12px">RETIRED (1)</span><span class="b" style="font-weight:600;font-size:12px">SHOW</span></div>`)}
+    </div></div>${tabs('settings')}`;
+
+  const review = (full) => `
+    <div class="scr">${log(full).replace(/<div class="tabs">[\s\S]*$/, '')}</div>${tabs('log')}
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="card-t">REVIEW BEFORE SAVING</div>
+      <div class="raw">“Lunch at Ya Kun for $4.50”</div>
+      <div class="amt"><span class="pick">SGD ▾</span><b>4.50</b></div>
+      <div class="fields">
+        <div class="fld"><span>Category</span><span>Food &amp; Dining ✎</span></div>
+        <div class="fld"><span>Merchant</span><span>Ya Kun ✎</span></div>
+        <div class="fld"><span>Date</span><span>06/12/2026 ▦</span></div>
+        <div class="fld"><span>Remarks</span><span style="color:var(--muted)">Optional ✎</span></div>
+      </div>
+      <div class="actions"><span class="btn wide"><span>Save expense</span></span><span class="linkbtn">Discard</span></div>
+    </div>`;
+
+  const confirmDel = (full) => `
+    <div class="scr">${history(full).replace(/<div class="undo">[\s\S]*$/, '')}</div>${tabs('history')}
+    <div class="scrim" style="background:rgba(0,0,0,.25)"></div>
+    <div class="confirm">
+      <h4>Delete this expense?</h4>
+      <p>Toast Box · 30.00 · Sun, 6 Dec. You can undo this for a few seconds afterwards.</p>
+      <div class="stack"><span class="btn red wide"><span>Delete expense</span></span><span class="btn ghost wide"><span>Cancel</span></span></div>
+    </div>`;
+
+  const burnup = (full) => {
+    const steps = 'M8 176 L18 176 L18 158 L28 158 L28 146 L48 146 L48 132 L58 132 L58 124 L67 124';
+    const chart = `<div class="chart"><svg viewBox="0 0 320 190"><line x1="8" y1="176" x2="312" y2="176" stroke="#ddd"/>
+      <line x1="8" y1="176" x2="312" y2="22" stroke="#9a9a9a" stroke-dasharray="4 4"/>
+      <line x1="67" y1="14" x2="67" y2="176" stroke="#bbb"/>
+      <path d="${steps.replace(/L(\\d+) /g,'L$1 ')}" fill="none" stroke="${full ? '#1660c9' : 'currentColor'}" stroke-width="2.5"/>
+      <text x="8" y="16" font-size="10" fill="#888">500</text></svg></div>`;
+    return `
+    <div class="scr"><div class="top">
+      <h3>Summary</h3>
+      <div class="seg"><span class="on"><span>December</span></span><span>November</span></div>
+      <div class="total"><div><div class="sub">Spent so far this month</div><div class="big">$2,344.20</div></div><span class="csv">↓ CSV</span></div>
+    </div>
+    <div class="body">${panel(full, `
+      <div class="cat" style="margin-top:12px"><div class="cat-top"><span>Food &amp; Dining<span class="n">9</span></span><span><strong>160.20</strong> <span class="of">of 500.00 ⌃</span></span></div>
+        <div class="meter"><div class="track"><div class="fill" style="width:32%"></div></div><div class="tick" style="left:19%"></div></div>
+        <p class="note"><span><b>$63.43 over pace</b> · $339.80 left, about $13.59/day</span></p>
+        ${chart}<div class="daily">Daily figures ▾</div></div>`)}
+    </div></div>${tabs('summary')}`;
+  };
+
+  const more = [
+    ['History', history, 'Full: glossy round month arrows, an inset search box, each day in its own panel, and the undo bar as a dark glossy capsule with a light-blue <b>Undo</b>.'],
+    ['Categories &amp; budgets', categories, 'Full: <b>Add category</b> as a blue gel button, the categories in one panel and the Retired group in its own. (This is where the new wrapper containers, option A, come in.)'],
+    ['Review card (after Parse)', review, 'Full: the card is a glossy panel with a soft top shine, its details in an inset white box, the currency as a small glossy pill, <b>Save expense</b> as a wide blue gel button and <b>Discard</b> in blue. The edit expense and edit category cards would match.'],
+    ['Delete confirmation', confirmDel, 'Full: a glossy panel with <b>Delete expense</b> as a red gel button and <b>Cancel</b> as a white gel button. The other confirmations (sign out, retire, discard changes, change currency) would match, red only for sign out and delete.'],
+    ['Burn-up chart (Summary)', burnup, 'Full: the chart sits inside the glossy panel, with the running total in blue. The pie chart keeps its colours, in a panel of its own.'],
+  ];
+  html += `<h2 style="margin-top:64px">More screens: Now and Full</h2><p class="lead">The screens not shown above, each as it is today and in the Full version.</p>`;
+  for (const [name, fn, cap] of more) {
+    html += `<h2>${name}</h2><div class="frames">` + [['Now',''],['Full','gloss full']].map(([label, cls]) =>
+      `<figure><div class="phone"><div class="app ${cls}">${fn(cls.includes('full'))}</div></div><figcaption><b>${label}.</b></figcaption></figure>`).join('') +
+      `</div><p class="lead" style="margin-top:12px">${cap}</p>`;
+  }
+  document.getElementById('out').innerHTML = html;
+</script>
+</body>
+</html>

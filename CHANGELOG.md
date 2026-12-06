@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.12.0 — 6 December 2026
+
+**New (experimental)**
+- **Glossy Theme**, in Settings → Experimental features. When it's on, Hercules takes on a glossy, early-2000s desktop look: shiny blue "gel" buttons, rounded gel budget bars, fine pinstripes, white panels with soft shadows, and a glossy tab bar. It's always shown in light, whatever your Appearance setting, and it applies straight away when you switch it on or off. Only the look changes; everything works exactly as before. It's off until you switch it on, on each device.
+
+---
+
 ## 1.11.0 — 29 November 2026
 
 **New**

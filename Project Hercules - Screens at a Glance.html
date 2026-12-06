@@ -179,6 +179,27 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .splash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 22px 50px; text-align: center; background: #ffffff; color: #18181b; }
 .m .splash .art { width: 130px; height: 130px; border-radius: 23px; margin: 0 auto; }
 .m .splash h6 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin: 15px 0 0; }
+/* 9.4: the experimental Glossy Theme, as in the app's glossy.css: light whatever the App theme */
+body .m.gl, body.mdark .m.gl { --m-bg: #fff; --m-text: #18181b; --m-muted: #6b6b73; --m-line: #e2e2e2; --m-soft: #f1f1f1; --m-bar: #1660c9; --m-bad: #b91c1c; --m-warn-text: #b45309; color-scheme: light;
+  --gl-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12)) center 1px / 88% 48% no-repeat;
+  --gl-blue: linear-gradient(180deg, #8cc6ff 0%, #3b8ff0 50%, #1660c9 51%, #4aa3ff 100%);
+  --gl-amber: linear-gradient(180deg, #ffd98a 0%, #f5a623 50%, #d07f00 51%, #ffc043 100%);
+  --gl-red: linear-gradient(180deg, #ff9a90 0%, #e5483c 50%, #b3221a 51%, #ff6a5e 100%);
+  --gl-stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 4px, transparent 4px 8px);
+  background: repeating-linear-gradient(180deg, #ffffff 0 2px, #eeeeee 2px 4px); }
+.m.gl .top { background: linear-gradient(180deg, #fdfdfd, #ebebeb); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.m.gl .input { background: #fff; border: 1px solid #9c9c9c; border-radius: 9px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+.m.gl .btn { background: var(--gl-shine), var(--gl-blue); color: #fff; text-shadow: 0 1px 1px rgba(0,40,100,.45); border: 1px solid #1556b0; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,40,110,.35); }
+.m.gl .gl-panel { background: rgba(255,255,255,.97); border: 1px solid #c4c4c4; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.13); padding: 0 10px 9px; margin-top: 10px; }
+.m.gl .gl-panel .h { margin-top: 9px; }
+.m.gl .gl-panel .item:last-child { border-bottom: none; }
+.m.gl .track { height: 9px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+.m.gl .fill { border-radius: 999px; background: var(--gl-shine), var(--gl-stripes), var(--gl-blue); }
+.m.gl .fill.warn { background: var(--gl-shine), var(--gl-stripes), var(--gl-amber); }
+.m.gl .fill.over { background: var(--gl-shine), var(--gl-stripes), var(--gl-red); }
+.m.gl .dn .wm span { color: #fff; }
+.m.gl .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
+.m.gl .tabs .on { color: #1660c9; }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -828,7 +849,7 @@ html.wv-lock { overflow: hidden; }
           <div class="sh">APPEARANCE</div>
           <div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
           <div class="sh">EXPERIMENTAL</div>
-          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 2 on</div></span><span class="chev">›</span></div>
+          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 3 on</div></span><span class="chev">›</span></div>
           <div class="sh">ACCOUNT</div>
           <div class="srow"><span class="ic"><svg><use href="#i-user"/></svg></span><span class="tx"><div class="t">Signed in</div><div class="d">you@gmail.com</div></span></div>
           <div class="srow out"><span class="tx"><div class="t">Sign out</div></span></div>
@@ -1028,6 +1049,7 @@ html.wv-lock { overflow: hidden; }
         <div class="body">
           <div class="xrow"><div><div class="t">Intelligent Merchant Selection</div><div class="d">Infer merchant names from this month's and last month's expenses.</div></div><span class="switch on"></span></div>
           <div class="xrow"><div><div class="t">Loading Screen</div><div class="d">Show the app loading screen while the app starts.</div></div><span class="switch on"></span></div>
+          <div class="xrow"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch"></span></div>
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
@@ -1062,6 +1084,26 @@ html.wv-lock { overflow: hidden; }
         <div class="splash"><div class="art"></div><h6>Hercules</h6></div>
       </div></div>
       <figcaption><span class="no">9.3</span><b>Experimental Feature - Loading Screen.</b> Shows the app logo while the app starts, then fades to the <b>Log</b> screen once your expenses have loaded.</figcaption>
+    </figure>
+    <figure id="s9-4">
+      <div class="phone"><div class="m gl">
+        <div class="top">
+          <div class="sub">Saturday, 7 November</div>
+          <h5>Log an expense</h5>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="gl-panel">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.4</span><b>Experimental Feature - Glossy Theme.</b> Gives the app a glossy, early-2000s look, with shiny buttons and bars, pinstripes and soft panels.</figcaption>
     </figure>
   </div>
 
