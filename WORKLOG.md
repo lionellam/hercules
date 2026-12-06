@@ -2849,3 +2849,28 @@ Last updated: 6 December 2026
 ### Clean-up
 - Deleted the 4 `[TEST]` expenses and 3 `zz-test-` categories directly in the local database; none remain. The demo account was signed out and removed from the allow-list.
 
+
+---
+
+## 6 December 2026 — Mockups: a High-Contrast Mono Theme (Parked for Review)
+
+### What Was Done
+- The owner asked for a high-contrast, minimalist theme, sending a screenshot of the Summary screen drawn that way as the example: black and white, a monospaced face, thin outlined boxes, and segmented bars.
+- Mockups in `design/mono-theme-mockups.html` draw it on every main screen, using the app's own wording:
+  - Log: typing, Review before saving, Saved.
+  - History: a month, and a search.
+  - Summary: the month, and a category opened with its chart.
+  - Settings, Categories & budgets, and Experimental features.
+  - Edit expense, Delete this expense?, and Edit category.
+  - Sign-in, and Sign out?
+- A green-phosphor CRT variant (VT323 font, glow, scan lines, warnings in inverse video) was also drawn. It is kept on the page behind a switch.
+
+### Options and the Owner's Choices
+- Mono was chosen over Green CRT, as easier on the eyes.
+- The owner parked the theme for review later. Nothing was built, and no other document was changed.
+
+### Open Questions for When It Resumes
+- Add it as a fifth experimental theme (Mono Theme), with its own stylesheet like Glossy and Glass?
+- Dark only, or a light version too?
+- Keep the ship in the header?
+- On sign-in, use Google's own dark button instead of the plain white "G" drawn in the mockup?

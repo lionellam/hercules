@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Mono Theme, every screen (and a green CRT variant)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Mockup: a high-contrast, minimalist theme (black, white and one grey; a monospaced face; thin outlined boxes),
+   drawn on the Log, History and Summary screens, after the owner's Summary example. Wording and figures are the app's own (log.tsx) and the
+   Product Brief's demo day (Saturday, 7 November). */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; --card: #f3f3f1; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1180px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+h2.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 21px; margin: 40px 0 6px; }
+p.lead { color: var(--muted); max-width: 860px; line-height: 1.55; margin-bottom: 10px; }
+p.lead b { color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 16px; align-items: flex-start; }
+figure { margin: 0; }
+.cap { font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; max-width: 330px; }
+.cap b { color: var(--text); }
+
+/* ---- The theme ---- */
+.phone { --bg: #000; --fg: #fff; --dim: #8a8a8a; --line: #3a3a3a; --box: #5a5a5a; --red: #ff6b6b; --green: #8fd18f; --seg: #2a2a2a; --off: #333;
+  width: 340px; height: 770px; border-radius: 42px; border: 10px solid #1c1c1c; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--fg); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13px; }
+.status { display: flex; justify-content: space-between; padding: 12px 22px 0; font-size: 11px; color: var(--fg); font-family: -apple-system, system-ui, sans-serif; }
+.scroll { position: absolute; inset: 34px 0 64px; overflow: hidden; padding: 0 20px; }
+.top { display: flex; align-items: center; gap: 10px; padding: 14px 0 6px; }
+.ship { width: 34px; height: 34px; background: url("logo-ship-source.webp") center / 140% no-repeat; filter: grayscale(1) invert(1) contrast(1.6); }
+.wordmark { font-weight: 700; font-size: 22px; letter-spacing: 0.02em; }
+.date { color: var(--dim); font-size: 12.5px; margin: 2px 0 14px; }
+.label { color: var(--dim); font-size: 11px; letter-spacing: 0.08em; margin: 18px 0 7px; text-transform: uppercase; }
+.box { border: 1px solid var(--box); border-radius: 10px; padding: 12px 13px; }
+.entry { min-height: 44px; font-size: 14px; line-height: 1.45; }
+.entry .ph { color: var(--dim); }
+.caret { display: inline-block; width: 7px; height: 15px; background: var(--fg); vertical-align: -2px; margin-left: 1px; }
+.entry-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 10px; }
+.clear { color: var(--dim); font-size: 12px; }
+.btn { background: var(--fg); color: var(--bg); font-weight: 700; border-radius: 7px; padding: 7px 14px; font-size: 13px; }
+.btn.busy { background: transparent; color: var(--dim); border: 1px dashed var(--box); font-weight: 500; }
+.spent { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.spent span { color: var(--dim); }
+.spent b { font-size: 20px; }
+.saved { color: var(--green); font-size: 12px; text-align: center; margin-top: 8px; }
+.list .it { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.list .it:last-child { border-bottom: 0; }
+.list .sub { color: var(--dim); font-size: 11.5px; margin-top: 2px; }
+.list .new { outline: 1px solid var(--fg); outline-offset: 0; border-radius: 6px; padding: 9px 8px; margin: 0 -8px; }
+.cat + .cat { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 11px; }
+.cat .hd { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.cat .hd i { font-style: normal; color: var(--dim); }
+.cat .hd em { font-style: normal; color: var(--dim); }
+.seg { display: flex; gap: 3px; margin: 8px 0 6px; }
+.seg s { flex: 1; height: 7px; background: var(--seg); border-radius: 1px; text-decoration: none; }
+.seg s.on { background: var(--fg); }
+.seg s.ov { background: var(--red); }
+.note { font-size: 11.5px; color: var(--dim); }
+.note.warn { color: var(--red); }
+.note b { color: var(--fg); font-weight: 500; }
+.note .g { color: var(--green); }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; border-top: 1px solid var(--line); background: var(--bg);
+  display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 13px; color: var(--dim); }
+.tabs div { position: relative; padding-top: 16px; }
+.tabs .on { color: var(--fg); }
+.tabs .on::before { content: ""; position: absolute; top: -1px; left: 18%; right: 18%; height: 3px; background: var(--fg); }
+.tabs .on::after { content: ""; position: absolute; left: 50%; top: 38px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--fg); }
+
+/* Review sheet */
+.dimmed .scroll > * { opacity: .28; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--fg); border-radius: 18px 18px 0 0; padding: 18px 20px 26px; }
+.sheet .q { color: var(--dim); font-size: 12px; margin: 4px 0 10px; }
+.amt { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.amt .cur { border: 1px solid var(--box); border-radius: 6px; padding: 2px 7px; font-size: 12px; }
+.amt b { font-size: 30px; }
+.field { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field span { color: var(--dim); }
+.field .opt { color: var(--dim); }
+.save { margin-top: 16px; text-align: center; padding: 12px; }
+.discard { text-align: center; color: var(--dim); margin-top: 12px; }
+
+/* History */
+.mnav { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 12px; }
+.mnav .arw { width: 30px; height: 30px; border: 1px solid var(--box); border-radius: 7px; display: grid; place-items: center; }
+.mnav .arw.off { color: var(--off); border-color: var(--line); }
+.mnav b { font-size: 15px; }
+.search { display: flex; justify-content: space-between; align-items: center; }
+.search .ph { color: var(--dim); }
+.day { color: var(--dim); font-size: 11px; letter-spacing: 0.08em; margin: 16px 0 2px; }
+mark { background: var(--fg); color: var(--bg); padding: 0 2px; }
+.count { display: flex; justify-content: space-between; margin: 14px 0 0; color: var(--dim); }
+.count b { color: var(--fg); }
+/* Summary */
+.top.between { justify-content: space-between; }
+.top .l { display: flex; align-items: center; gap: 10px; }
+.csv { border: 1px solid var(--fg); border-radius: 7px; padding: 4px 9px; font-size: 12px; }
+.mtabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin: 6px -20px 0; padding: 0 20px; }
+.mtabs span { padding: 8px 0; color: var(--off); font-weight: 700; font-size: 15px; }
+.mtabs .on { color: var(--fg); box-shadow: inset 0 -3px 0 var(--fg); }
+.tot { margin-top: 14px; }
+.tot .sub { color: var(--dim); }
+.tot .big { font-size: 32px; font-weight: 700; margin: 2px 0; }
+.tot .dl { color: var(--dim); font-size: 12px; }
+.tot .dl b { color: var(--fg); font-weight: 500; }
+.meterwrap { position: relative; }
+.meterwrap .tk { position: absolute; top: -3px; width: 2px; height: 13px; background: var(--fg); box-shadow: 0 0 0 2px var(--bg); }
+.pace b { color: var(--fg); font-weight: 500; }
+.pace .r { color: var(--red); }
+.nb { color: var(--dim); font-size: 11.5px; margin-top: 4px; }
+.nb i { font-style: normal; display: inline-block; width: 14px; height: 14px; border: 1px solid var(--dim); border-radius: 50%; text-align: center; line-height: 12px; font-size: 9px; margin-left: 4px; }
+.chart { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; position: relative; }
+.tip { position: absolute; left: 112px; top: 42px; background: var(--bg); border: 1px solid var(--fg); border-radius: 8px; padding: 7px 9px; font-size: 11px; line-height: 1.5; }
+.tip span { color: var(--dim); }
+.df { color: var(--dim); font-size: 11.5px; margin-top: 6px; }
+
+/* Chart colours from the theme */
+.ch .c-box { stroke: var(--box); } .ch .c-dim { stroke: var(--dim); } .ch .c-fg { stroke: var(--fg); }
+.ch .t-dim { fill: var(--dim); } .ch .t-fg { fill: var(--fg); } .ch .c-dot { fill: var(--bg); stroke: var(--fg); }
+
+/* ---- Variant: green phosphor CRT ---- */
+body.crt .phone { --bg: #020d04; --fg: #41ff73; --dim: #1fa347; --line: #0c3d19; --box: #177a33; --red: #41ff73; --green: #41ff73; --seg: #0a2e13; --off: #11552a;
+  font-family: "VT323", ui-monospace, monospace; font-size-adjust: 0.58; letter-spacing: 0;
+  border-color: #2a2a24; box-shadow: inset 0 0 0 2px #0b0b09, 0 0 0 1px #3b3b33;
+  text-shadow: 0 0 2px rgba(65,255,115,.9), 0 0 9px rgba(65,255,115,.45); }
+/* Scan lines, a soft vignette at the curved edges, and a faint flicker */
+body.crt .phone::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 9; border-radius: 32px;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.32) 0 1px, transparent 1px 3px),
+              radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.55) 100%);
+  animation: flick 4s infinite steps(1); }
+body.crt .phone::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 8;
+  background: radial-gradient(ellipse at 50% 40%, rgba(65,255,115,.07), transparent 70%); }
+@keyframes flick { 0%, 100% { opacity: 1; } 47% { opacity: .9; } 48% { opacity: 1; } }
+body.crt .ship { filter: grayscale(1) invert(1) sepia(1) hue-rotate(75deg) saturate(6) brightness(.95) contrast(1.4); }
+body.crt .status { font-family: inherit; }
+body.crt .tabs .on::before, body.crt .tabs .on::after, body.crt .caret, body.crt .seg s.on { box-shadow: 0 0 6px rgba(65,255,115,.7); }
+/* No second colour on a monochrome screen: warnings in inverse video, over-budget segments hatched */
+body.crt .note.warn, body.crt .pace .r { background: var(--fg); color: var(--bg); text-shadow: none; padding: 0 4px; display: inline-block; }
+body.crt .seg s.ov { background: repeating-linear-gradient(135deg, var(--fg) 0 2px, transparent 2px 4px); box-shadow: 0 0 6px rgba(65,255,115,.5); }
+body.crt .btn, body.crt mark { text-shadow: none; }
+body.crt .btn { box-shadow: 0 0 10px rgba(65,255,115,.55); }
+body.crt .caret { animation: blink 1.05s infinite steps(1); }
+@keyframes blink { 50% { opacity: 0; } }
+body.crt .tip span[style] { background: var(--fg); color: var(--bg) !important; text-shadow: none; padding: 0 3px; }
+.switch { display: inline-flex; border: 1px solid #c9c9c4; border-radius: 9px; overflow: hidden; margin: 6px 0 4px; }
+.switch button { font: 600 14px "Source Sans 3", system-ui, sans-serif; padding: 7px 14px; border: 0; background: #fff; color: var(--text); cursor: pointer; }
+.switch button.on { background: #18181b; color: #fff; }
+
+/* Settings */
+.srow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.box .srow:last-child { border-bottom: 0; }
+.srow .ico { width: 26px; height: 26px; border: 1px solid var(--box); border-radius: 6px; display: grid; place-items: center; font-size: 12px; color: var(--dim); flex: none; }
+.srow .tx { flex: 1; min-width: 0; }
+.srow .d { color: var(--dim); font-size: 11.5px; margin-top: 2px; }
+.srow .chev { color: var(--dim); }
+.srow.danger { justify-content: center; color: var(--red); }
+.segc { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--box); border-radius: 8px; overflow: hidden; }
+.segc span { text-align: center; padding: 7px 0; color: var(--dim); }
+.segc span + span { border-left: 1px solid var(--box); }
+.segc .on { background: var(--fg); color: var(--bg); font-weight: 700; }
+.ver { color: var(--dim); font-size: 11px; text-align: center; margin: 18px 0; line-height: 1.6; }
+.back { color: var(--dim); margin: 2px 0 6px; }
+.h2 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+.intro { color: var(--dim); font-size: 12px; line-height: 1.5; }
+.tog { width: 40px; height: 22px; border: 1px solid var(--box); border-radius: 11px; position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--dim); }
+.tog.on { background: var(--fg); border-color: var(--fg); }
+.tog.on::after { left: 21px; background: var(--bg); }
+.btnrow { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.btnrow .r { display: flex; gap: 14px; align-items: center; }
+.ghost { color: var(--dim); }
+.danger-t { color: var(--red); }
+.btn.red { background: var(--red); color: var(--bg); }
+.btn.wide { display: block; text-align: center; padding: 12px; margin-top: 10px; }
+.ghost.wide { display: block; text-align: center; padding: 12px 0 0; }
+.fld { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.fld span { display: block; color: var(--dim); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.fld .in { display: flex; justify-content: space-between; }
+.fld .in i { font-style: normal; color: var(--dim); }
+.sheet h3 { font-size: 17px; margin-bottom: 8px; }
+.sheet .body { color: var(--dim); font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; }
+.ref { display: flex; justify-content: space-between; border: 1px solid var(--box); border-radius: 8px; padding: 10px 12px; }
+.ref .c { color: var(--dim); font-size: 11.5px; margin-top: 2px; }
+/* Sign-in */
+.si { position: absolute; inset: 34px 0 0; display: flex; flex-direction: column; justify-content: space-between; padding: 0 24px 46px; }
+.si .brand { margin-top: 120px; text-align: center; }
+.si .bigship { width: 150px; height: 150px; margin: 0 auto 18px; background: url("logo-ship-source.webp") center / 112% no-repeat; filter: grayscale(1) invert(1) contrast(1.5); }
+.si .wm { font-size: 30px; font-weight: 700; letter-spacing: .04em; }
+.si .tag { color: var(--dim); font-size: 12.5px; margin-top: 6px; }
+.gbtn { border: 1px solid var(--fg); border-radius: 10px; padding: 13px; text-align: center; font-weight: 500; display: flex; justify-content: center; gap: 10px; align-items: center; }
+body.crt .si .bigship { filter: grayscale(1) invert(1) sepia(1) hue-rotate(75deg) saturate(6) brightness(.95) contrast(1.4); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="t">High-contrast Mono Theme</h1>
+  <div class="switch" role="group" aria-label="Look"><button class="on" data-v="mono">Mono (chosen)</button><button data-v="crt">Green CRT</button></div>
+  <p class="lead"><b>Mono is the chosen look.</b> <b>Green CRT</b>, tried and set aside, after the green-screen terminals of the 1980s. Green phosphor text glowing on near-black, a blocky terminal font (VT323), scan lines, darker curved edges, a blinking block cursor and a faint flicker. A monochrome screen has no red, so warnings (<b>over pace</b>, <b>over budget</b>) are in <b>inverse video</b> (dark on a green bar), and the part of a bar over budget is <b>hatched</b>. The switch changes every phone below.</p>
+  <p class="lead"><b>Mono</b>, after your Summary example: <b>black, white and one grey</b>, a <b>monospaced</b> face throughout, <b>thin outlined boxes</b> instead of filled panels, small grey <b>uppercase labels</b> for each section, and colour kept for meaning only (<b>red</b> for over budget, <b>green</b> for what's left and "Saved"). The ship, in white line art, sits beside the <b>HERCULES</b> wordmark, as on your Summary.</p>
+  <p class="lead">Budget bars become <b>segmented bars</b> like your month bar: white segments for what's spent, dark grey for what's left, red segments for the part over budget.</p>
+
+  <h2 class="t">Logging one expense, in three steps</h2>
+  <div class="row" id="shots"></div>
+
+  <h2 class="t">History</h2>
+  <p class="lead">The month switcher and search box as outlined boxes; each day as a small grey uppercase heading. In a search, the matching words are shown <b>inverted</b> (black on white) instead of in a yellow highlight.</p>
+  <div class="row" id="history"></div>
+
+  <h2 class="t">Summary</h2>
+  <p class="lead">Each budget as a segmented bar, with a white tick for today. Notes keep the app's wording; red only for <b>over pace</b> and <b>over budget</b>. Opening a category shows its chart in white lines on black, with an outlined tooltip.</p>
+  <div class="row" id="summary"></div>
+
+  <h2 class="t">Settings</h2>
+  <p class="lead">Each group as an outlined box under a grey uppercase label; row icons as small outlined squares. The chosen Appearance and an "on" switch are drawn in solid white, the only filled shapes besides the main buttons. <b>Sign out</b> stays red.</p>
+  <div class="row" id="settings"></div>
+
+  <h2 class="t">Editing and confirming</h2>
+  <p class="lead">Sheets slide up with a white top edge, as for Review before saving. The main button is solid white; <b>Cancel</b> is grey text; <b>Delete</b> and <b>Retire</b> are red text, and their confirm buttons are solid red.</p>
+  <div class="row" id="editing"></div>
+
+  <h2 class="t">Sign-in</h2>
+  <p class="lead">The ship in white line art on black, above the HERCULES wordmark; <b>Sign in with Google</b> as a white-outlined button. (Google's own button rules ask for its colour "G" or a plain one; a plain white G is drawn here.)</p>
+  <div class="row" id="signin"></div>
+</main>
+<script>
+const seg = (spent, of, n = 20) => {
+  // Under budget: white for what's spent. Over: the bar is full; white up to the budget, red beyond it.
+  const over = spent > of;
+  const on = over ? Math.round((of / spent) * n) : Math.round((spent / of) * n);
+  return `<div class="seg">${Array.from({ length: n }, (_, i) => `<s class="${i < on ? "on" : over ? "ov" : ""}"></s>`).join("")}</div>`;
+};
+const cat = (name, count, spent, of, note) => `<div class="cat"><div class="hd"><span>${name} <i>${count}</i></span><span>${spent.toFixed(2)} <em>of ${of.toFixed(2)}</em></span></div>${seg(spent, of)}${note}</div>`;
+const over = `<p class="note warn">! Daily budget exceeded</p>`;
+const left = `<p class="note"><b>Daily budget</b> · <span class="g">$2.90 left</span></p>`;
+const tabs = `<div class="tabs"><div class="on">Log</div><div>History</div><div>Summary</div><div>Settings</div></div>`;
+const head = `<div class="status"><span>20:34</span><span>100%</span></div>`;
+
+const screen = ({ text, busy, saved, total, items, food, dim, sheet }) => `
+<div class="phone ${dim ? "dimmed" : ""}">${head}
+  <div class="scroll">
+    <div class="top"><div class="ship"></div><div class="wordmark">HERCULES</div></div>
+    <p class="date">Saturday, 7 November</p>
+    <p class="label">Log an expense</p>
+    <div class="box"><div class="entry">${text ? `${text}${busy || dim ? "" : `<span class="caret"></span>`}` : `<span class="ph">e.g. Lunch at LJS for $4.50 yesterday</span><span class="caret"></span>`}</div>
+      <div class="entry-foot">${text ? `<span class="clear">Clear</span>` : ""}<span class="btn ${busy ? "busy" : ""}">${busy ? "Parsing…" : "Parse"}</span></div></div>
+    ${saved ? `<p class="saved">✓ Saved</p>` : ""}
+    <div class="spent"><span>Spent today</span><b>$${total}</b></div>
+    <p class="label">Today</p>
+    <div class="list">${items}</div>
+    <p class="label">Today by category</p>
+    <div class="box">${food}${cat("Transport", 1, 2.1, 5, left)}</div>
+  </div>
+  ${tabs}${sheet || ""}
+</div>`;
+
+const toast = `<div class="it"><div>Toast Box<p class="sub">Food &amp; Dining</p></div><div>30.00</div></div>`;
+const mrt = `<div class="it"><div>MRT<p class="sub">Transport</p></div><div>2.10</div></div>`;
+const yakun = `<div class="it new"><div>Ya Kun<p class="sub">Food &amp; Dining</p></div><div>4.50</div></div>`;
+const sheet = `<div class="sheet"><p class="label" style="margin-top:0">Review before saving</p>
+  <p class="q">"Lunch at Ya Kun for $4.50"</p>
+  <div class="amt"><span class="cur">SGD ▾</span><b>4.50</b></div>
+  <div class="field"><span>Category</span>Food &amp; Dining</div>
+  <div class="field"><span>Merchant</span>Ya Kun</div>
+  <div class="field"><span>Date</span>07/11/2026</div>
+  <div class="field"><span>Remarks</span><span class="opt">Optional</span></div>
+  <div class="btn save">Save expense</div><p class="discard">Discard</p></div>`;
+
+const shots = [
+  [screen({ text: "Lunch at Ya Kun for $4.50", total: "32.10", items: toast + mrt, food: cat("Food &amp; Dining", 1, 30, 16.67, over) }),
+   "<b>1. Typing.</b> The text box is an outlined box with a block cursor; <b>Parse</b> is the one solid white button on the screen. Food &amp; Dining is over its daily budget, so its bar and note are red."],
+  [screen({ text: "Lunch at Ya Kun for $4.50", busy: true, dim: true, total: "32.10", items: toast + mrt, food: cat("Food &amp; Dining", 1, 30, 16.67, over), sheet }),
+   "<b>2. Review before saving.</b> The sheet slides up with a white top edge over the dimmed screen. <b>Save expense</b> is solid white; <b>Discard</b> is grey text."],
+  [screen({ saved: true, total: "36.60", items: yakun + toast + mrt, food: cat("Food &amp; Dining", 2, 34.5, 16.67, over) }),
+   "<b>3. Saved.</b> A green <b>Saved</b> under the text box; the new expense, <b>Ya Kun</b>, is outlined in white at the top of <b>Today</b>, and the totals move up."],
+];
+document.getElementById("shots").innerHTML = shots.map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join("");
+
+// ---- History ----
+const shell = (body) => `<div class="phone">${head}<div class="scroll">
+    <div class="top"><div class="ship"></div><div class="wordmark">HERCULES</div></div>${body}</div>${tabs.replace('<div class="on">Log</div><div>History</div>', '<div>Log</div><div class="on">History</div>')}</div>`;
+const row = (name, cat, amt) => `<div class="it"><div>${name}<p class="sub">${cat}</p></div><div>${amt}</div></div>`;
+const histTop = (q) => `<p class="label">History</p>
+  <div class="mnav"><span class="arw">‹</span><b>November 2026</b><span class="arw off">›</span></div>
+  <div class="box search">${q ? `<span>${q}<span class="caret"></span></span><span class="clear">×</span>` : `<span class="ph">Search expenses</span><span></span>`}</div>`;
+const g = (d, rows) => `<p class="day">${d}</p><div class="list">${rows}</div>`;
+const histAll = shell(histTop() +
+  g("SAT, 7 NOV", row("Toast Box", "Food &amp; Dining", "30.00") + row("MRT", "Transport", "2.10")) +
+  g("FRI, 6 NOV", row("Grab", "Transport", "18.90") + row("NTUC FairPrice", "Groceries", "23.80") + row("Kopitiam", "Food &amp; Dining", "6.80")) +
+  g("THU, 5 NOV", row("Golden Village", "Entertainment", "24.00") + row("Ya Kun", "Food &amp; Dining", "4.50")));
+const m = `<mark>Grab</mark>`;
+const histSearch = shell(histTop("grab") + `<p class="count"><span>3 results</span><b>$52.80</b></p>` +
+  g("FRI, 6 NOV", row(m, "Transport", "18.90")) + g("WED, 4 NOV", row(m, "Transport", "26.40")) + g("MON, 2 NOV", row(m, "Transport", "7.50")));
+document.getElementById("history").innerHTML = [
+  [histAll, "<b>1. A month of expenses.</b> The month switcher's arrows are outlined; the next-month arrow is dimmed in the current month."],
+  [histSearch, "<b>2. Searching.</b> <b>3 results</b> and their total, then the matches, with the searched word inverted."],
+].map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join("");
+
+// ---- Summary ---- (day 7 of 30; the Product Brief's demo month)
+const sumShell = (body) => `<div class="phone">${head}<div class="scroll">
+    <div class="top between"><div class="l"><div class="ship"></div><div class="wordmark">HERCULES</div></div><span class="csv">↓ CSV</span></div>
+    <div class="mtabs"><span class="on">November</span><span>October</span></div>
+    <div class="tot"><div class="sub">Spent so far this month</div><div class="big">$3,184.40</div><div class="dl"><b>Day 7 of 30</b> · Sat, 7 Nov</div></div>
+    <p class="label">Categories</p><div class="box">${body}</div></div>${tabs.replace('<div class="on">Log</div>', '<div>Log</div>').replace('<div>Summary</div>', '<div class="on">Summary</div>')}</div>`;
+const tick = `<span class="tk" style="left:${(7 / 30) * 100}%"></span>`;
+const bcat = (name, n, spent, of, note, extra = "") => `<div class="cat"><div class="hd"><span>${name} <i>${n}</i></span><span>${spent.toFixed(2)}${of ? ` <em>of ${of.toFixed(2)}</em>` : ""}</span></div>${of ? `<div class="meterwrap">${seg(spent, of)}${tick}</div>` : ""}${note}${extra}</div>`;
+const pace = (t) => `<p class="note pace">${t}</p>`;
+const food = (extra) => bcat("Food &amp; Dining", 7, 210, 500, pace(`<b class="r">$93.33 over pace</b> · <span class="g">$290.00 left</span>, about $12.61/day`), extra);
+const rest =
+  bcat("Transport", 6, 60.1, 150, pace(`<b class="r">$25.10 over pace</b> · <span class="g">$89.90 left</span>, about $3.91/day`)) +
+  bcat("Groceries", 3, 92.4, 400, pace(`<b>On pace</b> · <span class="g">$307.60 left</span>, about $13.37/day`)) +
+  bcat("Entertainment", 2, 120, 100, `<p class="note warn">! Over budget by $20.00</p>`) +
+  bcat("Utilities", 3, 559.3, 0, `<p class="nb">Budget not set for this category<i>i</i></p>`) +
+  bcat("Rent", 1, 2000, 2000, pace(`<b>Budget used</b> · $0.00 left`));
+// Food & Dining's running total by day, against the budget spread evenly (500 over 30 days)
+const run = [15, 42, 78, 120, 150, 182, 210];
+const W = 270, H = 130, x = (d) => 8 + ((d - 1) / 29) * (W - 16), y = (v) => H - 14 - (v / 500) * (H - 30);
+let step = `M${x(1) - 4},${y(0)}`; run.forEach((v, i) => { step += ` H${x(i + 1)} V${y(v)}`; });
+const chart = `<div class="chart"><svg class="ch" width="${W}" height="${H}" font-family="JetBrains Mono, monospace" font-size="9.5">
+  <line x1="8" x2="${W - 8}" y1="${y(500)}" y2="${y(500)}" class="c-box" stroke-dasharray="2 3"/><text x="${W - 8}" y="${y(500) - 4}" text-anchor="end" class="t-dim">Budget 500</text>
+  <line x1="${x(1)}" y1="${y(500 / 30)}" x2="${x(30)}" y2="${y(500)}" class="c-dim" stroke-dasharray="3 3"/>
+  <line x1="${x(7)}" x2="${x(7)}" y1="${y(500) + 6}" y2="${y(0)}" class="c-fg" stroke-width="1"/><text x="${x(7)}" y="${y(500) + 16}" text-anchor="middle" class="t-fg">Today</text>
+  <line x1="${x(4)}" x2="${x(4)}" y1="${y(120)}" y2="${y(0)}" class="c-box"/>
+  <path d="${step}" fill="none" class="c-fg" stroke-width="2"/><circle cx="${x(4)}" cy="${y(120)}" r="3.5" class="c-dot" stroke-width="2"/>
+  <line x1="8" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}" class="c-box"/>
+  ${[1, 10, 20, 30].map((d) => `<text x="${x(d)}" y="${H - 1}" text-anchor="${d === 1 ? "start" : d === 30 ? "end" : "middle"}" class="t-dim">${d === 1 ? "1 Nov" : d}</text>`).join("")}
+</svg><div class="tip"><b>Wed, 4 Nov</b><br><span>Spent</span> $120.00<br><span>Expected</span> $66.67<br><span style="color:var(--red)">$53.33 over pace</span></div>
+<p class="df">▸ Daily figures</p></div>`;
+document.getElementById("summary").innerHTML = [
+  [sumShell(food("") + rest), "<b>1. The month so far.</b> Each budget's segmented bar has a white tick at today (day 7 of 30). <b>Entertainment</b> is over budget, so its bar runs red past the budget; <b>Utilities</b> has no budget yet."],
+  [sumShell(food(chart) + rest), "<b>2. A category opened.</b> Food &amp; Dining's chart: the running total as a white step line, the expected pace as a grey dashed line, and the tooltip for <b>Wed, 4 Nov</b> as an outlined box."],
+].map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join("");
+
+document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".switch button").forEach((x) => x.classList.toggle("on", x === b));
+  document.body.classList.toggle("crt", b.dataset.v === "crt");
+}));
+
+// ---- More screens ----
+const tabsOn = (name) => `<div class="tabs">${["Log", "History", "Summary", "Settings"].map((t) => `<div class="${t === name ? "on" : ""}">${t}</div>`).join("")}</div>`;
+const ph = (tab, body, { dim, over } = {}) => `<div class="phone ${dim ? "dimmed" : ""}">${head}<div class="scroll">
+    <div class="top"><div class="ship"></div><div class="wordmark">HERCULES</div></div>${body}</div>${tabsOn(tab)}${over || ""}</div>`;
+const fig = (id, list) => { document.getElementById(id).innerHTML = list.map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join(""); };
+const srow = (ico, t, d, chev = true) => `<div class="srow"><span class="ico">${ico}</span><div class="tx">${t}${d ? `<p class="d">${d}</p>` : ""}</div>${chev ? `<span class="chev">›</span>` : ""}</div>`;
+
+const settings = ph("Settings", `<p class="h2" style="margin-top:6px">Settings</p>
+  <p class="label">Spending</p><div class="box">${srow("#", "Categories &amp; budgets", "8 categories · 5 with a budget")}${srow("$", "Currency", "SGD · Singapore Dollar")}</div>
+  <p class="label">Appearance</p><div class="segc"><span>System</span><span>Light</span><span class="on">Dark</span></div>
+  <p class="label">Experimental</p><div class="box">${srow("⚗", "Experimental features", "1 of 5 on")}</div>
+  <p class="label">Account</p><div class="box">${srow("◯", "Signed in", "demo@example.com", false)}<div class="srow danger">Sign out</div></div>
+  <p class="ver">Version 1.13.6</p>`);
+
+const crow = (n, b) => `<div class="it"><div>${n}</div><div>${b ? b : `<span style="color:var(--dim)">No budget</span>`}</div></div>`;
+const categories = ph("Settings", `<p class="back">‹ Settings</p><p class="h2">Categories &amp; budgets</p>
+  <p class="intro">Manage your expense categories and category budgets.</p>
+  <div style="margin:12px 0"><span class="btn">Add category</span></div>
+  <div class="box list">${crow("Food &amp; Dining", "500.00")}${crow("Transport", "150.00")}${crow("Groceries", "400.00")}${crow("Entertainment", "100.00")}${crow("Utilities")}${crow("Health &amp; Medical")}${crow("Rent", "2,000.00")}${crow("Other")}</div>
+  <p class="label">Retired (1)</p>
+  <div class="box list"><div class="it"><div style="color:var(--dim)">Travel</div><div>Restore</div></div></div>`);
+
+const exp = (n, d, on) => `<div class="srow"><div class="tx">${n}<p class="d">${d}</p></div><span class="tog ${on ? "on" : ""}"></span></div>`;
+const experiments = ph("Settings", `<p class="back">‹ Settings</p><p class="h2">Experimental features</p>
+  <p class="intro">These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device.</p>
+  <div class="box" style="margin-top:14px">${exp("Intelligent Merchant Selection", "Infer merchant names from this month's and last month's expenses.", false)}${exp("Loading Screen", "Show the app loading screen while the app starts.", false)}${exp("Glossy Theme", "Show the app in a glossy, early-2000s desktop style.", false)}${exp("Glass Theme", "Show the app with frosted glass surfaces.", false)}${exp("Mono Theme", "Show the app in high-contrast black and white.", true)}</div>`);
+
+fig("settings", [
+  [settings, "<b>1. Settings.</b> Grouped boxes under grey labels. <b>Dark</b> is chosen under Appearance, drawn in solid white. The version line is grey."],
+  [categories, "<b>2. Categories &amp; budgets.</b> <b>Add category</b> is the solid white button; categories without a budget say <b>No budget</b> in grey; a retired category is grey, with <b>Restore</b>."],
+  [experiments, "<b>3. Experimental features.</b> Each switch is an outlined pill; on, it fills white with a black knob. The theme would be offered here as <b>Mono Theme</b>, like Glossy and Glass."],
+]);
+
+// Editing (from History) and confirming
+const histBg = histTop() + g("SAT, 7 NOV", row("Toast Box", "Food &amp; Dining", "30.00") + row("MRT", "Transport", "2.10")) + g("FRI, 6 NOV", row("Grab", "Transport", "18.90"));
+const fld = (k, v, hint = "✎") => `<div class="fld"><span>${k}</span><div class="in">${v}<i>${hint}</i></div></div>`;
+const editSheet = `<div class="sheet"><h3>Edit expense</h3><p class="q">"Lunch at Toast Box $30"</p>
+  <div class="amt"><span class="cur">SGD ▾</span><b>30.00</b></div>
+  ${fld("Category", "Food &amp; Dining")}${fld("Merchant", "Toast Box")}${fld("Date", "07/11/2026", "▦")}${fld("Remarks", `<em style="font-style:normal;color:var(--dim)">Optional</em>`)}
+  <div class="btnrow"><span class="danger-t">Delete</span><div class="r"><span class="ghost">Cancel</span><span class="btn">Save</span></div></div></div>`;
+const delSheet = `<div class="sheet"><h3>Delete this expense?</h3><p class="body">It will be removed from History and Summary.</p>
+  <div class="ref"><div>Toast Box<p class="c">Food &amp; Dining · 7 Nov</p></div><b>30.00</b></div>
+  <span class="btn red wide">Delete expense</span><span class="ghost wide">Cancel</span></div>`;
+const catBg = `<p class="back">‹ Settings</p><p class="h2">Categories &amp; budgets</p><p class="intro">Manage your expense categories and category budgets.</p>
+  <div class="box list" style="margin-top:12px">${crow("Food &amp; Dining", "500.00")}${crow("Transport", "150.00")}${crow("Groceries", "400.00")}</div>`;
+const catSheet = `<div class="sheet"><h3>Edit category</h3>
+  ${fld("Name", "Food &amp; Dining", "×")}${fld("Monthly budget (SGD)", "500.00", "×")}
+  <div class="btnrow"><span class="danger-t">Retire</span><div class="r"><span class="ghost">Cancel</span><span class="btn">Save</span></div></div></div>`;
+fig("editing", [
+  [ph("History", histBg, { dim: true, over: editSheet }), "<b>1. Edit expense</b>, opened from History. <b>Delete</b> in red text at the left; <b>Cancel</b> and a solid white <b>Save</b> at the right."],
+  [ph("History", histBg, { dim: true, over: delSheet }), "<b>2. Delete this expense?</b> The expense in an outlined box; <b>Delete expense</b> as the one solid red button."],
+  [ph("Settings", catBg, { dim: true, over: catSheet }), "<b>3. Edit category.</b> Name and monthly budget, with <b>Retire</b> in red text."],
+]);
+
+// Sign-in, and signing out
+const signin = `<div class="phone">${head}<div class="si"><div class="brand"><div class="bigship"></div><div class="wm">HERCULES</div><p class="tag">Log expenses the way you'd say them.</p></div>
+  <div class="gbtn"><b>G</b> Sign in with Google</div></div></div>`;
+const signoutSheet = `<div class="sheet"><h3>Sign out?</h3><p class="body">You'll need to sign in with Google again to use Hercules on this device. Your expenses stay safe in your account.</p>
+  <span class="btn red wide">Sign out</span><span class="ghost wide">Cancel</span></div>`;
+const setBg = `<p class="h2" style="margin-top:6px">Settings</p><p class="label">Spending</p><div class="box">${srow("#", "Categories &amp; budgets", "8 categories · 5 with a budget")}${srow("$", "Currency", "SGD · Singapore Dollar")}</div>`;
+fig("signin", [
+  [signin, "<b>1. Sign-in.</b> No white card here: the ship is drawn in white lines straight on the black screen."],
+  [ph("Settings", setBg, { dim: true, over: signoutSheet }), "<b>2. Sign out?</b> The app's wording; <b>Sign out</b> as a solid red button, as on every confirm sheet in the app; <b>Cancel</b> in grey."],
+]);
+</script>
+</body>
+</html>
