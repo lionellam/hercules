@@ -2764,6 +2764,7 @@ Last updated: 6 December 2026
 - On the demo account (confirmed with `/api/auth/session`), with the Glossy Theme on, measured on Log: at 1,280 pixels both bars ran from 0 to 1,280, the title (172) lined up with the content column (172), and the tabs stayed over the app's column (140 to 1,140), where they were before; at 600 pixels both bars ran 0 to 600, the title at 80 and the tabs over the 480-pixel column (60 to 540); at 375 pixels both bars ran 0 to 375, the title at 20, as before. The page's width equalled the window's at every size.
 - Not tested here: a real tablet, or a browser with a scrollbar that takes up width.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.13.3 and that, with **Glossy Theme** on, the top band and tab bar look as before. The full-width bars themselves are for tablets and computers, so a phone doesn't show them.
 
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
