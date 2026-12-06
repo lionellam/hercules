@@ -2620,6 +2620,7 @@ Last updated: 6 December 2026
 - Not tested here: a real phone, the home-screen app, and the review card after Parse (it uses the same styles as the edit card).
 - Application Screens and the user guide previewed locally: all 35 phones are 613 pixels tall, and the guide's 14 pictures are identical to their Application Screens drawings.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings showed version 1.12.0, and that switching **Glossy Theme** on gave the app its glossy look. The one problem they found, the tab bar's grey band at the bottom on iPhone, was fixed in 1.12.1.
 
 ### Clean-up
 - Deleted the 7 `[TEST]` expenses and 4 `zz-test-` categories directly in the local database; none remain. The demo account's sample expenses were already there before this session and were left alone. The test browser's saved switches and Appearance choice were cleared (none were saved before); the demo account was signed out and removed from the allow-list, and the test browser was left signed out.
@@ -2637,6 +2638,7 @@ Last updated: 6 December 2026
 ### Checks
 - On the demo account (confirmed with `/api/auth/session`), with the Glossy Theme switched on and the iPhone's strip simulated (the tab bar's bottom padding set to 44 pixels in the page): the shine split sits behind the icons, and the strip below the labels is one even grey.
 - Not tested here: a real iPhone.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.12.1, and that with **Glossy Theme** on, the tab bar's shine sits behind the icons with no separate grey band at the bottom.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 
 ### Clean-up
