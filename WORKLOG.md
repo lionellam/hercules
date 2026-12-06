@@ -2823,6 +2823,7 @@ Last updated: 6 December 2026
 - On the demo account (confirmed with `/api/auth/session`), with the Glass Theme on, using **Sign out?** in Settings (cancelled each time): at 375 × 812 the card ran from 8 to 367 pixels across with an 8-pixel gap at the bottom; at 1,280 × 800 it was 400 pixels wide and centred, with 276 pixels above and below.
 - Not tested here: a real phone.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.13.5 and that, with **Glass Theme** on, confirmations slide up and stay at the bottom of the screen as a glass card.
 
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
