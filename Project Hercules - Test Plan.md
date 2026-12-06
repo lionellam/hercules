@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.57 · Draft
+Version 1.58 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -68,6 +68,7 @@ Produced with AI Assistance (Claude Code)
 | 1.55 | 2026-12-06 | Lionel Lam | M-27: on a computer, the top band spans the whole window (1.13.2) |
 | 1.56 | 2026-12-06 | Lionel Lam | M-19: on a computer, the Glossy Theme's top band and tab bar span the whole window (1.13.3); its Settings count corrected to "1 of 4 on", which 1.53 missed when the fourth feature was added |
 | 1.57 | 2026-12-06 | Lionel Lam | New M-36: screens don't shift sideways where scroll bars are always shown (1.13.4) |
+| 1.58 | 2026-12-06 | Lionel Lam | Document integrity check: M-10's Settings count corrected to "1 of 4 on" |
 
 ---
 
@@ -339,7 +340,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-07 | Loading placeholders | With **Loading Screen** off (Settings → Experimental features), open the app after it has been closed for a while (or, locally, slow the expenses route down); on Log, then Summary, then History moved to an earlier month | While loading: grey placeholder rows (Log, History) or bars (Summary) with a soft shimmer, and a short grey bar instead of "Spent today" or the month's total. No "Nothing logged yet today.", "No expenses this month." or $0.00 until the data arrives; then the real content replaces the placeholders. The text box, Parse, month buttons and search still work |
 | M-08 | Slow-start note | As M-07, with loading taking more than 3 seconds | "Taking a little longer than usual. Hercules is starting up after a quiet spell." appears under the placeholders and goes when the data arrives. With Reduce Motion on, the placeholders don't shimmer |
 | M-09 | Browser tab icon | Open the app in a browser on a computer | The tab shows a small ship on white, with rounded corners |
-| M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row reads "1 of 2 on" |
+| M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row reads "1 of 4 on" |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |
 | M-13 | Slow load | With it on, locally slow the expenses route by about 5 seconds, then reload | After 3 seconds, "Still loading..." appears under "Hercules". When the data arrives, the screen fades to a filled-in Log screen |

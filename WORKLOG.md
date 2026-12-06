@@ -2790,3 +2790,22 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created; the simulation's styles were removed. The demo account was signed out and removed from the allow-list.
 
+---
+
+## 6 December 2026 — Document Integrity Check After 1.13.4
+
+### What Was Checked
+- Changes since the last check (commit 67cab16): versions 1.11.0 to 1.13.4, the user guide's Today by category / Tracking daily budgets and Summary edits, and the `CLAUDE.md` Pages note.
+- Version headers against the last Version History row: Specification 0.74, Architecture 0.60, Test Plan 1.57, Charter 0.16 and Project Plan 0.16 all matched.
+- `web/package.json` (1.13.4), the newest CHANGELOG entry (1.13.4) and the tags v1.11.0 to v1.13.4, locally and on GitHub, agreed.
+- The Specification, Architecture and Test Plan describe Enter to parse, both themes (one at a time, the bands, the full-width bars) and the scroll bar fix; the Charter and Project Plan describe experimental features generally, which is still accurate.
+- No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings (36 phones); no public page names the owner, a competitor app, or Apple's names for its styles; the four live Pages matched the repository; every release since the last check has a Confirmed line.
+
+### Findings and Fixes (all four applied at the owner's request)
+1. Test Plan M-10 (Loading screen) still expected the Settings count "1 of 2 on"; now "1 of 4 on" (Test Plan 1.58). It was missed in 1.13.3, when M-19 was fixed and the lesson recorded but the search wasn't wide enough; every count now says "of 4".
+2. The Expense Flow page said "VERSION 1.11.0" (and in a code comment); now 1.13.4. The flow itself was still accurate.
+3. `web/README.md`'s steps for experimental features now mention the `excludes` field.
+4. `CLAUDE.md`'s rules for experimental features now name the two themes' own code, and note that the shared containers they rely on (`.panel-group`, `h-row`) run with the switches off and need the before-and-after proof.
+- Documents only, so the app version doesn't change.
+
