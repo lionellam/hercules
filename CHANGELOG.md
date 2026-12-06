@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.1 — 6 December 2026
+
+**Improved**
+- With the experimental **Glass Theme** on, the top of each screen is now a full-width frosted band across the top, as in the normal look, instead of a floating panel with a border all round. Your expenses still slide underneath it.
+
+---
+
 ## 1.13.0 — 6 December 2026
 
 **New (experimental)**

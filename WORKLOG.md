@@ -2701,7 +2701,30 @@ Last updated: 6 December 2026
   - the home-screen app;
   - the review card after Parse, which uses the same styles as the edit card.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.13.0, and that switching **Glass Theme** on gives the app its frosted-glass look, with the content scrolling under the floating heading block and tab bar.
 
 ### Clean-up
 - Deleted the 5 `[TEST]` expenses and 3 `zz-test-` categories directly in the local database; none remain. No parse entries were created. The demo account's existing sample expenses were left alone. The test browser's switches and Appearance choice were cleared; the demo account was signed out and removed from the allow-list.
+
+---
+
+## 6 December 2026 — Version 1.13.1: Glass Theme Top Band
+
+### What Was Done
+- At the owner's request, after a screenshot from their device: with the Glass Theme on, the top of each screen was a floating glass island, inset from the edges with a border all round. It's now a full-width frosted band, flush with the top and sides as in the normal look, with no outside border or rounded corners, and a fine line and soft shadow along its bottom edge. The content still scrolls under it, blurred. The cards and the capsule tab bar are unchanged.
+- Code: one rule in `web/app/glass.css` (the band keeps the normal look's size and padding). Only the Glass Theme changed.
+- Documents: Specification 0.71 (Section 4.12, "Top of each screen"), Architecture 0.57 (decision 50), Test Plan 1.54 (M-27 and M-28). Version 1.13.1, with a CHANGELOG entry.
+- **Public pages**, proposed and approved by the owner: Application Screens drawing 9.5 shows the top section as a full-width band, flush with the top and sides of the phone with a fine line along its bottom edge, instead of an inset island. Caption unchanged; the phone stays 613 pixels tall.
+
+### Options and the Owner's Choices
+- Mocked up in `design/glass-top-band-mockups.html`: the Log page (phone in dark and light, and a computer window in dark as in the owner's screenshot), then the Settings page on a phone in dark and light, each as Now (island) against Proposed (band). The owner chose the band on every screen.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with the Glass Theme on: the band measured the full 375-pixel width, flush with the top (no top border, no rounded corners, a 1-pixel bottom line). Log in dark and Settings in dark and light looked as mocked up.
+- Only a rule scoped to the Glass Theme changed, so the look with the switch off is untouched.
+- Not tested here: a real phone.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
 

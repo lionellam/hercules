@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.70 · Draft 
+Version 0.71 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -80,6 +80,7 @@ Produced with AI Assistance (Claude Code)
 | 0.68 | 2026-11-29 | Lionel Lam | Enter in the Log screen's text box parses, as Parse does; Shift + Enter adds a new line on a computer, and the phone keyboard's key reads "Go" (step 1) |
 | 0.69 | 2026-12-06 | Lionel Lam | New Section 4.11: an experimental Glossy Theme (gel buttons and bars, pinstripes, glossy panels, light only), listed in Section 4.7 |
 | 0.70 | 2026-12-06 | Lionel Lam | New Section 4.12: an experimental Glass Theme (frosted, floating glass surfaces, light and dark), listed in Section 4.7; the Glossy and Glass themes can't both be on (Sections 4.11 and 4.12) |
+| 0.71 | 2026-12-06 | Lionel Lam | Glass Theme: the top of each screen is a full-width frosted band, flush with the top and sides, instead of a floating block (Section 4.12) |
 
 ---
 
@@ -417,7 +418,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Part of the app | With Glass Theme on |
 |---|---|
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
-| Top of each screen | A floating glass block, inset from the screen edges with rounded corners. The content scrolls underneath it and shows through, blurred |
+| Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the normal look, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen; the current tab is lit, in blue. The content scrolls underneath it |
 | Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11) |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
@@ -442,7 +443,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
 - **Only one theme at a time:** switching Glass Theme on switches Glossy Theme off, and the other way round. Each switch on the Experimental features page shows its new position at once.
-- **Blur only where it floats:** the frosted blur is used on the heading block, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
+- **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
 - **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is kept fairly solid anyway, so text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.

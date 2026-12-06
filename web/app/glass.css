@@ -65,10 +65,10 @@ html:root[data-glass] .confirm-sheet {
   background: var(--g-float); border: 1px solid var(--g-edge); box-shadow: var(--g-hi), var(--g-drop);
 }
 
-/* The heading block floats, inset from the edges, and the content scrolls under it */
-html:root[data-glass] .pinned-top { top: 8px; margin: 8px -10px 0; padding: calc(env(safe-area-inset-top) + 24px) 14px 12px; border-radius: 28px; }
-@media (min-width: 768px) { html:root[data-glass] .pinned-top { margin: 8px -16px 0; padding-left: 16px; padding-right: 16px; } }
-html:root[data-glass] .pinned-top h1, html:root[data-glass] .pinned-top .greet, html:root[data-glass] .pinned-top .back-link { padding-left: 4px; }
+/* The top of each screen: a full-width frosted band, flush with the top and sides as in the normal look (1.13.1), with a fine
+   line and a soft shadow along its bottom edge. The content scrolls under it. Its size and padding are the normal look's */
+html:root[data-glass] .pinned-top { border: none; border-bottom: 1px solid var(--g-edge); border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.12); }
 
 /* The tab bar floats as a capsule above the bottom of the screen; the screens get room below so nothing stays hidden */
 html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);
