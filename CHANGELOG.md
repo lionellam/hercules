@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.14.0 — 6 December 2026
+
+**New (experimental)**
+- **Mono Theme**, a fifth experimental feature (**Settings → Experimental features**): shows the app in high-contrast white on black, in a monospaced font, with outlined boxes, segmented bars (amber over today's budget and red over the month's, as usual) and a words-only tab bar. It is dark only, whatever **Appearance** is set to, and covers the sign-in screen too, with Google's dark sign-in button. The **Share of spend** pie keeps its usual colours.
+- Only one of the **Glossy**, **Glass** and **Mono** themes can be on at a time: switching one on switches the others off.
+
+---
+
 ## 1.13.6 — 6 December 2026
 
 **Fixed**

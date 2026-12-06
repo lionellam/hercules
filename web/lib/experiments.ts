@@ -33,7 +33,7 @@ export const EXPERIMENTS: Experiment[] = [
     id: "glossy-theme",
     name: "Glossy Theme",
     description: "Show the app in a glossy, early-2000s desktop style.",
-    excludes: ["glass-theme"],
+    excludes: ["glass-theme", "mono-theme"],
   },
   // Architecture decision 50: frosted-glass surfaces, as a separate layer of styles (app/glass.css). Read before the first
   // paint by the script in app/layout.tsx, which uses this id too, and kept in step by GlassSync (components/theme.tsx)
@@ -41,6 +41,14 @@ export const EXPERIMENTS: Experiment[] = [
     id: "glass-theme",
     name: "Glass Theme",
     description: "Show the app with frosted glass surfaces.",
-    excludes: ["glossy-theme"],
+    excludes: ["glossy-theme", "mono-theme"],
+  },
+  // Architecture decision 51: high-contrast white on black, as a separate layer of styles (app/mono.css). Read before the first
+  // paint by the script in app/layout.tsx, which uses this id too (on the sign-in page as well), and kept in step by MonoSync
+  {
+    id: "mono-theme",
+    name: "Mono Theme",
+    description: "Show the app in high-contrast black and white.",
+    excludes: ["glossy-theme", "glass-theme"],
   },
 ];

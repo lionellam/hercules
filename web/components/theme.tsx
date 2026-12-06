@@ -7,7 +7,8 @@ import { useExperiment } from "./experiments";
 
 type Choice = "system" | "light" | "dark";
 
-const THEME_COLORS = { light: "#ffffff", dark: "#18181b" };
+// The Mono Theme is pure black (Architecture decision 51)
+const THEME_COLORS = { light: "#ffffff", dark: "#18181b", mono: "#000000" };
 const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 function subscribe(onChange: () => void) {
@@ -21,11 +22,14 @@ function subscribe(onChange: () => void) {
 }
 
 const savedChoice = (): Choice => (document.documentElement.dataset.theme as "light" | "dark" | undefined) ?? "system";
-// The experimental Glossy Theme is light only, so the status bar is light while it's on (Architecture decision 49)
-const shownTheme = () =>
-  document.documentElement.dataset.glossy
-    ? "light"
-    : ((document.documentElement.dataset.theme as "light" | "dark" | undefined) ?? (darkQuery().matches ? "dark" : "light"));
+// The experimental Glossy Theme is light only, so the status bar is light while it's on (Architecture decision 49);
+// the Mono Theme is dark only, in black (Architecture decision 51)
+const shownTheme = (): keyof typeof THEME_COLORS =>
+  document.documentElement.dataset.mono
+    ? "mono"
+    : document.documentElement.dataset.glossy
+      ? "light"
+      : ((document.documentElement.dataset.theme as "light" | "dark" | undefined) ?? (darkQuery().matches ? "dark" : "light"));
 
 function choose(choice: Choice) {
   const root = document.documentElement;
@@ -52,7 +56,7 @@ export function ThemeColorSync() {
 
 // Keeps a theme's attribute on the page's root element in step with its experimental switch, so switching it applies at once.
 // The page-head script sets it before the first paint; this takes over once the app is running.
-function useThemeAttribute(id: string, attribute: "glossy" | "glass") {
+function useThemeAttribute(id: string, attribute: "glossy" | "glass" | "mono") {
   const on = useExperiment(id);
   useEffect(() => {
     const root = document.documentElement;
@@ -72,6 +76,12 @@ export function GlossySync() {
 // The Glass Theme (Architecture decision 50), which follows Appearance. Rendered once by the app shell
 export function GlassSync() {
   useThemeAttribute("glass-theme", "glass");
+  return null;
+}
+
+// The Mono Theme (Architecture decision 51), dark only. Rendered once by the app shell
+export function MonoSync() {
+  useThemeAttribute("mono-theme", "mono");
   return null;
 }
 

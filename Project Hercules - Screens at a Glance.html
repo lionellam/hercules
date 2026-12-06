@@ -6,7 +6,7 @@
 <title>Hercules Smart Expense Tracker — Application Screens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* A gallery of drawn mockups of every Hercules screen, each with a one-line caption. Same look as the user guide. */
 body { margin: 0; }
@@ -220,6 +220,24 @@ body .m.gs, body.mdark .m.gs { --m-bg: #fff; --m-text: #111; --m-muted: rgba(17,
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: var(--gs-hi), 0 8px 20px rgba(30,40,70,.12); }
 .m.gs .tabs span { padding: 4px 0; border-radius: 999px; }
 .m.gs .tabs .on { color: #0a64e0; background: rgba(255,255,255,.8); box-shadow: var(--gs-hi); }
+/* 9.6: the experimental Mono Theme, as in the app's mono.css: dark only, whatever the App theme */
+body .m.mo, body.mdark .m.mo { --m-bg: #000; --m-text: #fff; --m-muted: #8f8f8f; --m-line: #2e2e2e; --m-soft: #1a1a1a; --m-bar: #fff; --m-bad: #ff6b6b; --m-warn: #f59e0b; --m-warn-text: #fbbf24; color-scheme: dark;
+  background: #000; color: #fff; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.m.mo .brand { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: .03em; margin-bottom: 9px; }
+.m.mo .brand i { width: 22px; height: 22px; background: url("data:image/jpeg;base64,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") center / cover no-repeat; }
+.m.mo .top .sub { margin: 0 0 9px; }
+.m.mo h5 { font-size: 9.5px; font-weight: 500; color: var(--m-muted); text-transform: uppercase; letter-spacing: .08em; }
+.m.mo .input { background: transparent; border: 1px solid #5a5a5a; border-radius: 8px; }
+.m.mo .btn { background: #fff; color: #000; border-radius: 6px; font-weight: 700; }
+.m.mo .mo-box { border: 1px solid #5a5a5a; border-radius: 8px; padding: 0 10px 8px; margin-top: 10px; }
+.m.mo .mo-box .h { margin-top: 9px; }
+.m.mo .track { height: 6px; border-radius: 0; background: #262626;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px); mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px); }
+.m.mo .fill { border-radius: 0; }
+.m.mo .tabs { background: #000; }
+.m.mo .tabs svg { display: none; }
+.m.mo .tabs span { position: relative; font-size: 10.5px; padding-top: 5px; }
+.m.mo .tabs span.on::before { content: ""; position: absolute; top: -8px; left: 22%; right: 22%; height: 2px; background: #fff; }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -869,7 +887,7 @@ html.wv-lock { overflow: hidden; }
           <div class="sh">APPEARANCE</div>
           <div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
           <div class="sh">EXPERIMENTAL</div>
-          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 4 on</div></span><span class="chev">›</span></div>
+          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 5 on</div></span><span class="chev">›</span></div>
           <div class="sh">ACCOUNT</div>
           <div class="srow"><span class="ic"><svg><use href="#i-user"/></svg></span><span class="tx"><div class="t">Signed in</div><div class="d">you@gmail.com</div></span></div>
           <div class="srow out"><span class="tx"><div class="t">Sign out</div></span></div>
@@ -1071,6 +1089,7 @@ html.wv-lock { overflow: hidden; }
           <div class="xrow"><div><div class="t">Loading Screen</div><div class="d">Show the app loading screen while the app starts.</div></div><span class="switch on"></span></div>
           <div class="xrow"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch"></span></div>
           <div class="xrow"><div><div class="t">Glass Theme</div><div class="d">Show the app with frosted glass surfaces.</div></div><span class="switch"></span></div>
+          <div class="xrow"><div><div class="t">Mono Theme</div><div class="d">Show the app in high-contrast black and white.</div></div><span class="switch"></span></div>
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
@@ -1145,6 +1164,27 @@ html.wv-lock { overflow: hidden; }
         <div class="tabs" data-on="log"></div>
       </div></div>
       <figcaption><span class="no">9.5</span><b>Experimental Feature - Glass Theme.</b> Gives the app frosted, see-through surfaces that float over your expenses, in light or dark.</figcaption>
+    </figure>
+    <figure id="s9-6">
+      <div class="phone"><div class="m mo">
+        <div class="top">
+          <div class="brand"><i></i>HERCULES</div>
+          <div class="sub">Saturday, 7 November</div>
+          <h5>Log an expense</h5>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="mo-box">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.6</span><b>Experimental Feature - Mono Theme.</b> Shows the app in high-contrast white on black, with a monospaced font and outlined boxes, in dark only.</figcaption>
     </figure>
   </div>
 

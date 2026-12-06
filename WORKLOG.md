@@ -2880,3 +2880,46 @@ Last updated: 6 December 2026
 - Keep the ship in the header?
 - On sign-in, use Google's own dark button instead of the plain white "G" drawn in the mockup?
 - Share of spend on wide screens: the four smallest slices are dark greys that are hard to tell apart (the legend gives each percentage). Keep the grey pie, give small slices hatched patterns, or replace the pie with one segmented bar per category?
+
+---
+
+## 6 December 2026 — Version 1.14.0: the Mono Theme (Experimental)
+
+### What Was Done
+- Built the Mono Theme from the parked mockups (`design/mono-theme-mockups.html`) as the fifth experimental feature, **Mono Theme** ("Show the app in high-contrast black and white."), with its own layer of styles like Glossy and Glass (Architecture decision 51).
+- New files: `web/app/mono.css` (every rule scoped to `html:root[data-mono]`) and `web/public/hercules-ship-mono.png` (the ship as white lines on black, made from `hercules-ship.png`).
+- Changed: `web/lib/experiments.ts` (the new entry; Glossy, Glass and Mono each exclude the other two), `web/components/theme.tsx` (`MonoSync`, and a black meta theme-color while Mono is on), `web/components/hercules-app.tsx` (renders `MonoSync`), and `web/app/layout.tsx` (loads JetBrains Mono with `preload: false`, imports `mono.css`, and the page-head script sets `data-mono` before the first paint on `/` and `/signin`).
+- What it looks like: white on black in JetBrains Mono; "HERCULES" and the white-line ship in the top band; outlined boxes, buttons and fields; segmented bars; a words-only tab bar with a line over the chosen tab; search matches inverted; sheets and confirmations black with a white edge.
+- Documents: Specification 0.77 (new section 4.13, and 4.7, 4.8, 4.11 and 4.12), Architecture 0.63 (decision 51; notes on 49 and 50), Test Plan 1.61 (M-37 to M-45; M-10, M-19, M-27, M-30 and Q-10 now "of 5"), Application Screens (new 9.6, and Mono in the Experimental features drawing), How Hercules Works (Settings picture "of 5"), the CHANGELOG, and this repository's CLAUDE.md (the Mono files under the experimental-features rule).
+
+### Options and the Owner's Choices
+- Dark only: Mono stays black whatever Appearance is set to. No light version.
+- The ship is kept in the header, next to "HERCULES".
+- Sign-in uses Google's own dark button with the colour G, in Google's usual font, rather than the plain white "G" in the mockup.
+- Share of spend keeps the coloured pie the other themes use (the mockup's grey pie is not used).
+- Unlike Glossy and Glass, Mono also applies on the sign-in screen, so it doesn't flash white before and after signing in.
+
+### Differences From the Mockups
+- An over-budget bar is coloured all the way across, rather than white up to the budget and red beyond: the split can't be drawn from the stylesheet alone without changing code that runs with the switch off.
+- Over today's budget is amber, as without the theme, and over the monthly budget is red. The mockups used red for both; the owner asked for the amber the other themes use.
+- The tab bar shows words only (the icons are hidden).
+- Fields on the cards (Edit expense, Edit category) stay as rows divided by grey lines, as without the theme; only the Log box and History's search are outlined.
+- The loading screen stays white, in the app's usual font (Specification 4.10).
+
+### Switch-Off Proof
+- A SHA-256 of the computed styles of every element on each screen, with Mono off, before the change (`git stash -u`) and after, on the demo account at 390 × 844. The `<html>` class name was set to the old value for both, since the new font class is added to it whether or not the switch is on.
+- Dark: Log 5bccf490ddab276b, History f45278da390fcbaa, Summary ceb2f21730bceca7, Settings ae2c7537a12b2fe5, Categories 77d773b10a34f33b. Light: Log a0b2094b3a62ae59, History 57c6fae670d0f248, Summary 3b35844c6d142af8, Settings 6a3e454700d21e90, Categories 1f1a156d768cc9db. Sign-in (dark, signed out): faa647f7ce85ce27. All matched exactly.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with sample data, three `[TEST]` expenses and three `zz-test-` categories:
+  - Switching Mono on applies it at once; Settings reads "1 of 5 on". Turning on Glass, then Glossy, then Mono leaves only the last one on.
+  - Log: segmented bars, white within budget, red notes and bars over budget. History: matches inverted. Summary: the month underlined, the pie in colour, the chart white and grey.
+  - Appearance set to Light: still black, meta theme-color #000000 (Appearance put back to System afterwards).
+  - Edit expense, Delete this expense? (solid red), and the undo bar; Undo brought the expense back.
+  - At 1280 wide: the top band and tab bar span the window; the content keeps to the 1000px column.
+  - Signed out: the white-line ship, HERCULES, and Google's dark button. Signing back in keeps Mono. Reloading shows Mono from the first paint; the loading screen stays white.
+- Fixed during testing: Google's button kept the app's usual font; the local sign-in button no longer wraps or runs off the screen; the loading screen keeps the usual font; the Specification and Test Plan wording on fields and green figures was corrected.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Removed the sample data (`npm run sample -- remove`), deleted the 3 `[TEST]` expenses and 3 `zz-test-` categories in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with the experimental switches cleared.

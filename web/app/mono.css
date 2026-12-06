@@ -1,0 +1,141 @@
+/* The experimental Mono Theme (Specification 4.13, Architecture decision 51): high-contrast white on pure black, a monospaced
+   font, thin outlined boxes, and colour kept for meaning. Dark only. Every rule here applies only while data-mono is set on the
+   page's root element, which happens only with the Mono Theme switch on, so with it off none of this file applies.
+   Unlike the other themes it also applies to the sign-in page. Mockups: design/mono-theme-mockups.html */
+
+/* Colours: the same whatever Appearance says (html:root[data-mono] outranks the dark and light rules in globals.css) */
+html:root[data-mono] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #000000; --text: #ffffff; --muted: #8f8f8f;
+  --line: #2e2e2e; --accent: #ffffff; --accent-text: #000000; --soft: #1a1a1a; --edge: #ffffff; --switch-off: transparent; --sk: #1a1a1a; --sk-hi: #262626;
+  --bar: #ffffff; --good: #8fd18f; --bad: #ff6b6b; --hl: #ffffff; --nudge-bg: transparent; --nudge-text: #8f8f8f; --warn: #f59e0b; --warn-text: #fbbf24;
+  /* Google's own dark sign-in button */
+  --g-bg: #131314; --g-border: #8e918f; --g-text: #e3e3e3;
+  /* The pie keeps its colours: the dark set */
+  --pie-1: #3987e5; --pie-2: #d95926; --pie-3: #199e70; --pie-4: #c98500; --pie-5: #d55181; --pie-6: #008300; --pie-rest: #71717a;
+  --m-box: #5a5a5a; --m-off: #4a4a4a; --m-track: #262626;
+}
+html:root[data-mono] body { font-family: var(--font-mono), ui-monospace, Menlo, monospace; -webkit-font-smoothing: antialiased; }
+
+/* The name and the ship at the top of each screen, drawn here so the screens' markup is unchanged. The name is read once,
+   from each screen's heading, so screen readers skip this one */
+html:root[data-mono] .pinned-top::before {
+  content: "HERCULES"; content: "HERCULES" / "";
+  display: flex; align-items: center; height: 32px; padding-left: 42px; margin-bottom: 14px;
+  background: url("/hercules-ship-mono.png") left center / 32px 32px no-repeat;
+  font-size: 21px; font-weight: 700; letter-spacing: .03em; color: var(--text);
+}
+
+/* Headings: a small grey label in capitals on Log, History and Summary; bold on Settings and its pages */
+html:root[data-mono] h1 { font-size: 20px; letter-spacing: 0; }
+html:root[data-mono] .greet h1,
+html:root[data-mono] h1:has(+ .month-switch),
+html:root[data-mono] h1:has(+ .seg) { font-size: 11.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+html:root[data-mono] .greet { margin-bottom: 10px; }
+html:root[data-mono] .greet .sub { margin: 0 0 14px; }
+html:root[data-mono] .recent-h,
+html:root[data-mono] .settings-h,
+html:root[data-mono] .day,
+html:root[data-mono] .card-title,
+html:root[data-mono] .retired-toggle { font-size: 11.5px; font-weight: 500; letter-spacing: .08em; }
+
+/* The top band's line and the tab bar's line span the whole window on wider screens; their contents stay over the centred
+   column: each reaches out to the window's edges and pads back in by the same amount (as the Glossy Theme's bars do) */
+html:root[data-mono] .pinned-top,
+html:root[data-mono] .tabs { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+html:root[data-mono] body { overflow-x: clip; }
+
+/* Content: boxes with a thin grey outline and no fill */
+html:root[data-mono] .columns > div,
+html:root[data-mono] .panel-group,
+html:root[data-mono] .currency-list,
+html:root[data-mono] .experiment-list {
+  display: block; border: 1px solid var(--m-box); border-radius: 10px; padding: 2px 14px 10px; margin-top: 14px;
+}
+html:root[data-mono] .columns > div > .recent-h:first-child,
+html:root[data-mono] .columns > div > .cat:first-child,
+html:root[data-mono] .columns > div > .pie:first-child,
+html:root[data-mono] .panel-group > .settings-h:first-child { margin-top: 12px; }
+html:root[data-mono] .panel-group > :last-child,
+html:root[data-mono] .columns > div > .item:last-child,
+html:root[data-mono] .currency-list li:last-child button,
+html:root[data-mono] .experiment-list li:last-child { border-bottom: none; }
+html:root[data-mono] .currency-list, html:root[data-mono] .experiment-list { padding-bottom: 2px; }
+
+/* Buttons: solid white for the main action, red for delete and sign out, outlined or plain text for the rest */
+html:root[data-mono] .btn { border-radius: 8px; }
+html:root[data-mono] .btn-primary { font-weight: 700; }
+html:root[data-mono] .btn-red { color: #000000; font-weight: 700; }
+html:root[data-mono] .btn-small,
+html:root[data-mono] .month-switch button { background: transparent; border: 1px solid var(--m-box); border-radius: 8px; }
+html:root[data-mono] .month-switch button:disabled { opacity: 1; color: var(--m-off); border-color: var(--line); }
+html:root[data-mono] .csv-button { box-shadow: inset 0 0 0 1px var(--text); border-radius: 8px; }
+html:root[data-mono] .currency-pick { background: transparent; border: 1px solid var(--m-box); border-radius: 6px; }
+
+/* Text boxes: outlined, no fill */
+html:root[data-mono] .input-wrap { background: transparent; border: 1px solid var(--m-box); border-radius: 10px; }
+html:root[data-mono] .input-wrap:focus-within { border-color: var(--text); }
+html:root[data-mono] .search-field { background: transparent; border: 1px solid var(--m-box); border-radius: 10px; }
+html:root[data-mono] .search-field:focus-within { box-shadow: none; border-color: var(--text); }
+html:root[data-mono] .dev-form input { background: transparent; border-color: var(--m-box); }
+html:root[data-mono] .offline { background: transparent; border: 1px solid var(--m-box); }
+
+/* Segments: Summary's month as underlined words; elsewhere (Appearance) outlined segments, the chosen one solid white */
+html:root[data-mono] .pinned-top .seg { background: none; padding: 0; border-radius: 0; gap: 22px; margin-top: 12px; }
+html:root[data-mono] .pinned-top .seg button { flex: none; height: auto; padding: 4px 0 7px; border-radius: 0; font-size: 15px; font-weight: 700; color: var(--m-off); }
+html:root[data-mono] .pinned-top .seg button.on { background: none; color: var(--text); box-shadow: inset 0 -3px 0 var(--text); }
+html:root[data-mono] .seg:not(.pinned-top .seg) { background: none; padding: 0; border: 1px solid var(--m-box); border-radius: 8px; overflow: hidden; }
+html:root[data-mono] .seg:not(.pinned-top .seg) button { border-radius: 0; }
+html:root[data-mono] .seg:not(.pinned-top .seg) button + button { border-left: 1px solid var(--m-box); }
+html:root[data-mono] .seg:not(.pinned-top .seg) button.on { background: var(--text); color: var(--bg); font-weight: 700; box-shadow: none; }
+
+/* Budget bars: cut into small blocks by a mask over the track, so the fill and its width are as without the theme */
+html:root[data-mono] .track { height: 7px; border-radius: 0; background: var(--m-track);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); }
+html:root[data-mono] .fill { border-radius: 0; }
+html:root[data-mono] .tick { box-shadow: 0 0 0 1.5px var(--bg); border-radius: 0; }
+html:root[data-mono] .cat.open { background: transparent; border: 1px solid var(--m-box); border-radius: 10px; }
+html:root[data-mono] .cat.open .track { background: var(--m-track); }
+html:root[data-mono] .cat.open .tick { box-shadow: 0 0 0 1.5px var(--bg); }
+html:root[data-mono] .tip { background: var(--bg); border-color: var(--text); border-radius: 8px; box-shadow: none; }
+
+/* Notes and highlights */
+html:root[data-mono] .no-budget-line { border: 1px solid var(--m-box); }
+html:root[data-mono] .item mark { background: var(--text); color: var(--bg); border-radius: 0; padding: 0 2px; }
+html:root[data-mono] .ni-tip { border-radius: 8px; }
+
+/* Settings icons and switches */
+html:root[data-mono] .settings-icon { background: transparent; border: 1px solid var(--m-box); border-radius: 8px; color: var(--muted); }
+html:root[data-mono] .switch { box-shadow: inset 0 0 0 1px var(--m-box); }
+html:root[data-mono] .switch::after { background: var(--muted); box-shadow: none; }
+html:root[data-mono] .switch.on { background: var(--text); box-shadow: none; }
+html:root[data-mono] .switch.on::after { background: var(--bg); }
+
+/* Tab bar: words only, the current tab white with a white line above it */
+html:root[data-mono] .tabs { background: var(--bg); }
+html:root[data-mono] .tabs svg { display: none; }
+html:root[data-mono] .tabs button { position: relative; padding: 10px 0 6px; font-size: 13px; }
+html:root[data-mono] .tabs button.on::before { content: ""; position: absolute; top: -9px; left: 20%; right: 20%; height: 3px; background: var(--text); }
+
+/* Cards that slide up, and confirmations: black, with a white line along the top; outlined dialogs on wider screens */
+html:root[data-mono] .sheet-backdrop { background: rgba(0,0,0,.65); }
+html:root[data-mono] .confirm-backdrop { background: rgba(0,0,0,.5); }
+html:root[data-mono] .sheet,
+html:root[data-mono] .confirm-sheet { background: var(--bg); border-top: 1px solid var(--text); box-shadow: none; }
+@media (min-width: 768px) {
+  html:root[data-mono] .sheet,
+  html:root[data-mono] .confirm-sheet { border: 1px solid var(--text); }
+}
+html:root[data-mono] .confirm-ref { border-color: var(--m-box); border-radius: 8px; }
+html:root[data-mono] .undo-bar { border-radius: 8px; box-shadow: none; }
+
+/* Sign-in: the ship in white lines with no card, the name in capitals, Google's own dark button */
+html:root[data-mono] .signin-art { content: url("/hercules-ship-mono.png"); background: transparent; border-radius: 0; }
+html:root[data-mono] .signin .brand h1 { font-size: 30px; text-transform: uppercase; letter-spacing: .04em; }
+/* Google's button keeps the app's usual font, as Google asks for its button in its own style */
+html:root[data-mono] .google-btn { font-family: var(--font-inter), -apple-system, sans-serif; }
+html:root[data-mono] .dev-form .btn { white-space: nowrap; }
+/* The email field is sized in characters, and the monospaced ones are wider: let it shrink so the button fits */
+html:root[data-mono] .dev-form input { min-width: 0; }
+/* The loading screen stays as without the theme (Specification 4.10): white, in the app's usual font */
+html:root[data-mono] .splash { font-family: var(--font-inter), -apple-system, sans-serif; }

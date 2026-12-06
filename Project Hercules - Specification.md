@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.76 · Draft 
+Version 0.77 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -86,6 +86,7 @@ Produced with AI Assistance (Claude Code)
 | 0.74 | 2026-12-06 | Lionel Lam | On computers that always show scroll bars, the page keeps the scroll bar's space on every screen, so nothing shifts sideways between screens (step 8) |
 | 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the normal look; in the middle on tablets and computers (Section 4.12) |
 | 0.76 | 2026-12-06 | Lionel Lam | Today by category: when the month's spending, counting today, is exactly the monthly budget, the row shows "Monthly budget used · $0.00 left", as Summary's "Budget used" (Section 4.9) |
+| 0.77 | 2026-12-06 | Lionel Lam | New Section 4.13: an experimental Mono Theme (high contrast, black and white, monospaced, dark only, including the sign-in screen), listed in Section 4.7; only one of the Glossy, Glass and Mono themes can be on (Sections 4.11 to 4.13); the sign-in picture in the Mono Theme (Section 4.8) |
 
 ---
 
@@ -287,7 +288,9 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
-  - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away. Only one of the Glossy and Glass themes can be on: switching one on switches the other off.
+  - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
+  - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
+  - **One theme at a time:** only one of the Glossy, Glass and Mono themes can be on. Switching one on switches the others off.
 
 ### 4.8 App Icon and Sign-in Picture
 
@@ -296,6 +299,7 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 - **Sign-in screen:** the whole picture, 180 pixels square on a white card with rounded corners, sits above "Hercules" and "Log expenses the way you'd say them.". On the light theme the card can't be told apart from the white screen; on the dark theme it shows as a white card. The picture is decoration only: screen readers skip it and read "Hercules" next.
 - **App icon:** a close-up of the same picture (the ship and the waves under it, leaving out most of the stars), on white. It's the icon on the home screen (180 pixels on iPhone; 192 and 512 pixels for Android and installed apps) and, with rounded corners, in the browser tab (64 pixels).
 - **Loading screen** (experimental, Section 4.10): the whole picture, 160 pixels square on white, from a 320-pixel copy.
+- **Mono Theme** (experimental, Section 4.13): a white-on-black copy of the whole picture, in grey tones, with no card: 180 pixels square on the sign-in screen, and 32 pixels beside the "HERCULES" name at the top of each screen.
 - **Phones keep their icon:** a phone that already has Hercules on its home screen keeps the icon it was added with. Removing Hercules from the home screen and adding it again shows the current icon.
 
 ### 4.9 Today by Category (Log Screen)
@@ -413,7 +417,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the normal look first.
 - **No movement:** the bar stripes are still, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
-- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12) off, and the other way round.
+- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12) and the Mono Theme (Section 4.13) off, and switching either of them on switches Glossy Theme off.
 
 ### 4.12 Glass Theme (Experimental)
 
@@ -448,9 +452,51 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
-- **Only one theme at a time:** switching Glass Theme on switches Glossy Theme off, and the other way round. Each switch on the Experimental features page shows its new position at once.
+- **Only one theme at a time:** switching Glass Theme on switches the Glossy and Mono themes off, and switching either of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
 - **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
 - **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is kept fairly solid anyway, so text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
+- **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
+- **With the switch off,** the app looks exactly as it does without the feature.
+
+### 4.13 Mono Theme (Experimental)
+
+An experimental feature (Section 4.7), off until switched on, on each device: **Mono Theme** ("Show the app in high-contrast black and white."). With it on, the app is shown in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes. Colour is kept for meaning only. Only the look changes: every screen, button and figure works exactly as with it off.
+
+**What changes**
+
+| Part of the app | With Mono Theme on |
+|---|---|
+| Colours | White text on pure black. Grey for secondary text, labels and lines. Red for over the monthly budget, delete and sign out; amber for over today's budget, as without the theme; green for "Saved" |
+| Font | A monospaced font (JetBrains Mono) for all text and figures |
+| Top of each screen | The ship picture in white lines and the name **HERCULES** above the screen's own heading. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
+| Headings | On Log, History and Summary, the heading becomes a small grey label in capitals ("LOG AN EXPENSE", "HISTORY", "SUMMARY"). Settings and its pages keep a bold heading |
+| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. History's days stay a plain list |
+| Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
+| Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
+| Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |
+| Selected segment | Summary's month: the chosen month in white, underlined, the other in grey. Appearance: outlined segments, the chosen one solid white |
+| Text boxes | Outlined in grey, with no fill: the Log box and History's search. The fields on the cards are rows divided by grey lines |
+| Budget bars | Segmented bars of small blocks: white for what's spent, dark grey for what's left, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a white tick |
+| Notes | "Daily budget exceeded" in amber and "Monthly budget exceeded" in red, as without the theme. The "Budget not set" pill is outlined in grey |
+| Search matches | Shown in reverse: black text on a white block |
+| Tab bar | Text only, without icons: the current tab in white with a white line above it, the others in grey. On tablets and computers, its top line spans the whole window |
+| Cards that slide up, and confirmations | Black, with a white line along the top edge on a phone; on tablets and computers, a black dialog with a white outline |
+| Switches | Outlined capsules; when on, solid white with a black knob |
+| Sign-in screen | The ship picture in white lines on black, with no white card, above **HERCULES** in capitals; **Sign in with Google** is Google's own dark button, with the colour "G" |
+
+**What stays the same**
+
+- All wording, the sizes of amounts, and the order of everything on each screen.
+- The pie chart's colours on Summary.
+- The loading screen (Section 4.10), which stays white.
+
+**How it works with the rest of the app**
+
+- **Dark only:** with the switch on, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when the switch is turned off.
+- **The sign-in screen too:** unlike the Glossy and Glass themes, the Mono Theme also applies to the sign-in screen on that device, so signing out and back in stays in the same look.
+- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
+- **Only one theme at a time:** switching Mono Theme on switches the Glossy and Glass themes off, and switching either of them on switches Mono Theme off.
+- **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
 
