@@ -2724,6 +2724,7 @@ Last updated: 6 December 2026
 - Only a rule scoped to the Glass Theme changed, so the look with the switch off is untouched.
 - Not tested here: a real phone.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that, with **Glass Theme** on, the top of each screen is a full-width frosted band, flush with the top and sides, with the content sliding under it.
 
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
@@ -2741,6 +2742,7 @@ Last updated: 6 December 2026
 - On the demo account (confirmed with `/api/auth/session`), with the Glass Theme on, measured on Log and Settings: at 1,280 pixels the band ran from 0 to 1,280 with the title at 172, lined up with the content column (172); at 600 pixels, 0 to 600 with both at 80; at 375 pixels, 0 to 375 with both at 20, as before. The page's width equalled the window's at every size, so nothing scrolled sideways.
 - Not tested here: a real tablet, or a browser with a scrollbar that takes up width (Windows).
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.13.2 and the Glass Theme's top band still spans the screen as before. The wider-window change itself is for tablets and computers, so a phone doesn't show it.
 
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
