@@ -2844,6 +2844,7 @@ Last updated: 6 December 2026
 ### Checks
 - On the demo account (confirmed with `/api/auth/session`), on 6 December, with three `zz-test-` categories: $600.00 today of a $600 budget showed a full usual-colour bar, "600.00" and "Monthly budget used · $0.00 left"; $200.00 earlier this month plus $100.00 today of a $300 budget showed the same (although today was far over its daily budget); $600.01 today of a $600 budget showed the red bar and "Monthly budget exceeded".
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.13.6 and that a category whose monthly budget is used up exactly shows "Monthly budget used · $0.00 left" under Today by category, instead of "Daily budget exceeded".
 
 ### Clean-up
 - Deleted the 4 `[TEST]` expenses and 3 `zz-test-` categories directly in the local database; none remain. The demo account was signed out and removed from the allow-list.
