@@ -2785,6 +2785,7 @@ Last updated: 6 December 2026
 - The main fix couldn't be proven there: the pane's browser treats its scroll bars as overlay ones underneath the simulated styling, so it didn't reserve the space. It needs the owner's MacBook Pro to confirm (M-36).
 - With overlay scroll bars (the pane's own), the per-screen style hashes of Log, History, Summary, Settings (without its count), Categories & budgets and Currency, in light and dark, matched this morning's baseline exactly, so phones, iPads and other Macs see no change.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (6 December 2026):** after the deploy, the owner checked on their MacBook Pro, which shows scroll bars all the time, that the tab buttons no longer shift when moving between screens that scroll and screens that don't.
 
 ### Clean-up
 - No test data was created; the simulation's styles were removed. The demo account was signed out and removed from the allow-list.
