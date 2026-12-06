@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.59 · Draft
+Version 1.60 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -70,6 +70,7 @@ Produced with AI Assistance (Claude Code)
 | 1.57 | 2026-12-06 | Lionel Lam | New M-36: screens don't shift sideways where scroll bars are always shown (1.13.4) |
 | 1.58 | 2026-12-06 | Lionel Lam | Document integrity check: M-10's Settings count corrected to "1 of 4 on" |
 | 1.59 | 2026-12-06 | Lionel Lam | M-31: on a phone, Glass Theme confirmations slide up at the bottom; in the middle on a computer (1.13.5) |
+| 1.60 | 2026-12-06 | Lionel Lam | New B-32: Today by category when the monthly budget is exactly used up (1.13.6) |
 
 ---
 
@@ -170,6 +171,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-29 | Shift + Enter | On a computer, type `[TEST] lunch`, press **Shift + Enter**, then type `5.50` | A new line starts in the box and nothing is parsed. Pressing **Enter** then parses the two lines together |
 | B-30 | When Enter does nothing | Press **Enter**: with the box empty; with the review card open; and, with the computer's Wi-Fi off, with text in the box | Nothing happens each time: no parse, no new line, and the text stays as it was |
 | B-31 | Phone keyboard **[Phone]** | On a phone, tap the box and look at the keyboard's Enter key; type `[TEST] kopi 1.80` and tap that key | The key reads **Go** (or a "go" arrow, depending on the keyboard). Tapping it parses: the keyboard closes and the review card opens in full view. With an input method that composes words, such as Chinese pinyin, Enter confirms the word without parsing |
+| B-32 | Monthly budget exactly used | Make `zz-test-used` with a budget of 600 and nothing spent in it before today; save a `[TEST]` expense of 600.00 in it today. Then save another `[TEST]` expense of 0.01 in it today | First: a full bar in the usual colour, the amount "600.00" on its own, and "Monthly budget used · $0.00 left" (not "Daily budget exceeded"). After the extra 0.01: a full red bar, "600.01" and "Monthly budget exceeded" |
 
 ### C. The Review Card
 

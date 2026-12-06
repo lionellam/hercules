@@ -2828,3 +2828,23 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
 
+---
+
+## 6 December 2026 — Version 1.13.6: "Monthly Budget Used" on the Log Screen
+
+### What Was Done
+- The owner found, with a screenshot, that a category whose monthly budget was used up exactly showed "Daily budget exceeded" under Today by category, while Summary said "Budget used". Family Obligations had a $600 budget, nothing spent before 5 December, and $600 spent that day: not over the month's budget, so not red, but more than that day's $22.22, so amber.
+- **Fix:** a new state, `used`, in `todayRows` (`web/lib/pace.ts`): when the month's spending, counting today, equals the monthly budget to the cent, it comes before the daily states. The row shows a full bar in the usual colour, the amount alone and "**Monthly budget used** · $0.00 left" (`web/components/screens/log.tsx`). Over the budget, even by a cent, is still red with "Monthly budget exceeded".
+- Documents: Specification 0.76 (Section 4.9: a new table row and the order of the rules, with the owner's example), Architecture 0.62 (decision 46), Test Plan 1.60 (new B-32). Version 1.13.6 (a fix), with a CHANGELOG entry.
+- **Public pages**, proposed and approved by the owner: the user guide's "Tracking daily budgets" table of notes has a new row between "Daily budget exceeded" and "Monthly budget exceeded": "**Monthly budget used** · $0.00 left" — "You've spent exactly the whole month's budget for this category." No drawing shows this state. The guide's "Updated" date was already 6 December 2026.
+
+### Options and the Owner's Choices
+- "Monthly budget used" (B, recommended and chosen) over Summary's exact "Budget used" (A), to say which budget is used, beside "Monthly budget exceeded". The owner confirmed first that going over the budget still shows the red bar.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), on 6 December, with three `zz-test-` categories: $600.00 today of a $600 budget showed a full usual-colour bar, "600.00" and "Monthly budget used · $0.00 left"; $200.00 earlier this month plus $100.00 today of a $300 budget showed the same (although today was far over its daily budget); $600.01 today of a $600 budget showed the red bar and "Monthly budget exceeded".
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 4 `[TEST]` expenses and 3 `zz-test-` categories directly in the local database; none remain. The demo account was signed out and removed from the allow-list.
+

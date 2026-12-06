@@ -34,7 +34,8 @@ export function paceRows(expenses: Expense[], categories: Category[], days: numb
 // Today's spending by category on the Log screen, each budgeted category measured against today's budget
 // (Specification 4.9, Architecture decision 46). Today's budget = (budget − spent this month before today) ÷ days left,
 // counting today; it uses spending before today only, so it stays the same all day. Amounts are in whole cents.
-export type TodayState = "ok" | "warn" | "over" | "none" | "retired";
+// "used": the month's spending, counting today, is exactly the monthly budget (1.13.6), as Summary's "Budget used"
+export type TodayState = "ok" | "warn" | "used" | "over" | "none" | "retired";
 export type TodayRow = { id: number; category: string; count: number; total: number; allowance: number | null; state: TodayState };
 
 export function todayRows(expenses: Expense[], categories: Category[], today: string, days: number): TodayRow[] {
@@ -59,7 +60,8 @@ export function todayRows(expenses: Expense[], categories: Category[], today: st
     else {
       const budgetC = cents(c.monthly_budget);
       const allowanceC = Math.max(0, Math.round((budgetC - r.beforeC) / daysLeft));
-      const state = r.beforeC + r.todayC > budgetC ? "over" : r.todayC > allowanceC ? "warn" : "ok";
+      const monthC = r.beforeC + r.todayC;
+      const state = monthC > budgetC ? "over" : monthC === budgetC ? "used" : r.todayC > allowanceC ? "warn" : "ok";
       rows.push({ ...base, allowance: allowanceC / 100, state });
     }
   }

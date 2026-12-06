@@ -39,7 +39,7 @@ function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Exp
                 {measured && <span className="of">of {fmt(r.allowance!)}</span>}
               </span>
             </div>
-            {(measured || r.state === "over") && (
+            {(measured || r.state === "over" || r.state === "used") && (
               <div className="track">
                 <div
                   className={r.state === "over" ? "fill over" : r.state === "warn" ? "fill warn" : "fill"}
@@ -55,6 +55,12 @@ function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Exp
                 ) : (
                   <span><b>Daily budget</b> · {money(r.allowance - r.total)} left</span>
                 )}
+              </p>
+            )}
+            {/* The month's budget exactly used up, counting today: as Summary's "Budget used" (Specification 4.9) */}
+            {r.state === "used" && (
+              <p className="pace">
+                <span><b>Monthly budget used</b> · {money(0)} left</span>
               </p>
             )}
             {r.state === "warn" && <p className="day-note warn"><WarnMark />Daily budget exceeded</p>}

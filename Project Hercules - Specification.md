@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.75 · Draft 
+Version 0.76 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -85,6 +85,7 @@ Produced with AI Assistance (Claude Code)
 | 0.73 | 2026-12-06 | Lionel Lam | Glossy Theme: on tablets and computers, the top band and the tab bar span the whole window, with their contents lined up with the centred column (Section 4.11) |
 | 0.74 | 2026-12-06 | Lionel Lam | On computers that always show scroll bars, the page keeps the scroll bar's space on every screen, so nothing shifts sideways between screens (step 8) |
 | 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the normal look; in the middle on tablets and computers (Section 4.12) |
+| 0.76 | 2026-12-06 | Lionel Lam | Today by category: when the month's spending, counting today, is exactly the monthly budget, the row shows "Monthly budget used · $0.00 left", as Summary's "Budget used" (Section 4.9) |
 
 ---
 
@@ -318,11 +319,12 @@ Below the Today list, **Today by category** lists each category with spending to
 | Within today's budget | Filled to the share of today's budget used, in the usual colour | Today's spending "of" today's budget, for example "5.00 of 16.67" | "**Daily budget** · $11.67 left" |
 | Exactly at today's budget | Full, in the usual colour | For example "16.67 of 16.67" | "**Daily budget used** · $0.00 left" |
 | Over today's budget, while the month's spending, counting today, is still within the monthly budget | Full, in amber | For example "45.90 of 16.67" | "! Daily budget exceeded", in amber |
+| The month's spending, counting today, is exactly the monthly budget | Full, in the usual colour | The amount alone, for example "600.00" | "**Monthly budget used** · $0.00 left", as Summary's "Budget used" |
 | The month's spending, counting today, is over the monthly budget | Full, in red | The amount alone, for example "38.00" | "! Monthly budget exceeded", in red |
 | No budget | No bar | The amount alone | "Budget not set for this category" in the yellow pill, with the same bubble and link as on Summary (Section 4.1). The link slides up the category's Edit category card over the Log screen; after Save, the row shows its bar and "of" figure |
 | Retired category | No bar | The amount alone | None |
 
-- **Red takes priority:** a category over its monthly budget shows red even if it is also over today's budget. Spending exactly the monthly budget isn't over it, as with Summary's "Budget used".
+- **The month comes first:** a category over its monthly budget shows red even if it is also over today's budget. Spending exactly the monthly budget isn't over it: it shows "Monthly budget used", as Summary's "Budget used", even if today's spending was more than today's budget. Only otherwise do the daily notes apply. For example, with a $600 monthly budget and nothing spent before 5 December, spending $600 that day shows "Monthly budget used", not "Daily budget exceeded"; one cent more shows "Monthly budget exceeded".
 - **What's left for today:** within today's budget, the note says how much of it is left, so it's clear the bar measures today's budget for that category. It is worded as on Summary (Section 4.1): the label in bold in the usual text colour, then "·" and the amount left in grey. The amount follows the default currency, as on Summary: "$11.67" for a dollar currency, or the code for others, such as "MYR 11.67". There is no "!".
 - **The exceeded notes start with a "!"**: a small filled circle in the note's colour, with the "!" cut out in the screen's background colour. It marks the note as a warning. It does nothing when tapped, and has no bubble, unlike the "i" on "Budget not set". Screen readers skip it, since the note says the same thing.
 - **Colours:** amber is new, with its own shade for each theme; in the light theme the note text is a darker amber than the bar, so it reads well on white. Red is the same as Summary's over budget, and the yellow pill is the same as Summary's "Budget not set".

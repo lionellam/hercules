@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.6 — 6 December 2026
+
+**Fixed**
+- On the **Log** screen, under **Today by category**, a category whose monthly budget is used up exactly (not over) now shows a full bar and "**Monthly budget used** · $0.00 left", as Summary says "Budget used". It used to show "Daily budget exceeded". Going even a cent over still shows the red "Monthly budget exceeded".
+
+---
+
 ## 1.13.5 — 6 December 2026
 
 **Improved**
