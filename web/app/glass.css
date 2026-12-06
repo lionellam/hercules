@@ -155,13 +155,15 @@ html:root[data-glass] .switch.on::after { top: 2px; left: 2px; width: 26px; heig
 html:root[data-glass] .switch.on::after { transform: translateX(20px); }
 html:root[data-glass] .currency-pick { background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; }
 
-/* Cards that slide up: floating sheets inset from the edges; confirmations: a dialog in the middle */
+/* Cards that slide up, and confirmations: floating sheets inset from the edges. On a phone, confirmations sit at the bottom and
+   slide up, as in the normal look; on tablets and computers they're in the middle, as in the normal look (1.13.5) */
 html:root[data-glass] .sheet-backdrop, html:root[data-glass] .confirm-backdrop { background: var(--g-scrim); }
 html:root[data-glass] .sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
   border-radius: 34px; padding: 10px 16px 16px; }
 html:root[data-glass] .sheet .card { background: transparent; }
-html:root[data-glass] .confirm-backdrop { align-items: center; }
-html:root[data-glass] .confirm-sheet { background: var(--g-strong); width: calc(100% - 36px); max-width: 400px; border-radius: 30px; padding: 22px 20px 18px; }
+html:root[data-glass] .confirm-sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  border-radius: 30px; padding: 22px 20px 18px; }
+@media (min-width: 768px) { html:root[data-glass] .confirm-sheet { width: calc(100% - 36px); margin-bottom: 0; } }
 html:root[data-glass] .confirm-ref { background: var(--g-control); border-color: var(--g-edge); border-radius: 16px; }
 /* The details on a card in a glass box: the first field of a run opens it, the last closes it */
 html:root[data-glass] .field { background: var(--g-control); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding-left: 14px; padding-right: 14px; }

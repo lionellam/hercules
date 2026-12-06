@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.5 — 6 December 2026
+
+**Improved**
+- With the experimental **Glass Theme** on a phone, confirmations (deleting an expense, discarding changes, retiring a category, signing out, switching currency) now slide up as a glass card at the bottom of the screen, as they do without the theme, instead of stopping in the middle. On a tablet or computer they stay in the middle.
+
+---
+
 ## 1.13.4 — 6 December 2026
 
 **Fixed**

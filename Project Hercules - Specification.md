@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.74 · Draft 
+Version 0.75 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -84,6 +84,7 @@ Produced with AI Assistance (Claude Code)
 | 0.72 | 2026-12-06 | Lionel Lam | Glass Theme: on tablets and computers, the top band spans the whole window, with its contents lined up with the centred column (Section 4.12) |
 | 0.73 | 2026-12-06 | Lionel Lam | Glossy Theme: on tablets and computers, the top band and the tab bar span the whole window, with their contents lined up with the centred column (Section 4.11) |
 | 0.74 | 2026-12-06 | Lionel Lam | On computers that always show scroll bars, the page keeps the scroll bar's space on every screen, so nothing shifts sideways between screens (step 8) |
+| 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the normal look; in the middle on tablets and computers (Section 4.12) |
 
 ---
 
@@ -431,7 +432,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Text boxes | Glass: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), and the fields on the cards |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |
-| Confirmations | A floating glass dialog in the middle of the screen |
+| Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the normal look; on tablets and computers, a glass dialog in the middle, as in the normal look. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
 | Switches | Capsules, blue when on, with a glassy knob |
 | Undo bar | A glass pill above the tab bar, **Undo** in blue |
 

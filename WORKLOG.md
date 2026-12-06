@@ -2809,3 +2809,21 @@ Last updated: 6 December 2026
 4. `CLAUDE.md`'s rules for experimental features now name the two themes' own code, and note that the shared containers they rely on (`.panel-group`, `h-row`) run with the switches off and need the before-and-after proof.
 - Documents only, so the app version doesn't change.
 
+---
+
+## 6 December 2026 — Version 1.13.5: Glass Confirmations at the Bottom on Phones
+
+### What Was Done
+- The owner asked whether, in the Glass Theme on a phone, the delete confirmation shouldn't slide up from the bottom rather than sit in the middle, and pointed out that it isn't only that confirmation. All six confirmations use the same card (delete an expense, discard changes, discard the review card's edits, retire a category, sign out, switch the default currency).
+- **Cause:** 1.13.0 drew Glass Theme confirmations as a dialog in the middle on every device (Claude's design choice, not the owner's). On a phone that also cut their slide-up animation short, so they rose from the bottom and stopped in the middle.
+- **Fix** (`web/app/glass.css`): on phones, confirmations are a floating glass card at the bottom, inset 8 pixels from the edges and bottom with rounded corners, sliding up as in the normal look; from 768 pixels wide they stay in the middle, as in the normal look. Only the Glass Theme changed.
+- Documents: Specification 0.75 (Section 4.12, "Confirmations"), Architecture 0.61 (decision 50), Test Plan 1.59 (M-31). Version 1.13.5, with a CHANGELOG entry. No mockup, at the owner's choice. No public drawing shows a Glass Theme confirmation, so the public pages are unchanged.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with the Glass Theme on, using **Sign out?** in Settings (cancelled each time): at 375 × 812 the card ran from 8 to 367 pixels across with an 8-pixel gap at the bottom; at 1,280 × 800 it was 400 pixels wide and centred, with 276 pixels above and below.
+- Not tested here: a real phone.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
+

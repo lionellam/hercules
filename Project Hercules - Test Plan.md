@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.58 · Draft
+Version 1.59 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -69,6 +69,7 @@ Produced with AI Assistance (Claude Code)
 | 1.56 | 2026-12-06 | Lionel Lam | M-19: on a computer, the Glossy Theme's top band and tab bar span the whole window (1.13.3); its Settings count corrected to "1 of 4 on", which 1.53 missed when the fourth feature was added |
 | 1.57 | 2026-12-06 | Lionel Lam | New M-36: screens don't shift sideways where scroll bars are always shown (1.13.4) |
 | 1.58 | 2026-12-06 | Lionel Lam | Document integrity check: M-10's Settings count corrected to "1 of 4 on" |
+| 1.59 | 2026-12-06 | Lionel Lam | M-31: on a phone, Glass Theme confirmations slide up at the bottom; in the middle on a computer (1.13.5) |
 
 ---
 
@@ -361,7 +362,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-28 | Top band and floating tab bar | With it on, scroll Log, History and Summary to the bottom and back | The content scrolls under the top band and the tab bar and shows through them, blurred. The last row of each screen can be scrolled clear of the tab bar; nothing is hidden for good |
 | M-29 | Light and dark | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in dark mode | The glass follows the choice: bright frosted glass in light, smoky glass over a dark backdrop in dark, and the status bar matches |
 | M-30 | Only one theme | With Glass Theme on, switch **Glossy Theme** on; then switch Glass Theme on again | Switching Glossy on turns Glass off at once (its switch flips), and the glossy look shows; switching Glass on turns Glossy off. The Settings row reads "1 of 4 on" each time |
-| M-31 | Bars, buttons and cards | With it on: look at Today by category and Summary's bars; parse an expense; open an expense and tap **Delete**; delete one and use **Undo** | Rounded bars on a glass track, blue, amber over today's budget, red over budget, with the pace marker on Summary. The review and edit cards are floating glass sheets; **Save expense** is a solid blue capsule; **Delete expense** is solid red in a glass dialog; the undo bar is a glass pill and **Undo** works |
+| M-31 | Bars, buttons and cards | With it on: look at Today by category and Summary's bars; parse an expense; open an expense and tap **Delete**; delete one and use **Undo** | Rounded bars on a glass track, blue, amber over today's budget, red over budget, with the pace marker on Summary. The review and edit cards are floating glass sheets; **Save expense** is a solid blue capsule; **Delete expense** is solid red; on a phone the confirmation is a floating glass card that slides up at the bottom of the screen (as is **Sign out?** in Settings), and on a computer a glass dialog in the middle; the undo bar is a glass pill and **Undo** works |
 | M-32 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glass look shows from the start; the normal look never flashes first |
 | M-33 | Readability and Reduce Transparency **[Phone]** | With it on, read each screen in bright light; then turn on the phone's Reduce Transparency setting | Text is readable over everything that passes behind the glass. Where the browser reports Reduce Transparency, the glass becomes solid |
 | M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |
