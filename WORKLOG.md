@@ -2864,6 +2864,11 @@ Last updated: 6 December 2026
   - Edit expense, Delete this expense?, and Edit category.
   - Sign-in, and Sign out?
 - A green-phosphor CRT variant (VT323 font, glow, scan lines, warnings in inverse video) was also drawn. It is kept on the page behind a switch.
+- **Wider screens** were added to the same page, using the app's existing layout for 768px and wider:
+  - Summary in two columns, with Share of spend as a pie in white and greys.
+  - Log in two columns.
+  - Edit expense as a centred dialog over History.
+  - The black and the band lines span the whole window; the content keeps to the centred column.
 
 ### Options and the Owner's Choices
 - Mono was chosen over Green CRT, as easier on the eyes.
@@ -2874,3 +2879,4 @@ Last updated: 6 December 2026
 - Dark only, or a light version too?
 - Keep the ship in the header?
 - On sign-in, use Google's own dark button instead of the plain white "G" drawn in the mockup?
+- Share of spend on wide screens: the four smallest slices are dark greys that are hard to tell apart (the legend gives each percentage). Keep the grey pie, give small slices hatched patterns, or replace the pie with one segmented bar per category?
