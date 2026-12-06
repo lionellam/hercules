@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.13.3 — 6 December 2026
+
+**Fixed**
+- With the experimental **Glossy Theme** on a tablet or computer, the glossy band at the top of each screen and the tab bar at the bottom now span the whole window, instead of stopping at the edges of the app's centred column. The tabs stay where they were.
+
+---
+
 ## 1.13.2 — 6 December 2026
 
 **Fixed**

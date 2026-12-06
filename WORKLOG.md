@@ -2747,3 +2747,24 @@ Last updated: 6 December 2026
 ### Clean-up
 - No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
 
+---
+
+## 6 December 2026 — Version 1.13.3: Glossy Bars Across Wide Windows
+
+### What Was Done
+- The owner asked for the same treatment as 1.13.2 for the Glossy Theme. On a tablet or computer, its top band and its tab bar (a full bar, unlike the Glass Theme's floating capsule) stopped at the edges of the app's centred column.
+- **Fix** (`web/app/glossy.css`): both bars reach out to the window's edges with negative side margins of `50% - 50vw` and pad back in by the same amount, so the title and the tabs stay over the centred column; sideways overflow is clipped on the page body while the theme is on. Only the Glossy Theme changed.
+- **Found and fixed while updating the Test Plan:** M-19 (Glossy Theme) still expected the Settings count "1 of 3 on"; since the fourth feature (Glass Theme, 1.13.0) it reads "1 of 4 on". Test Plan 1.53 had updated Q-10 and M-27 but missed M-19. Lesson: when the number of experimental features changes, search the Test Plan for every "x of y on".
+- Documents: Specification 0.73 (Section 4.11, top band and tab bar rows), Architecture 0.59 (decision 49), Test Plan 1.56 (M-19). Version 1.13.3 (a fix), with a CHANGELOG entry. Application Screens 9.4 is a phone, so it's unchanged.
+
+### Options and the Owner's Choices
+- Option A (both bars across the window, recommended and chosen) or B (only the top band). No mockup: the change was described exactly.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with the Glossy Theme on, measured on Log: at 1,280 pixels both bars ran from 0 to 1,280, the title (172) lined up with the content column (172), and the tabs stayed over the app's column (140 to 1,140), where they were before; at 600 pixels both bars ran 0 to 600, the title at 80 and the tabs over the 480-pixel column (60 to 540); at 375 pixels both bars ran 0 to 375, the title at 20, as before. The page's width equalled the window's at every size.
+- Not tested here: a real tablet, or a browser with a scrollbar that takes up width.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's switch was cleared; the demo account was signed out and removed from the allow-list.
+

@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.72 · Draft 
+Version 0.73 · Draft 
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -82,6 +82,7 @@ Produced with AI Assistance (Claude Code)
 | 0.70 | 2026-12-06 | Lionel Lam | New Section 4.12: an experimental Glass Theme (frosted, floating glass surfaces, light and dark), listed in Section 4.7; the Glossy and Glass themes can't both be on (Sections 4.11 and 4.12) |
 | 0.71 | 2026-12-06 | Lionel Lam | Glass Theme: the top of each screen is a full-width frosted band, flush with the top and sides, instead of a floating block (Section 4.12) |
 | 0.72 | 2026-12-06 | Lionel Lam | Glass Theme: on tablets and computers, the top band spans the whole window, with its contents lined up with the centred column (Section 4.12) |
+| 0.73 | 2026-12-06 | Lionel Lam | Glossy Theme: on tablets and computers, the top band and the tab bar span the whole window, with their contents lined up with the centred column (Section 4.11) |
 
 ---
 
@@ -384,7 +385,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 |---|---|
 | Background | Fine grey-and-white horizontal pinstripes |
 | Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list |
-| Top of each screen | A glossy light-grey band with a fine shadow under it |
+| Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
 | Main buttons | Blue "gel" pills with a shine across the top: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Red gel pills (**Delete expense**, **Sign out** in its confirmation) |
 | Other buttons | White gel pills: **Cancel**, **Keep editing**, **CSV**, the month arrows on History |
@@ -393,7 +394,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Text boxes | White, inset, with a thin grey border: the Log box, History's search (rounded), and the fields on the cards |
 | Cards that slide up and confirmations | Glossy panels with a soft top shine; on the review and edit cards, the details sit in an inset white box |
 | Switches | Blue gel when on, grey inset when off |
-| Tab bar | A glossy light-grey bar; the current tab in blue |
+| Tab bar | A glossy light-grey bar; the current tab in blue. On tablets and computers it spans the whole window, with the tabs staying over the centred column |
 | Undo bar | A dark glossy capsule with **Undo** in light blue |
 
 **What stays the same**

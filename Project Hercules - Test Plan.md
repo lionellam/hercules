@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.55 · Draft
+Version 1.56 · Draft
 Last Reviewed: 6 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -66,6 +66,7 @@ Produced with AI Assistance (Claude Code)
 | 1.53 | 2026-12-06 | Lionel Lam | New M-27 to M-35: the experimental Glass Theme; Q-10 counts four experimental features |
 | 1.54 | 2026-12-06 | Lionel Lam | M-27 and M-28: the top of each screen is a full-width frosted band (1.13.1) |
 | 1.55 | 2026-12-06 | Lionel Lam | M-27: on a computer, the top band spans the whole window (1.13.2) |
+| 1.56 | 2026-12-06 | Lionel Lam | M-19: on a computer, the Glossy Theme's top band and tab bar span the whole window (1.13.3); its Settings count corrected to "1 of 4 on", which 1.53 missed when the fourth feature was added |
 
 ---
 
@@ -346,7 +347,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-16 | Themes and Reduce Motion | With it on: set Appearance to **Dark** and reload; then turn on the device's Reduce Motion setting and reload | In Dark, the loading screen is white, and the Log screen after it is dark. With Reduce Motion on, it disappears without fading |
 | M-17 | Sizes and sign-in | With it on: reload in a computer browser window, wide and narrow; sign out, then sign in again | The white screen fills the window, with the picture and name in the middle at the same size as on a phone. The sign-in screen shows without it; after signing in, the loading screen shows, then the Log screen |
 | M-18 | Switched off | Switch **Loading Screen** off and reload | "Loading…" shows, then the Log screen with its placeholders until the data arrives (M-07). No loading screen. On another device or browser where it was never switched on, it is off |
-| M-19 | Glossy Theme | Switch **Glossy Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: pinstripe background, content in white panels, a glossy top band and tab bar with the current tab in blue, blue gel **Parse** and selected segments, gel bars. The Settings row reads "1 of 3 on" |
+| M-19 | Glossy Theme | Switch **Glossy Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: pinstripe background, content in white panels, a glossy top band and tab bar with the current tab in blue, blue gel **Parse** and selected segments, gel bars. The Settings row reads "1 of 4 on". In computer windows 600, 1,024 and 1,280 pixels wide, the top band and the tab bar span the whole window edge to edge, the title lines up with the content below, the tabs stay over the content, and the page never scrolls sideways |
 | M-20 | Light only | With it on, set Appearance to **Dark**, then **System** on a device in dark mode; then switch Glossy Theme off | With it on, the app stays light, including the phone's status bar. Switched off, the app turns dark, as chosen |
 | M-21 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glossy look shows from the start; the normal look never flashes first |
 | M-22 | Bars | With it on, look at Today by category on Log (one row within today's budget, one over it, one over the month's) and at Summary's budget bars | Rounded gel bars with still diagonal stripes: blue, amber over today's budget, red over budget. Summary's pace marker sits on top. Notes and their colours are as with it off |

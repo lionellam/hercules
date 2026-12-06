@@ -26,6 +26,12 @@ html:root[data-glossy], html:root[data-glossy] body { background: repeating-line
 
 /* The top of each screen: a glossy light-grey band */
 html:root[data-glossy] .pinned-top { background: linear-gradient(180deg, #fdfdfd, #ebebeb); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+/* The top band and the tab bar span the whole window at every size, while their contents stay lined up with the centred
+   column (1.13.3): each reaches out to the window's edges and pads back in by the same amount */
+html:root[data-glossy] .pinned-top,
+html:root[data-glossy] .tabs { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+/* No sideways scrolling from the bars reaching the window's edges, where a scrollbar takes up width */
+html:root[data-glossy] body { overflow-x: clip; }
 
 /* Panels: Log and Summary's columns, History's days, Settings' groups, Categories' lists, the Currency and Experimental lists */
 html:root[data-glossy] .columns > div,
