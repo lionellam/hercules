@@ -3012,6 +3012,7 @@ Last updated: 7 December 2026
 - On the demo account at phone size with Mono on, the headings of Log, History, Summary and Settings were all 20 pixels, bold, white and as written, each starting 78 pixels from the top on History, Summary and Settings; on Log the date sat just below the heading.
 - The change is inside `mono.css`, so the normal look and the other themes can't change.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that, with the Mono Theme on, the headings on Log, History and Summary are bold and white, the same as on Settings.
 
 ### Clean-up
 - No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
@@ -3031,6 +3032,7 @@ Last updated: 7 December 2026
 - With one `[TEST]` expense, the Mono categories box showed as usual (97 pixels, outlined), with the Share of spend box below it.
 - The rules are inside the three theme stylesheets, so the normal look can't change.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.15.2 and that, in the themes, Summary in a month with no expenses shows no empty panel above "No expenses this month."
 
 ### Clean-up
 - The `[TEST]` expense was deleted (none remain), the theme switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
