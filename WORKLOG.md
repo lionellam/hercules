@@ -2980,6 +2980,7 @@ Last updated: 7 December 2026
 - On the demo account at phone size, Log showed **Log an expense** first and "Monday, 7 December" just below it in all six looks: normal light and dark, Glossy, Glass light and dark, and Mono (HERCULES, then the label, then the date).
 - This change touches markup that runs in every look, by design; no other screen has a date under its heading, and no style depended on the old order.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.15.0 and that, on Log, today's date sits just below **Log an expense**.
 
 ### Clean-up
 - No test data was created. The test browser's Appearance and experimental switches were cleared, the window size was reset, and the demo account was signed out and removed from the allow-list.
