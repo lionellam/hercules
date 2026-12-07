@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.78 · Draft 
+Version 0.79 · Draft 
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -88,6 +88,7 @@ Produced with AI Assistance (Claude Code)
 | 0.76 | 2026-12-06 | Lionel Lam | Today by category: when the month's spending, counting today, is exactly the monthly budget, the row shows "Monthly budget used · $0.00 left", as Summary's "Budget used" (Section 4.9) |
 | 0.77 | 2026-12-06 | Lionel Lam | New Section 4.13: an experimental Mono Theme (high contrast, black and white, monospaced, dark only, including the sign-in screen), listed in Section 4.7; only one of the Glossy, Glass and Mono themes can be on (Sections 4.11 to 4.13); the sign-in picture in the Mono Theme (Section 4.8) |
 | 0.78 | 2026-12-07 | Lionel Lam | Glossy Theme: the pinstripe background is even all the way down, however long the screen (Section 4.11) |
+| 0.79 | 2026-12-07 | Lionel Lam | Mono Theme: each day on History is an outlined box (Section 4.13) |
 
 ---
 
@@ -471,7 +472,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
 | Top of each screen | The ship picture in white lines and the name **HERCULES** above the screen's own heading. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
 | Headings | On Log, History and Summary, the heading becomes a small grey label in capitals ("LOG AN EXPENSE", "HISTORY", "SUMMARY"). Settings and its pages keep a bold heading |
-| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. History's days stay a plain list |
+| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too |
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |

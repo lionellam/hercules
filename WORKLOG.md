@@ -2944,3 +2944,23 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - The 60 `[TEST]` expenses were deleted (none remain), the Glossy switch was cleared from the test browser, the demo account was signed out and removed from the allow-list, and the temporary comparison page was deleted.
+
+---
+## 7 December 2026 — Version 1.14.2: History's Days as Outlined Boxes in the Mono Theme
+
+### What Was Done
+- The owner asked for History's expenses, in the Mono Theme, to be grouped by day with a border around each day, as the Glossy and Glass themes do. Before, each day's heading and expenses sat straight on the black page.
+- **Mockup** (`design/mono-history-days-mockups.html`): Now, Proposed and Proposed while searching, with the owner's own expenses. Each day is one thin grey outlined box, the same box Mono uses on Log, Summary and Settings: no fill, rounded corners, the day's heading inside at the top, a line between expenses and none under the last. The owner chose the proposed design.
+- **Code** (`web/app/mono.css` only): each day is drawn from its rows (`h-row`), as the Glossy and Glass day panels are: side lines on every row, the top line on a row with a heading, the bottom line on the last row of a day.
+- Documents: Specification 0.79 (Section 4.13), Architecture 0.65 (decision 51), Test Plan 1.63 (new M-47). Version 1.14.2 (a small change), with a CHANGELOG entry. Application Screens is unchanged: its Mono drawing (9.6) shows Log.
+
+### Checks
+- On the demo account with 10 `[TEST]` expenses over four days, in a phone-sized window: each day was one outlined box with its heading inside, a line between expenses and none under the last; a day with one expense was a single box.
+- Searching "grab": "3 results" and the total above, then one box for each of the three days, with the matches shown in reverse.
+- In a window 1,280 pixels wide, the boxes filled the centred column.
+- The new rules are inside `mono.css`, scoped to `:root[data-mono]`, so the look with the switch off, and in the Glossy and Glass themes, can't change; the History markup wasn't touched.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Slip:** the mockup first drew no phones, because a variable named `top` clashed with the browser's own `window.top`, the same slip as in an earlier mockup; it was renamed. Lesson: don't name mockup variables `top`, `name`, `parent` or `self`.
+
+### Clean-up
+- The 10 `[TEST]` expenses were deleted (none remain), the Mono switch was cleared from the test browser, the demo account was signed out and removed from the allow-list, and the window size was reset.

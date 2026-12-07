@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.62 · Draft
+Version 1.63 · Draft
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -73,6 +73,7 @@ Produced with AI Assistance (Claude Code)
 | 1.60 | 2026-12-06 | Lionel Lam | New B-32: Today by category when the monthly budget is exactly used up (1.13.6) |
 | 1.61 | 2026-12-06 | Lionel Lam | New M-37 to M-45: the experimental Mono Theme; M-10, M-19, M-27, M-30 and Q-10 count five experimental features (1.14.0) |
 | 1.62 | 2026-12-07 | Lionel Lam | New M-46: the Glossy pinstripes on a long screen (1.14.1) |
+| 1.63 | 2026-12-07 | Lionel Lam | New M-47: History's days as outlined boxes in the Mono Theme (1.14.2) |
 
 ---
 
@@ -382,6 +383,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-44 | Wider screens | With it on, use a browser window about 1,280 pixels wide | The content stays in the centred column, with Log and Summary in two columns. The line under the top band and the line above the tab bar run the whole width of the window. Cards and confirmations open as black dialogs with a white outline in the middle |
 | M-45 | Switched off | Switch Mono Theme off. Compare the sign-in screen, Log, Summary, History, Settings, Categories & budgets and Currency with screenshots taken before 1.14.0, in light and dark | Every screen looks exactly as it did before |
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
+| M-47 | Mono Theme: History's days | With **Mono Theme** on, open History on a month with several days of expenses, including a day with one expense; then search for a merchant that appears on more than one day; then use a browser window about 1,280 pixels wide | Each day is one box with a thin grey outline, rounded corners and no fill, with the day's grey heading inside at the top, a line between its expenses and none under the last one, and a gap between boxes. A day with one expense is a single box. In the search, the count and total sit above the boxes, and each day with a match has its own box. In the wide window the boxes fill the centred column |
 
 ### N. Phones
 

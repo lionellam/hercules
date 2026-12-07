@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.14.2 — 7 December 2026
+
+**Changed**
+- **Mono Theme** (experimental): on **History**, each day's expenses are grouped in one box with a thin grey outline, with the day's heading inside at the top, as the Glossy and Glass themes group them. Searches are grouped the same way.
+
+---
+
 ## 1.14.1 — 7 December 2026
 
 **Fixed**
