@@ -3070,3 +3070,13 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 7 December 2026 — Application Screens: Mono Without the Ship and Name
+
+### What Was Done
+- To match version 1.16.0, drawing 9.6 (Mono Theme) on Application Screens no longer shows the small ship and **HERCULES** above the heading: it starts with **Log an expense** and the date below it. The owner approved the change as itemised, after a preview.
+- The embedded white-line ship picture and its styles were removed from the page (about 2.7 KB). The caption is unchanged; no public page draws the Mono sign-in screen, and the user guide has no copy of this drawing.
+
+### Checks
+- Previewed locally in the browser pane, beside drawings 9.4 and 9.5.
