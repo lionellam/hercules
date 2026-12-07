@@ -2960,6 +2960,7 @@ Last updated: 7 December 2026
 - In a window 1,280 pixels wide, the boxes filled the centred column.
 - The new rules are inside `mono.css`, scoped to `:root[data-mono]`, so the look with the switch off, and in the Glossy and Glass themes, can't change; the History markup wasn't touched.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.14.2 and that, with the Mono Theme on, each day on History is its own outlined box.
 - **Slip:** the mockup first drew no phones, because a variable named `top` clashed with the browser's own `window.top`, the same slip as in an earlier mockup; it was renamed. Lesson: don't name mockup variables `top`, `name`, `parent` or `self`.
 
 ### Clean-up
