@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.15.0 — 7 December 2026
+
+**Changed**
+- On **Log**, today's date now sits just below the **Log an expense** heading, in the usual light and dark looks and in the **Glossy**, **Glass** and **Mono** themes.
+
+---
+
 ## 1.14.2 — 7 December 2026
 
 **Changed**

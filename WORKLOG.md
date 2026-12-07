@@ -2965,3 +2965,21 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - The 10 `[TEST]` expenses were deleted (none remain), the Mono switch was cleared from the test browser, the demo account was signed out and removed from the allow-list, and the window size was reset.
+
+---
+## 7 December 2026 — Version 1.15.0: the Date Below "Log an Expense"
+
+### What Was Done
+- The owner asked for a mockup, in every look, of the Log screen with today's date below the **Log an expense** heading instead of above it.
+- **Mockup** (`design/log-date-below-heading-mockups.html`): Now beside Proposed for the normal look in light and dark, the Glossy Theme, the Glass Theme in light and dark, and the Mono Theme, drawn with Application Screens' own drawing styles. The owner chose the proposed order.
+- **Code:** in `web/components/screens/log.tsx` the heading and the date swap places (the date keeps its `sub` style: grey, 14 pixels, 4 pixels below the heading). In `web/app/mono.css`, the date sits 6 pixels under the "LOG AN EXPENSE" label, with 16 pixels before the text box. The Glossy and Glass themes need no change.
+- Documents: Specification 0.80 (Section 4, step 1; Section 4.13), Test Plan 1.64 (A-02, new M-48). The Architecture is unchanged, as no decision is affected. Version 1.15.0 (a visible change in every look), with a CHANGELOG entry.
+- Application Screens (the Log drawings 2.1 to 2.9 and 9.4 to 9.6) and their copies in the user guide still show the date above the heading; changes to them are to be itemised for the owner separately.
+
+### Checks
+- On the demo account at phone size, Log showed **Log an expense** first and "Monday, 7 December" just below it in all six looks: normal light and dark, Glossy, Glass light and dark, and Mono (HERCULES, then the label, then the date).
+- This change touches markup that runs in every look, by design; no other screen has a date under its heading, and no style depended on the old order.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The test browser's Appearance and experimental switches were cleared, the window size was reset, and the demo account was signed out and removed from the allow-list.

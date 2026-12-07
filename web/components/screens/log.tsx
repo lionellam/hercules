@@ -165,8 +165,8 @@ export default function LogScreen({
     <section className="screen pinned-screen">
       <div className="pinned-top">
         <div className="greet">
-          <p className="sub">{today}</p>
           <h1>Log an expense</h1>
+          <p className="sub">{today}</p>
         </div>
         {!online && <p className="offline">You&apos;re offline. Parsing of expenses is not available. Please try again later.</p>}
         <div className="input-wrap">
