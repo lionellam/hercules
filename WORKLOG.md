@@ -3015,3 +3015,22 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 7 December 2026 — Version 1.15.2: No Empty Panel on Summary in the Themes
+
+### What Was Done
+- The owner noticed, in the Mono Theme, an empty rounded outline above "No expenses this month." on Summary, and asked whether it was a bug.
+- **Cause:** in a month with no expenses, Summary's categories column is left empty (the pie column isn't drawn at all, and the message sits outside both). The normal look gives an empty column no box, so nothing shows; the Glossy, Glass and Mono themes draw each column as a panel, card or box, so the empty one showed as a thin empty strip.
+- **Fix** (one rule in each of `web/app/glossy.css`, `glass.css` and `mono.css`): a column with nothing in it (`.columns > div:empty`) isn't drawn. A column with anything in it, including the loading placeholders, is drawn as before. The owner approved it as a separate version after 1.15.1.
+- Documents: Specification 0.82 (Sections 4.11 to 4.13), Architecture 0.67 (decision 49), Test Plan 1.66 (new M-49). Version 1.15.2 (a fix), with a CHANGELOG entry.
+
+### Checks
+- Before the fix, on the demo account with no expenses this month, Summary's first column was empty (no child nodes) and drawn 14 pixels tall with a 1-pixel border in all three themes.
+- After it, the column was hidden (`display: none`, 0 pixels) in Glossy, Glass and Mono, with only "No expenses this month." below the total.
+- With one `[TEST]` expense, the Mono categories box showed as usual (97 pixels, outlined), with the Share of spend box below it.
+- The rules are inside the three theme stylesheets, so the normal look can't change.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The `[TEST]` expense was deleted (none remain), the theme switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

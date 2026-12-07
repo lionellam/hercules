@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.81 · Draft 
+Version 0.82 · Draft 
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -91,6 +91,7 @@ Produced with AI Assistance (Claude Code)
 | 0.79 | 2026-12-07 | Lionel Lam | Mono Theme: each day on History is an outlined box (Section 4.13) |
 | 0.80 | 2026-12-07 | Lionel Lam | Log: today's date sits just below the **Log an expense** heading, in every look (Section 4, step 1; Section 4.13) |
 | 0.81 | 2026-12-07 | Lionel Lam | Mono Theme: Log, History and Summary have the same bold heading as Settings (Section 4.13) |
+| 0.82 | 2026-12-07 | Lionel Lam | Glossy, Glass and Mono themes: an empty panel isn't drawn, so Summary in a month with no expenses shows no empty panel (Sections 4.11 to 4.13) |
 
 ---
 
@@ -396,7 +397,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Part of the app | With Glossy Theme on |
 |---|---|
 | Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
-| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list |
+| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses this month." shows |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
 | Main buttons | Blue "gel" pills with a shine across the top: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Red gel pills (**Delete expense**, **Sign out** in its confirmation) |
@@ -434,7 +435,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the normal look, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen; the current tab is lit, in blue. The content scrolls underneath it |
-| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11) |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11). A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses this month." shows |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules: **Cancel**, **Keep editing**, **CSV**, the round month arrows on History |
@@ -474,7 +475,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
 | Top of each screen | The ship picture in white lines and the name **HERCULES** above the screen's own heading. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
 | Headings | Every screen's heading is bold and white, in the monospaced font, the same size on Log, History, Summary, Settings and Settings' pages; on Log, today's date sits in grey just below it |
-| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too |
+| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses this month." shows |
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |

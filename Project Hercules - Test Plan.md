@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.65 · Draft
+Version 1.66 · Draft
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -76,6 +76,7 @@ Produced with AI Assistance (Claude Code)
 | 1.63 | 2026-12-07 | Lionel Lam | New M-47: History's days as outlined boxes in the Mono Theme (1.14.2) |
 | 1.64 | 2026-12-07 | Lionel Lam | A-02 and new M-48: today's date just below the Log heading, in every look (1.15.0) |
 | 1.65 | 2026-12-07 | Lionel Lam | M-37 and M-48: the Mono Theme's headings all match Settings' (1.15.1) |
+| 1.66 | 2026-12-07 | Lionel Lam | New M-49: no empty panel on Summary in a month with no expenses, in the three themes (1.15.2) |
 
 ---
 
@@ -387,6 +388,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
 | M-47 | Mono Theme: History's days | With **Mono Theme** on, open History on a month with several days of expenses, including a day with one expense; then search for a merchant that appears on more than one day; then use a browser window about 1,280 pixels wide | Each day is one box with a thin grey outline, rounded corners and no fill, with the day's grey heading inside at the top, a line between its expenses and none under the last one, and a gap between boxes. A day with one expense is a single box. In the search, the count and total sit above the boxes, and each day with a match has its own box. In the wide window the boxes fill the centred column |
 | M-48 | Log: the date below the heading | Open Log in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on in turn (Settings → Experimental features) | Each time, **Log an expense** comes first and today's date (for example "Monday, 7 December") sits in grey just below it, with the text box below that. In the Mono Theme, **HERCULES** stays at the top, then **Log an expense** in bold white, then the date |
+| M-49 | Themes: a month with no expenses | On an account with no expenses this month, open Summary with **Glossy Theme**, then **Glass Theme**, then **Mono Theme** on; then log a `[TEST]` expense and open Summary again | With no expenses, below the total there is only "No expenses this month.", with no empty panel, card or box above it. With the expense, the categories show in their panel, card or box as usual |
 
 ### N. Phones
 

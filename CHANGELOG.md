@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.15.2 — 7 December 2026
+
+**Fixed**
+- **Glossy**, **Glass** and **Mono** themes (experimental): on **Summary**, in a month with no expenses, an empty panel no longer shows above "No expenses this month."
+
+---
+
 ## 1.15.1 — 7 December 2026
 
 **Changed**

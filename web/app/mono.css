@@ -49,6 +49,8 @@ html:root[data-mono] .currency-list,
 html:root[data-mono] .experiment-list {
   display: block; border: 1px solid var(--m-box); border-radius: 10px; padding: 2px 14px 10px; margin-top: 14px;
 }
+/* A column with nothing in it isn't drawn: Summary's categories column is empty in a month with no expenses (1.15.2) */
+html:root[data-mono] .columns > div:empty { display: none; }
 html:root[data-mono] .columns > div > .recent-h:first-child,
 html:root[data-mono] .columns > div > .cat:first-child,
 html:root[data-mono] .columns > div > .pie:first-child,
