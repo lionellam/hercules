@@ -3067,6 +3067,7 @@ Last updated: 7 December 2026
 - Signing out with the app's own **Sign out** button, with Mono on, landed on the usual sign-in screen with no `data-mono`, and the usual light and dark status-bar colours.
 - With the switch off nothing changes: the removed rules applied only under `data-mono`, and the sign-in page never had it with the switch off.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.0, that with the Mono Theme on each screen starts with its own heading, with no ship or name above it, and that the sign-in screen has its usual look.
 
 ### Clean-up
 - No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
