@@ -3034,3 +3034,13 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - The `[TEST]` expense was deleted (none remain), the theme switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 7 December 2026 — Application Screens: the Mono Heading
+
+### What Was Done
+- To match version 1.15.1, drawing 9.6 (Mono Theme) on Application Screens shows **Log an expense** in bold white, instead of a small grey "LOG AN EXPENSE" label, with the date in grey below it. The owner approved the change as itemised, after a preview.
+- The drawing's heading is 16 pixels, the app's 20 at the drawings' scale. The caption is unchanged; the user guide has no copy of this drawing.
+
+### Checks
+- Previewed locally in the browser pane, beside drawings 9.4 and 9.5.
