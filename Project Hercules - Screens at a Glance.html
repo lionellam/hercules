@@ -79,6 +79,8 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .top.flat { border-bottom: none; }
 .m h5 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 .m .sub { color: var(--m-muted); font-size: 11.5px; }
+/* Log: the date just below the heading */
+.m h5 + .sub { margin-top: 3px; }
 .m .body { padding: 0 16px 16px; }
 .m .input { position: relative; background: var(--m-soft); border-radius: 12px; padding: 10px 11px 8px; margin-top: 12px; }
 .m .input .txt { font-size: 14px; min-height: 36px; padding-right: 24px; }
@@ -225,7 +227,8 @@ body .m.mo, body.mdark .m.mo { --m-bg: #000; --m-text: #fff; --m-muted: #8f8f8f;
   background: #000; color: #fff; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 .m.mo .brand { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: .03em; margin-bottom: 9px; }
 .m.mo .brand i { width: 22px; height: 22px; background: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5UooooAeI2K7gMjrxzj60+3jQurTbxDuAbZ94+w96cgW3EcjgMW+bAbqOmDjp3/Ot7wto8+tanHObW2GnwvmRZpfLiI5IQtuDYOMcHP40AYL2jKxXIXB/j+WmpDlZAdpYDjDjrn9a1dQ0oS6xBa29rDH5+wqtrI8qfMccFsn+dM13TbLTbvyLY30iknZ9ot/JZlBIBxk55HpQBkEFTggg+hpKmZwIzGDuwOSee/aoaACiiug0jwtcanaC8tbizMSkLK0kwQwsTgKVPPP94cc4yDQBjhAoDzc44VPWvXfBNv4e0jQdOl8TWNpNb3Raed3aXzl+8I0iVQFXoCWYnjgDueRsfDVvDfrGl9Y30kRDzeQ28RIpyx6YIx+H1rsNB02D4j3UmkzXKRajKz3NshcLshVcDk4U7jzj0GeMUALDZ+HtVjiKX7qqtHDcXEKrZxRQdSdrMzs6+g+9muC8WaRbW0Bngvo51hk8qPY5k8xSWKktgBTgdOa9RtPhydW02y0BWtYZbuMqlwrLjepO0k8bhn5SeeDkdBWJB8P9Qsra90l9Ig1S7hlKOBvdUlXjHykAEAnrxQB4/nAPvSVLdW8lpcy28q7ZI2KMPcVFQAVqeHdUuNM1BGt5jC0n7vf1GDxhh0KnuDwRWekLyAlAWwMnAJ4qza6Lqd9GZLTT7q4RTgmGJnx9cCgD1y307T7fw1dXHhvTkkv5Yyus288jJLYbcbjCP4oDyc8sMAGtvxBol2jz6RonjPTNNijjWU6d9qZJGXYTyV+VemdhI/OuN+ElxqnhTxVZS6/ouqNo9xm2eQwSf6MW6SKQMqRjnH8JbrX2RN4G0j7HDNpul6a0O05RbVA8gZSCN+DycnPrQB8w+GvDaWWlPq17dzI+omKO2v7SRZXgc/eCknr8p5zxu45FPi1d77wzG2kWMt1d3cKJBPeyvPMQTI0rPg4DblYKR0VccnmvZR4B8O29r9jt/DUtvJbTJMLaFJbeOR1YsASFwRyc8fTFdTo+lw2elQWGlaDp2h/Z28xUhh/dooz8xbA45J/HrzQB8Aa4JF1i9WVAkiTOrKFxyDjp+FUq9V8Z/C7xb4u8Za1rOiaBdy6ffahM0ErqE8wFz8/J4B5PXvXC+IfDN14Zme0vzGlwpwVVsg/TvQBW03UxaS2+2yimMbZZGZsTc8A4PBHtj8a9J0fxTpd0yz3ENlpNsBkNNK8+44+6qRjJY8cEj3NeR1ZsrpLZw8iGVV+ZYicIzf7Xt7d6APqTwx4pt/EWnQaU6W6xOTj7NZtNIqngnaz8cYyQRxXWL4RiSGI7INdW1QG1hvJZ8rGveNN+BtA6DOeea+SLfx94gsrprmx1CWylfq1v8vPqPT8K2/DXxa1nTtRa61a8vb9nO4XDTsZYyBwAScbfYYoA+zbGG1W2hnkv720spEIe2uGBRn/2Q7kbevGPx4qeB9OQi+mn0p22sFldxIxxjPzDAUdOM4HHWvie4+LuvTGSeOKxhvZc77lIueTk7VPyqT3IHNcve+IdW1KWSS81C6naT7weVsH8M0AfWnjT4ifDy80q60zX/EuqWksk0lrJHamRpF2HBJ2nhTxgng56dcfPPxLbQ9RK3fhfU9QuNKtSsAt9RkLSoSCQys33lbDEgH5T6A1xa6pdiBoGkEkbdVkQP+RIyPwqrk4x2oA//9k=") center / cover no-repeat; }
-.m.mo .top .sub { margin: 0 0 9px; }
+/* Log: the label, then the date just below it */
+.m.mo .top h5 + .sub { margin: 4px 0 10px; }
 .m.mo h5 { font-size: 9.5px; font-weight: 500; color: var(--m-muted); text-transform: uppercase; letter-spacing: .08em; }
 .m.mo .input { background: transparent; border: 1px solid #5a5a5a; border-radius: 8px; }
 .m.mo .btn { background: #fff; color: #000; border-radius: 6px; font-weight: 700; }
@@ -435,8 +438,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-1">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt ph">e.g. Lunch at LJS for $4.50 yesterday</div><div class="row"><span class="btn dim">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$0.00</b></div>
         </div>
@@ -451,8 +454,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-2">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$32.10</b></div>
         </div>
@@ -471,8 +474,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-3">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn dim">Parsing…</span></div></div>
           <div class="spent"><span>Spent today</span><b>$32.10</b></div>
         </div>
@@ -492,8 +495,8 @@ html.wv-lock { overflow: hidden; }
       <div class="phone"><div class="m">
         <div class="fade">
           <div class="top">
-            <div class="sub">Saturday, 7 November</div>
             <h5>Log an expense</h5>
+            <div class="sub">Saturday, 7 November</div>
             <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn dim">Parse</span></div></div>
           </div>
         </div>
@@ -515,8 +518,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-5">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt ph">e.g. Lunch at LJS for $4.50 yesterday</div><div class="row"><span class="btn dim">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$36.60</b></div>
           <div class="toast">Saved</div>
@@ -538,8 +541,8 @@ html.wv-lock { overflow: hidden; }
       <div class="phone"><div class="m">
         <div class="fade">
           <div class="top">
-            <div class="sub">Saturday, 7 November</div>
             <h5>Log an expense</h5>
+            <div class="sub">Saturday, 7 November</div>
             <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn dim">Parse</span></div></div>
           </div>
         </div>
@@ -559,8 +562,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-7">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt ph">e.g. Lunch at LJS for $4.50 yesterday</div><div class="row"><span class="btn dim">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$32.10</b></div>
           <div class="ni"><span>Not included: THB 450.00</span><span class="q on">?</span>
@@ -579,8 +582,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-8">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="offline">You're offline. Parsing of expenses is not available. Please try again later.</div>
           <div class="input"><div class="txt">Taxi home 18.60</div><span class="mx">×</span><div class="row"><span class="btn dim">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$32.10</b></div>
@@ -597,8 +600,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s2-9">
       <div class="phone"><div class="m">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt ph">e.g. Lunch at LJS for $4.50 yesterday</div><div class="row"><span class="btn dim">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$177.10</b></div>
         </div>
@@ -1099,8 +1102,8 @@ html.wv-lock { overflow: hidden; }
       <div class="phone"><div class="m">
         <div class="fade">
           <div class="top">
-            <div class="sub">Saturday, 7 November</div>
             <h5>Log an expense</h5>
+            <div class="sub">Saturday, 7 November</div>
             <div class="input"><div class="txt">fairprice 23.80</div><span class="mx">×</span><div class="row"><span class="btn dim">Parse</span></div></div>
           </div>
         </div>
@@ -1128,8 +1131,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s9-4">
       <div class="phone"><div class="m gl">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$156.60</b></div>
         </div>
@@ -1148,8 +1151,8 @@ html.wv-lock { overflow: hidden; }
     <figure id="s9-5">
       <div class="phone"><div class="m gs">
         <div class="top">
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$156.60</b></div>
         </div>
@@ -1169,8 +1172,8 @@ html.wv-lock { overflow: hidden; }
       <div class="phone"><div class="m mo">
         <div class="top">
           <div class="brand"><i></i>HERCULES</div>
-          <div class="sub">Saturday, 7 November</div>
           <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
           <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
           <div class="spent"><span>Spent today</span><b>$156.60</b></div>
         </div>

@@ -2983,3 +2983,16 @@ Last updated: 7 December 2026
 
 ### Clean-up
 - No test data was created. The test browser's Appearance and experimental switches were cleared, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 7 December 2026 — Application Screens and User Guide: the Date Below "Log an Expense"
+
+### What Was Done
+- To match version 1.15.0, the Log drawings show **Log an expense** first, with the date in grey just below it. The owner approved the change as itemised, after a preview.
+- Application Screens: the 13 Log drawings (2.1 to 2.9, 9.2, 9.4, 9.5 and 9.6). In 9.6 (Mono), **HERCULES** comes first, then the "LOG AN EXPENSE" label, then the date. The drawing styles gained a small gap under the heading (`.m h5 + .sub`), and Mono's date spacing now follows its label.
+- User guide: the 3 Log pictures (2.2, 2.4 and 2.9), with the same gap; "Updated" set to 7 December 2026.
+- Captions and the guide's wording are unchanged.
+
+### Checks
+- Previewed locally in the browser pane: sections 2 and 9 of Application Screens, and the guide's Today by category picture.
+- The guide's pictures 2.2, 2.4 and 2.9 are identical to their Application Screens drawings.
