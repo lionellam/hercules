@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Mono Theme without the ship and name, and the usual sign-in screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: (1) the Mono Theme's screens without the ship and HERCULES above each heading; (2) the sign-in screen in its usual
+   look whatever the theme, as with the Glossy and Glass themes. Sizes are the app's at 280/375 scale. */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1260px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+h2.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 21px; margin: 34px 0 6px; }
+h3.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 16px; margin: 20px 0 0; color: var(--muted); }
+p.lead { color: var(--muted); max-width: 880px; line-height: 1.55; margin-bottom: 10px; }
+p.lead b { color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 12px; align-items: flex-start; }
+figure { margin: 0; }
+.cap { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; max-width: 280px; }
+.cap b { color: var(--text); }
+
+.phone { --bg: #000; --fg: #fff; --dim: #8f8f8f; --line: #2e2e2e; --box: #5a5a5a; --off: #4a4a4a;
+  width: 280px; height: 300px; border-radius: 36px 36px 0 0; border: 9px solid #1c1c1c; border-bottom: 0; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--fg); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 12px; }
+.phone.tall { height: 560px; border-radius: 36px; border-bottom: 9px solid #1c1c1c; }
+.status { display: flex; justify-content: space-between; padding: 10px 20px 0; font-size: 10px; font-family: -apple-system, system-ui, sans-serif; }
+.band { padding: 18px 16px 12px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 8px; height: 27px; margin-bottom: 12px; font-size: 17.5px; font-weight: 700; letter-spacing: .03em; }
+.ship { width: 27px; height: 27px; background: url("logo-ship-source.webp") center / 140% no-repeat; filter: grayscale(1) invert(1) contrast(1.6); }
+.h { font-size: 16.7px; font-weight: 700; }
+.date { color: var(--dim); font-size: 11.7px; margin-top: 4px; }
+.box { border: 1px solid var(--box); border-radius: 8px; padding: 9px 10px; margin-top: 12px; color: var(--dim); }
+.box .btn { float: right; margin-top: 18px; background: #262626; color: #8a8a8a; font-weight: 700; border-radius: 6px; padding: 4px 9px; }
+.box::after { content: ""; display: block; clear: both; }
+.mnav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.mnav .arw { width: 28px; height: 28px; border: 1px solid var(--box); border-radius: 7px; display: grid; place-items: center; }
+.mnav .arw.off { color: var(--off); border-color: var(--line); }
+.mnav b { font-size: 12.5px; }
+.seg { display: flex; gap: 18px; margin-top: 10px; }
+.seg span { padding: 3px 0 6px; font-weight: 700; font-size: 12.5px; color: var(--off); }
+.seg .on { color: var(--fg); box-shadow: inset 0 -3px 0 var(--fg); }
+.tot { padding: 12px 16px; }
+.tot .s { color: var(--dim); }
+.tot .big { font-size: 24px; font-weight: 700; margin-top: 2px; }
+.spent { display: flex; justify-content: space-between; margin-top: 10px; color: var(--dim); }
+.spent b { color: var(--fg); }
+.group { margin: 14px 16px 0; border: 1px solid var(--box); border-radius: 8px; padding: 9px 11px; }
+.group .lab { color: var(--dim); font-size: 9.6px; letter-spacing: .08em; }
+.group .r { padding: 8px 0 2px; }
+
+/* Sign-in */
+.si { display: flex; flex-direction: column; justify-content: space-between; height: calc(100% - 24px); padding: 0 16px 32px; text-align: center; }
+.si .top { margin-top: 56px; }
+.si .art { width: 134px; height: 134px; border-radius: 21px; margin: 0 auto 13px; background: #fff url("logo-ship-source.webp") center / 118% no-repeat; }
+.si h4 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.si .tag { font-size: 10.5px; margin-top: 3px; }
+.gbtn { height: 39px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12px; font-weight: 500; }
+.gbtn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); }
+.fine { font-size: 9px; margin-top: 8px; }
+/* The usual look, light and dark */
+.si-light { background: #fff; color: #18181b; font-family: Inter, -apple-system, system-ui, sans-serif; }
+.si-light .tag, .si-light .fine { color: #71717a; } .si-light .gbtn { border: 1px solid #747775; background: #fff; color: #1f1f1f; }
+.si-dark { background: #18181b; color: #f4f4f5; font-family: Inter, -apple-system, system-ui, sans-serif; }
+.si-dark .tag, .si-dark .fine { color: #a1a1aa; } .si-dark .gbtn { border: 1px solid #8e918f; background: #131314; color: #e3e3e3; }
+/* Mono now */
+.si-mono .art { background: transparent url("logo-ship-source.webp") center / 118% no-repeat; filter: grayscale(1) invert(1) contrast(1.6); }
+.si-mono h4 { text-transform: uppercase; letter-spacing: .04em; font-size: 21px; }
+.si-mono .tag, .si-mono .fine { color: var(--dim); } .si-mono .gbtn { border: 1px solid #8e918f; background: #131314; color: #e3e3e3; font-family: Inter, -apple-system, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="t">Mono Theme: no ship and name, and the usual sign-in screen</h1>
+  <p class="lead"><b>1. The ship and HERCULES go.</b> In the Mono Theme, the small white ship and the name above each screen's heading are removed, so each screen starts with its own heading, as in the normal look and the other themes. Everything below moves up by the space they took (about 46 pixels).</p>
+  <p class="lead"><b>2. One sign-in screen for every theme.</b> The sign-in screen is shown in its usual look whatever theme is on, as with the Glossy and Glass themes: the colour ship on its white card, <b>Hercules</b>, the tagline and Google's button, in light or dark as <b>Appearance</b> sets. The Mono Theme then applies only once signed in.</p>
+
+  <h2 class="t">1. The top of each screen</h2>
+  <h3 class="t">Now</h3>
+  <div class="row" id="now"></div>
+  <h3 class="t">Proposed</h3>
+  <div class="row" id="prop"></div>
+
+  <h2 class="t">2. The sign-in screen</h2>
+  <div class="row" id="signin"></div>
+</main>
+<script>
+const head = `<div class="status"><span>12:45</span><span>100%</span></div>`;
+const brandBar = `<div class="brand"><div class="ship"></div>HERCULES</div>`;
+const ph = (body, cls = "") => `<div class="phone ${cls}">${head}${body}</div>`;
+const log = (b) => ph(`<div class="band">${b}<p class="h">Log an expense</p><p class="date">Monday, 7 December</p>
+  <div class="box">e.g. Lunch at LJS for $4.50 yesterday<span class="btn">Parse</span></div>
+  <div class="spent"><span>Spent today</span><b>$29.10</b></div></div>`);
+const hist = (b) => ph(`<div class="band">${b}<p class="h">History</p>
+  <div class="mnav"><span class="arw">‹</span><b>December 2026</b><span class="arw off">›</span></div>
+  <div class="box">⌕ Search expenses</div></div>`);
+const sum = (b) => ph(`<div class="band">${b}<p class="h">Summary</p>
+  <div class="seg"><span class="on">December</span><span>November</span></div></div>
+  <div class="tot"><p class="s">Spent so far this month</p><p class="big">$412.35</p></div>`);
+const set = (b) => ph(`<div class="band">${b}<p class="h">Settings</p></div>
+  <div class="group"><p class="lab">SPENDING</p><p class="r">Categories &amp; budgets</p></div>`);
+const fig = (h, c) => `<figure>${h}<p class="cap">${c}</p></figure>`;
+document.getElementById("now").innerHTML = [
+  fig(log(brandBar), "<b>Log.</b> The ship and HERCULES above the heading."),
+  fig(hist(brandBar), "<b>History.</b>"), fig(sum(brandBar), "<b>Summary.</b>"), fig(set(brandBar), "<b>Settings.</b>"),
+].join("");
+document.getElementById("prop").innerHTML = [
+  fig(log(""), "<b>Log.</b> <b>Log an expense</b> at the top, the date below it."),
+  fig(hist(""), "<b>History.</b>"), fig(sum(""), "<b>Summary.</b>"), fig(set(""), "<b>Settings.</b>"),
+].join("");
+const si = (cls) => ph(`<div class="si ${cls}"><div class="top"><div class="art"></div><h4>Hercules</h4><p class="tag">Log expenses the way you'd say them.</p></div>
+  <div><div class="gbtn"><i></i>Sign in with Google</div></div></div>`, `tall ${cls}`);
+document.getElementById("signin").innerHTML = [
+  fig(si("si-mono"), "<b>Now, Mono Theme.</b> Black, the ship in white lines, HERCULES in capitals, in the monospaced font."),
+  fig(si("si-light"), "<b>Proposed, any theme (light).</b> The usual sign-in screen: the colour ship on its white card, <b>Hercules</b>, Google's button."),
+  fig(si("si-dark"), "<b>Proposed, any theme (dark).</b> The same in dark, when Appearance is Dark (or System on a dark device)."),
+].join("");
+</script>
+</body>
+</html>

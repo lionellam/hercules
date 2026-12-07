@@ -3046,3 +3046,27 @@ Last updated: 7 December 2026
 
 ### Checks
 - Previewed locally in the browser pane, beside drawings 9.4 and 9.5.
+
+---
+## 7 December 2026 — Version 1.16.0: Mono Without the Ship and Name, and One Sign-in Screen
+
+### What Was Done
+- The owner asked, for the Mono Theme: (1) to remove the ship and "HERCULES" above each heading, and (2) to keep the sign-in screen the same whatever theme is on.
+- **Mockup** (`design/mono-no-brand-signin-mockups.html`): the top of Log, History, Summary and Settings with and without the ship and name, and the sign-in screen as now in Mono beside the usual screen in light and dark. The owner chose both changes, having been told that with Appearance set to Light, signing out of Mono goes from a black screen to a white one.
+- **Code:**
+  - `web/app/mono.css`: the rule drawing the ship and name (`.pinned-top::before`) and all the sign-in rules are removed, with the Google button colours they used.
+  - `web/app/layout.tsx`: the page-head script sets `data-mono` only on the app's page, as for the other themes.
+  - `web/public/hercules-ship-mono.png` is deleted; nothing else used it.
+  - `CLAUDE.md` no longer lists the sign-in check or the picture as part of Mono's own code.
+- Documents: Specification 0.83 (Sections 4.8 and 4.13), Architecture 0.68 (decision 51), Test Plan 1.67 (M-37, M-42, M-45, M-48). Version 1.16.0 (where the theme applies changes), with a CHANGELOG entry.
+- Application Screens 9.6 still shows the ship and name; that change is to be itemised for the owner separately.
+
+### Checks
+- With Mono saved in the test browser, the sign-in page had no `data-mono` and the usual look (Inter, the colour ship on its white card, Google's button), in dark as the pane's device is set.
+- Signed in on the demo account at phone size: Mono applied, with nothing drawn above the heading; the headings of Log, History, Summary and Settings each started 32 pixels from the top.
+- Signing out with the app's own **Sign out** button, with Mono on, landed on the usual sign-in screen with no `data-mono`, and the usual light and dark status-bar colours.
+- With the switch off nothing changes: the removed rules applied only under `data-mono`, and the sign-in page never had it with the switch off.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

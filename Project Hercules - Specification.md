@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.82 · Draft 
+Version 0.83 · Draft 
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -92,6 +92,7 @@ Produced with AI Assistance (Claude Code)
 | 0.80 | 2026-12-07 | Lionel Lam | Log: today's date sits just below the **Log an expense** heading, in every look (Section 4, step 1; Section 4.13) |
 | 0.81 | 2026-12-07 | Lionel Lam | Mono Theme: Log, History and Summary have the same bold heading as Settings (Section 4.13) |
 | 0.82 | 2026-12-07 | Lionel Lam | Glossy, Glass and Mono themes: an empty panel isn't drawn, so Summary in a month with no expenses shows no empty panel (Sections 4.11 to 4.13) |
+| 0.83 | 2026-12-07 | Lionel Lam | Mono Theme: no ship or name above the headings, and the sign-in screen keeps its usual look, as in the other themes (Sections 4.8, 4.13) |
 
 ---
 
@@ -304,7 +305,6 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 - **Sign-in screen:** the whole picture, 180 pixels square on a white card with rounded corners, sits above "Hercules" and "Log expenses the way you'd say them.". On the light theme the card can't be told apart from the white screen; on the dark theme it shows as a white card. The picture is decoration only: screen readers skip it and read "Hercules" next.
 - **App icon:** a close-up of the same picture (the ship and the waves under it, leaving out most of the stars), on white. It's the icon on the home screen (180 pixels on iPhone; 192 and 512 pixels for Android and installed apps) and, with rounded corners, in the browser tab (64 pixels).
 - **Loading screen** (experimental, Section 4.10): the whole picture, 160 pixels square on white, from a 320-pixel copy.
-- **Mono Theme** (experimental, Section 4.13): a white-on-black copy of the whole picture, in grey tones, with no card: 180 pixels square on the sign-in screen, and 32 pixels beside the "HERCULES" name at the top of each screen.
 - **Phones keep their icon:** a phone that already has Hercules on its home screen keeps the icon it was added with. Removing Hercules from the home screen and adding it again shows the current icon.
 
 ### 4.9 Today by Category (Log Screen)
@@ -473,7 +473,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 |---|---|
 | Colours | White text on pure black. Grey for secondary text, labels and lines. Red for over the monthly budget, delete and sign out; amber for over today's budget, as without the theme; green for "Saved" |
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
-| Top of each screen | The ship picture in white lines and the name **HERCULES** above the screen's own heading. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
+| Top of each screen | The screen's own heading at the top, as without the theme. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
 | Headings | Every screen's heading is bold and white, in the monospaced font, the same size on Log, History, Summary, Settings and Settings' pages; on Log, today's date sits in grey just below it |
 | Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses this month." shows |
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
@@ -487,7 +487,6 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Tab bar | Text only, without icons: the current tab in white with a white line above it, the others in grey. On tablets and computers, its top line spans the whole window |
 | Cards that slide up, and confirmations | Black, with a white line along the top edge on a phone; on tablets and computers, a black dialog with a white outline |
 | Switches | Outlined capsules; when on, solid white with a black knob |
-| Sign-in screen | The ship picture in white lines on black, with no white card, above **HERCULES** in capitals; **Sign in with Google** is Google's own dark button, with the colour "G" |
 
 **What stays the same**
 
@@ -498,7 +497,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 **How it works with the rest of the app**
 
 - **Dark only:** with the switch on, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when the switch is turned off.
-- **The sign-in screen too:** unlike the Glossy and Glass themes, the Mono Theme also applies to the sign-in screen on that device, so signing out and back in stays in the same look.
+- **Not on the sign-in screen:** as with the Glossy and Glass themes, the sign-in screen keeps its usual look, in light or dark as Appearance sets, whatever theme is on, so it is the same for everyone.
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Only one theme at a time:** switching Mono Theme on switches the Glossy and Glass themes off, and switching either of them on switches Mono Theme off.
 - **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.

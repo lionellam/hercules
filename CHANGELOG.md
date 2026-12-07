@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.0 — 7 December 2026
+
+**Changed**
+- **Mono Theme** (experimental): the small ship and **HERCULES** above each screen's heading are gone, so each screen starts with its own heading, as in the other themes.
+- The sign-in screen now looks the same whatever theme is on: the usual screen, in light or dark as **Appearance** sets. The **Mono Theme** applies once you're signed in, as the **Glossy** and **Glass** themes do.
+
+---
+
 ## 1.15.2 — 7 December 2026
 
 **Fixed**

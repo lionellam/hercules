@@ -36,10 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Loading Screen switched on, shows the loading screen (components/loading-screen.tsx, Architecture decision 47).
             With Glossy Theme on, sets data-glossy in the app itself, not on the sign-in page (Architecture decision 49); with
             Glass Theme on, data-glass the same way, and only Glass if both were somehow saved (Architecture decision 50); with
-            Mono Theme on, data-mono, on the sign-in page too, and only Mono if more than one was saved (Architecture decision 51) */}
+            Mono Theme on, data-mono the same way, and only Mono if more than one was saved (Architecture decision 51) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}try{var x=JSON.parse(localStorage.getItem("hercules-experiments")||"{}");if(x&&x["loading-screen"]===true)d.dataset.splash="on";var p=location.pathname;if(x&&x["mono-theme"]===true&&(p==="/"||p==="/signin"))d.dataset.mono="on";else if(x&&p==="/"){if(x["glass-theme"]===true)d.dataset.glass="on";else if(x["glossy-theme"]===true)d.dataset.glossy="on"}}catch(e){}})()`,
+            __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}try{var x=JSON.parse(localStorage.getItem("hercules-experiments")||"{}");if(x&&x["loading-screen"]===true)d.dataset.splash="on";var p=location.pathname;if(x&&p==="/"){if(x["mono-theme"]===true)d.dataset.mono="on";else if(x["glass-theme"]===true)d.dataset.glass="on";else if(x["glossy-theme"]===true)d.dataset.glossy="on"}}catch(e){}})()`,
           }}
         />
       </head>
