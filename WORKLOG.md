@@ -2940,6 +2940,7 @@ Last updated: 7 December 2026
 - On the demo account with 60 `[TEST]` expenses, History in the Glossy Theme was 4,184 pixels tall, and the stripes were even from top to bottom; the body's background was the new 4-pixel tile.
 - The change is one rule inside `glossy.css`, scoped to `:root[data-glossy]`, so the look with the switch off, and in the Glass and Mono themes, can't change.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (7 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.14.1 and that, with the Glossy Theme on, the pinstripe background is even all the way down a long month on History.
 
 ### Clean-up
 - The 60 `[TEST]` expenses were deleted (none remain), the Glossy switch was cleared from the test browser, the demo account was signed out and removed from the allow-list, and the temporary comparison page was deleted.
