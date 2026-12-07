@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.64 · Draft
+Version 1.65 · Draft
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -75,6 +75,7 @@ Produced with AI Assistance (Claude Code)
 | 1.62 | 2026-12-07 | Lionel Lam | New M-46: the Glossy pinstripes on a long screen (1.14.1) |
 | 1.63 | 2026-12-07 | Lionel Lam | New M-47: History's days as outlined boxes in the Mono Theme (1.14.2) |
 | 1.64 | 2026-12-07 | Lionel Lam | A-02 and new M-48: today's date just below the Log heading, in every look (1.15.0) |
+| 1.65 | 2026-12-07 | Lionel Lam | M-37 and M-48: the Mono Theme's headings all match Settings' (1.15.1) |
 
 ---
 
@@ -374,7 +375,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |
 | M-35 | Switched off | Switch Glass Theme off. Compare Log, Summary, History, Settings, Categories & budgets and Currency with screenshots taken before 1.13.0, in light and dark | Every screen looks exactly as it did before |
 | M-36 | Always-visible scroll bars | On a Mac, set System Settings → Appearance → **Show scroll bars** to **Always**. In a browser window about 1,280 pixels wide, switch between a screen that doesn't scroll (Log with few expenses) and one that does (Settings in a short window, or a full History month), in the normal look and with each theme | The title and the tab buttons stay in exactly the same place on every screen; nothing shifts sideways when moving between screens that scroll and screens that don't |
-| M-37 | Mono Theme | Switch **Mono Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: white text on pure black in a monospaced font; the small white ship and **HERCULES** at the top of each screen; on Log, History and Summary the heading is a small grey label in capitals; content in boxes with a thin grey outline; a solid white **Parse**; a tab bar of words only, the current one white with a white line above it. The Settings row reads "1 of 5 on" |
+| M-37 | Mono Theme | Switch **Mono Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload: white text on pure black in a monospaced font; the small white ship and **HERCULES** at the top of each screen; every tab's heading (**Log an expense**, **History**, **Summary**, **Settings**) is bold and white, the same size on each; content in boxes with a thin grey outline; a solid white **Parse**; a tab bar of words only, the current one white with a white line above it. The Settings row reads "1 of 5 on" |
 | M-38 | Dark only | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in light mode; then switch Mono Theme off | The app stays black whatever Appearance says, and so does the phone's status bar. With the switch off, the app follows the Appearance choice again |
 | M-39 | Only one theme | With Mono Theme on, switch **Glass Theme** on; then **Glossy Theme**; then Mono Theme again | Each switch turns the other two off at once (their switches flip), and only the newest theme shows. The Settings row reads "1 of 5 on" each time |
 | M-40 | Bars, notes and buttons | With it on: look at Today by category and Summary, with a category over today's budget and one over its monthly budget; open a category on Summary; search History for a merchant | The budget bars are rows of small blocks: white for what's spent, dark grey for what's left; amber all the way across when over today's budget, red when over the monthly budget. "Daily budget exceeded" is amber and "Monthly budget exceeded" is red; "Budget not set" is an outlined grey pill. The pace marker is a white tick; the chart is white and grey on black. The pie chart keeps its colours. Search matches show as black text on a white block |
@@ -385,7 +386,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-45 | Switched off | Switch Mono Theme off. Compare the sign-in screen, Log, Summary, History, Settings, Categories & budgets and Currency with screenshots taken before 1.14.0, in light and dark | Every screen looks exactly as it did before |
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
 | M-47 | Mono Theme: History's days | With **Mono Theme** on, open History on a month with several days of expenses, including a day with one expense; then search for a merchant that appears on more than one day; then use a browser window about 1,280 pixels wide | Each day is one box with a thin grey outline, rounded corners and no fill, with the day's grey heading inside at the top, a line between its expenses and none under the last one, and a gap between boxes. A day with one expense is a single box. In the search, the count and total sit above the boxes, and each day with a match has its own box. In the wide window the boxes fill the centred column |
-| M-48 | Log: the date below the heading | Open Log in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on in turn (Settings → Experimental features) | Each time, **Log an expense** comes first and today's date (for example "Monday, 7 December") sits in grey just below it, with the text box below that. In the Mono Theme, **HERCULES** stays at the top, then "LOG AN EXPENSE" as a small grey label, then the date |
+| M-48 | Log: the date below the heading | Open Log in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on in turn (Settings → Experimental features) | Each time, **Log an expense** comes first and today's date (for example "Monday, 7 December") sits in grey just below it, with the text box below that. In the Mono Theme, **HERCULES** stays at the top, then **Log an expense** in bold white, then the date |
 
 ### N. Phones
 

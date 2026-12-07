@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.15.1 — 7 December 2026
+
+**Changed**
+- **Mono Theme** (experimental): the headings on **Log**, **History** and **Summary** are bold and white, the same as on **Settings**, instead of small grey labels in capitals.
+
+---
+
 ## 1.15.0 — 7 December 2026
 
 **Changed**

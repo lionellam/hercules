@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.80 · Draft 
+Version 0.81 · Draft 
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -90,6 +90,7 @@ Produced with AI Assistance (Claude Code)
 | 0.78 | 2026-12-07 | Lionel Lam | Glossy Theme: the pinstripe background is even all the way down, however long the screen (Section 4.11) |
 | 0.79 | 2026-12-07 | Lionel Lam | Mono Theme: each day on History is an outlined box (Section 4.13) |
 | 0.80 | 2026-12-07 | Lionel Lam | Log: today's date sits just below the **Log an expense** heading, in every look (Section 4, step 1; Section 4.13) |
+| 0.81 | 2026-12-07 | Lionel Lam | Mono Theme: Log, History and Summary have the same bold heading as Settings (Section 4.13) |
 
 ---
 
@@ -472,7 +473,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Colours | White text on pure black. Grey for secondary text, labels and lines. Red for over the monthly budget, delete and sign out; amber for over today's budget, as without the theme; green for "Saved" |
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
 | Top of each screen | The ship picture in white lines and the name **HERCULES** above the screen's own heading. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
-| Headings | On Log, History and Summary, the heading becomes a small grey label in capitals ("LOG AN EXPENSE", "HISTORY", "SUMMARY"); on Log, today's date sits just below it. Settings and its pages keep a bold heading |
+| Headings | Every screen's heading is bold and white, in the monospaced font, the same size on Log, History, Summary, Settings and Settings' pages; on Log, today's date sits in grey just below it |
 | Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too |
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |

@@ -2997,3 +2997,21 @@ Last updated: 7 December 2026
 ### Checks
 - Previewed locally in the browser pane: sections 2 and 9 of Application Screens, and the guide's Today by category picture.
 - The guide's pictures 2.2, 2.4 and 2.9 are identical to their Application Screens drawings.
+
+---
+## 7 December 2026 — Version 1.15.1: Matching Headings in the Mono Theme
+
+### What Was Done
+- The owner noticed that in the Mono Theme the Settings heading was larger than the others: Log, History and Summary had small grey labels in capitals, while Settings had a bold white heading. They asked for the three to match Settings.
+- **Mockup** (`design/mono-headings-mockups.html`): the top of Log, History, Summary and Settings, now and proposed. The owner chose the proposed headings.
+- **Code** (`web/app/mono.css` only): the rule that turned those three headings into labels was removed, so every heading is bold, white and 20 pixels. On Log, the date keeps its usual small gap below the heading.
+- Documents: Specification 0.81 (Section 4.13), Architecture 0.66 (decision 51), Test Plan 1.65 (M-37, M-48). Version 1.15.1 (a small change), with a CHANGELOG entry.
+- Application Screens 9.6 still shows the "LOG AN EXPENSE" label; that change is to be itemised for the owner separately.
+
+### Checks
+- On the demo account at phone size with Mono on, the headings of Log, History, Summary and Settings were all 20 pixels, bold, white and as written, each starting 78 pixels from the top on History, Summary and Settings; on Log the date sat just below the heading.
+- The change is inside `mono.css`, so the normal look and the other themes can't change.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No test data was created. The Mono switch was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

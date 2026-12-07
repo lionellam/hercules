@@ -26,14 +26,10 @@ html:root[data-mono] .pinned-top::before {
   font-size: 21px; font-weight: 700; letter-spacing: .03em; color: var(--text);
 }
 
-/* Headings: a small grey label in capitals on Log, History and Summary; bold on Settings and its pages */
+/* Headings: bold, white and the same size on every screen (1.15.1) */
 html:root[data-mono] h1 { font-size: 20px; letter-spacing: 0; }
-html:root[data-mono] .greet h1,
-html:root[data-mono] h1:has(+ .month-switch),
-html:root[data-mono] h1:has(+ .seg) { font-size: 11.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-/* Log: the label, then today's date just below it (1.15.0) */
+/* Log: the heading, then today's date just below it */
 html:root[data-mono] .greet { margin-bottom: 16px; }
-html:root[data-mono] .greet .sub { margin: 6px 0 0; }
 html:root[data-mono] .recent-h,
 html:root[data-mono] .settings-h,
 html:root[data-mono] .day,
