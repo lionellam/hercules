@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.83 · Draft 
+Version 0.84 · Draft 
 Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -93,6 +93,7 @@ Produced with AI Assistance (Claude Code)
 | 0.81 | 2026-12-07 | Lionel Lam | Mono Theme: Log, History and Summary have the same bold heading as Settings (Section 4.13) |
 | 0.82 | 2026-12-07 | Lionel Lam | Glossy, Glass and Mono themes: an empty panel isn't drawn, so Summary in a month with no expenses shows no empty panel (Sections 4.11 to 4.13) |
 | 0.83 | 2026-12-07 | Lionel Lam | Mono Theme: no ship or name above the headings, and the sign-in screen keeps its usual look, as in the other themes (Sections 4.8, 4.13) |
+| 0.84 | 2026-12-07 | Lionel Lam | Document integrity check: the Settings example reads "1 of 5 on" (Section 4.4) |
 
 ---
 
@@ -221,7 +222,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget"). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 3 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 5 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 

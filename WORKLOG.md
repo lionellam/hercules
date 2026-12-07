@@ -3081,3 +3081,20 @@ Last updated: 7 December 2026
 
 ### Checks
 - Previewed locally in the browser pane, beside drawings 9.4 and 9.5.
+
+---
+## 7 December 2026 — Document Integrity Check After 1.16.0
+
+### What Was Checked
+- Changes since the last check (commit b520207): versions 1.13.5 to 1.16.0, and the Application Screens and user guide updates that went with them.
+- Version headers against the last Version History row: Specification 0.83, Architecture 0.68, Test Plan 1.67, Charter 0.16 and Project Plan 0.16 all matched.
+- `web/package.json` (1.16.0), the newest CHANGELOG entry (1.16.0) and the tags v1.13.0 to v1.16.0, locally and on GitHub, agreed.
+- Every experimental-feature count in the Test Plan says "of 5"; the Specification lists all five features and the one-theme-at-a-time rule; the Charter and Project Plan describe experimental features generally, which is still accurate.
+- No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings; no public page names the owner, a competitor app, or Apple's names for its styles (the only hits were the `-apple-system` font name and the site's own address); the four live Pages matched the repository; `WORKLOG.md` is dated; every release since the last check has a Confirmed line.
+
+### Findings and Fixes (all three applied at the owner's request)
+1. The Specification's Settings example (Section 4.4) read "1 of 3 on"; now "1 of 5 on" (Specification 0.84).
+2. The Expense Flow page said "VERSION 1.13.4" (and in a code comment); now 1.16.0. The flow itself was still accurate.
+3. Architecture decision 51 still described the Mono sign-in screen and the ship and name above each heading as current, with only the 1.16.0 note at the end saying otherwise; those passages are now marked "until 1.16.0" (Architecture 0.69). A slip from the 1.15.1 edit, a sentence starting with a small "every", was corrected at the same time.
+- Documents only, so the app version doesn't change.
