@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.14.1 — 7 December 2026
+
+**Fixed**
+- **Glossy Theme** (experimental): the pinstripe background now shows evenly all the way down long screens, such as a full month on **History**. Before, Safari on iPads and iPhones could leave whole bands of the page without stripes. Nothing else changes.
+
+---
+
 ## 1.14.0 — 6 December 2026
 
 **New (experimental)**

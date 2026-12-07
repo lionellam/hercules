@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 6 December 2026
+Last updated: 7 December 2026
 ```
 
 ---
@@ -2924,3 +2924,22 @@ Last updated: 6 December 2026
 
 ### Clean-up
 - Removed the sample data (`npm run sample -- remove`), deleted the 3 `[TEST]` expenses and 3 `zz-test-` categories in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with the experimental switches cleared.
+
+---
+## 7 December 2026 — Version 1.14.1: Even Glossy Pinstripes on Long Screens
+
+### What Was Done
+- The owner noticed, on an iPad and an iPhone with the Glossy Theme on, that the pinstripe background was missing in whole horizontal bands on History, with a long month of expenses, and showed in others.
+- **Cause:** the pinstripes were one repeating gradient covering the whole page. On a tall page, Safari (on both the iPad and the iPhone) drew that page-high pattern unevenly, losing whole bands of stripes; short patterns, such as the stripes on the budget bars, were fine.
+- **Option proposed and chosen by the owner:** draw one 4-pixel tile (2 pixels white, 2 grey) and repeat it down the page (`web/app/glossy.css`), so the stripes no longer depend on the page's length. Same colours and stripe widths.
+- Documents: Specification 0.78 (Section 4.11), Architecture 0.64 (decision 49), Test Plan 1.62 (new M-46). Version 1.14.1 (a fix), with a CHANGELOG entry.
+
+### Checks
+- The fault couldn't be reproduced in the browser pane, which uses a different engine from Safari, so the fix needs the owner's iPad and iPhone to confirm (M-46).
+- In the pane, the old and new backgrounds side by side on a 30,000-pixel page looked the same at 25,000 pixels down.
+- On the demo account with 60 `[TEST]` expenses, History in the Glossy Theme was 4,184 pixels tall, and the stripes were even from top to bottom; the body's background was the new 4-pixel tile.
+- The change is one rule inside `glossy.css`, scoped to `:root[data-glossy]`, so the look with the switch off, and in the Glass and Mono themes, can't change.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The 60 `[TEST]` expenses were deleted (none remain), the Glossy switch was cleared from the test browser, the demo account was signed out and removed from the allow-list, and the temporary comparison page was deleted.

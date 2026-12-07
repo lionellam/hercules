@@ -1,8 +1,8 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.77 · Draft 
-Last Reviewed: 6 December 2026
+Version 0.78 · Draft 
+Last Reviewed: 7 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -87,6 +87,7 @@ Produced with AI Assistance (Claude Code)
 | 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the normal look; in the middle on tablets and computers (Section 4.12) |
 | 0.76 | 2026-12-06 | Lionel Lam | Today by category: when the month's spending, counting today, is exactly the monthly budget, the row shows "Monthly budget used · $0.00 left", as Summary's "Budget used" (Section 4.9) |
 | 0.77 | 2026-12-06 | Lionel Lam | New Section 4.13: an experimental Mono Theme (high contrast, black and white, monospaced, dark only, including the sign-in screen), listed in Section 4.7; only one of the Glossy, Glass and Mono themes can be on (Sections 4.11 to 4.13); the sign-in picture in the Mono Theme (Section 4.8) |
+| 0.78 | 2026-12-07 | Lionel Lam | Glossy Theme: the pinstripe background is even all the way down, however long the screen (Section 4.11) |
 
 ---
 
@@ -391,7 +392,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 | Part of the app | With Glossy Theme on |
 |---|---|
-| Background | Fine grey-and-white horizontal pinstripes |
+| Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
 | Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
 | Main buttons | Blue "gel" pills with a shine across the top: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |

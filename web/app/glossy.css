@@ -21,8 +21,9 @@ html:root[data-glossy] {
   --panel-border: #c4c4c4;
 }
 
-/* Pinstripe background */
-html:root[data-glossy], html:root[data-glossy] body { background: repeating-linear-gradient(180deg, #ffffff 0 2px, #eeeeee 2px 4px); }
+/* Pinstripe background: one 4-pixel tile (2 white, 2 grey) repeated down the page (1.14.1). A single repeating gradient
+   the height of the whole page lost bands of stripes in Safari on long screens, such as a full month on History */
+html:root[data-glossy], html:root[data-glossy] body { background: linear-gradient(180deg, #ffffff 50%, #eeeeee 50%) 0 0 / 100% 4px repeat; }
 
 /* The top of each screen: a glossy light-grey band */
 html:root[data-glossy] .pinned-top { background: linear-gradient(180deg, #fdfdfd, #ebebeb); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
