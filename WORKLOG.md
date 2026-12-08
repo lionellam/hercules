@@ -3118,6 +3118,7 @@ Last updated: 8 December 2026
 - After saving a `[TEST]` expense dated today, Log showed the **TODAY** heading with the expense under it, and Today by category, in their boxes (checked in Mono).
 - With the switch off nothing theme-specific changed: no stylesheet was touched, and the normal look was checked in light and dark above.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (8 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.1, that with nothing logged today Log shows only "Nothing logged yet today.", with no TODAY heading or panel, and that History and Summary name the month in a month with no expenses.
 
 ### Clean-up
 - The one `[TEST]` expense was deleted (0 remaining). The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
