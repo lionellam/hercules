@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.67 · Draft
-Last Reviewed: 7 December 2026
+Version 1.68 · Draft
+Last Reviewed: 8 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -78,6 +78,7 @@ Produced with AI Assistance (Claude Code)
 | 1.65 | 2026-12-07 | Lionel Lam | M-37 and M-48: the Mono Theme's headings all match Settings' (1.15.1) |
 | 1.66 | 2026-12-07 | Lionel Lam | New M-49: no empty panel on Summary in a month with no expenses, in the three themes (1.15.2) |
 | 1.67 | 2026-12-07 | Lionel Lam | M-37, M-42, M-45 and M-48: the Mono Theme has no ship or name, and the sign-in screen keeps its usual look (1.16.0) |
+| 1.68 | 2026-12-08 | Lionel Lam | F-03, M-07 and M-49, and new B-33, H-14 and M-50: empty screens show one plain line, and name the month (1.16.1) |
 
 ---
 
@@ -179,6 +180,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-30 | When Enter does nothing | Press **Enter**: with the box empty; with the review card open; and, with the computer's Wi-Fi off, with text in the box | Nothing happens each time: no parse, no new line, and the text stays as it was |
 | B-31 | Phone keyboard **[Phone]** | On a phone, tap the box and look at the keyboard's Enter key; type `[TEST] kopi 1.80` and tap that key | The key reads **Go** (or a "go" arrow, depending on the keyboard). Tapping it parses: the keyboard closes and the review card opens in full view. With an input method that composes words, such as Chinese pinyin, Enter confirms the word without parsing |
 | B-32 | Monthly budget exactly used | Make `zz-test-used` with a budget of 600 and nothing spent in it before today; save a `[TEST]` expense of 600.00 in it today. Then save another `[TEST]` expense of 0.01 in it today | First: a full bar in the usual colour, the amount "600.00" on its own, and "Monthly budget used · $0.00 left" (not "Daily budget exceeded"). After the extra 0.01: a full red bar, "600.01" and "Monthly budget exceeded" |
+| B-33 | Nothing logged today | On a day with nothing logged, open **Log**; then log a `[TEST]` expense | With nothing logged: below **Spent today** $0.00 there is only "Nothing logged yet today." in grey, with no **TODAY** heading. After saving: the **TODAY** heading and the expense under it |
 
 ### C. The Review Card
 
@@ -235,7 +237,7 @@ After Parse, the review card opens in a sheet over the Log screen. Its save butt
 |---|---|---|---|
 | F-01 | Month list | Open **History** | This month's expenses, newest first, grouped under day headings such as "Sun, 8 Nov" |
 | F-02 | Earlier months | Tap **‹** | The previous month's expenses load. **›** returns towards this month and is dimmed on the current month |
-| F-03 | Empty month | Go back to a month with no expenses | "No expenses this month." |
+| F-03 | Empty month | Go back to a month with no expenses | "No expenses in [month].", naming the month shown, for example "No expenses in October." |
 | F-04 | Pinned top | Scroll a long month | The heading, month switcher and search field stay at the top |
 
 ### G. Searching History
@@ -275,6 +277,7 @@ Use a month with several expenses, such as one filled with sample data.
 | H-11 | The "Budget not set" bubble | Tap the words "Budget not set for this category" (not the "i"); tap elsewhere; then tap the "i" | Tapping the words opens a bubble below the line: "The budget for this category can be set in Settings › Categories & budgets." and the link **Set a budget for [category]**. The "i" is dark while it's open. Tapping elsewhere closes it. Tapping the "i" opens the same bubble |
 | H-12 | Setting a budget from Summary | Make a `zz-test-` category with no budget and log a `[TEST]` expense in it; on Summary, open its bubble and tap **Set a budget for zz-test-…**; then **Cancel**; open it again, enter 100 and **Save** | The category's Edit category card slides up over Summary. Cancel closes it. After Save, the card closes and the row shows a bar, "of 100.00", the marker for the amount expected by today, and a pace note, without leaving Summary |
 | H-13 | Past months | Switch to last month | Every category shows its name, number and amount only, with no bars and no "Budget not set" lines |
+| H-14 | A month with no expenses | Open **Summary** on a month with no expenses, then switch to the other month if it has none either | Below the total: "No expenses in [month].", naming the month shown (for example "No expenses in November." on last month), with no categories or chart |
 
 ### I. Spending Pace (This Month)
 
@@ -347,7 +350,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-04 | Phone layout | Use a phone, or a browser window narrower than 768 pixels | One column; the review and edit sheets, and confirmations, slide up from the bottom of the screen |
 | M-05 | Tablet and computer | Use windows 768, 1,024 and 1,280 pixels wide or more | The app widens to about 820, 920 and 1,000 pixels; Log and Summary show two columns; the review and edit sheets, and confirmations, open as centred dialogs |
 | M-06 | No sideways scrolling | Check each screen at phone width | Nothing makes the page scroll sideways |
-| M-07 | Loading placeholders | With **Loading Screen** off (Settings → Experimental features), open the app after it has been closed for a while (or, locally, slow the expenses route down); on Log, then Summary, then History moved to an earlier month | While loading: grey placeholder rows (Log, History) or bars (Summary) with a soft shimmer, and a short grey bar instead of "Spent today" or the month's total. No "Nothing logged yet today.", "No expenses this month." or $0.00 until the data arrives; then the real content replaces the placeholders. The text box, Parse, month buttons and search still work |
+| M-07 | Loading placeholders | With **Loading Screen** off (Settings → Experimental features), open the app after it has been closed for a while (or, locally, slow the expenses route down); on Log, then Summary, then History moved to an earlier month | While loading: grey placeholder rows (Log, History) or bars (Summary) with a soft shimmer, and a short grey bar instead of "Spent today" or the month's total. No "Nothing logged yet today.", "No expenses in [month]." or $0.00 until the data arrives; then the real content replaces the placeholders. The text box, Parse, month buttons and search still work |
 | M-08 | Slow-start note | As M-07, with loading taking more than 3 seconds | "Taking a little longer than usual. Hercules is starting up after a quiet spell." appears under the placeholders and goes when the data arrives. With Reduce Motion on, the placeholders don't shimmer |
 | M-09 | Browser tab icon | Open the app in a browser on a computer | The tab shows a small ship on white, with rounded corners |
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row reads "1 of 5 on" |
@@ -389,7 +392,8 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
 | M-47 | Mono Theme: History's days | With **Mono Theme** on, open History on a month with several days of expenses, including a day with one expense; then search for a merchant that appears on more than one day; then use a browser window about 1,280 pixels wide | Each day is one box with a thin grey outline, rounded corners and no fill, with the day's grey heading inside at the top, a line between its expenses and none under the last one, and a gap between boxes. A day with one expense is a single box. In the search, the count and total sit above the boxes, and each day with a match has its own box. In the wide window the boxes fill the centred column |
 | M-48 | Log: the date below the heading | Open Log in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on in turn (Settings → Experimental features) | Each time, **Log an expense** comes first and today's date (for example "Monday, 7 December") sits in grey just below it, with the text box below that. In the Mono Theme, **Log an expense** is in bold white at the top, with the date below it |
-| M-49 | Themes: a month with no expenses | On an account with no expenses this month, open Summary with **Glossy Theme**, then **Glass Theme**, then **Mono Theme** on; then log a `[TEST]` expense and open Summary again | With no expenses, below the total there is only "No expenses this month.", with no empty panel, card or box above it. With the expense, the categories show in their panel, card or box as usual |
+| M-49 | Themes: a month with no expenses | On an account with no expenses this month, open Summary with **Glossy Theme**, then **Glass Theme**, then **Mono Theme** on; then log a `[TEST]` expense and open Summary again | With no expenses, below the total there is only "No expenses in [month].", with no empty panel, card or box above it. With the expense, the categories show in their panel, card or box as usual |
+| M-50 | Empty screens in every look | On a day and month with no expenses, open Log, History and Summary in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on | In every look: Log shows "Nothing logged yet today." as a plain line below **Spent today**, with no **TODAY** heading and no panel, card or box around it; History and Summary show "No expenses in [month]." as a plain line, at the same distance below the line under the top of the screen |
 
 ### N. Phones
 

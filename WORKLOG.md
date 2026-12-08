@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 7 December 2026
+Last updated: 8 December 2026
 ```
 
 ---
@@ -3098,3 +3098,26 @@ Last updated: 7 December 2026
 2. The Expense Flow page said "VERSION 1.13.4" (and in a code comment); now 1.16.0. The flow itself was still accurate.
 3. Architecture decision 51 still described the Mono sign-in screen and the ship and name above each heading as current, with only the 1.16.0 note at the end saying otherwise; those passages are now marked "until 1.16.0" (Architecture 0.69). A slip from the 1.15.1 edit, a sentence starting with a small "every", was corrected at the same time.
 - Documents only, so the app version doesn't change.
+
+---
+## 8 December 2026 — Version 1.16.1: Empty Screens
+
+### What Was Done
+- The owner asked to see how Log (nothing logged today), History (no expenses in the month) and Summary (no expenses this month or last) look when empty, in every look.
+- **First mockup** (`design/empty-states-mockups.html`, pictures in `design/empty-states/`): screenshots of the app at 1.16.0 in the six looks (normal light and dark, Glossy, Glass light and dark, Mono), taken on the demo account. November's Summary was shown empty by giving that screen an empty answer for November in the test browser, without changing any data. Five things were noted: Log's message sat inside a panel in the three themes while History's and Summary's didn't; "No expenses this month." on last month's Summary could be read as this month; CSV stays active for an empty month; no prompt to log a first expense; History keeps its search field in an empty month. The recommendation was to fix the first two and leave the rest.
+- **The owner's choice:** on Log, drop the **TODAY** heading when nothing is logged and don't put the line in a panel; name the month as proposed; leave the other three alone for now. The mockup was redone as Now and Proposed rows for each look, the Proposed shots being the real screens with the changes made in the test browser only. The owner approved it.
+- **Code:**
+  - `web/components/screens/log.tsx`: once today's expenses are known and there are none, the screen shows `<p className="sub empty">Nothing logged yet today.</p>` in place of the whole `.columns` group (the TODAY heading and list, and Today by category, which is hidden on such a day anyway). It's the same element History and Summary use, and being outside `.columns` the themes draw no panel round it, so no theme stylesheet changed. While loading, and once something is logged, the group shows as before.
+  - `web/components/screens/history.tsx` and `summary.tsx`: "No expenses in {month}." using `monthLabel(month, { month: "long" })`.
+- Documents: Specification 0.85 (Section 4, step 8; Sections 4.11 to 4.13), Architecture 0.70 (new decision 52), Test Plan 1.68 (F-03, M-07, M-49; new B-33, H-14, M-50). Version 1.16.1 (a small change), with a CHANGELOG entry.
+- Application Screens drawing 4.1 still shows TODAY above "Nothing logged yet today."; that change is to be itemised for the owner separately.
+
+### Checks
+- On the demo account at phone size, in all six looks (normal light and dark, Glossy, Glass light and dark, Mono), a script checked each empty message: Log, History (December) and Summary (December) each showed one `p.sub.empty` line, outside `.columns`, with no bordered box round it, 24 pixels below the line under the top of the screen, and no TODAY heading on Log. The text read "Nothing logged yet today." and "No expenses in December.".
+- Summary for November, given an empty answer for November in the test browser as in the mockup, read "No expenses in November.".
+- After saving a `[TEST]` expense dated today, Log showed the **TODAY** heading with the expense under it, and Today by category, in their boxes (checked in Mono).
+- With the switch off nothing theme-specific changed: no stylesheet was touched, and the normal look was checked in light and dark above.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The one `[TEST]` expense was deleted (0 remaining). The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

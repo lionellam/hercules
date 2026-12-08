@@ -207,7 +207,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
           </div>
         )}
       </div>
-      {rows?.length === 0 && <p className="sub empty">No expenses this month.</p>}
+      {rows?.length === 0 && <p className="sub empty">No expenses in {monthLabel(month, { month: "long" })}.</p>}
       {editing && <CategorySheet category={editing} retired={[]} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />}
       {downloadNote && (
         <div className="undo-bar" role="status">

@@ -82,7 +82,7 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
           <span>Nothing in {monthLabel(month)} matches &ldquo;{query.trim()}&rdquo;.</span>
         </div>
       ) : shown.length === 0 ? (
-        <p className="sub empty">No expenses this month.</p>
+        <p className="sub empty">No expenses in {monthLabel(month, { month: "long" })}.</p>
       ) : (
         <>
           {searching && (

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Empty states in every look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: Log, History and Summary with nothing to show, now and as proposed, in each of the six looks.
+   Every picture is a screenshot of the app at 1.16.0 (iPhone-sized screen, 375 by 812) on the demo account on 8 December 2026,
+   a day with no expenses in December. The Proposed pictures are the same screens with the two proposed changes made in the
+   browser only (no code changed). November's Summary was shown empty by giving the screen an empty answer for November,
+   without changing any data. */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; --rule: #d6d6d2; --new: #1f6feb; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1120px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+h2.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 21px; margin: 40px 0 4px; padding-top: 22px; border-top: 1px solid var(--rule); }
+p.lead { color: var(--muted); max-width: 860px; line-height: 1.55; margin-bottom: 10px; }
+p.lead b, li b { color: var(--text); }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 16px 0 0; padding: 2px 8px; border-radius: 6px; background: #dcdcd8; color: var(--muted); }
+.tag.new { background: var(--new); color: #fff; }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+figure { margin: 0; }
+figure img { width: 100%; display: block; border-radius: 22px; border: 6px solid #1c1c1c; background: #1c1c1c; }
+.cap { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.cap b { color: var(--text); }
+ol.notes { color: var(--muted); line-height: 1.55; max-width: 900px; padding-left: 22px; margin-top: 8px; }
+ol.notes li { margin-bottom: 8px; }
+table.sum { border-collapse: collapse; margin-top: 12px; font-size: 14px; max-width: 1000px; }
+table.sum th, table.sum td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.sum th { background: #e2e2de; }
+@media (max-width: 760px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="t">Empty states in every look</h1>
+<p class="lead">What Log, History and Summary show when there is nothing to show, <b>now and as proposed</b>, in each of the six looks: the usual look in light and in dark, the Glossy Theme (light only), the Glass Theme in light and in dark, and the Mono Theme (always dark, whatever Appearance says).</p>
+<p class="lead">Every picture is a screenshot of the app at 1.16.0, taken on the demo account on Tuesday 8 December 2026 with an iPhone-sized screen (375 by 812), on a day with no expenses logged and none in December. The Proposed pictures are the same screens with the two changes below made in the browser only, so they show exactly how the app would look; no code has been changed yet. The demo account has expenses in November, so the November Summary was shown empty by giving the screen an empty answer for November, without changing or deleting any data.</p>
+
+<h2 class="t">The two proposed changes</h2>
+<table class="sum">
+  <tr><th>Screen</th><th>Now</th><th>Proposed</th></tr>
+  <tr><td>Log, when nothing is logged today</td><td>The heading TODAY, then "Nothing logged yet today." In the Glossy, Glass and Mono Themes both sit inside a panel (the panel that holds today's expenses).</td><td>No TODAY heading and no panel: just "Nothing logged yet today." as a plain grey line, the same as History's and Summary's message, in every look. Once something is logged, TODAY and the panel come back as now.</td></tr>
+  <tr><td>History, a month with no expenses</td><td>"No expenses this month."</td><td>"No expenses in December." (the month shown is named).</td></tr>
+  <tr><td>Summary, a month with no expenses</td><td>"No expenses this month." for both months, so November's message could be read as being about December.</td><td>"No expenses in December." or "No expenses in November.", whichever month is shown.</td></tr>
+</table>
+<p class="lead" style="margin-top:12px">Left as they are, as agreed: the CSV button for an empty month, the search field in an empty month, and no prompt to log a first expense.</p>
+
+<div id="looks"></div>
+</main>
+<script>
+// Each look: Now and Proposed rows of Log, History, Summary (December), Summary (November)
+const looks = [
+  ["default-light", "Usual look, light", "Log's message was plain text already; only the TODAY heading goes."],
+  ["default-dark", "Usual look, dark", "As in light: only the TODAY heading goes."],
+  ["glossy", "Glossy Theme (light only)", "Log's white panel goes, so the message sits on the pinstripes like History's and Summary's."],
+  ["glass-light", "Glass Theme, light", "Log's frosted panel goes, so the message sits on the background like History's and Summary's."],
+  ["glass-dark", "Glass Theme, dark", "As in light: Log's frosted panel goes."],
+  ["mono", "Mono Theme (always dark)", "Log's outlined box goes, so the message is a plain grey line like History's and Summary's."],
+];
+const screens = [
+  ["log", "Log", "TODAY and “Nothing logged yet today.”", "“Nothing logged yet today.” on its own"],
+  ["history", "History", "“No expenses this month.”", "“No expenses in December.”"],
+  ["summary-dec", "Summary, December", "“No expenses this month.”", "“No expenses in December.”"],
+  ["summary-nov", "Summary, November", "“No expenses this month.”", "“No expenses in November.”"],
+];
+const out = document.getElementById("looks");
+for (const [id, name, note] of looks) {
+  let html = `<h2 class="t">${name}</h2><p class="lead">${note}</p>`;
+  for (const [which, label] of [["", "Now"], ["-proposed", "Proposed"]]) {
+    html += `<span class="tag${which ? " new" : ""}">${label}</span><div class="row">`;
+    for (const [s, sname, now, prop] of screens) {
+      html += `<figure><img src="empty-states/${id}-${s}${which}.jpg" alt="${sname}, ${name}, ${label.toLowerCase()}"><p class="cap"><b>${sname}.</b> ${which ? prop : now}</p></figure>`;
+    }
+    html += `</div>`;
+  }
+  out.insertAdjacentHTML("beforeend", html);
+}
+</script>
+</body>
+</html>

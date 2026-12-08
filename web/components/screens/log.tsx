@@ -244,28 +244,32 @@ export default function LogScreen({
           onCancel={() => setAskDiscard(false)}
         />
       )}
-      <div className="columns">
-        <div>
-          <p className="recent-h">TODAY</p>
-          {/* "Nothing logged yet today." only once that's known to be true */}
-          {!monthRows ? (
-            <>
-              <SkeletonRows count={3} />
-              <SlowNote />
-            </>
-          ) : todays.length ? (
-            todays.map((e) => <ExpenseRow key={e.id} e={e} onClick={() => setEditing(e)} />)
-          ) : (
-            <p className="sub">Nothing logged yet today.</p>
+      {/* With nothing logged today, one plain line in place of the Today group, as on History and Summary
+          (no TODAY heading, and outside .columns so the themes draw no panel round it; decision 52).
+          Shown only once that's known to be true */}
+      {monthRows && !todays.length ? (
+        <p className="sub empty">Nothing logged yet today.</p>
+      ) : (
+        <div className="columns">
+          <div>
+            <p className="recent-h">TODAY</p>
+            {!monthRows ? (
+              <>
+                <SkeletonRows count={3} />
+                <SlowNote />
+              </>
+            ) : (
+              todays.map((e) => <ExpenseRow key={e.id} e={e} onClick={() => setEditing(e)} />)
+            )}
+          </div>
+          {/* Shown only when today has spending in the default currency, which is all it counts */}
+          {todaysHome.length > 0 && (
+            <div>
+              <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} />
+            </div>
           )}
         </div>
-        {/* Shown only when today has spending in the default currency, which is all it counts */}
-        {todaysHome.length > 0 && (
-          <div>
-            <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} />
-          </div>
-        )}
-      </div>
+      )}
       {editing && <EditSheet expense={editing} categories={categories} online={online} onClose={() => setEditing(null)} onChanged={onSaved} />}
       {budgeting && <CategorySheet category={budgeting} retired={[]} online={online} onClose={() => setBudgeting(null)} onChanged={onSaved} />}
     </section>

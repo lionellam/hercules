@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.1 — 8 December 2026
+
+**Changed**
+- **Log**: with nothing logged yet today, the screen shows just "Nothing logged yet today.", without the **TODAY** heading above it. In the **Glossy**, **Glass** and **Mono** themes it's no longer inside a panel, so it looks like the empty message on **History** and **Summary**.
+- **History** and **Summary**: a month with no expenses now names the month, for example "No expenses in November.", so last month's message on **Summary** can't be read as being about this month.
+
+---
+
 ## 1.16.0 — 7 December 2026
 
 **Changed**
