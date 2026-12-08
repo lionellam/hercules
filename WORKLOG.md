@@ -3122,3 +3122,18 @@ Last updated: 8 December 2026
 
 ### Clean-up
 - The one `[TEST]` expense was deleted (0 remaining). The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 8 December 2026 — Document Integrity Check After 1.16.1
+
+### What Was Checked
+- Changes since the last check (commit c4ff997): version 1.16.1 (empty screens) and its Confirmed line.
+- Version headers against the last Version History row: Specification 0.85, Architecture 0.70, Test Plan 1.68, Charter 0.16 and Project Plan 0.16 all matched. The Charter and Project Plan needed no change, as 1.16.1 doesn't change scope.
+- `web/package.json` (1.16.1), the newest CHANGELOG entry (1.16.1) and the tag v1.16.1, locally and on GitHub, agreed.
+- "No expenses this month." is left only in the CHANGELOG, the worklog, design mockups and a past-tense remark in decision 49; the Specification and Test Plan describe the new messages throughout. No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings (the guide has no copy of drawing 2.1); no public page names the owner, a competitor app, or Apple's names for its styles (the only hits were the site's own address); the four live Pages matched the repository; the READMEs are current; `WORKLOG.md` is dated; 1.16.1 has a Confirmed line.
+
+### Findings and Fixes (both applied at the owner's request)
+1. Application Screens drawing 2.1 showed **TODAY** above "Nothing logged yet today."; the heading is removed, as in the app since 1.16.1. With the heading gone, the line's space above (`.m .empty`) was raised from 8 to 20 pixels, the app's 24 pixels at the drawing's scale, so it sits as far below the line under Spent today as in the app. The caption is unchanged. The owner saw a preview before committing.
+2. The Expense Flow page said "VERSION 1.16.0" (and in a code comment); now 1.16.1. The flow itself was still accurate.
+- Documents only, so the app version doesn't change.
