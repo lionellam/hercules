@@ -3158,3 +3158,18 @@ Last updated: 9 December 2026
 
 ### Clean-up
 - The one `[TEST]` expense was deleted (0 remaining); the delete confirmation was cancelled, not used. The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 9 December 2026 — Document Integrity Check After 1.16.2
+
+### What Was Checked
+- Changes since the last check (commit a4064c0): version 1.16.2 (more see-through glass) and its Confirmed line.
+- Version headers against the last Version History row: Specification 0.86, Architecture 0.71, Test Plan 1.69, Charter 0.16 and Project Plan 0.16 all matched. The Charter and Project Plan needed no change, as 1.16.2 doesn't change scope.
+- `web/package.json` (1.16.2), the newest CHANGELOG entry (1.16.2) and the tag v1.16.2, locally and on GitHub, agreed.
+- The Specification describes the new glass; the only "62%" left is in decision 50's dated update note. No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings (the guide has no copy of drawing 9.5); the content rules hold; the four live Pages matched the repository; the READMEs are current; `WORKLOG.md` is dated; 1.16.2 has a Confirmed line.
+
+### Findings and Fixes (both applied at the owner's request)
+1. Application Screens drawing 9.5 (Glass Theme) still used the old glass values; now the app's: top band 50% to 32%, Log box 72% to 50%, cards 62% to 40%, tab bar 50% to 32%. The caption is unchanged. The owner saw a preview, old and new, before committing. A slip in the findings: they said the drawing had no colour patches behind it; it has, and the Log box now picks up their blue and pink, as in the app.
+2. The Expense Flow page said "VERSION 1.16.1" (and in a code comment); now 1.16.2. The flow itself was still accurate.
+- Documents only, so the app version doesn't change.
