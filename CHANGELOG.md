@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.2 — 9 December 2026
+
+**Changed**
+- **Glass Theme** (experimental): the glass is more see-through, so more of the soft colours behind the app show through the cards, the top band, the tab bar and the Log box. The cards that slide up and confirmations stay as solid as before, so their forms stay easy to read.
+
+---
+
 ## 1.16.1 — 8 December 2026
 
 **Changed**

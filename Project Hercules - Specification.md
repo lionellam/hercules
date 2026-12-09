@@ -1,8 +1,8 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.85 · Draft 
-Last Reviewed: 8 December 2026
+Version 0.86 · Draft 
+Last Reviewed: 9 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -95,6 +95,7 @@ Produced with AI Assistance (Claude Code)
 | 0.83 | 2026-12-07 | Lionel Lam | Mono Theme: no ship or name above the headings, and the sign-in screen keeps its usual look, as in the other themes (Sections 4.8, 4.13) |
 | 0.84 | 2026-12-07 | Lionel Lam | Document integrity check: the Settings example reads "1 of 5 on" (Section 4.4) |
 | 0.85 | 2026-12-08 | Lionel Lam | Empty screens: with nothing logged today, Log shows only "Nothing logged yet today." (no Today heading or panel); History and Summary name the month, for example "No expenses in November." (Section 4, step 8; Sections 4.11 to 4.13) |
+| 0.86 | 2026-12-09 | Lionel Lam | Glass Theme: the glass is more see-through, so more of the backdrop's colour shows through (Section 4.12) |
 
 ---
 
@@ -460,8 +461,9 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
 - **Only one theme at a time:** switching Glass Theme on switches the Glossy and Mono themes off, and switching either of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
+- **How see-through:** the cards are about 40% solid (42% in dark), the top band, tab bar and undo bar about a third, and the Log box about half, so the backdrop's colours show through them. The cards that slide up and confirmations stay more solid, about three quarters, so the forms in them stay easy to read.
 - **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
-- **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is kept fairly solid anyway, so text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
+- **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is still solid enough, and the blur strong enough, that text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
 

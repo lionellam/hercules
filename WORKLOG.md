@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 ```
 
 ---
@@ -3137,3 +3137,23 @@ Last updated: 8 December 2026
 1. Application Screens drawing 2.1 showed **TODAY** above "Nothing logged yet today."; the heading is removed, as in the app since 1.16.1. With the heading gone, the line's space above (`.m .empty`) was raised from 8 to 20 pixels, the app's 24 pixels at the drawing's scale, so it sits as far below the line under Spent today as in the app. The caption is unchanged. The owner saw a preview before committing.
 2. The Expense Flow page said "VERSION 1.16.0" (and in a code comment); now 1.16.1. The flow itself was still accurate.
 - Documents only, so the app version doesn't change.
+
+---
+## 9 December 2026 — Version 1.16.2: More See-through Glass
+
+### What Was Done
+- The owner asked where the Glass Theme's colour accents come from: the four colour patches fixed behind the app (`--g-backdrop`), part of the theme since 1.13.0 so the frosted surfaces have something to show through.
+- **Mockups**, as screenshots of the real app with values changed in the test browser only, because the glass effect can't be drawn faithfully. The owner asked about this, and accepted the reason:
+  - `design/glass-no-patches-mockups.html`: Log without the patches, in light and dark. Not taken further, and not committed.
+  - `design/glass-transparency-mockups.html`: patches kept and the glass more see-through in two steps, "a bit more" and "noticeably more", on Log and then on History with a full month (October, 92 expenses), in light and dark. The input box was found to use the stronger value it shares with the sheets, so the mock lowered it on its own. The owner chose **a bit more**.
+- **Code** (`web/app/glass.css` only, the theme's own code): `--g-card` 62% to 40% (dark 42%), `--g-float` 50% to 32% (dark 52% to 34%), and a new `--g-input` for the Log box, 50% (dark 55%), in place of `--g-strong`, which stays at 72% (dark 76%) for the sheets and confirmations. The Reduce Transparency and no-blur fallbacks turn `--g-input` solid too. The blur is unchanged.
+- Documents: Specification 0.86 (Section 4.12), Architecture 0.71 (decision 50), Test Plan 1.69 (new M-51). Version 1.16.2 (a small change), with a CHANGELOG entry.
+
+### Checks
+- On the demo account at phone size, with Glass on in light: the top band and tab bar 32%, the cards 40%, the Log box 50%; the edit sheet and the delete confirmation 72%. In dark: 34%, 42%, 55%, and the edit sheet 76%. Settings showed version 1.16.2.
+- With the switch off nothing changes: only `glass.css` changed, and every rule in it needs `data-glass`. Checked with it off: no `data-glass`, and the top band, panels and Log box had the normal look's solid colours.
+- The fallbacks weren't tried on a device with Reduce Transparency on; `--g-input` was added to both fallback rules, read in the stylesheet.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The one `[TEST]` expense was deleted (0 remaining); the delete confirmation was cancelled, not used. The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

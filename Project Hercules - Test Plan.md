@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.68 · Draft
-Last Reviewed: 8 December 2026
+Version 1.69 · Draft
+Last Reviewed: 9 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -79,6 +79,7 @@ Produced with AI Assistance (Claude Code)
 | 1.66 | 2026-12-07 | Lionel Lam | New M-49: no empty panel on Summary in a month with no expenses, in the three themes (1.15.2) |
 | 1.67 | 2026-12-07 | Lionel Lam | M-37, M-42, M-45 and M-48: the Mono Theme has no ship or name, and the sign-in screen keeps its usual look (1.16.0) |
 | 1.68 | 2026-12-08 | Lionel Lam | F-03, M-07 and M-49, and new B-33, H-14 and M-50: empty screens show one plain line, and name the month (1.16.1) |
+| 1.69 | 2026-12-09 | Lionel Lam | New M-51: the Glass Theme's more see-through glass (1.16.2) |
 
 ---
 
@@ -394,6 +395,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-48 | Log: the date below the heading | Open Log in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on in turn (Settings → Experimental features) | Each time, **Log an expense** comes first and today's date (for example "Monday, 7 December") sits in grey just below it, with the text box below that. In the Mono Theme, **Log an expense** is in bold white at the top, with the date below it |
 | M-49 | Themes: a month with no expenses | On an account with no expenses this month, open Summary with **Glossy Theme**, then **Glass Theme**, then **Mono Theme** on; then log a `[TEST]` expense and open Summary again | With no expenses, below the total there is only "No expenses in [month].", with no empty panel, card or box above it. With the expense, the categories show in their panel, card or box as usual |
 | M-50 | Empty screens in every look | On a day and month with no expenses, open Log, History and Summary in the normal look in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark) and **Mono Theme** on | In every look: Log shows "Nothing logged yet today." as a plain line below **Spent today**, with no **TODAY** heading and no panel, card or box around it; History and Summary show "No expenses in [month]." as a plain line, at the same distance below the line under the top of the screen |
+| M-51 | Glass Theme: how see-through | With **Glass Theme** on, in **Light** and then **Dark**: look at Log with an expense logged today; scroll History on a full month; parse an expense; open an expense and tap **Delete** | The Log box, the cards, the top band and the tab bar show the backdrop's colours through them (on Log, blue at the box's left and pink at its right in light); names, amounts and typed text read clearly; what scrolls under the top band and tab bar shows only as a soft blur. The review sheet and the delete confirmation are more solid than the cards, and their fields read clearly |
 
 ### N. Phones
 
