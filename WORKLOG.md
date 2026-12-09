@@ -3154,6 +3154,7 @@ Last updated: 9 December 2026
 - With the switch off nothing changes: only `glass.css` changed, and every rule in it needs `data-glass`. Checked with it off: no `data-glass`, and the top band, panels and Log box had the normal look's solid colours.
 - The fallbacks weren't tried on a device with Reduce Transparency on; `--g-input` was added to both fallback rules, read in the stylesheet.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (9 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.2 and that, with the Glass Theme on, the glass is more see-through, showing more of the colours behind it.
 
 ### Clean-up
 - The one `[TEST]` expense was deleted (0 remaining); the delete confirmation was cancelled, not used. The theme and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
