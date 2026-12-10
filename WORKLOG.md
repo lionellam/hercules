@@ -3221,6 +3221,7 @@ Last updated: 10 December 2026
 ### Checks
 - On the demo account at phone size, Appearance's outline is 1 pixel on all four sides with Mono on, and with Glass on in light and in dark (before the fix: the bottom was 0 in Mono and Glass). The other Settings boxes still have no line under their last row. The fault didn't depend on the screen's width, so a wide window wasn't checked again.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.5 and that Appearance's outline has its bottom edge with the Mono Theme on, and with the Glass Theme on in light and dark.
 
 ### Clean-up
 - No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
