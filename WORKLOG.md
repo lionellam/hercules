@@ -3255,6 +3255,7 @@ Last updated: 10 December 2026
 - Found and fixed while testing: the shared rule's `border: 1px solid` outranked each colour's edge colour, so the edges took the text colour. The shared rules now use `:where()`, so they add no weight; the edges were then as designed.
 - With the switch off nothing changes: every rule in `glossy.css` needs `data-glossy`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.6 and that, with the Glossy Theme on, the buttons have the softer gel look.
 - Not changed here: Application Screens drawing 9.4 (Glossy Theme) still shows the old buttons; left for the next document integrity check, as the public pages are owner-led.
 
 ### Clean-up
