@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.88 · Draft 
+Version 0.89 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -98,6 +98,7 @@ Produced with AI Assistance (Claude Code)
 | 0.86 | 2026-12-09 | Lionel Lam | Glass Theme: the glass is more see-through, so more of the backdrop's colour shows through (Section 4.12) |
 | 0.87 | 2026-12-10 | Lionel Lam | Mono Theme: Summary's two months share the full width, each word centred in its half (Section 4.13) |
 | 0.88 | 2026-12-10 | Lionel Lam | Mono Theme: Summary's months drawn like Appearance, as outlined segments with the chosen one solid white (Section 4.13) |
+| 0.89 | 2026-12-10 | Lionel Lam | Glossy Theme: softer gel buttons, with dark text, a rounded shine, a fine edge and a soft shadow; the switches follow (Section 4.11) |
 
 ---
 
@@ -404,14 +405,14 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
 | Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4, step 8) |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
-| Main buttons | Blue "gel" pills with a shine across the top: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
-| Delete and sign out buttons | Red gel pills (**Delete expense**, **Sign out** in its confirmation) |
-| Other buttons | White gel pills: **Cancel**, **Keep editing**, **CSV**, the month arrows on History |
-| Selected segment | A blue gel pill: the month on Summary, the Appearance choice |
-| Budget bars | Rounded gel bars with still diagonal stripes, in blue; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
+| Main buttons | Soft sky-blue "gel" pills with dark navy text: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. Every gel button glows lighter towards its bottom, has a rounded shine across its top, a fine edge that is darker along the bottom, and a soft shadow |
+| Delete and sign out buttons | Soft red gel pills with dark red text (**Delete expense**, **Sign out** in its confirmation) |
+| Other buttons | Light grey gel pills with dark grey text: **Cancel**, **Keep editing**, **CSV**, **Restore**, the month arrows on History; **Delete** and **Retire** on the cards keep their red text |
+| Selected segment | A sky-blue gel pill with navy text, like the main buttons: the month on Summary, the Appearance choice |
+| Budget bars | Rounded gel bars with still diagonal stripes, in a strong blue (not the buttons' softer blue); amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Text boxes | White, inset, with a thin grey border: the Log box, History's search (rounded), and the fields on the cards |
 | Cards that slide up and confirmations | Glossy panels with a soft top shine; on the review and edit cards, the details sit in an inset white box |
-| Switches | Blue gel when on, grey inset when off |
+| Switches | Sky-blue gel when on, like the main buttons; grey inset when off |
 | Tab bar | A glossy light-grey bar; the current tab in blue. On tablets and computers it spans the whole window, with the tabs staying over the centred column |
 | Undo bar | A dark glossy capsule with **Undo** in light blue |
 

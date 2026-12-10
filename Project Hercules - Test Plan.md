@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.72 · Draft
+Version 1.73 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -83,6 +83,7 @@ Produced with AI Assistance (Claude Code)
 | 1.70 | 2026-12-10 | Lionel Lam | New M-52: the Mono Theme's month tabs on Summary share the full width (1.16.3) |
 | 1.71 | 2026-12-10 | Lionel Lam | M-52: Summary's months drawn like Appearance in the Mono Theme (1.16.4) |
 | 1.72 | 2026-12-10 | Lionel Lam | New M-53: Appearance's outline is complete in the Mono and Glass themes (1.16.5) |
+| 1.73 | 2026-12-10 | Lionel Lam | New M-54: the Glossy Theme's softer gel buttons (1.16.6) |
 
 ---
 
@@ -401,6 +402,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-51 | Glass Theme: how see-through | With **Glass Theme** on, in **Light** and then **Dark**: look at Log with an expense logged today; scroll History on a full month; parse an expense; open an expense and tap **Delete** | The Log box, the cards, the top band and the tab bar show the backdrop's colours through them (on Log, blue at the box's left and pink at its right in light); names, amounts and typed text read clearly; what scrolls under the top band and tab bar shows only as a soft blur. The review sheet and the delete confirmation are more solid than the cards, and their fields read clearly |
 | M-52 | Mono Theme: Summary's months | With **Mono Theme** on, open Summary on a phone, then in a browser window about 1,280 pixels wide; tap the other month, then back; then open Settings | The two months share the full width in a thin grey outline, with a grey line between them, the outline's edges in line with the box below. The chosen month is solid white with black text; the other is grey. Tapping switches the month and the white moves with it. In the wide window they fill the centred column. On Settings, **Appearance** has the same style |
 | M-53 | Appearance's outline in the themes | Open Settings with **Mono Theme** on, then **Glass Theme** in **Light** and **Dark**, on a phone and in a browser window about 1,280 pixels wide; tap each Appearance option in turn | Appearance's outline is complete on all four sides, including the bottom edge under each option, whichever option is chosen. Every Settings box still has no line under its last row |
+| M-54 | Glossy Theme: buttons | With **Glossy Theme** on, look at **Parse** on Log; parse an expense (the review card's **Save expense** and **Cancel**); Summary's months and **CSV**; History's month arrows; Settings' Appearance and the Experimental features switches; Categories & budgets' **Add category** and a retired category's **Restore**; open an expense and tap **Delete**. Tap a few, and try one while it's greyed out | Every button is a pill with a rounded shine across its top, a fine darker edge and a soft shadow, glowing lighter towards its bottom. Main buttons, the chosen month and Appearance choice, and switches that are on are soft sky blue with navy text; **Cancel**, **CSV**, the arrows and **Restore** light grey with dark grey text; **Delete** in the confirmation soft red with dark red text. All text reads clearly, the shine never covers it, and greyed-out buttons are paler as before. The budget bars keep their strong blue, amber and red |
 
 ### N. Phones
 

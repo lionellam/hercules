@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.6 — 10 December 2026
+
+**Changed**
+- **Glossy Theme** (experimental): softer gel buttons. Each has a rounded shine across its top, a gentle glow towards its bottom, a fine edge and a soft shadow, with dark text that's easier to read: sky blue for main buttons and anything chosen, light grey for the rest, soft red for deleting and signing out. Switches that are on use the same blue. The budget bars keep their strong colours.
+
+---
+
 ## 1.16.5 — 10 December 2026
 
 **Fixed**

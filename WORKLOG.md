@@ -3239,3 +3239,23 @@ Last updated: 10 December 2026
 ### Findings and Fixes (applied at the owner's request)
 1. The Expense Flow page said "VERSION 1.16.2" (and in a code comment); now 1.16.5. The flow itself was still accurate, since the three versions changed only styles. The owner saw a preview before committing.
 - Documents only, so the app version doesn't change.
+
+---
+## 10 December 2026 — Version 1.16.6: Softer Gel Buttons in the Glossy Theme
+
+### What Was Done
+- The owner shared an example of glossy buttons (a grey Cancel and a sky-blue Okay) and asked for the Glossy Theme's buttons to resemble it more closely, for all buttons. Compared with the theme's buttons: a softer, paler body glowing lighter at the bottom instead of a saturated blue split sharply in half; a rounded shine instead of a square-cornered one; dark text instead of white; a fine edge, darker along the bottom; a softer, wider shadow.
+- **Mockup** (`design/glossy-buttons-mockups.html`), drawn in HTML at the app's sizes: sample buttons, then Log, the review card, Summary and History, Settings, and a delete confirmation, each now and proposed. The owner chose the proposed version: all five changes on every button, the colour roles kept (blue, grey, red), the switches taking the new blue and the budget bars keeping their strong colours.
+- **Code** (`web/app/glossy.css` only, the theme's own code): new `--btn-blue`, `--btn-red` and `--btn-grey`; the main, red and grey buttons, CSV, the month arrows and the chosen segment share a rounded shine drawn by a `::before` behind the text (`isolation: isolate`, `z-index: -1`); dark text (navy, dark red, charcoal); edges darker along the bottom; soft shadows with a coloured glow under blue and red. Switches that are on use `--btn-blue`. The bars keep `--gel-*`.
+- Text contrast against the bodies: navy on blue 5.2 to 1, dark red on red 5.3, charcoal on grey 8.7 (white on the old blue was 3.3).
+- Documents: Specification 0.89 (Section 4.11), Architecture 0.75 (decision 49), Test Plan 1.73 (new M-54). Version 1.16.6 (a small change to an experimental look), with a CHANGELOG entry.
+
+### Checks
+- On the demo account at phone size with Glossy on: **Parse**; the review card's **Save expense** and **Discard** (the card was discarded, nothing saved); Summary's chosen month and **CSV**; History's month arrows; Settings' Appearance; the **Sign out** confirmation (cancelled); the Experimental features switches; **Add category**; a category card's **Retire**, **Cancel** and **Save** (cancelled). A greyed-out **Parse** is paler as before.
+- Found and fixed while testing: the shared rule's `border: 1px solid` outranked each colour's edge colour, so the edges took the text colour. The shared rules now use `:where()`, so they add no weight; the edges were then as designed.
+- With the switch off nothing changes: every rule in `glossy.css` needs `data-glossy`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Not changed here: Application Screens drawing 9.4 (Glossy Theme) still shows the old buttons; left for the next document integrity check, as the public pages are owner-led.
+
+### Clean-up
+- No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
