@@ -3403,6 +3403,7 @@ Last updated: 10 December 2026
   - Nothing for a category without a budget, for a delete, or for switching screens. Nothing kept on the device.
   - A second save while an alert was showing replaced it with a new one that slid in; only one alert at a time.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.17.1; that a second save keeping a category between 75% and 100% shows "nearing" again with the new figures; that each save over today's budget shows the amber alert again; that editing an expense down but still over shows it again, and below 75% shows nothing; that a quick second save replaces the alert, with only one on screen; that deleting, switching screens and saving into a category without a budget show nothing; and that tapping an alert still goes to the row and flashes it.
 - The "… 2" copies in the git-ignored `web/.next` folder came back (dated 6 December, as before), and two appeared in `web/.pglite`. This looks like a file-sync service copying older versions; the `.next` copies were removed again so `tsc` could run, and `.pglite` was left alone. Raised with the owner.
 
 ### Clean-up
