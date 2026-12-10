@@ -3314,3 +3314,19 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Document Integrity Check After 1.16.8
+
+### What Was Checked
+- Changes since the last check (commit d64c5b0): version 1.16.8 (the themes listed in one place) and its Confirmed line.
+- Version headers against the last Version History row: Specification 0.90, Architecture 0.77, Test Plan 1.76, Charter 0.16 and Project Plan 0.16 all matched.
+- `web/package.json` (1.16.8), the newest CHANGELOG entry (1.16.8) and the tag v1.16.8, locally and on GitHub, agreed.
+- No document or README should still name the replaced sync components or the old way of adding a theme, other than findings 1 and 2. No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings; the four live Pages matched the repository; `WORKLOG.md` is dated.
+
+### Findings and Fixes (all applied at the owner's request)
+1. Architecture decisions 50 and 51 still said `GlassSync` and `MonoSync` keep the theme in step; since 1.16.8 it is `ThemeSync`. Each gains a short dated note pointing to decision 53; the original wording stays. Architecture 0.78.
+2. `web/README.md` (Experimental features) used "the Glossy and Glass themes" as its example of features listed in each other's `excludes`; themes are no longer added there. The example goes, and a new line says how to add a theme: an entry in `lib/themes.ts`, its stylesheet, and its import in `app/layout.tsx`.
+3. The Expense Flow page said "VERSION 1.16.7" (and in a code comment); now 1.16.8. The flow itself was still accurate. The owner saw a preview before committing.
+- Documents only, so the app version doesn't change.
