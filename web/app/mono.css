@@ -44,7 +44,8 @@ html:root[data-mono] .columns > div > .recent-h:first-child,
 html:root[data-mono] .columns > div > .cat:first-child,
 html:root[data-mono] .columns > div > .pie:first-child,
 html:root[data-mono] .panel-group > .settings-h:first-child { margin-top: 12px; }
-html:root[data-mono] .panel-group > :last-child,
+/* :not(.seg): Appearance's outline keeps its bottom edge (1.16.5) */
+html:root[data-mono] .panel-group > :last-child:not(.seg),
 html:root[data-mono] .columns > div > .item:last-child,
 html:root[data-mono] .currency-list li:last-child button,
 html:root[data-mono] .experiment-list li:last-child { border-bottom: none; }

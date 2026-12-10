@@ -3209,3 +3209,18 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Version 1.16.5: Appearance's Outline Complete in Mono and Glass
+
+### What Was Done
+- The owner noticed on their phone that in the Mono Theme, the outline around **Appearance** in Settings had no bottom edge. Cause: each theme drops the bottom line from the last item in a Settings box (`.panel-group > :last-child`), and Appearance's buttons are that last item. The rule is more specific than the outline's, so it removed the outline's bottom edge. In Mono this began with 1.16.4, when the outline's rule lost the extra weight of `:not(.pinned-top .seg)` (a slip in that version's testing: one reading hinted at it and wasn't followed up). Checked in the test browser before fixing: Glass had the same fault since 1.13.0; Glossy and the normal look have no outline there, so weren't affected; Summary's months weren't affected in any look.
+- **Code** (`web/app/mono.css` and `web/app/glass.css`, the themes' own code): the rule is now `.panel-group > :last-child:not(.seg)`. No mockup, as this restores the intended look.
+- Documents: Architecture 0.74 (decisions 50 and 51), Test Plan 1.72 (new M-53). The Specification already describes a complete outline, so it doesn't change. Version 1.16.5 (a fix), with a CHANGELOG entry.
+
+### Checks
+- On the demo account at phone size, Appearance's outline is 1 pixel on all four sides with Mono on, and with Glass on in light and in dark (before the fix: the bottom was 0 in Mono and Glass). The other Settings boxes still have no line under their last row. The fault didn't depend on the screen's width, so a wide window wasn't checked again.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.5 — 10 December 2026
+
+**Fixed**
+- **Mono Theme** and **Glass Theme** (experimental): the outline around **Appearance** in Settings was missing its bottom edge. It's now complete.
+
+---
+
 ## 1.16.4 — 10 December 2026
 
 **Changed**
