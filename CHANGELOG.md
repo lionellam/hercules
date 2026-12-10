@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.3 — 10 December 2026
+
+**Changed**
+- **Mono Theme** (experimental): on Summary, the two months share the full width, each centred in its half, as in the usual look. The chosen month's white underline runs under its whole half, in line with the boxes below.
+
+---
+
 ## 1.16.2 — 9 December 2026
 
 **Changed**

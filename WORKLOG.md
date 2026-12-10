@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 9 December 2026
+Last updated: 10 December 2026
 ```
 
 ---
@@ -3173,3 +3173,20 @@ Last updated: 9 December 2026
 1. Application Screens drawing 9.5 (Glass Theme) still used the old glass values; now the app's: top band 50% to 32%, Log box 72% to 50%, cards 62% to 40%, tab bar 50% to 32%. The caption is unchanged. The owner saw a preview, old and new, before committing. A slip in the findings: they said the drawing had no colour patches behind it; it has, and the Log box now picks up their blue and pink, as in the app.
 2. The Expense Flow page said "VERSION 1.16.1" (and in a code comment); now 1.16.2. The flow itself was still accurate.
 - Documents only, so the app version doesn't change.
+
+---
+## 10 December 2026 — Version 1.16.3: Mono Month Tabs Across the Full Width
+
+### What Was Done
+- The owner noticed that in the Mono Theme, Summary's two months sat at the left, each only as wide as its word, while in the usual look they share the full width. Nothing in the documents gave a reason for the narrower tabs.
+- **Mockups** (`design/mono-month-tabs-mockups.html`), drawn in HTML at the phone's own width, dark only as Mono is: the usual look for reference, Mono now, each month taking half the width, and the same with a thin grey line under both months. The owner chose **each month taking half the width**, without the line.
+- **Code** (`web/app/mono.css` only, the theme's own code): Summary's month buttons lose `flex: none` and the 22-pixel gap, so they take the usual look's `flex: 1`; each word is centred in its half and the chosen month's underline runs under the whole half. Appearance's outlined segments in Settings are unchanged.
+- Documents: Specification 0.87 (Section 4.13), Architecture 0.72 (decision 51), Test Plan 1.70 (new M-52). Version 1.16.3 (a small change), with a CHANGELOG entry.
+
+### Checks
+- On the demo account at phone size (375 wide) with Mono on: the months span 20 to 355, split at 188, the same edges as the box below; the underline runs under the whole chosen half. Tapping November moved the underline and showed November's figures. In a 1,280-pixel window the months split the centred column (172 to 1,108) evenly, in line with the boxes.
+- With the switch off nothing changes: every rule in `mono.css` needs `data-mono`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
