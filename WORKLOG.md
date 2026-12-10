@@ -3225,3 +3225,17 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Document Integrity Check After 1.16.5
+
+### What Was Checked
+- Changes since the last check (commit f62c6d1): versions 1.16.3 (Mono month tabs across the full width), 1.16.4 (Mono months drawn like Appearance) and 1.16.5 (Appearance's outline complete in Mono and Glass), each with its Confirmed line.
+- Version headers against the last Version History row: Specification 0.88, Architecture 0.74 and Test Plan 1.72 all matched, each last reviewed 10 December. The Charter (0.16) and Project Plan (0.16) needed no change, as none of the three versions changes scope.
+- `web/package.json` (1.16.5), the newest CHANGELOG entry (1.16.5) and the tags v1.16.3 to v1.16.5, locally and on GitHub, agreed.
+- No document still describes Mono's months as underlined. No test or decision number is used twice (the second "A-01" is the Results Record template).
+- Application Screens' Glass and Mono drawings (9.5, 9.6) show Log only, with no segmented controls, so none changes. All 14 guide pictures are identical to their Application Screens drawings; the content rules hold; the four live Pages matched the repository; the READMEs are current; `WORKLOG.md` is dated.
+
+### Findings and Fixes (applied at the owner's request)
+1. The Expense Flow page said "VERSION 1.16.2" (and in a code comment); now 1.16.5. The flow itself was still accurate, since the three versions changed only styles. The owner saw a preview before committing.
+- Documents only, so the app version doesn't change.
