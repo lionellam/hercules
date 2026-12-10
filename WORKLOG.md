@@ -3310,6 +3310,7 @@ Last updated: 10 December 2026
 - In Settings → Experimental features, the five switches are in the same order. Switching Glossy, then Mono, then Glass on flipped the others off each time, set only that theme's attribute at once, with the status bar white, black, then following Appearance; switching Glass off left no attribute.
 - The sign-in page sets no theme attribute with a theme saved.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.8, that each theme switches on and off as before, turning the others off, and that on reopening the app the theme shows from the start, with no flash of the classic look.
 
 ### Clean-up
 - No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, and the demo account was signed out and removed from the allow-list.
