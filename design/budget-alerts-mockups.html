@@ -139,7 +139,7 @@ figcaption b { color: var(--page-text); }
   <h2>5. How it behaves</h2>
   <ul class="lead">
     <li><b>Only when you save:</b> a toast appears straight after saving an expense (on Log, or an edit in History) that moves a category to 75% of today's budget or more, over today's budget, or over its monthly budget. Opening the app or switching screens never shows one, so you aren't told the same thing twice.</li>
-    <li><b>Once each per day:</b> each category gets at most one "nearing", one "over today's budget" and one "over this month's budget" toast a day. A save that jumps past more than one shows only the furthest: monthly over today's, and today's over nearing.</li>
+    <li><b>Every time (changed in 1.17.1):</b> each save into a category that's nearing or over shows the toast for where it now stands, even if the same one showed before. Only the furthest applies: monthly over today's, and today's over nearing. (1.17.0 showed each once a day per category; the owner preferred a reminder with every save.)</li>
     <li><b>Wording, as Today by category says it:</b> "nearing today's budget" with what's left; "over today's budget" with how much over; "over this month's budget" with the month's figures, since Today by category then says "Monthly budget exceeded".</li>
     <li><b>Which categories:</b> only those with a monthly budget, and only expenses dated today in your default currency, as Today by category counts them.</li>
     <li><b>Inside the app only:</b> no phone notifications, sounds or badges. It appears on this device only, like the other experimental switches.</li>
@@ -206,7 +206,7 @@ document.getElementById("context").innerHTML = [
 
 document.getElementById("bars").innerHTML = [
   [NEAR, 2, "<b>79%.</b> The first save past 75%."],
-  [NEAR92, 2, "<b>92%.</b> Had that save landed at 92% instead, the toast shows 92%. (Only one \"nearing\" toast a day per category.)"],
+  [NEAR92, 2, "<b>92%.</b> A later save that takes it to 92% shows 92%."],
   [DAY, 3, "<b>Over today's budget.</b> Full and amber."],
   [MONTH, 2, "<b>Over this month's budget.</b> Full and red; the figures are the month's."],
 ].map(([k, n, c]) => `<figure><div class="app strip"><div class="pair"><span class="lbl">The toast</span>${toast(k, true)}</div><div class="pair"><span class="lbl">Today by category</span><div class="row">${logRow(k, n, true)}</div></div></div><figcaption>${c}</figcaption></figure>`).join("");

@@ -21,30 +21,21 @@ export type Alert = { level: 1 | 2 | 3; row: TodayRow; monthSpent: number; budge
 // An expense counts as changed when it's new, or its amount, currency, category or date differ
 const same = (a: Expense, b: Expense) => a.amount === b.amount && a.currency === b.currency && a.category_id === b.category_id && a.date === b.date;
 
-// Compares the month's expenses before and after a change made in the app. Only today's expenses in the default currency
-// that are new or changed can raise an alert, and only to a level not already shown today (`shown`, by category id).
-// If more than one category rises, the one that went furthest is chosen.
-export function alertFor(
-  before: Expense[],
-  after: Expense[],
-  categories: Category[],
-  today: string,
-  days: number,
-  shown: Record<string, number>,
-): Alert | null {
+// Compares the month's expenses before and after a change made in the app. Each category with a new or changed expense
+// dated today in the default currency raises an alert if it's nearing or over after the change, every time (1.17.1; 1.17.0
+// showed each level once a day). If more than one category qualifies, the one that's gone furthest is chosen.
+export function alertFor(before: Expense[], after: Expense[], categories: Category[], today: string, days: number): Alert | null {
   const old = new Map(before.map((e) => [e.id, e]));
   const touched = new Set(
     after.filter((e) => e.date === today && (!old.has(e.id) || !same(old.get(e.id)!, e))).map((e) => e.category_id),
   );
   if (!touched.size) return null;
-  const rowsBefore = todayRows(before, categories, today, days);
   const rowsAfter = todayRows(after, categories, today, days);
   let best: Alert | null = null;
   for (const id of touched) {
     const row = rowsAfter.find((r) => r.id === id);
     const level = levelOf(row);
     if (!row || level === 0) continue;
-    if (level <= levelOf(rowsBefore.find((r) => r.id === id)) || level <= (shown[id] ?? 0)) continue;
     if (best && best.level >= level) continue;
     const category = categories.find((c) => c.id === id)!;
     const monthSpent = after.filter((e) => e.category_id === id && e.date <= today).reduce((sum, e) => sum + cents(e.amount), 0) / 100;

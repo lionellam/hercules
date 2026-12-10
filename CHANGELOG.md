@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.17.1 — 10 December 2026
+
+**Changed (experimental)**
+- **Daily Budget Alerts** now shows an alert every time you save or edit an expense in a category that's nearing or over its budget, instead of once a day for each. A new alert replaces one still showing.
+
+---
+
 ## 1.17.0 — 10 December 2026
 
 **New (experimental)**

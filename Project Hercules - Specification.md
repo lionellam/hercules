@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.91 · Draft 
+Version 0.92 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -101,6 +101,7 @@ Produced with AI Assistance (Claude Code)
 | 0.89 | 2026-12-10 | Lionel Lam | Glossy Theme: softer gel buttons, with dark text, a rounded shine, a fine edge and a soft shadow; the switches follow (Section 4.11) |
 | 0.90 | 2026-12-10 | Lionel Lam | Glossy Theme: the budget bars take the buttons' colours, a step deeper for both, with a shine along their whole length (Section 4.11) |
 | 0.91 | 2026-12-10 | Lionel Lam | New Section 4.14: the experimental Daily Budget Alerts, a toast when a category nears or goes over today's budget or its monthly budget, which goes to the category's row under Today by category when tapped (Sections 4.4 and 4.7) |
+| 0.92 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: an alert shows after every save into a category that's nearing or over, not once per level a day (Section 4.14) |
 
 ---
 
@@ -301,7 +302,7 @@ A page for trying out features that are built and deployed but not yet switched 
 - **Features listed now:**
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
-  - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen straight after a save or edit takes a category to 75% of today's budget, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
+  - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen after every save or edit into a category that's at 75% of today's budget or more, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
@@ -522,7 +523,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 - **Straight after a change you make in the app:** saving an expense on Log, editing one (on Log or History), or bringing a deleted one back with **Undo**. Opening the app, switching screens or loading the latest data never shows one, so nothing is repeated.
 - **Only for today's spending:** a new or changed expense dated today, in the default currency, in a category with a monthly budget, measured as Today by category measures it: against **today's budget**, the monthly budget left before today spread over the days left, which stays the same all day.
-- **Three alerts, the furthest first:**
+- **Three alerts, by how far the category has gone:**
 
 | The category… | Alert | Second line | Bar and mark |
 |---|---|---|---|
@@ -530,8 +531,8 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | goes over today's budget | **[Category] is over today's budget** | "$18.70 of $16.67 · $2.03 over" | Full, amber; the amber "!" |
 | goes over its monthly budget | **[Category] is over this month's budget** | "$202.10 of $200.00 this month · $2.10 over" | Full, red; the red "!" |
 
-- **Only when it gets further:** an alert shows only when the change takes the category to a level it wasn't at before the change. A save that passes more than one at once shows only the furthest.
-- **Once each per day:** each category gets at most one of each alert a day, on each device. A category whose month is spent exactly ("Monthly budget used") gets no alert.
+- **Every time:** each save or edit of today's expense in a category that is nearing or over after it shows the alert for where the category now stands, even if the same alert showed before, or the amount was lowered but is still nearing or over (since 1.17.1; 1.17.0 showed each alert once a day per category). Only the furthest applies: a category over its monthly budget shows that alert, not "over today's budget". A category whose month is spent exactly ("Monthly budget used") gets no alert.
+- **One at a time:** a new alert replaces one still showing, and slides in afresh.
 
 **The alert**
 
@@ -545,6 +546,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Themes:** each theme draws the alert as it draws its other floating surfaces: Glossy as a glossy white panel, Glass as frosted glass, Mono as a black card with a white outline (the row flashes dark grey with a white outline). The bar is drawn as the theme draws Today by category's bars.
 - **Accessibility:** screen readers announce the alert. After tapping it, the focus moves to the category's row. With Reduce Motion on, the alert fades in and out instead of sliding, and the screen jumps to the row instead of scrolling smoothly.
 - **Takes effect straight away** when switched on or off. It can be on with any theme.
+- **Nothing kept:** nothing about the alerts is saved, on the device or in the account.
 - **With the switch off,** the app looks and works exactly as it does without the feature.
 
 ## 5. Data Model (Draft)

@@ -3,7 +3,8 @@
 // Daily Budget Alerts (Specification 4.14, Architecture decision 54), an experimental feature: after a change made in the app,
 // a toast at the top of the screen when a category reaches 75% of today's budget, goes over it, or goes over its monthly budget.
 // It carries the category's bar from Today by category; tapping it goes to that row on the Log screen, which flashes briefly.
-// Rendered once by the app shell; with the switch off it draws nothing and keeps no record.
+// Since 1.17.1 it shows after every save into a category that's nearing or over, not once a day.
+// Rendered once by the app shell; with the switch off it draws nothing.
 import { useEffect, useRef, useState } from "react";
 import { expensesUrl, type ApiCache } from "@/lib/client";
 import { alertFor, type Alert } from "@/lib/budget-alerts";
@@ -14,25 +15,9 @@ import { useExperiment } from "./experiments";
 import { TodayBar, WarnMark } from "./screens/log";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
-const SHOWN_KEY = "hercules-budget-alerts"; // the alerts already shown today, by category, on this device
 const SHOW_FOR = 5000;
-
-// The highest alert already shown today for each category, so each is shown at most once a day
-function readShown(today: string): Record<string, number> {
-  try {
-    const saved = JSON.parse(localStorage.getItem(SHOWN_KEY) ?? "{}");
-    return saved?.date === today && saved.shown && typeof saved.shown === "object" ? saved.shown : {};
-  } catch {
-    return {};
-  }
-}
-function recordShown(today: string, id: number, level: number) {
-  try {
-    localStorage.setItem(SHOWN_KEY, JSON.stringify({ date: today, shown: { ...readShown(today), [id]: level } }));
-  } catch {
-    // Storage can be unavailable; the alert may then be shown again
-  }
-}
+// 1.17.0 kept the alerts shown today on the device under this key; no longer used, so it's removed when the feature runs
+const OLD_SHOWN_KEY = "hercules-budget-alerts";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -64,8 +49,18 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
   const list = cache.data[expensesUrl(today.slice(0, 7))] as Expense[] | undefined;
   // The last list that arrived, and the app's change count when it did: a new list counts only after a save, edit or delete in the app
   const last = useRef<{ list?: Expense[]; version: number }>({ version: cache.version });
-  const [alert, setAlert] = useState<Alert | null>(null);
+  // Each alert gets a new number, so one that replaces another still slides in
+  const [alert, setAlert] = useState<(Alert & { n: number }) | null>(null);
   const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    if (!on) return;
+    try {
+      localStorage.removeItem(OLD_SHOWN_KEY);
+    } catch {
+      // Storage can be unavailable; nothing to remove then
+    }
+  }, [on]);
 
   useEffect(() => {
     const prev = last.current;
@@ -74,11 +69,10 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
     // A list fetched only because a screen opened, with no change made in the app since the last one, says nothing
     if (!on || !list || !prev.list || prev.version === cache.version) return;
     const inHome = (rows: Expense[]) => rows.filter((e) => e.currency === home);
-    const found = alertFor(inHome(prev.list), inHome(list), categories, today, daysInMonth(today.slice(0, 7)), readShown(today));
+    const found = alertFor(inHome(prev.list), inHome(list), categories, today, daysInMonth(today.slice(0, 7)));
     if (!found) return;
-    recordShown(today, found.row.id, found.level);
     setLeaving(false);
-    setAlert(found);
+    setAlert((a) => ({ ...found, n: (a?.n ?? 0) + 1 }));
   }, [on, list, cache.version, categories, home, today]);
 
   // Stays about five seconds, then slides away
@@ -104,6 +98,7 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
     <div className="budget-alert-region" role="status" aria-live="polite">
       {alert && (
         <div
+          key={alert.n}
           className={`budget-alert${leaving ? " leaving" : ""}`}
           onAnimationEnd={() => leaving && setAlert(null)}
           onTouchStart={(e) => (startY.current = e.touches[0].clientY)}

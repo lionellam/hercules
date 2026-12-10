@@ -3379,3 +3379,31 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Removed the sample data, deleted the 8 `[TEST]` expenses, the 6 `zz-test-` categories and the one test parse record in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with no switches saved.
+
+---
+
+## 10 December 2026 — Version 1.17.1: Daily Budget Alerts Every Time
+
+### What Was Done
+- The owner asked what "no repeats" meant (each alert at most once a day per category, only when a category went further), then chose to have an alert after every save into a category that's nearing or over.
+- `web/lib/budget-alerts.ts`: `alertFor` no longer compares with the level before the change or with alerts already shown. Each category with a new or changed expense dated today raises the alert for where it now stands; the furthest wins.
+- `web/components/budget-alerts.tsx`: the once-a-day record is gone, and the old `hercules-budget-alerts` entry is removed from the device when the feature runs. Each alert gets a number, used as its key, so one that replaces another slides in afresh and restarts its 5 seconds.
+- Decided without asking, as it follows from "every time you save": an edit counts as a save, so editing today's expense down while the category is still nearing or over shows the alert again. Deleting never alerts; Undo still does (the owner's earlier choice).
+- The look didn't change, so no new mockups; the behaviour notes and one caption on `design/budget-alerts-mockups.html` were updated.
+- Documents: Specification 0.92 (4.14 and 4.7), Architecture 0.80 (a dated note on decision 54), Test Plan 1.78 (U-05), the Expense Flow page's version, and the CHANGELOG.
+
+### Switch-Off Proof
+- Only the feature's own files changed (`web/lib/budget-alerts.ts`, `web/components/budget-alerts.tsx`). With the switch off, the component renders nothing, both its effects return before doing anything, and `alertFor` isn't called.
+- Checked on the demo account with the switch off: edits taking a category to 80% and over showed no alert and drew no alert area, and a planted `hercules-budget-alerts` entry was left untouched. Switching on removed it.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with `zz-test-` categories and `[TEST]` expenses, with the switch on:
+  - Edits of a $10.00-a-day category: 8.00 → "nearing" ($2.00 left); 8.50 → "nearing" again ($1.50 left); 12.00 → "over today's budget"; 11.00 (lower, still over) → "over" again; 5.00 → nothing new.
+  - Saving `[TEST] snack $4` from Log (one parse) → "nearing", "$9.00 of $10.00 · $1.00 left", bar at 90%.
+  - Nothing for a category without a budget, for a delete, or for switching screens. Nothing kept on the device.
+  - A second save while an alert was showing replaced it with a new one that slid in; only one alert at a time.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- The "… 2" copies in the git-ignored `web/.next` folder came back (dated 6 December, as before), and two appeared in `web/.pglite`. This looks like a file-sync service copying older versions; the `.next` copies were removed again so `tsc` could run, and `.pglite` was left alone. Raised with the owner.
+
+### Clean-up
+- Deleted the 3 `[TEST]` expenses, the 2 `zz-test-` categories and the one test parse record in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with no switches saved.

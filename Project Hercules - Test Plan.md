@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.77 · Draft
+Version 1.78 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -88,6 +88,7 @@ Produced with AI Assistance (Claude Code)
 | 1.75 | 2026-12-10 | Lionel Lam | Document integrity check: M-23 describes the Glossy buttons since 1.16.6 (Cancel light grey, dark text) |
 | 1.76 | 2026-12-10 | Lionel Lam | New M-56: the themes after being listed in one place (1.16.8) |
 | 1.77 | 2026-12-10 | Lionel Lam | New Section U (U-01 to U-11): the experimental Daily Budget Alerts; M-10, M-19, M-27, M-30 and Q-10 count six experimental features (1.17.0) |
+| 1.78 | 2026-12-10 | Lionel Lam | U-05: an alert after every save into a category that's nearing or over (1.17.1) |
 
 ---
 
@@ -503,7 +504,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 | U-02 | Nearing today's budget | Log `[TEST] coffee 8` in a `zz-test-` category with a $10.00 daily budget, then **Save expense** | Straight after saving, an alert drops in at the top: "**zz-test-… is nearing today's budget**", "$8.00 of $10.00 · $2.00 left", a ring, and a bar filled to 80%, matching the row under Today by category. It leaves by itself after about 5 seconds |
 | U-03 | Over today's budget | In History, edit that expense to 12.00 and **Save** | "**… is over today's budget**", "$12.00 of $10.00 · $2.00 over", an amber "!", and a full amber bar |
 | U-04 | Over the monthly budget | Edit today's expense in a category that has most of its month spent so that the month goes over | "**… is over this month's budget**", "$[month] of $[budget] this month · $[over] over", a red "!", and a full red bar, as the row's "Monthly budget exceeded" |
-| U-05 | Once each a day | Edit the U-02 category to stay between 75% and 100%; then take it over | No alert for the first edit; the second shows "over today's budget". Later the same day, no repeat of either for that category |
+| U-05 | Every time | After U-02, log another `[TEST]` expense in the same category that keeps it between 75% and 100%; then, after U-03, edit that expense down but still over today's budget; then edit it down below 75% | The first shows "nearing" again with the new figures; the second shows "over today's budget" again; the third shows nothing. A second save while an alert is still showing replaces it, and the new one slides in |
 | U-06 | Nothing to say | Delete an expense; edit an expense dated before today; save an expense in a category with no budget; open Log, History and Summary; reload the app | No alert for any of them |
 | U-07 | Tap to go there | Log enough `[TEST]` expenses that Today by category is below the screen; trigger an alert and tap it (not ×) straight away. Then trigger one from History and tap it | The alert closes; the screen scrolls until the category's row is in view (just below the top band, or as far as it scrolls), and the row flashes softly for about a second. From History, it switches to Log first |
 | U-08 | Closing | Trigger an alert and tap **×**; trigger another and swipe it up | Each closes at once and the screen stays where it is |
