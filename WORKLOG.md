@@ -3354,7 +3354,7 @@ Last updated: 10 December 2026
 - Tap to go there, with a short highlight on the row.
 
 ### Behaviour Settled While Building
-- An expense brought back with Undo counts as a change, as it adds the spending back to today, so it can raise an alert (found in testing; put to the owner).
+- An expense brought back with Undo counts as a change, as it adds the spending back to today, so it can raise an alert. Found in testing and put to the owner, who chose to keep it.
 - A category whose month is spent exactly ("Monthly budget used") gets no alert.
 - The alert stays about 5 seconds; × or a swipe up closes it sooner.
 
@@ -3374,6 +3374,8 @@ Last updated: 10 December 2026
 - Not checked in the test browser: Reduce Motion (the fade and jump are in the styles and code); to check on the phone.
 - Removed stray "… 2" copies of generated files in the git-ignored `web/.next` folder (from 6 December), which stopped `tsc` from running.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Also in this release, at the owner's request: CLAUDE.md's experimental-features rule names the themes' files as they are since 1.16.8 (`web/lib/themes.ts`, read by `ThemeSync` and the page-head script) instead of the old `GlossySync`, `GlassSync` and `MonoSync`.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.17.0 and "… of 6 on"; that **Daily Budget Alerts** is listed after Loading Screen and switches on; that a save taking a category to 75% or more of today's budget shows "nearing today's budget" with a bar matching Today by category; that tapping it, with Today by category below the screen, scrolls to the row and flashes it; that going over today's budget shows the amber alert and going over the month the red one; that the same level isn't repeated; that × and a swipe up close it; that Mono, Glass and Glossy each draw it in their own style; that with Reduce Motion on it fades and jumps straight to the row; and that with the switch off the app looks and works as before.
 
 ### Clean-up
 - Removed the sample data, deleted the 8 `[TEST]` expenses, the 6 `zz-test-` categories and the one test parse record in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with no switches saved.
