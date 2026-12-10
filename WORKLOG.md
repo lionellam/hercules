@@ -3275,6 +3275,7 @@ Last updated: 10 December 2026
 - On the demo account with Glossy on, with three `[TEST]` expenses for today: on Summary at phone size, Rent at its budget (a full blue bar), Shopping over budget (a full red bar) and Food & Dining with a little spent (a short blue bar) each shine to their rounded ends; the pace marker sits on top as before. On Log's Today by category, the same, plus Food & Dining over today's budget (an amber bar). In a 1,280-pixel window the bars shine end to end too.
 - After the colour change, again with `[TEST]` expenses: on Summary, blue (full, part-full with the pace marker, short) and red bars in the new colours with their edges; on Log, blue, red and two amber bars; **Parse**, the chosen month and the **Sign out** confirmation's red button (cancelled) in the deeper tone, with their darker text and edges.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.7 and that, with the Glossy Theme on, the buttons and budget bars share the deeper gel colours and the bars shine to their ends.
 
 ### Clean-up
 - The `[TEST]` expenses were deleted after each round (three, then four; 0 remaining). The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
