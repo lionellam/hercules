@@ -3187,6 +3187,7 @@ Last updated: 10 December 2026
 - On the demo account at phone size (375 wide) with Mono on: the months span 20 to 355, split at 188, the same edges as the box below; the underline runs under the whole chosen half. Tapping November moved the underline and showed November's figures. In a 1,280-pixel window the months split the centred column (172 to 1,108) evenly, in line with the boxes.
 - With the switch off nothing changes: every rule in `mono.css` needs `data-mono`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.3 and that, with the Mono Theme on, Summary's two months share the full width.
 
 ### Clean-up
 - No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
