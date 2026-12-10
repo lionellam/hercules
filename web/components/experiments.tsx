@@ -55,6 +55,11 @@ function useSwitches(): Record<string, boolean> {
   return parse(useSyncExternalStore(subscribe, savedText, () => ""));
 }
 
+// Every switch on this device, for code that weighs several features at once (the themes, Architecture decision 53)
+export function useExperiments(): Record<string, boolean> {
+  return useSwitches();
+}
+
 // For a feature's own code: whether it's switched on on this device
 export function useExperiment(id: string) {
   return useSwitches()[id] === true;

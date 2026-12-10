@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.8 — 10 December 2026
+
+**Changed**
+- Behind the scenes, the experimental themes are listed in one place, so a theme can be added or removed more simply and safely. Nothing looks or works differently.
+
+---
+
 ## 1.16.7 — 10 December 2026
 
 **Fixed**

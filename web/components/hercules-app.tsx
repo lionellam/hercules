@@ -11,7 +11,7 @@ import HistoryScreen from "./screens/history";
 import LogScreen from "./screens/log";
 import SettingsScreen from "./screens/settings";
 import SummaryScreen from "./screens/summary";
-import { GlassSync, GlossySync, MonoSync, ThemeColorSync } from "./theme";
+import { ThemeColorSync, ThemeSync } from "./theme";
 import { markLogReady } from "./loading-screen";
 
 type Tab = "log" | "history" | "summary" | "settings";
@@ -59,9 +59,7 @@ export default function HerculesApp({ email, defaultCurrency }: { email: string;
         </nav>
         {undoBar.element}
         <ThemeColorSync />
-        <GlossySync />
-        <GlassSync />
-        <MonoSync />
+        <ThemeSync />
       </main>
     </UndoContext.Provider>
     </HomeCurrency.Provider>

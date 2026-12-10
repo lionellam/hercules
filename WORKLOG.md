@@ -3295,3 +3295,21 @@ Last updated: 10 December 2026
 2. The Expense Flow page said "VERSION 1.16.5" (and in a code comment); now 1.16.7. The flow itself was still accurate.
 3. Test Plan M-23 (Glossy buttons) said **Cancel** is "a white gel pill"; since 1.16.6 it is light grey, with dark text on the blue and red buttons. Reworded, pointing to M-54. Test Plan 1.75.
 - Documents only, so the app version doesn't change.
+
+---
+## 10 December 2026 — Version 1.16.8: The Themes Listed in One Place
+
+### What Was Done
+- The owner asked whether the themes sit as independently as possible from the rest of the app. Their looks did (each a stylesheet applying only under its own attribute), but each theme was also named by hand in four places: the page-head script, its own sync component, the status-bar colour and the list of switches each turns off. Recommended a single list; the owner agreed. No mockup, as nothing on screen changes.
+- **Code:** new `web/lib/themes.ts` lists the three themes (switch id, name, description, root attribute, and a status-bar colour for Glossy and Mono, whose looks are fixed). `lib/experiments.ts` builds the theme switches from it, each excluding all the others; the head script in `app/layout.tsx` takes the list as data and sets the attribute of the last saved theme in it; one `ThemeSync` in `components/theme.tsx` replaces `GlossySync`, `GlassSync` and `MonoSync`; the status-bar colour reads the list. `components/experiments.tsx` gains `useExperiments()` for code that weighs several switches. The stylesheet imports and Mono's font stay in `app/layout.tsx`. A stale comment saying Mono applied on the sign-in page went with the old entries.
+- **Found while testing, and fixed:** with more than one theme saved (possible only by editing storage by hand, as the switches never save two), the head script applied one, but once the app started each old sync component set its own attribute, so all of them ended up on. `ThemeSync` now applies only one, by the same rule as the head script.
+- Documents: Architecture 0.77 (new decision 53), Test Plan 1.76 (new M-56). The Specification describes nothing that changed, so it doesn't change. Version 1.16.8, with a CHANGELOG entry.
+
+### Checks
+- On the demo account: the served page-head script carries the list in order (glossy, glass, mono). After a reload with each theme saved: Glossy set only `data-glossy` and a white status bar; Glass with Appearance dark set only `data-glass` and the dark status bar; Mono with Appearance light set only `data-mono` and a black status bar. With all three saved, only `data-mono` (before the fix: all three).
+- In Settings → Experimental features, the five switches are in the same order. Switching Glossy, then Mono, then Glass on flipped the others off each time, set only that theme's attribute at once, with the status bar white, black, then following Appearance; switching Glass off left no attribute.
+- The sign-in page sets no theme attribute with a theme saved.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No expenses were added. The theme, Appearance and experiment settings were cleared from the test browser, and the demo account was signed out and removed from the allow-list.

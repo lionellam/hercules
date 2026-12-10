@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-// The experimental Glossy Theme: every rule applies only while data-glossy is set (Architecture decision 49)
+import { THEMES } from "@/lib/themes";
+// The experimental themes' looks (lib/themes.ts, Architecture decision 53): each applies only while its attribute is set
 import "./glossy.css";
-// The experimental Glass Theme: every rule applies only while data-glass is set (Architecture decision 50)
 import "./glass.css";
-// The experimental Mono Theme: every rule applies only while data-mono is set (Architecture decision 51)
 import "./mono.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -34,12 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Before the first paint: applies a saved theme, so dark mode doesn't flash white, and, with the experimental
             Loading Screen switched on, shows the loading screen (components/loading-screen.tsx, Architecture decision 47).
-            With Glossy Theme on, sets data-glossy in the app itself, not on the sign-in page (Architecture decision 49); with
-            Glass Theme on, data-glass the same way, and only Glass if both were somehow saved (Architecture decision 50); with
-            Mono Theme on, data-mono the same way, and only Mono if more than one was saved (Architecture decision 51) */}
+            With an experimental theme switched on, sets its attribute (for example data-glossy) in the app itself, not on the
+            sign-in page; if more than one was somehow saved, the later one in lib/themes.ts wins (Architecture decision 53) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}try{var x=JSON.parse(localStorage.getItem("hercules-experiments")||"{}");if(x&&x["loading-screen"]===true)d.dataset.splash="on";var p=location.pathname;if(x&&p==="/"){if(x["mono-theme"]===true)d.dataset.mono="on";else if(x["glass-theme"]===true)d.dataset.glass="on";else if(x["glossy-theme"]===true)d.dataset.glossy="on"}}catch(e){}})()`,
+            __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}try{var x=JSON.parse(localStorage.getItem("hercules-experiments")||"{}");if(x&&x["loading-screen"]===true)d.dataset.splash="on";var p=location.pathname;if(x&&p==="/"){var T=${JSON.stringify(THEMES.map((t) => [t.id, t.attribute]))};for(var i=T.length-1;i>=0;i--)if(x[T[i][0]]===true){d.dataset[T[i][1]]="on";break}}}catch(e){}})()`,
           }}
         />
       </head>
