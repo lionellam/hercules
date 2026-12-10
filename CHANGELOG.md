@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.7 — 10 December 2026
+
+**Fixed**
+- **Glossy Theme** (experimental): the budget bars' shine now runs their whole length. It used to stop short of each end, leaving dull patches, most noticeable on a full bar.
+
+**Changed**
+- **Glossy Theme** (experimental): the budget bars now use the same gel colours as the buttons, with a fine edge, and both are a little deeper in tone. The notes under the bars keep their strong amber and red.
+
+---
+
 ## 1.16.6 — 10 December 2026
 
 **Changed**

@@ -12,16 +12,16 @@ html:root[data-glossy] {
   --bar: #1660c9; --good: #15803d; --bad: #b91c1c; --hl: #fde68a;
   --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309;
   --pie-1: #2a78d6; --pie-2: #eb6834; --pie-3: #1baf7a; --pie-4: #eda100; --pie-5: #e87ba4; --pie-6: #008300; --pie-rest: #a1a1aa;
-  --shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12)) center 1px / 88% 48% no-repeat;
-  --gel-blue: linear-gradient(180deg, #8cc6ff 0%, #3b8ff0 50%, #1660c9 51%, #4aa3ff 100%);
-  --gel-amber: linear-gradient(180deg, #ffd98a 0%, #f5a623 50%, #d07f00 51%, #ffc043 100%);
-  --gel-red: linear-gradient(180deg, #ff9a90 0%, #e5483c 50%, #b3221a 51%, #ff6a5e 100%);
   --gel-white: linear-gradient(180deg, #ffffff 0%, #f0f0f0 50%, #e0e0e0 51%, #f6f6f6 100%);
-  /* Buttons (1.16.6): soft bodies, darker through the middle and glowing lighter at the bottom */
-  --btn-blue: linear-gradient(180deg, #a6c4e6 0%, #84afdb 45%, #8bbde4 72%, #bfe4f8 100%);
-  --btn-red: linear-gradient(180deg, #edb2ab 0%, #de8c84 45%, #e49c94 72%, #f8d2cc 100%);
+  /* Buttons and budget bars (1.16.6; a step deeper, and shared with the bars, since 1.16.7): soft bodies, darker through the
+     middle and glowing lighter at the bottom, each with its edge colours (the bottom edge darker) */
+  --btn-blue: linear-gradient(180deg, #94b8e4 0%, #6a9ed6 45%, #74ade0 72%, #aedcf6 100%); --blue-edge: #5a82b4; --blue-base: #4a5f80;
+  --btn-red: linear-gradient(180deg, #e9a097 0%, #d6756b 45%, #dd877e 72%, #f5c3bc 100%); --red-edge: #a95a52; --red-base: #7d443f;
+  --btn-amber: linear-gradient(180deg, #f3c780 0%, #e3a13f 45%, #eab25c 72%, #fadca6 100%); --amber-edge: #b27a28; --amber-base: #8a5d1c;
   --btn-grey: linear-gradient(180deg, #ececec 0%, #e2e2e2 45%, #e8e8e8 72%, #f7f7f7 100%);
-  --stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 5px, transparent 5px 10px);
+  /* The bars' shine runs their whole length, 3 pixels in from each end, so their rounded ends trim it round (1.16.7) */
+  --bar-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)) center 1px / calc(100% - 6px) 48% no-repeat;
+  --stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 5px, transparent 5px 10px);
   --panel-border: #c4c4c4;
 }
 
@@ -86,13 +86,13 @@ html:root[data-glossy] .month-switch button::before { left: 16%; right: 16%; }
 /* Main buttons and the chosen segment: blue */
 html:root[data-glossy] .btn-primary,
 html:root[data-glossy] .seg button.on {
-  background: var(--btn-blue); border-color: #6f93bf #6f93bf #5c6f8c; color: #1c3565; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  background: var(--btn-blue); border-color: var(--blue-edge) var(--blue-edge) var(--blue-base); color: #152c57; text-shadow: 0 1px 0 rgba(255,255,255,.35);
   box-shadow: 0 3px 6px rgba(40,100,180,.28), 0 1px 1px rgba(0,0,0,.15);
 }
 html:root[data-glossy] .seg button.on { box-shadow: 0 2px 4px rgba(40,100,180,.28); }
 /* Delete and sign out: red */
 html:root[data-glossy] .btn-red {
-  background: var(--btn-red); border-color: #bb7069 #bb7069 #8f5550; color: #5a1410; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  background: var(--btn-red); border-color: var(--red-edge) var(--red-edge) var(--red-base); color: #4d0f0c; text-shadow: 0 1px 0 rgba(255,255,255,.35);
   box-shadow: 0 3px 6px rgba(180,60,50,.25), 0 1px 1px rgba(0,0,0,.15);
 }
 /* Other buttons: grey (Delete and Retire on the cards keep their red text) */
@@ -118,11 +118,11 @@ html:root[data-glossy] .input-wrap { background: #fff; border: 1px solid #9c9c9c
 html:root[data-glossy] .search-field { background: #fff; border: 1px solid #9c9c9c; border-radius: 999px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
 html:root[data-glossy] .search-field:focus-within { box-shadow: inset 0 2px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(59,143,240,.45); }
 
-/* Budget bars: rounded gel bars with still stripes */
+/* Budget bars: rounded gel bars with still stripes, in the buttons' colours with a fine edge darker along the bottom (1.16.7) */
 html:root[data-glossy] .track { height: 11px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
-html:root[data-glossy] .fill { border-radius: 999px; background: var(--shine), var(--stripes), var(--gel-blue); }
-html:root[data-glossy] .fill.warn { background: var(--shine), var(--stripes), var(--gel-amber); }
-html:root[data-glossy] .fill.over { background: var(--shine), var(--stripes), var(--gel-red); }
+html:root[data-glossy] .fill { border-radius: 999px; background: var(--bar-shine), var(--stripes), var(--btn-blue); box-shadow: inset 0 0 0 1px var(--blue-edge), inset 0 -1px 0 var(--blue-base); }
+html:root[data-glossy] .fill.warn { background: var(--bar-shine), var(--stripes), var(--btn-amber); box-shadow: inset 0 0 0 1px var(--amber-edge), inset 0 -1px 0 var(--amber-base); }
+html:root[data-glossy] .fill.over { background: var(--bar-shine), var(--stripes), var(--btn-red); box-shadow: inset 0 0 0 1px var(--red-edge), inset 0 -1px 0 var(--red-base); }
 html:root[data-glossy] .tick { top: -2px; height: 15px; background: #444; box-shadow: 0 0 0 1.5px #fff; }
 html:root[data-glossy] .cat.open { background: #f3f7fd; }
 html:root[data-glossy] .cat.open .track { background: linear-gradient(180deg, #d4d4d4, #f4f4f4); }
@@ -133,7 +133,7 @@ html:root[data-glossy] .settings-icon { background: linear-gradient(180deg, #fff
 
 /* Switches: blue when on, as the buttons (1.16.6), grey inset when off */
 html:root[data-glossy] .switch { background: linear-gradient(180deg, #cfcfcf, #ededed); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); border: 1px solid #a9a9a9; }
-html:root[data-glossy] .switch.on { background: var(--btn-blue); border-color: #6f93bf; }
+html:root[data-glossy] .switch.on { background: var(--btn-blue); border-color: var(--blue-edge); }
 html:root[data-glossy] .switch::after,
 html:root[data-glossy] .switch.on::after { top: 2px; background: linear-gradient(180deg, #ffffff, #dcdcdc); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
 

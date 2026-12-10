@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Glossy Theme, budget bars as soft as the buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: the Glossy Theme's budget bars in the buttons' softer colours (1.16.6), with a fine darker edge and slightly
+   stronger stripes. "Now" uses glossy.css's values, with 1.16.7's full-length shine; sizes are the app's (an 11-pixel bar). */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1240px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+h2.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 21px; margin: 36px 0 4px; }
+p.lead { color: var(--muted); max-width: 780px; line-height: 1.55; margin-bottom: 10px; font-size: 15px; }
+p.lead b { color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 14px; align-items: flex-start; }
+figure { margin: 0; }
+.cap { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; max-width: 375px; }
+.cap b { color: var(--text); }
+
+.phone { width: 375px; border: 1px solid rgba(0,0,0,.14); border-radius: 30px; overflow: hidden; padding: 4px 0 10px;
+  background: linear-gradient(180deg, #ffffff 50%, #eeeeee 50%) 0 0 / 100% 4px repeat; color: #18181b; font-size: 15px; }
+.panel { margin: 14px 16px; background: #fff; border: 1px solid #c4c4c4; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.13); padding: 4px 14px 12px; }
+.lbl { font-size: 12px; font-weight: 600; color: #6b6b73; letter-spacing: .06em; padding-top: 12px; }
+.cat { padding: 12px 0 4px; }
+.top { display: flex; justify-content: space-between; font-size: 15px; }
+.top .n { color: #6b6b73; margin-left: 6px; font-size: 13px; }
+.top .of { color: #6b6b73; font-weight: 400; margin-left: 4px; }
+.note { font-size: 13px; margin-top: 7px; color: #6b6b73; }
+.note b { color: #18181b; font-weight: 600; }
+.note.red { color: #b91c1c; font-weight: 600; }
+.note.amber { color: #b45309; font-weight: 600; }
+.note .i { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; color: #fff; font-size: 10px; font-weight: 700; margin-right: 5px; vertical-align: -2px; }
+.note.red .i { background: #b91c1c; } .note.amber .i { background: #b45309; }
+
+/* The bar, as glossy.css: an 11-pixel inset track, a rounded fill, and Summary's pace tick */
+.track { position: relative; height: 11px; margin-top: 8px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+.fill { height: 100%; border-radius: 999px; }
+.tick { position: absolute; top: -2px; width: 2px; height: 15px; background: #444; box-shadow: 0 0 0 1.5px #fff; }
+
+.now { --bar-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12)) center 1px / calc(100% - 6px) 48% no-repeat;
+  --stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 5px, transparent 5px 10px); }
+.now .fill { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, #8cc6ff 0%, #3b8ff0 50%, #1660c9 51%, #4aa3ff 100%); }
+.now .fill.warn { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, #ffd98a 0%, #f5a623 50%, #d07f00 51%, #ffc043 100%); }
+.now .fill.over { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, #ff9a90 0%, #e5483c 50%, #b3221a 51%, #ff6a5e 100%); }
+
+/* Proposed: the buttons' bodies (amber made to match), a fine edge darker along the bottom, stripes a little stronger.
+   .new is the buttons' 1.16.6 tone; .deep is a step deeper, for the buttons and the bars alike */
+.new { --b1: #a6c4e6; --b2: #84afdb; --b3: #8bbde4; --b4: #bfe4f8; --be: #6f93bf; --bb: #5c6f8c; --bt: #1c3565;
+  --r1: #edb2ab; --r2: #de8c84; --r3: #e49c94; --r4: #f8d2cc; --re: #bb7069; --rb: #8f5550; --rt: #5a1410;
+  --a1: #f6d49c; --a2: #eab460; --a3: #efc27a; --a4: #fbe6bb; --ae: #c38c3c; --ab: #9a6c2a; }
+.deep { --b1: #94b8e4; --b2: #6a9ed6; --b3: #74ade0; --b4: #aedcf6; --be: #5a82b4; --bb: #4a5f80; --bt: #152c57;
+  --r1: #e9a097; --r2: #d6756b; --r3: #dd877e; --r4: #f5c3bc; --re: #a95a52; --rb: #7d443f; --rt: #4d0f0c;
+  --a1: #f3c780; --a2: #e3a13f; --a3: #eab25c; --a4: #fadca6; --ae: #b27a28; --ab: #8a5d1c; }
+:is(.new, .deep) { --bar-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)) center 1px / calc(100% - 6px) 48% no-repeat;
+  --stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 5px, transparent 5px 10px); }
+:is(.new, .deep) .fill { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, var(--b1) 0%, var(--b2) 45%, var(--b3) 72%, var(--b4) 100%);
+  box-shadow: inset 0 0 0 1px var(--be), inset 0 -1px 0 var(--bb); }
+:is(.new, .deep) .fill.warn { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, var(--a1) 0%, var(--a2) 45%, var(--a3) 72%, var(--a4) 100%);
+  box-shadow: inset 0 0 0 1px var(--ae), inset 0 -1px 0 var(--ab); }
+:is(.new, .deep) .fill.over { background: var(--bar-shine), var(--stripes), linear-gradient(180deg, var(--r1) 0%, var(--r2) 45%, var(--r3) 72%, var(--r4) 100%);
+  box-shadow: inset 0 0 0 1px var(--re), inset 0 -1px 0 var(--rb); }
+
+/* The buttons, for comparison ("now" shows 1.16.6's, the tone the bars would match without the deeper step) */
+.now { --b1: #a6c4e6; --b2: #84afdb; --b3: #8bbde4; --b4: #bfe4f8; --be: #6f93bf; --bb: #5c6f8c; --bt: #1c3565;
+  --r1: #edb2ab; --r2: #de8c84; --r3: #e49c94; --r4: #f8d2cc; --re: #bb7069; --rb: #8f5550; --rt: #5a1410; }
+.btns { display: flex; gap: 10px; padding: 14px 16px 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; font-size: 14px; font-weight: 600; border-radius: 999px; position: relative; isolation: isolate; border: 1px solid; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 48%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.18)); }
+.btn.blue { background: linear-gradient(180deg, var(--b1) 0%, var(--b2) 45%, var(--b3) 72%, var(--b4) 100%); border-color: var(--be) var(--be) var(--bb); color: var(--bt); box-shadow: 0 3px 6px rgba(40,100,180,.28); }
+.btn.red { background: linear-gradient(180deg, var(--r1) 0%, var(--r2) 45%, var(--r3) 72%, var(--r4) 100%); border-color: var(--re) var(--re) var(--rb); color: var(--rt); box-shadow: 0 3px 6px rgba(180,60,50,.25); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="t">Glossy Theme: budget bars as soft as the buttons</h1>
+  <p class="lead"><b>Update:</b> the owner asked for the buttons and bars to be raised a little in tone; the third drawing in each row, <b>a step deeper</b>, does that for both, with darker text on the buttons to stay readable (navy 4.9 to 1, dark red 4.8). The grey buttons stay as they are.</p>
+  <p class="lead">Proposed: the budget bars take the buttons' <b>soft sky blue</b> and <b>soft red</b>, with a <b>soft amber</b> made to match, each glowing lighter towards the bottom. To keep them crisp against the light grey track, each bar gets <b>a fine darker edge</b>, as the buttons have, and the pale stripes are <b>a little stronger</b> so they still show. The shine runs end to end (1.16.7). The notes ("Daily budget exceeded", "Monthly budget exceeded") keep their strong amber and red, and the pace marker is unchanged. A row of buttons at the top of each drawing shows the match.</p>
+  <div id="out"></div>
+</main>
+<script>
+const bar = (pct, cls = "", tick) => `<div class="track"><div class="fill ${cls}" style="width:${pct}%"></div>${tick != null ? `<span class="tick" style="left:${tick}%"></span>` : ""}</div>`;
+const summary = `<div class="btns"><span class="btn blue">Save expense</span><span class="btn red">Delete</span></div>
+  <div class="panel">
+  <div class="cat"><div class="top"><span>Rent<span class="n">1</span></span><b>1,800.00<span class="of">of 1,800.00</span></b></div>${bar(100, "", 32)}<p class="note"><b>Budget used</b> · $0.00 left</p></div>
+  <div class="cat"><div class="top"><span>Shopping<span class="n">1</span></span><b>1,200.00<span class="of">of 1,000.00</span></b></div>${bar(100, "over", 32)}<p class="note red"><span class="i">!</span>Over budget by $200.00</p></div>
+  <div class="cat"><div class="top"><span>Groceries<span class="n">4</span></span><b>186.40<span class="of">of 300.00</span></b></div>${bar(62, "", 32)}<p class="note"><b>$89.62 over pace</b> · $113.60 left, about $5.41/day</p></div>
+  <div class="cat"><div class="top"><span>Food &amp; Dining<span class="n">1</span></span><b>60.00<span class="of">of 500.00</span></b></div>${bar(12, "", 32)}<p class="note"><b>$101.29 under pace</b> · $440.00 left, about $20.95/day</p></div>
+  </div>`;
+const log = `<div class="btns"><span class="btn blue">Parse</span></div>
+  <div class="panel"><p class="lbl">TODAY BY CATEGORY</p>
+  <div class="cat"><div class="top"><span>Rent<span class="n">1</span></span><b>1,800.00</b></div>${bar(100)}<p class="note"><b>Monthly budget used</b> · $0.00 left</p></div>
+  <div class="cat"><div class="top"><span>Shopping<span class="n">1</span></span><b>1,200.00</b></div>${bar(100, "over")}<p class="note red"><span class="i">!</span>Monthly budget exceeded</p></div>
+  <div class="cat"><div class="top"><span>Food &amp; Dining<span class="n">1</span></span><b>60.00<span class="of">of 22.73</span></b></div>${bar(100, "warn")}<p class="note amber"><span class="i">!</span>Daily budget exceeded</p></div>
+  <div class="cat"><div class="top"><span>Transport<span class="n">2</span></span><b>2.10<span class="of">of 5.00</span></b></div>${bar(42)}<p class="note"><b>Daily budget</b> · $2.90 left</p></div>
+  </div>`;
+document.getElementById("out").innerHTML = [["Summary", summary], ["Log: Today by category", log]].map(([name, s]) => `<h2 class="t">${name}</h2><div class="row">
+  <figure><div class="phone now">${s}</div><p class="cap"><b>Now</b> (with 1.16.7's full-length shine): strong blue, amber and red bars; 1.16.6's buttons.</p></figure>
+  <figure><div class="phone new">${s}</div><p class="cap"><b>Proposed, soft.</b> The buttons' 1.16.6 colours, a fine darker edge, slightly stronger stripes.</p></figure>
+  <figure><div class="phone deep">${s}</div><p class="cap"><b>Proposed, a step deeper.</b> Buttons and bars both raised a little in tone, with darker button text.</p></figure></div>`).join("");
+</script>
+</body>
+</html>

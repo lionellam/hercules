@@ -3260,3 +3260,21 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Version 1.16.7: Glossy Bars in the Buttons' Colours, with a Full-length Shine
+
+### What Was Done
+- The owner noticed that in the Glossy Theme, full budget bars had no shine at their far left and right. Cause: the bars used the shine the buttons had before 1.16.6, a strip 88% of the bar's length, centred, which left 6% of each end bare (about 20 pixels on a full bar on a phone).
+- **Code** (`web/app/glossy.css` only): a new `--bar-shine` runs the bar's whole length, 3 pixels in from each end, and the bar's rounding trims it round. Blue, amber and red bars all use it. The old `--shine`, unused since 1.16.6, is removed. No mockup for this part, as it restores the intended look.
+- The owner then asked for the bars to match the buttons' colour intensity. **Mockup** (`design/glossy-bars-mockups.html`), drawn in HTML: Summary and Log's Today by category, now and with the bars in the buttons' colours (a soft amber made to match), a fine darker edge and slightly stronger stripes. The owner asked for both the buttons and bars to be raised a little in tone; a third drawing, a step deeper, did that, and the owner chose it.
+- **Code** (`web/app/glossy.css`): `--btn-blue` and `--btn-red` a step deeper and a new `--btn-amber`, with shared edge colours (`--blue-edge`, `--blue-base` and the like) for the buttons' borders, the bars' inset outline and the on switches. Button text darker to suit: navy `#152c57` (4.9 to 1), dark red `#4d0f0c` (4.8 to 1). The bars use these in place of `--gel-blue`, `--gel-amber` and `--gel-red`, which are removed; their stripes go from 22% to 34% white. The notes under the bars keep their strong amber and red.
+- Documents: Specification 0.90 (Section 4.11), Architecture 0.76 (decision 49), Test Plan 1.74 (new M-55, M-54 updated). Version 1.16.7 (a fix and a small change to an experimental look), with a CHANGELOG entry.
+
+### Checks
+- On the demo account with Glossy on, with three `[TEST]` expenses for today: on Summary at phone size, Rent at its budget (a full blue bar), Shopping over budget (a full red bar) and Food & Dining with a little spent (a short blue bar) each shine to their rounded ends; the pace marker sits on top as before. On Log's Today by category, the same, plus Food & Dining over today's budget (an amber bar). In a 1,280-pixel window the bars shine end to end too.
+- After the colour change, again with `[TEST]` expenses: on Summary, blue (full, part-full with the pace marker, short) and red bars in the new colours with their edges; on Log, blue, red and two amber bars; **Parse**, the chosen month and the **Sign out** confirmation's red button (cancelled) in the deeper tone, with their darker text and edges.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The `[TEST]` expenses were deleted after each round (three, then four; 0 remaining). The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
