@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.17.0 — 10 December 2026
+
+**New (experimental)**
+- **Daily Budget Alerts**, a new experimental feature (**Settings → Experimental features**). Straight after you save or edit an expense, an alert drops in at the top of the screen when a category reaches **75% of today's budget**, goes **over today's budget** (amber), or goes **over its monthly budget** (red). It shows the category's bar from **Today by category**, and tapping it takes you to that category's row on the **Log** screen, which flashes briefly. Each alert shows at most once a day per category, and it works with every theme.
+
+---
+
 ## 1.16.8 — 10 December 2026
 
 **Changed**

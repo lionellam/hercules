@@ -163,6 +163,9 @@ html:root[data-glossy] .undo-bar {
   color: #fff; border: 1px solid #2b2f38; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.25);
 }
 html:root[data-glossy] .undo-bar button { color: #bfe0ff; }
+/* Daily Budget Alerts (Specification 4.14): a glossy white panel, like the confirmations */
+html:root[data-glossy] .budget-alert { background: linear-gradient(180deg, #fdfdfd, #f0f0f0); border: 1px solid #b5b5b5; border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 #fff; }
 
 /* The "!" mark's cut-out matches the white panels */
 html:root[data-glossy] .warn-mark span { color: #fff; }

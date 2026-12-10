@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { expensesUrl, summaryUrl, useApiCache, useCached, useOnline } from "@/lib/client";
 import { monthKey } from "@/lib/dates";
 import type { Category } from "@/lib/types";
+import { BudgetAlerts } from "./budget-alerts";
 import { UndoContext, useUndoBar } from "./confirm";
 import { HomeCurrency, SETTINGS_URL, type Settings } from "./currency";
 import HistoryScreen from "./screens/history";
@@ -58,6 +59,8 @@ export default function HerculesApp({ email, defaultCurrency }: { email: string;
           <TabButton id="settings" tab={tab} setTab={setTab} label="Settings" path="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
         </nav>
         {undoBar.element}
+        {/* Daily Budget Alerts, if switched on on this device (Architecture decision 54) */}
+        <BudgetAlerts cache={cache} categories={categories} onLog={() => setTab("log")} />
         <ThemeColorSync />
         <ThemeSync />
       </main>

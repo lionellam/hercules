@@ -3330,3 +3330,50 @@ Last updated: 10 December 2026
 2. `web/README.md` (Experimental features) used "the Glossy and Glass themes" as its example of features listed in each other's `excludes`; themes are no longer added there. The example goes, and a new line says how to add a theme: an entry in `lib/themes.ts`, its stylesheet, and its import in `app/layout.tsx`.
 3. The Expense Flow page said "VERSION 1.16.7" (and in a code comment); now 1.16.8. The flow itself was still accurate. The owner saw a preview before committing.
 - Documents only, so the app version doesn't change.
+
+---
+
+## 10 December 2026 — Version 1.17.0: Daily Budget Alerts (Experimental)
+
+### What Was Done
+- The owner asked for a simple experimental alert when a category's daily budget is nearly used (75%) and when it's exceeded: a switch under Experimental features and a toast at the top of the screen. Its purpose: Today by category is pushed below the screen as today's list grows, so the alert nudges the user back to it.
+- Mockups in `design/budget-alerts-mockups.html`: three looks (a card with the category's bar, a solid bar like the undo bar, a tinted strip), three wordings, the switch, and then the chosen design in light, dark and Mono, the bar compared with Today by category's, and tap to go there.
+- Built as the experimental feature **Daily Budget Alerts** (id `budget-alerts`, Architecture decision 54, Specification 4.14):
+  - `web/lib/budget-alerts.ts`: the rules. `alertFor` compares this month's expenses before and after a change using `todayRows`, so the alert measures what Today by category shows. Levels: nearing (75% or more of today's budget), over today's budget, over the monthly budget. Only today's new or changed expenses in the default currency raise one, and only to a level higher than before the change and than any shown today.
+  - `web/components/budget-alerts.tsx`: the toast, rendered once by the app shell (`web/components/hercules-app.tsx`). With the switch off it renders nothing. It reacts only when the cache's change count has moved (a save, edit or delete in the app), not to a list fetched because a screen opened. The levels shown today are kept on the device (`hercules-budget-alerts`). Tapping it switches to Log, scrolls to the category's row, focuses it and flashes it.
+  - `web/components/screens/log.tsx`: Today by category's bar moved into `TodayBar` (and `WarnMark` exported) so the toast shows the very same bar. The rows' markup is unchanged.
+  - Styles: `.budget-alert*` in `web/app/globals.css`, plus each theme's version in `glossy.css`, `glass.css` and `mono.css`.
+  - `web/lib/experiments.ts`: the new entry, after Loading Screen and before the themes.
+- Documents: Specification 0.91 (new 4.14; 4.4 and 4.7), Architecture 0.79 (decision 54), Test Plan 1.77 (new Section U, U-01 to U-11; M-10, M-19, M-27, M-30 and Q-10 now "of 6"), Application Screens (new 9.7; Daily Budget Alerts in 9.1; Settings "2 of 6 on"), How Hercules Works (Settings picture "2 of 6 on"), the Expense Flow page's version, the CHANGELOG, and this repository's CLAUDE.md (the feature's files under the experimental-features rule).
+
+### Options and the Owner's Choices
+- Look A: a card in the screen's own colours, with the category's bar (not a fixed 75%: the bar from Today by category at the moment of saving, in its colours).
+- Wording 1: "[Category] is nearing today's budget" with "$X of $Y · $Z left"; "[Category] is over today's budget" with "$X of $Y · $Z over".
+- A third alert in red when the month goes over: "[Category] is over this month's budget", "$X of $Y this month · $Z over", matching the row's "Monthly budget exceeded".
+- The name "Daily Budget Alerts", described as "Show an alert when a category nears or goes over today's budget."
+- Tap to go there, with a short highlight on the row.
+
+### Behaviour Settled While Building
+- An expense brought back with Undo counts as a change, as it adds the spending back to today, so it can raise an alert (found in testing; put to the owner).
+- A category whose month is spent exactly ("Monthly budget used") gets no alert.
+- The alert stays about 5 seconds; × or a swipe up closes it sooner.
+
+### Switch-Off Proof
+- A SHA-256 of the computed styles and text of every element in the page body (leaving out script and style tags, whose text the development server changes on each load), on the demo account at 390 × 844, walking Log, History, Summary, Settings and Categories & budgets, before the change (`git stash -u`) and after, with the new switch off. Settings' "of 6 on" was read as "of 5 on" for the comparison, the one intended change. Repeated runs gave identical hashes.
+- Light: Log 5dfcf8de0c2e435a, History 0513ca66610d4c08, Summary 15814ce9382694a4, Settings e6e9fd725c1947e1, Categories 71525651166e0ab7. Dark: Log b34da661a8e9720e, History b84d6cb7a8e6d3d5, Summary d3e9e9b83bb3447a, Settings 6d6c4035d33e495a, Categories 72fa3de9929cf180. With Mono, Glass and Glossy on in turn, every screen also matched. Today by category had rows within budget, over today's budget and over the monthly budget, so `TodayBar` was compared in every state. All matched.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with sample data, `zz-test-` categories and `[TEST]` expenses:
+  - The switch is listed after Loading Screen and takes effect at once.
+  - Editing in History to 80% of a $10.00 daily budget: "nearing", "$8.00 of $10.00 · $2.00 left", ring and an 80% bar. To 12.00: "over today's budget", amber. A month taken to $101.00 of $100.00: "over this month's budget", red.
+  - Saving from Log (parsed `[TEST]` text, one parse): "nearing" straight after "Saved", with Today by category below the screen.
+  - Tapping: from History it switched to Log; on Log it scrolled to the row, flashed it and moved the focus to it.
+  - Quiet when expected: the same level again the same day, a delete, and screens opening. A category going from nearing to over shows "over".
+  - × and a swipe up close it; it leaves by itself after about 5 seconds.
+  - Light, dark, Mono (black card, white outline, segmented bar, grey flash with white outline), Glass (frosted) and Glossy (glossy panel, gel bar). At 1,280 wide it sits centred, 456 pixels wide.
+- Not checked in the test browser: Reduce Motion (the fade and jump are in the styles and code); to check on the phone.
+- Removed stray "… 2" copies of generated files in the git-ignored `web/.next` folder (from 6 December), which stopped `tsc` from running.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Removed the sample data, deleted the 8 `[TEST]` expenses, the 6 `zz-test-` categories and the one test parse record in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with no switches saved.

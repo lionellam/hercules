@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { api, expensesUrl, fmt, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday } from "@/lib/dates";
-import { cents, todayRows } from "@/lib/pace";
+import { cents, todayRows, type TodayRow } from "@/lib/pace";
 import type { Category, Expense } from "@/lib/types";
 import { ConfirmSheet, useLeave } from "../confirm";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
@@ -39,14 +39,7 @@ function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Exp
                 {measured && <span className="of">of {fmt(r.allowance!)}</span>}
               </span>
             </div>
-            {(measured || r.state === "over" || r.state === "used") && (
-              <div className="track">
-                <div
-                  className={r.state === "over" ? "fill over" : r.state === "warn" ? "fill warn" : "fill"}
-                  style={{ width: `${r.state === "ok" && r.allowance ? Math.min(r.total / r.allowance, 1) * 100 : 100}%` }}
-                />
-              </div>
-            )}
+            <TodayBar row={r} />
             {/* Within today's budget: what's left of it, worded as on Summary (Specification 4.9) */}
             {r.state === "ok" && r.allowance != null && (
               <p className="pace">
@@ -73,8 +66,22 @@ function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Exp
   );
 }
 
+// A category's bar under Today by category. Also shown in a Daily Budget Alerts toast (Architecture decision 54), so the two match
+export function TodayBar({ row: r }: { row: TodayRow }) {
+  const measured = r.allowance != null && (r.state === "ok" || r.state === "warn");
+  if (!measured && r.state !== "over" && r.state !== "used") return null;
+  return (
+    <div className="track">
+      <div
+        className={r.state === "over" ? "fill over" : r.state === "warn" ? "fill warn" : "fill"}
+        style={{ width: `${r.state === "ok" && r.allowance ? Math.min(r.total / r.allowance, 1) * 100 : 100}%` }}
+      />
+    </div>
+  );
+}
+
 // The "!" before an exceeded note: a filled circle in the note's colour. Screen readers skip it; the note says the same
-function WarnMark() {
+export function WarnMark() {
   return (
     <span className="warn-mark" aria-hidden="true">
       <span>!</span>

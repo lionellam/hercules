@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Daily Budget Alerts (Experimental)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: an experimental switch that shows a toast at the top of the screen when a save takes a category to 75% of
+   today's budget, over today's budget, or over its monthly budget. Colours and sizes from web/app/globals.css.
+   Chosen by the owner: look A (card with the category's bar), wording 1, red for the monthly budget, the name "Daily Budget Alerts",
+   and tapping the toast goes to the category's row in Today by category, which flashes softly for about a second.
+   The bar in the toast is the category's bar from Today by category, at the moment of saving, not a fixed 75%. */
+:root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1460px; margin: 0 auto; padding: 36px 16px 80px; }
+h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 44px 0 6px; }
+.lead { color: var(--page-muted); max-width: 920px; line-height: 1.55; margin: 0 0 10px; font-size: 15px; }
+.lead b, li b { color: var(--page-text); }
+ul.lead { padding-left: 20px; } ul.lead li { margin: 4px 0; }
+.frames { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; margin-top: 16px; }
+figure { margin: 0; max-width: 100%; }
+figcaption { max-width: 375px; font-size: 13px; color: var(--page-muted); margin-top: 10px; line-height: 1.5; }
+figcaption b { color: var(--page-text); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; background: #1d4ed8; color: #fff; border-radius: 6px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+.chosen { background: #e3ecff; border: 1px solid #b9cdf7; border-radius: 12px; padding: 12px 16px; max-width: 920px; font-size: 15px; line-height: 1.55; margin: 6px 0 10px; }
+
+/* App tokens, from web/app/globals.css */
+.app { --bg: #fff; --text: #18181b; --muted: #71717a; --line: #e7e7e4; --soft: #f4f4f5; --accent: #18181b; --accent-text: #fff; --switch-off: #d4d4d8;
+       --bar: #18181b; --bad: #b91c1c; --warn: #d97706; --warn-text: #b45309; --toast: #fff; --toast-line: #e7e7e4;
+       background: var(--bg); color: var(--text); font-size: 15px; }
+.app.dark { --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --soft: #27272a; --accent: #f4f4f5; --accent-text: #18181b; --switch-off: #3f3f46;
+       --bar: #f4f4f5; --bad: #f87171; --warn: #f59e0b; --warn-text: #fbbf24; --toast: #232326; --toast-line: #34343a; }
+/* The Mono Theme (web/app/mono.css) */
+.app.mono { --bg: #000; --text: #fff; --muted: #8f8f8f; --line: #2e2e2e; --soft: #262626; --accent: #fff; --accent-text: #000; --bar: #fff;
+       --bad: #ff6b6b; --warn: #f59e0b; --warn-text: #fbbf24; --toast: #000; --toast-line: #fff; font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* A phone showing the Log screen */
+.phone { width: 375px; height: 720px; border-radius: 44px; border: 10px solid #111; overflow: hidden; position: relative; }
+.phone .app { height: 100%; display: flex; flex-direction: column; }
+.status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 14px; font-weight: 600; font-family: Inter, -apple-system, sans-serif; }
+.scr { flex: 1; padding: 6px 20px 0; overflow: hidden; }
+.scr h1 { font-size: 26px; letter-spacing: -0.02em; }
+.date { color: var(--muted); font-size: 14px; margin: 2px 0 14px; }
+.box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-height: 96px; display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); }
+.box .btn { align-self: flex-end; background: var(--accent); color: var(--accent-text); border-radius: 10px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
+.spent { display: flex; justify-content: space-between; margin: 16px 0 18px; font-size: 15px; } .spent b { font-size: 17px; }
+.label { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.cat { margin-top: 16px; }
+.cat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+.cat-top .n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.of { color: var(--muted); font-weight: 400; }
+.track { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; border-radius: 3px; background: var(--bar); } .fill.warn { background: var(--warn); } .fill.over { background: var(--bad); }
+.pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); } .pace b { color: var(--text); font-weight: 600; }
+.note { margin-top: 6px; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; color: var(--warn-text); } .note.over { color: var(--bad); }
+.mc { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.mc span { color: var(--bg); font-size: 10px; font-weight: 800; line-height: 1; }
+.tabs { height: 84px; border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding-top: 10px; font-size: 11px; color: var(--muted); }
+.tabs .on { color: var(--text); font-weight: 600; }
+.tabs i { display: block; width: 22px; height: 22px; border-radius: 6px; border: 1.6px solid currentColor; margin: 0 auto 4px; }
+.hl { outline: 2px dashed #1d4ed8; outline-offset: 4px; border-radius: 4px; }
+
+/* Mono: segmented bars, outlined boxes, no tab icons */
+.mono .scr h1 { font-size: 20px; letter-spacing: 0; }
+.mono .track { height: 7px; border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); }
+.mono .fill { border-radius: 0; }
+.mono .box, .mono .box .btn { border-radius: 8px; } .mono .box { border-color: #5a5a5a; }
+.mono .tabs i { display: none; } .mono .tabs { padding-top: 14px; }
+
+/* The toast (look A), laid over the top of the screen */
+.over-top { position: absolute; left: 12px; right: 12px; top: 50px; }
+.ta { display: flex; gap: 12px; align-items: flex-start; background: var(--toast); color: var(--text); border: 1px solid var(--toast-line); border-radius: 16px; padding: 12px 10px 12px 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08); }
+.app.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.app.mono .ta { border-radius: 8px; box-shadow: none; }
+.ta .body { flex: 1; min-width: 0; }
+.ta .t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.mono .ta .t { font-size: 13.5px; }
+.ta .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.ta .track { margin-top: 8px; }
+.x { width: 28px; height: 28px; display: grid; place-items: center; color: var(--muted); font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: -4px; }
+.ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+.mk { width: 22px; height: 22px; font-size: 13px; margin-top: 1px; color: var(--warn); } .mk.over { color: var(--bad); }
+.ta .mk span { color: var(--toast); }
+
+.strip { width: 375px; padding: 16px 12px; border-radius: 18px; display: grid; gap: 12px; }
+.pair { display: grid; gap: 6px; } .pair .lbl { font-size: 12px; color: var(--muted); padding-left: 4px; }
+.pair .row { background: var(--bg); padding: 0 4px; }
+
+/* Settings → Experimental features */
+.set { padding: 6px 20px; }
+.set .back { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+.set h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.set .intro { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; }
+.xrow { display: flex; gap: 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.xrow .w { flex: 1; } .xrow .n { font-weight: 600; font-size: 15px; } .xrow .s { color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.4; }
+.sw { width: 46px; height: 28px; border-radius: 14px; background: var(--switch-off); position: relative; flex-shrink: 0; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.sw.on { background: var(--accent); } .sw.on::after { left: 21px; background: var(--bg); }
+.new { outline: 2px dashed #1d4ed8; outline-offset: 3px; }
+/* Tap to go there */
+.finger { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: rgba(29,78,216,.28); border: 2px solid rgba(29,78,216,.7); left: 160px; top: 78px; }
+.pinned { padding: 6px 20px 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.pinned h1 { font-size: 26px; letter-spacing: -0.02em; } .mono .pinned h1 { font-size: 20px; }
+.flash { margin: 10px -10px 0; padding: 6px 10px 10px; border-radius: 12px; background: var(--flash); box-shadow: 0 0 0 1.5px var(--flash-edge); }
+.app { --flash: #eef2ff; --flash-edge: #c7d2fe; } .app.dark { --flash: #272a3a; --flash-edge: #3f4669; } .app.mono { --flash: #1a1a1a; --flash-edge: #fff; }
+.flash .cat { margin-top: 6px; }
+.fade { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 11.5px; color: var(--page-muted); }
+.fade i { display: inline-block; width: 64px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #c7d2fe, rgba(199,210,254,0)); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Daily Budget Alerts <span class="tag">EXPERIMENTAL</span></h1>
+  <p class="chosen"><b>Chosen:</b> look A (a card with the category's bar), wording 1, red for the monthly budget, the name "Daily Budget Alerts", and <b>tap to go there</b>, with a short highlight on the row. Look B (solid, like the undo bar) and C (a tinted strip), and wordings 2 and 3, were set aside.</p>
+  <p class="lead">A new switch under <b>Settings → Experimental features</b>. When it's on, a toast drops in at the top of the screen when you save an expense that takes a category <b>to 75% of today's budget</b>, <b>over today's budget</b>, or <b>over its monthly budget</b>. It's a nudge towards <b>Today by category</b>, which can scroll out of sight below the Log box: the toast carries that category's own bar, so you see what you'd see there without scrolling.</p>
+  <p class="lead">The example: Food &amp; Dining's <b>today's budget is $16.67</b> (the monthly budget left before today, spread over the days left, as the Log screen already works it out). Saving a $5.40 coffee and cake takes today to $13.20 (79%); a $5.50 lunch later takes it to $18.70, $2.03 over. Transport's monthly budget is $200.00, with $195.00 spent before today and a $2.50 ride earlier today. Dashed blue outlines show the toast's bar and the Log row it copies.</p>
+
+  <h2>1. On the Log screen</h2>
+  <p class="lead">The toast floats just under the phone's status bar, straight after <b>Save expense</b>. It slides down, stays about 5 seconds, then slides away; tap <b>×</b> or swipe it up to close it sooner. Nothing else on the screen changes.</p>
+  <div class="frames" id="context"></div>
+
+  <h2>2. The bar is the category's bar from Today by category</h2>
+  <p class="lead">Not fixed at 75%: it's the category's bar as Today by category draws it at the moment you save: <b>spent today ÷ today's budget</b>, in the same colours (usual colour within today's budget, <b>amber</b> and full when over it, <b>red</b> and full when the month is over). Each toast below is shown above the Log row it matches.</p>
+  <div class="frames" id="bars"></div>
+
+  <h2>3. In the Mono Theme</h2>
+  <p class="lead">The toast uses the Log row's bar itself, so each theme draws it as it draws Today by category: in Mono, segmented blocks in a black card with a white outline. Glossy and Glass would do the same with their own bars and cards.</p>
+  <div class="frames" id="mono"></div>
+
+  <h2>4. The switch</h2>
+  <p class="lead">Listed after Loading Screen and before the themes, so the themes stay together. It can be on with any theme.</p>
+  <div class="frames" id="settings"></div>
+
+  <h2>5. How it behaves</h2>
+  <ul class="lead">
+    <li><b>Only when you save:</b> a toast appears straight after saving an expense (on Log, or an edit in History) that moves a category to 75% of today's budget or more, over today's budget, or over its monthly budget. Opening the app or switching screens never shows one, so you aren't told the same thing twice.</li>
+    <li><b>Once each per day:</b> each category gets at most one "nearing", one "over today's budget" and one "over this month's budget" toast a day. A save that jumps past more than one shows only the furthest: monthly over today's, and today's over nearing.</li>
+    <li><b>Wording, as Today by category says it:</b> "nearing today's budget" with what's left; "over today's budget" with how much over; "over this month's budget" with the month's figures, since Today by category then says "Monthly budget exceeded".</li>
+    <li><b>Which categories:</b> only those with a monthly budget, and only expenses dated today in your default currency, as Today by category counts them.</li>
+    <li><b>Inside the app only:</b> no phone notifications, sounds or badges. It appears on this device only, like the other experimental switches.</li>
+    <li><b>Accessibility:</b> screen readers announce the toast. With Reduce Motion on, it fades in and out instead of sliding.</li>
+  </ul>
+
+  <h2>6. Tap to go there</h2>
+  <p class="lead">Tapping the toast anywhere but <b>×</b> closes it and scrolls the Log screen until that category's row is in view: a little below the top band, or, for a row near the end of the list, as far down as the screen goes. The row then <b>flashes softly for about a second</b> (a light tint and outline that fade away), so your eye finds it among the other categories. If the row is already on screen, nothing scrolls; it just flashes.</p>
+  <ul class="lead">
+    <li><b>After an edit in History:</b> the toast shows on History; tapping it switches to the <b>Log</b> tab and goes to the row in the same way.</li>
+    <li><b>Reduce Motion:</b> it jumps straight there without scrolling smoothly, and the flash appears and fades without movement.</li>
+    <li><b>Screen readers:</b> the focus moves to the row, so its name, figures and note are read out.</li>
+    <li><b>Ignoring it:</b> closing it with × or letting it fade after about 5 seconds leaves you where you are.</li>
+  </ul>
+  <div class="frames" id="tap"></div>
+</main>
+<script>
+const ring = (pct) => { const r = 9, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--soft)" stroke-width="3"/><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 11 11)"/></svg>`; };
+const mark = (over) => `<span class="mc mk${over ? " over" : ""}" aria-hidden="true"><span>!</span></span>`;
+
+// The three kinds of toast, each with the category's own bar
+const toast = (k, hl) => {
+  const bar = (cls, w) => `<div class="track${hl ? " hl" : ""}"><div class="fill ${cls}" style="width:${w}%"></div></div>`;
+  if (k.kind === "near") return `<div class="ta">${ring(k.pct / 100)}<div class="body"><div class="t">${k.cat} is nearing today's budget</div><div class="d">$${k.spent} of $${k.budget} · $${k.left} left</div>${bar("", k.pct)}</div><span class="x">×</span></div>`;
+  if (k.kind === "day") return `<div class="ta">${mark(false)}<div class="body"><div class="t">${k.cat} is over today's budget</div><div class="d">$${k.spent} of $${k.budget} · $${k.over} over</div>${bar("warn", 100)}</div><span class="x">×</span></div>`;
+  return `<div class="ta">${mark(true)}<div class="body"><div class="t">${k.cat} is over this month's budget</div><div class="d">$${k.spent} of $${k.budget} this month · $${k.over} over</div>${bar("over", 100)}</div><span class="x">×</span></div>`;
+};
+// The matching row in Today by category
+const logRow = (k, n, hl) => {
+  const tr = (cls, w) => `<div class="track${hl ? " hl" : ""}"><div class="fill ${cls}" style="width:${w}%"></div></div>`;
+  if (k.kind === "near") return `<div class="cat"><div class="cat-top"><span>${k.cat}<span class="n">${n}</span></span><span><strong>${k.spent}</strong> <span class="of">of ${k.budget}</span></span></div>${tr("", k.pct)}<p class="pace"><b>Daily budget</b> · $${k.left} left</p></div>`;
+  if (k.kind === "day") return `<div class="cat"><div class="cat-top"><span>${k.cat}<span class="n">${n}</span></span><span><strong>${k.spent}</strong> <span class="of">of ${k.budget}</span></span></div>${tr("warn", 100)}<p class="note"><span class="mc"><span>!</span></span>Daily budget exceeded</p></div>`;
+  return `<div class="cat"><div class="cat-top"><span>${k.cat}<span class="n">${n}</span></span><strong>${k.today}</strong></div>${tr("over", 100)}<p class="note over"><span class="mc"><span>!</span></span>Monthly budget exceeded</p></div>`;
+};
+
+const NEAR = { kind: "near", cat: "Food &amp; Dining", spent: "13.20", budget: "16.67", left: "3.47", pct: 79 };
+const NEAR92 = { kind: "near", cat: "Food &amp; Dining", spent: "15.40", budget: "16.67", left: "1.27", pct: 92 };
+const DAY = { kind: "day", cat: "Food &amp; Dining", spent: "18.70", budget: "16.67", over: "2.03" };
+const MONTH = { kind: "month", cat: "Transport", spent: "202.10", budget: "200.00", over: "2.10", today: "7.10" };
+const TRANSPORT_OK = `<div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>4.10</strong> <span class="of">of 6.45</span></span></div><div class="track"><div class="fill" style="width:64%"></div></div><p class="pace"><b>Daily budget</b> · $2.35 left</p></div>`;
+const FOOD_OK = `<div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">1</span></span><span><strong>7.80</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill" style="width:47%"></div></div><p class="pace"><b>Daily budget</b> · $8.87 left</p></div>`;
+
+const logScreen = (theme, k) => {
+  const rows = k.kind === "month" ? FOOD_OK + logRow(k, 2, true) : logRow(k, k.kind === "near" ? 2 : 3, true) + TRANSPORT_OK;
+  const total = { near: "17.30", day: "22.80", month: "14.90" }[k.kind];
+  return `<div class="phone"><div class="app ${theme}">
+    <div class="status"><span>12:41</span><span>●●● 100%</span></div>
+    <div class="scr"><h1>Log an expense</h1><div class="date">Thursday, 10 December</div>
+      <div class="box"><span>e.g. Grab to office $12.50</span><span class="btn">Parse</span></div>
+      <div class="spent"><span>Spent today</span><b>$${total}</b></div>
+      <p class="label">TODAY BY CATEGORY</p>${rows}
+    </div>
+    <div class="tabs"><span class="on"><i></i>Log</span><span><i></i>History</span><span><i></i>Summary</span><span><i></i>Settings</span></div>
+    <div class="over-top">${toast(k, true)}</div>
+  </div></div>`;
+};
+
+document.getElementById("context").innerHTML = [
+  ["", NEAR, "<b>Nearing, light.</b> After saving coffee and cake ($5.40): Food &amp; Dining reaches 79% of today's budget. The toast's bar is filled to 79%, as the row under Today by category is."],
+  ["dark", NEAR, "<b>Nearing, dark.</b>"],
+  ["", DAY, "<b>Over today's budget, light.</b> After lunch ($5.50) later the same day: $2.03 over. Amber, full, as the row is."],
+  ["dark", MONTH, "<b>Over this month's budget, dark.</b> A $4.60 Grab takes Transport's month to $202.10 of $200.00. Red, full, as the row's \"Monthly budget exceeded\"."],
+].map(([t, k, c]) => `<figure>${logScreen(t, k)}<figcaption>${c}</figcaption></figure>`).join("");
+
+document.getElementById("bars").innerHTML = [
+  [NEAR, 2, "<b>79%.</b> The first save past 75%."],
+  [NEAR92, 2, "<b>92%.</b> Had that save landed at 92% instead, the toast shows 92%. (Only one \"nearing\" toast a day per category.)"],
+  [DAY, 3, "<b>Over today's budget.</b> Full and amber."],
+  [MONTH, 2, "<b>Over this month's budget.</b> Full and red; the figures are the month's."],
+].map(([k, n, c]) => `<figure><div class="app strip"><div class="pair"><span class="lbl">The toast</span>${toast(k, true)}</div><div class="pair"><span class="lbl">Today by category</span><div class="row">${logRow(k, n, true)}</div></div></div><figcaption>${c}</figcaption></figure>`).join("");
+
+document.getElementById("mono").innerHTML = [
+  [NEAR, "<b>Nearing, Mono.</b> The toast's bar is segmented, as the row's is."],
+  [DAY, "<b>Over today's budget, Mono.</b>"],
+].map(([k, c]) => `<figure>${logScreen("mono", k)}<figcaption>${c}</figcaption></figure>`).join("");
+
+const more = (n, amt, of, w, left) => `<div class="cat"><div class="cat-top"><span>${n}<span class="n">1</span></span><span><strong>${amt}</strong> <span class="of">of ${of}</span></span></div><div class="track"><div class="fill" style="width:${w}%"></div></div><p class="pace"><b>Daily budget</b> · $${left} left</p></div>`;
+const landed = (theme) => `<div class="phone"><div class="app ${theme}">
+    <div class="status"><span>12:41</span><span>●●● 100%</span></div>
+    <div class="pinned"><h1>Log an expense</h1></div>
+    <div class="scr" style="padding:0 20px 24px;display:flex;flex-direction:column;justify-content:flex-end">
+      <div class="spent"><span>Spent today</span><b>$104.40</b></div><p class="label">TODAY BY CATEGORY</p>${more("Groceries", "24.30", "40.00", 61, "15.70")}${more("Shopping", "19.50", "32.00", 61, "12.50")}${more("Health &amp; Medical", "15.00", "36.43", 41, "21.43")}${more("Entertainment", "14.50", "25.00", 58, "10.50")}${more("Gifts", "13.80", "30.00", 46, "16.20")}
+      <div class="flash">${logRow(NEAR, 2, false)}</div>
+      ${more("Transport", "4.10", "6.45", 64, "2.35")}
+    </div>
+    <div class="tabs"><span class="on"><i></i>Log</span><span><i></i>History</span><span><i></i>Summary</span><span><i></i>Settings</span></div>
+  </div></div>`;
+const tapped = `<div class="phone"><div class="app">
+    <div class="status"><span>12:41</span><span>●●● 100%</span></div>
+    <div class="scr"><h1>Log an expense</h1><div class="date">Thursday, 10 December</div>
+      <div class="box"><span>e.g. Grab to office $12.50</span><span class="btn">Parse</span></div>
+      <div class="spent"><span>Spent today</span><b>$104.40</b></div>
+      <p class="label">TODAY BY CATEGORY</p>${more("Groceries", "24.30", "40.00", 61, "15.70")}${more("Shopping", "19.50", "32.00", 61, "12.50")}${more("Health &amp; Medical", "15.00", "36.43", 41, "21.43")}${more("Entertainment", "14.50", "25.00", 58, "10.50")}${more("Gifts", "13.80", "30.00", 46, "16.20")}
+    </div>
+    <div class="tabs"><span class="on"><i></i>Log</span><span><i></i>History</span><span><i></i>Summary</span><span><i></i>Settings</span></div>
+    <div class="over-top">${toast(NEAR, false)}</div><span class="finger"></span>
+  </div></div>`;
+document.getElementById("tap").innerHTML =
+  `<figure>${tapped}<figcaption><b>1. Tap the toast.</b> A busier day: the rows are in order of today's spending, so Food &amp; Dining ($13.20) comes sixth, below the bottom of the screen.</figcaption></figure>` +
+  `<figure>${landed("")}<figcaption><b>2. Scrolled there, light.</b> Food &amp; Dining is near the end of the list, so the screen scrolls to the bottom; its row is in view, tinted and outlined.<span class="fade"><i></i> fades away over about a second</span></figcaption></figure>` +
+  `<figure>${landed("dark")}<figcaption><b>2. Dark.</b></figcaption></figure>` +
+  `<figure>${landed("mono")}<figcaption><b>2. Mono.</b> A dark grey tint with a white outline.</figcaption></figure>`;
+
+const rows = [
+  ["Intelligent Merchant Selection", "Infer merchant names from this month's and last month's expenses.", false],
+  ["Loading Screen", "Show the app loading screen while the app starts.", false],
+  ["Daily Budget Alerts", "Show an alert when a category nears or goes over today's budget.", true, true],
+  ["Glossy Theme", "Show the app in a glossy, early-2000s desktop style.", false],
+  ["Glass Theme", "Show the app with frosted glass surfaces.", false],
+  ["Mono Theme", "Show the app in high-contrast black and white.", false],
+].map(([n, s, on, isNew]) => `<div class="xrow${isNew ? " new" : ""}"><div class="w"><div class="n">${n}</div><div class="s">${s}</div></div><span class="sw${on ? " on" : ""}"></span></div>`).join("");
+document.getElementById("settings").innerHTML = ["", "dark"].map((t) => `<figure><div class="phone" style="height:640px"><div class="app ${t}">
+  <div class="status"><span>12:41</span><span>●●● 100%</span></div>
+  <div class="set"><div class="back">‹ Settings</div><h1>Experimental features</h1><p class="intro">These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device.</p>${rows}</div>
+  </div></div><figcaption><b>${t ? "Dark" : "Light"}.</b> ${t ? "" : "Switched on. Settings would read \"1 of 6 on\"."}</figcaption></figure>`).join("");
+</script>
+</body>
+</html>

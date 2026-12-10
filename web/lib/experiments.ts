@@ -29,6 +29,13 @@ export const EXPERIMENTS: Experiment[] = [
     name: "Loading Screen",
     description: "Show the app loading screen while the app starts.",
   },
+  // Architecture decision 54: after a save or edit, a toast when a category nears or goes over today's budget, or goes over
+  // its monthly budget (components/budget-alerts.tsx, rendered once by the app shell)
+  {
+    id: "budget-alerts",
+    name: "Daily Budget Alerts",
+    description: "Show an alert when a category nears or goes over today's budget.",
+  },
   // The experimental themes (Architecture decisions 49 to 51), from their one list (decision 53): each turns all the others off
   ...THEMES.map((t) => ({
     id: t.id,

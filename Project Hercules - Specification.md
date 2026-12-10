@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.90 · Draft 
+Version 0.91 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -100,6 +100,7 @@ Produced with AI Assistance (Claude Code)
 | 0.88 | 2026-12-10 | Lionel Lam | Mono Theme: Summary's months drawn like Appearance, as outlined segments with the chosen one solid white (Section 4.13) |
 | 0.89 | 2026-12-10 | Lionel Lam | Glossy Theme: softer gel buttons, with dark text, a rounded shine, a fine edge and a soft shadow; the switches follow (Section 4.11) |
 | 0.90 | 2026-12-10 | Lionel Lam | Glossy Theme: the budget bars take the buttons' colours, a step deeper for both, with a shine along their whole length (Section 4.11) |
+| 0.91 | 2026-12-10 | Lionel Lam | New Section 4.14: the experimental Daily Budget Alerts, a toast when a category nears or goes over today's budget or its monthly budget, which goes to the category's row under Today by category when tapped (Sections 4.4 and 4.7) |
 
 ---
 
@@ -228,7 +229,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget"). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 5 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 6 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
@@ -300,6 +301,7 @@ A page for trying out features that are built and deployed but not yet switched 
 - **Features listed now:**
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
+  - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen straight after a save or edit takes a category to 75% of today's budget, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
@@ -511,6 +513,39 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
+
+### 4.14 Daily Budget Alerts (Experimental)
+
+An experimental feature (Section 4.7), off until switched on, on each device: **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."). With it on, a short alert drops in at the top of the screen straight after you save or edit an expense that takes a category towards or over its budget for today. It's a nudge towards **Today by category** (Section 4.9), which can be out of sight below the Log box and today's list: the alert carries that category's own bar, and tapping it goes there.
+
+**When an alert shows**
+
+- **Straight after a change you make in the app:** saving an expense on Log, editing one (on Log or History), or bringing a deleted one back with **Undo**. Opening the app, switching screens or loading the latest data never shows one, so nothing is repeated.
+- **Only for today's spending:** a new or changed expense dated today, in the default currency, in a category with a monthly budget, measured as Today by category measures it: against **today's budget**, the monthly budget left before today spread over the days left, which stays the same all day.
+- **Three alerts, the furthest first:**
+
+| The category… | Alert | Second line | Bar and mark |
+|---|---|---|---|
+| reaches 75% of today's budget or more, without going over | **[Category] is nearing today's budget** | "$13.20 of $16.67 · $3.47 left" | Filled to the share used, in the usual colour; a ring showing the share |
+| goes over today's budget | **[Category] is over today's budget** | "$18.70 of $16.67 · $2.03 over" | Full, amber; the amber "!" |
+| goes over its monthly budget | **[Category] is over this month's budget** | "$202.10 of $200.00 this month · $2.10 over" | Full, red; the red "!" |
+
+- **Only when it gets further:** an alert shows only when the change takes the category to a level it wasn't at before the change. A save that passes more than one at once shows only the furthest.
+- **Once each per day:** each category gets at most one of each alert a day, on each device. A category whose month is spent exactly ("Monthly budget used") gets no alert.
+
+**The alert**
+
+- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close.
+- **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
+- **Tap to go there:** tapping it anywhere but **×** closes it, switches to **Log** if needed, and scrolls until that category's row under Today by category is in view, just below the top band (or as far as the screen scrolls, for a row near the end). The row then flashes softly for about a second: a light tint and outline that fade away.
+- **Inside the app only:** no phone notifications, sounds or badges.
+
+**How it works with the rest of the app**
+
+- **Themes:** each theme draws the alert as it draws its other floating surfaces: Glossy as a glossy white panel, Glass as frosted glass, Mono as a black card with a white outline (the row flashes dark grey with a white outline). The bar is drawn as the theme draws Today by category's bars.
+- **Accessibility:** screen readers announce the alert. After tapping it, the focus moves to the category's row. With Reduce Motion on, the alert fades in and out instead of sliding, and the screen jumps to the row instead of scrolling smoothly.
+- **Takes effect straight away** when switched on or off. It can be on with any theme.
+- **With the switch off,** the app looks and works exactly as it does without the feature.
 
 ## 5. Data Model (Draft)
 

@@ -126,6 +126,9 @@ html:root[data-mono] .confirm-sheet { background: var(--bg); border-top: 1px sol
 }
 html:root[data-mono] .confirm-ref { border-color: var(--m-box); border-radius: 8px; }
 html:root[data-mono] .undo-bar { border-radius: 8px; box-shadow: none; }
+/* Daily Budget Alerts (Specification 4.14): a black toast with a white outline; the row it goes to flashes dark grey with a white outline */
+html:root[data-mono] .budget-alert { background: var(--bg); border-color: var(--text); border-radius: 8px; box-shadow: none; }
+html:root[data-mono] .budget-alert-flash { --flash-tint: #1a1a1a; --flash-edge: #ffffff; }
 
 /* The loading screen stays as without the theme (Specification 4.10): white, in the app's usual font */
 html:root[data-mono] .splash { font-family: var(--font-inter), -apple-system, sans-serif; }
