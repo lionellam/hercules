@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Daily Budget Alerts, a clearer bar track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: the unfilled part of the bar in a Daily Budget Alerts toast is hard to see (the owner's feedback on 1.17.1).
+   Three darker tracks, in the toast only, in light and dark. Toast sizes and colours from web/app/globals.css. */
+:root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1300px; margin: 0 auto; padding: 36px 16px 80px; }
+h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
+h2 { font-size: 18px; margin: 36px 0 6px; }
+.lead { color: var(--page-muted); max-width: 900px; line-height: 1.55; font-size: 15px; margin-bottom: 8px; }
+.lead b { color: var(--page-text); }
+.row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 14px; }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--page-muted); margin-top: 8px; max-width: 420px; line-height: 1.5; }
+figcaption b { color: var(--page-text); }
+
+.app { --bg: #fff; --text: #18181b; --muted: #71717a; --line: #e7e7e4; --soft: #f4f4f5; --bar: #18181b; --toast: #fff; --toast-line: #e7e7e4;
+       background: #f6f6f6; padding: 18px 14px; border-radius: 18px; width: 420px; }
+.app.dark { --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --soft: #27272a; --bar: #f4f4f5; --toast: #232326; --toast-line: #34343a; background: #18181b; }
+.ta { display: flex; gap: 12px; align-items: flex-start; background: var(--toast); color: var(--text); border: 1px solid var(--toast-line); border-radius: 16px; padding: 12px 6px 12px 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08); }
+.app.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.body { flex: 1; min-width: 0; }
+.t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.track { margin-top: 8px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--track); }
+.fill { height: 100%; border-radius: 3px; background: var(--bar); width: 92%; }
+.x { width: 34px; text-align: center; color: var(--muted); font-size: 20px; line-height: 1; }
+.ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+.ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
+/* The tracks: today's, and three darker ones, each a share of the text colour over the card */
+.now { --track: var(--soft); }
+.a { --track: color-mix(in srgb, var(--text) 14%, var(--toast)); }
+.b { --track: color-mix(in srgb, var(--text) 24%, var(--toast)); }
+.c { --track: color-mix(in srgb, var(--text) 38%, var(--toast)); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Daily Budget Alerts: a clearer bar</h1>
+  <p class="lead">The unfilled part of the toast's bar uses the app's palest grey, so on the card it barely shows and it's hard to see how much of today's budget is left. Below: today's bar, then three darker tracks, in the toast only. The Log screen's Today by category and the themes' bars are unchanged. Example: <b>$13.10 of $14.24</b> (92%).</p>
+  <p class="lead"><b>Chosen: B</b> (10 December 2026), built in 1.17.2.</p>
+  <div id="out"></div>
+</main>
+<script>
+const ring = `<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle class="bg" cx="11" cy="11" r="9" fill="none" stroke-width="3"/><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="52 56.5" transform="rotate(-90 11 11)"/></svg>`;
+const toast = (cls) => `<div class="ta ${cls}">${ring}<div class="body"><div class="t">Food &amp; Dining is nearing today's budget</div><div class="d">$13.10 of $14.24 · $1.14 left</div><div class="track"><div class="fill"></div></div></div><span class="x">×</span></div>`;
+const opts = [
+  ["now", "Today (1.17.1)", "The palest grey: in light it barely shows on white; in dark it's almost the card's own colour."],
+  ["a", "A. Light grey", "A soft grey (about #dfdfdf in light, #404043 in dark). The end of the bar shows, quietly."],
+  ["b", "B. Mid grey (recommended)", "A clear grey (about #c8c8c8 in light, #555558 in dark). The track reads as part of the bar, and the gap to the end is easy to judge at a glance."],
+  ["c", "C. Strong grey", "A darker grey (about #a7a7a8 in light, #727275 in dark). The clearest, but the track starts to compete with the filled part."],
+];
+document.getElementById("out").innerHTML = opts.map(([cls, name, cap]) =>
+  `<h2>${name}</h2><div class="row">${["", "dark"].map((m) => `<figure><div class="app ${m}">${toast(cls)}</div><figcaption><b>${m ? "Dark" : "Light"}.</b> ${m ? "" : cap}</figcaption></figure>`).join("")}</div>`).join("");
+</script>
+</body>
+</html>

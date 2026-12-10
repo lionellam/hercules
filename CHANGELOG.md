@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.17.2 — 10 December 2026
+
+**Changed (experimental)**
+- **Daily Budget Alerts:** the unfilled part of the alert's bar is a darker grey, so it's easier to see how much of today's budget is left. Today by category and the themes' bars are unchanged.
+
+---
+
 ## 1.17.1 — 10 December 2026
 
 **Changed (experimental)**

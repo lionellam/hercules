@@ -3408,3 +3408,23 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the 3 `[TEST]` expenses, the 2 `zz-test-` categories and the one test parse record in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, as it started, with no switches saved.
+
+---
+
+## 10 December 2026 — Version 1.17.2: Daily Budget Alerts, a Clearer Bar
+
+### What Was Done
+- The owner found the alert's bar hard to read: its unfilled part used the app's palest grey (`--soft`, #f4f4f5 in light, #27272a in dark), barely visible on the white card and almost the same as the dark card (#232326).
+- Mockups in `design/budget-alert-track-mockups.html`: today's bar and three darker tracks in light and dark. The owner chose B, a mid grey.
+- `web/app/globals.css`: the toast sets `--alert-track` (#c8c8c8 in light, #555558 in dark, in both dark rules), and `.budget-alert-text .track` uses it. Done through a variable on the toast so the themes' own track rules, which are more specific, still apply: Mono, Glass and Glossy are unchanged.
+- Documents: Specification 0.93 (4.14 Look), the 9.7 drawing on Application Screens (light and dark), the Expense Flow page's version and the CHANGELOG. The user guide has no copy of the drawing.
+
+### Switch-Off Proof
+- The change is in rules that match only inside `.budget-alert`, which isn't drawn with the switch off; no other style or code changed. Today by category's track measured the same with the switch off and on (#f4f4f5).
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with `zz-test-` categories and `[TEST]` expenses, the alert's track measured: light #c8c8c8; dark chosen in the app #555558; dark from the device setting #555558; Mono #262626, Glass rgba(120,120,128,.12) in light and rgba(255,255,255,.1) in dark, and Glossy's gradient, each the same as the theme's Today by category track. Today by category itself kept #f4f4f5 in light and #27272a in dark.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed (after removing the returning "… 2" copies in `web/.next` again).
+
+### Clean-up
+- Deleted the 2 `[TEST]` expenses and the 2 `zz-test-` categories in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, with no switches or theme saved.
