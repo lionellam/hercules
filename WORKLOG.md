@@ -3205,6 +3205,7 @@ Last updated: 10 December 2026
 - On the demo account at phone size with Mono on: Summary's months span 20 to 355, in line with the box below, with a grey outline; tapping November turned it solid white with black text. Settings' Appearance still has its grey outline and lines, the chosen option solid white. In a 1,280-pixel window the months fill the centred column (172 to 1,108).
 - With Mono off, Summary's months have the usual look (grey track, 12-pixel corners, no outline).
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (10 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.16.4 and that, with the Mono Theme on, Summary's months look like Appearance: outlined, the chosen one solid white.
 
 ### Clean-up
 - No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
