@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.74 · Draft
+Version 1.75 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -85,6 +85,7 @@ Produced with AI Assistance (Claude Code)
 | 1.72 | 2026-12-10 | Lionel Lam | New M-53: Appearance's outline is complete in the Mono and Glass themes (1.16.5) |
 | 1.73 | 2026-12-10 | Lionel Lam | New M-54: the Glossy Theme's softer gel buttons (1.16.6) |
 | 1.74 | 2026-12-10 | Lionel Lam | New M-55: the Glossy Theme's bars in the buttons' colours, with a full-length shine; M-54 updated (1.16.7) |
+| 1.75 | 2026-12-10 | Lionel Lam | Document integrity check: M-23 describes the Glossy buttons since 1.16.6 (Cancel light grey, dark text) |
 
 ---
 
@@ -372,7 +373,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-20 | Light only | With it on, set Appearance to **Dark**, then **System** on a device in dark mode; then switch Glossy Theme off | With it on, the app stays light, including the phone's status bar. Switched off, the app turns dark, as chosen |
 | M-21 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glossy look shows from the start; the normal look never flashes first |
 | M-22 | Bars | With it on, look at Today by category on Log (one row within today's budget, one over it, one over the month's) and at Summary's budget bars | Rounded gel bars with still diagonal stripes: blue, amber over today's budget, red over budget. Summary's pace marker sits on top. Notes and their colours are as with it off |
-| M-23 | Buttons | With it on: parse an expense; open an expense and tap **Delete**; tap **Sign out** in Settings; open **Categories & budgets** | **Parse**, **Save expense** and **Add category** are blue gel pills; **Delete expense** and **Sign out** in their confirmations are red gel pills; **Cancel** is a white gel pill. Every button works as with it off |
+| M-23 | Buttons | With it on: parse an expense; open an expense and tap **Delete**; tap **Sign out** in Settings; open **Categories & budgets** | **Parse**, **Save expense** and **Add category** are blue gel pills with navy text; **Delete expense** and **Sign out** in their confirmations are red gel pills with dark red text; **Cancel** is a light grey gel pill (M-54). Every button works as with it off |
 | M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards are glossy panels with the details in an inset white box; text boxes are white and inset; the undo bar is a dark glossy capsule, and **Undo** works |
 | M-25 | Switched off | Switch Glossy Theme off. Compare Log, Summary, History, Settings and Categories & budgets with screenshots taken before 1.12.0, in light and dark | Every screen looks exactly as it did before, including Settings and Categories & budgets |
 | M-26 | Other screens and devices | With it on, sign out; reopen with Loading Screen on; open the app on another device | The sign-in screen and the loading screen look as with it off. On another device or browser where it was never switched on, it is off |

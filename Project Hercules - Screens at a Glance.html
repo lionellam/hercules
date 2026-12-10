@@ -183,22 +183,23 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .splash h6 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin: 15px 0 0; }
 /* 9.4: the experimental Glossy Theme, as in the app's glossy.css: light whatever the App theme */
 body .m.gl, body.mdark .m.gl { --m-bg: #fff; --m-text: #18181b; --m-muted: #6b6b73; --m-line: #e2e2e2; --m-soft: #f1f1f1; --m-bar: #1660c9; --m-bad: #b91c1c; --m-warn-text: #b45309; color-scheme: light;
-  --gl-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12)) center 1px / 88% 48% no-repeat;
-  --gl-blue: linear-gradient(180deg, #8cc6ff 0%, #3b8ff0 50%, #1660c9 51%, #4aa3ff 100%);
-  --gl-amber: linear-gradient(180deg, #ffd98a 0%, #f5a623 50%, #d07f00 51%, #ffc043 100%);
-  --gl-red: linear-gradient(180deg, #ff9a90 0%, #e5483c 50%, #b3221a 51%, #ff6a5e 100%);
-  --gl-stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 4px, transparent 4px 8px);
+  --gl-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)) center 1px / calc(100% - 6px) 48% no-repeat;
+  --gl-blue: linear-gradient(180deg, #94b8e4 0%, #6a9ed6 45%, #74ade0 72%, #aedcf6 100%);
+  --gl-amber: linear-gradient(180deg, #f3c780 0%, #e3a13f 45%, #eab25c 72%, #fadca6 100%);
+  --gl-red: linear-gradient(180deg, #e9a097 0%, #d6756b 45%, #dd877e 72%, #f5c3bc 100%);
+  --gl-stripes: repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 4px, transparent 4px 8px);
   background: repeating-linear-gradient(180deg, #ffffff 0 2px, #eeeeee 2px 4px); }
 .m.gl .top { background: linear-gradient(180deg, #fdfdfd, #ebebeb); border-bottom: 1px solid #b9b9b9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .m.gl .input { background: #fff; border: 1px solid #9c9c9c; border-radius: 9px; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
-.m.gl .btn { background: var(--gl-shine), var(--gl-blue); color: #fff; text-shadow: 0 1px 1px rgba(0,40,100,.45); border: 1px solid #1556b0; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,40,110,.35); }
+.m.gl .btn { position: relative; isolation: isolate; background: var(--gl-blue); color: #152c57; text-shadow: 0 1px 0 rgba(255,255,255,.35); border: 1px solid; border-color: #5a82b4 #5a82b4 #4a5f80; border-radius: 999px; box-shadow: 0 3px 6px rgba(40,100,180,.28), 0 1px 1px rgba(0,0,0,.15); }
+.m.gl .btn::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 48%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.18)); }
 .m.gl .gl-panel { background: rgba(255,255,255,.97); border: 1px solid #c4c4c4; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.13); padding: 0 10px 9px; margin-top: 10px; }
 .m.gl .gl-panel .h { margin-top: 9px; }
 .m.gl .gl-panel .item:last-child { border-bottom: none; }
 .m.gl .track { height: 9px; border-radius: 999px; background: linear-gradient(180deg, #d4d4d4, #f4f4f4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
-.m.gl .fill { border-radius: 999px; background: var(--gl-shine), var(--gl-stripes), var(--gl-blue); }
-.m.gl .fill.warn { background: var(--gl-shine), var(--gl-stripes), var(--gl-amber); }
-.m.gl .fill.over { background: var(--gl-shine), var(--gl-stripes), var(--gl-red); }
+.m.gl .fill { border-radius: 999px; background: var(--gl-shine), var(--gl-stripes), var(--gl-blue); box-shadow: inset 0 0 0 1px #5a82b4, inset 0 -1px 0 #4a5f80; }
+.m.gl .fill.warn { background: var(--gl-shine), var(--gl-stripes), var(--gl-amber); box-shadow: inset 0 0 0 1px #b27a28, inset 0 -1px 0 #8a5d1c; }
+.m.gl .fill.over { background: var(--gl-shine), var(--gl-stripes), var(--gl-red); box-shadow: inset 0 0 0 1px #a95a52, inset 0 -1px 0 #7d443f; }
 .m.gl .dn .wm span { color: #fff; }
 .m.gl .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
 .m.gl .tabs .on { color: #1660c9; }

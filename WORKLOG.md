@@ -3279,3 +3279,19 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - The `[TEST]` expenses were deleted after each round (three, then four; 0 remaining). The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Document Integrity Check After 1.16.7
+
+### What Was Checked
+- Changes since the last check (commit 0b8a92e): versions 1.16.6 (softer gel buttons in the Glossy Theme) and 1.16.7 (the bars in the buttons' colours, a step deeper, with a full-length shine), each with its Confirmed line.
+- Version headers against the last Version History row: Specification 0.90, Architecture 0.76 and Test Plan 1.74 all matched, each last reviewed 10 December. The Charter (0.16) and Project Plan (0.16) needed no change.
+- `web/package.json` (1.16.7), the newest CHANGELOG entry (1.16.7) and the tags v1.16.6 and v1.16.7, locally and on GitHub, agreed.
+- No document still describes the old Glossy buttons or bars, other than finding 3; the "88%" left in Architecture decision 49 is inside its dated update note. No test or decision number is used twice (the second "A-01" is the Results Record template).
+- All 14 guide pictures are identical to their Application Screens drawings (the guide has no copy of drawing 9.4); the content rules hold; the four live Pages matched the repository; the READMEs are current; `WORKLOG.md` is dated.
+
+### Findings and Fixes (all applied at the owner's request)
+1. Application Screens drawing 9.4 (Glossy Theme) still drew the old look: a strong blue **Parse** with white text, and strong bars with a shine 88% of their length. Now the app's 1.16.7 values: **Parse** a deeper sky-blue pill with navy text, a rounded shine, a fine edge darker along the bottom and a soft shadow; the bars (red, amber, blue) in the same colours with a fine edge, stronger stripes and a shine end to end. The caption still fits, so it is unchanged. The owner saw a preview before committing.
+2. The Expense Flow page said "VERSION 1.16.5" (and in a code comment); now 1.16.7. The flow itself was still accurate.
+3. Test Plan M-23 (Glossy buttons) said **Cancel** is "a white gel pill"; since 1.16.6 it is light grey, with dark text on the blue and red buttons. Reworded, pointing to M-54. Test Plan 1.75.
+- Documents only, so the app version doesn't change.
