@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Mono Theme, Summary's months drawn like Appearance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: in the Mono Theme, Summary's two months drawn as Appearance's outlined segments (the chosen one solid white)
+   instead of underlined words. Phones are drawn at the app's own size (375 points wide); sizes and colours are mono.css's. */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1300px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+p.lead { color: var(--muted); max-width: 900px; line-height: 1.55; margin-bottom: 10px; }
+p.lead b { color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 22px; align-items: flex-start; }
+figure { margin: 0; }
+.cap { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.45; max-width: 375px; }
+.cap b { color: var(--text); }
+
+/* The phone: the Summary screen's top band, the first box, and the tab bar */
+.phone { --bg: #000; --fg: #fff; --dim: #8f8f8f; --line: #2e2e2e; --box: #5a5a5a; --off: #4a4a4a;
+  width: 393px; height: 600px; border-radius: 44px; border: 9px solid #1c1c1c; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--fg); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 15px; }
+.status { display: flex; justify-content: space-between; padding: 14px 28px 0; font-size: 14px; font-weight: 600; font-family: -apple-system, system-ui, sans-serif; }
+.band { padding: 26px 20px 16px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 20px; font-weight: 700; }
+/* Month tabs: now, word-wide with a gap */
+.seg { display: flex; gap: 22px; margin-top: 12px; }
+.seg span { padding: 4px 0 7px; font-size: 15px; font-weight: 700; color: var(--off); }
+.seg .on { color: var(--fg); box-shadow: inset 0 -3px 0 var(--fg); }
+/* Proposed: each tab takes half the width, its word centred */
+.seg.half { gap: 0; }
+.seg.half span { flex: 1; text-align: center; }
+/* Proposed, with a line: a thin grey line under both halves */
+.seg.line { box-shadow: inset 0 -1px 0 var(--line); }
+.total { margin-top: 16px; }
+.total-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.sub { color: var(--dim); font-size: 14px; }
+.big { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.csv { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--fg); font-size: 14px; font-weight: 700; }
+.csv svg { width: 16px; height: 16px; }
+.dayline { color: var(--dim); font-size: 13px; margin-top: 8px; }
+.dayline b { color: var(--fg); }
+.box { margin: 14px 20px 0; border: 1px solid var(--box); border-radius: 10px; padding: 4px 14px 12px; }
+.cat { padding: 11px 0 3px; }
+.cat-top { display: flex; justify-content: space-between; font-size: 14px; }
+.cat-top .n { color: var(--dim); margin-left: 6px; }
+.cat-top .of { color: var(--dim); font-weight: 400; margin-left: 4px; }
+.bar { height: 6px; margin-top: 8px; display: flex; gap: 2px; }
+.bar i { flex: 1; background: #262626; }
+.bar i.f { background: var(--fg); }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--line); display: flex; padding: 10px 10px 26px; background: var(--bg); }
+.tabs span { flex: 1; text-align: center; font-size: 11px; color: var(--dim); }
+.tabs span.on { color: var(--fg); font-weight: 700; }
+
+/* Classic, dark: for reference */
+.phone.classic { --bg: #0b0b0d; --fg: #f4f4f5; --dim: #a1a1aa; --line: #27272a; --soft: #1c1c20; --surface: #232328;
+  font-family: "Source Sans 3", system-ui, sans-serif; }
+.classic h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 28px; letter-spacing: -0.02em; }
+.cseg { display: flex; background: var(--soft); border-radius: 12px; padding: 3px; margin-top: 18px; }
+.cseg span { flex: 1; height: 34px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--dim); }
+.cseg .on { background: var(--surface); color: var(--fg); }
+.classic .big { font-size: 32px; letter-spacing: -0.02em; }
+.classic .csv { border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--fg); font-weight: 600; }
+.classic .box { border: 0; background: var(--surface); border-radius: 14px; }
+.classic .bar { gap: 0; border-radius: 3px; overflow: hidden; background: #34343a; }
+.classic .bar i { background: none; }
+.classic .bar i.f { background: #3987e5; }
+/* Outlined segments, as Appearance's in mono.css: a grey outline, grey lines between, the chosen one solid white */
+.oseg { display: flex; border: 1px solid var(--box); border-radius: 8px; overflow: hidden; margin-top: 14px; }
+.oseg span { flex: 1; height: 34px; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--dim); }
+.oseg span + span { border-left: 1px solid var(--box); }
+.oseg .on { background: var(--fg); color: var(--bg); font-weight: 700; }
+.oseg.in { margin-top: 12px; }
+.lab { color: var(--dim); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; padding-top: 10px; }
+.row-s { display: flex; justify-content: space-between; padding: 12px 0 2px; font-size: 14px; }
+.row-s span:last-child { color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="t">Mono Theme: Summary's months drawn like Appearance</h1>
+  <p class="lead">In the Mono Theme, Summary's months are underlined words (1.16.3), while Settings' <b>Appearance</b> is a row of outlined segments with the chosen one solid white. Proposed: Summary's months use <b>Appearance's style</b>: a thin grey outline around both, a grey line between them, the chosen month <b>solid white with black text</b>, the other in grey. Appearance itself doesn't change. Only Summary's months change.</p>
+  <div class="row" id="row"></div>
+</main>
+<script>
+const status = `<div class="status"><span>12:45</span><span>100%</span></div>`;
+const csv = `<span class="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</span>`;
+const bar = (n) => `<div class="bar">${Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? "f" : ""}"></i>`).join("")}</div>`;
+const cats = `<div class="box">
+  <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">24</span></span><b>212.40<span class="of">of 500.00</span></b></div>${bar(4)}</div>
+  <div class="cat"><div class="cat-top"><span>Transport<span class="n">11</span></span><b>86.15<span class="of">of 150.00</span></b></div>${bar(6)}</div>
+  <div class="cat"><div class="cat-top"><span>Shopping<span class="n">3</span></span><b>113.80<span class="of">of 200.00</span></b></div>${bar(6)}</div>
+</div>`;
+const tabs = (on) => `<div class="tabs">${["Log","History","Summary","Settings"].map(t => `<span class="${t===on?"on":""}">${t}</span>`).join("")}</div>`;
+const summary = (months) => `<div class="phone">${status}<div class="band"><h3>Summary</h3>${months}
+  <div class="total"><div class="total-row"><div><p class="sub">Spent so far this month</p><p class="big">$412.35</p></div>${csv}</div>
+  <p class="dayline"><b>Day 10 of 31</b> · Thu 10 Dec</p></div></div>${cats}${tabs("Summary")}</div>`;
+const settings = `<div class="phone">${status}<div class="band"><h3>Settings</h3></div>
+  <div class="box"><p class="lab">SPENDING</p><div class="row-s"><span>Categories &amp; budgets</span><span>›</span></div><div class="row-s"><span>Currency</span><span>SGD ›</span></div></div>
+  <div class="box"><p class="lab">APPEARANCE</p><div class="oseg in"><span>System</span><span>Light</span><span class="on">Dark</span></div></div>
+  <div class="box"><p class="lab">EXPERIMENTAL</p><div class="row-s"><span>Experimental features</span><span>1 of 5 on ›</span></div></div>
+  ${tabs("Settings")}</div>`;
+const two = `<span class="on">December</span><span>November</span>`;
+document.getElementById("row").innerHTML = [
+  [summary(`<div class="seg half">${two}</div>`), "<b>Summary now (1.16.3).</b> Underlined words, each taking half the width."],
+  [summary(`<div class="oseg">${two}</div>`), "<b>Proposed: Summary drawn like Appearance.</b> Both months in a thin grey outline with a line between; December, the chosen month, is solid white with black text; November is grey."],
+  [settings, "<b>For reference: Settings, unchanged.</b> Appearance's outlined segments, the chosen one solid white."],
+].map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join("");
+</script>
+</body>
+</html>

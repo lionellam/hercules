@@ -78,15 +78,13 @@ html:root[data-mono] .search-field { background: transparent; border: 1px solid 
 html:root[data-mono] .search-field:focus-within { box-shadow: none; border-color: var(--text); }
 html:root[data-mono] .offline { background: transparent; border: 1px solid var(--m-box); }
 
-/* Segments: Summary's months as underlined words, each taking half the width with its word centred, as without the theme
-   (1.16.3); elsewhere (Appearance) outlined segments, the chosen one solid white */
-html:root[data-mono] .pinned-top .seg { background: none; padding: 0; border-radius: 0; margin-top: 12px; }
-html:root[data-mono] .pinned-top .seg button { height: auto; padding: 4px 0 7px; border-radius: 0; font-size: 15px; font-weight: 700; color: var(--m-off); }
-html:root[data-mono] .pinned-top .seg button.on { background: none; color: var(--text); box-shadow: inset 0 -3px 0 var(--text); }
-html:root[data-mono] .seg:not(.pinned-top .seg) { background: none; padding: 0; border: 1px solid var(--m-box); border-radius: 8px; overflow: hidden; }
-html:root[data-mono] .seg:not(.pinned-top .seg) button { border-radius: 0; }
-html:root[data-mono] .seg:not(.pinned-top .seg) button + button { border-left: 1px solid var(--m-box); }
-html:root[data-mono] .seg:not(.pinned-top .seg) button.on { background: var(--text); color: var(--bg); font-weight: 700; box-shadow: none; }
+/* Segments: outlined, with a grey line between and the chosen one solid white, for Summary's months and Appearance alike, as
+   without the theme both share a style (1.16.4; until then Summary's months were underlined words) */
+html:root[data-mono] .seg { background: none; padding: 0; border: 1px solid var(--m-box); border-radius: 8px; overflow: hidden; }
+html:root[data-mono] .pinned-top .seg { margin-top: 12px; }
+html:root[data-mono] .seg button { border-radius: 0; }
+html:root[data-mono] .seg button + button { border-left: 1px solid var(--m-box); }
+html:root[data-mono] .seg button.on { background: var(--text); color: var(--bg); font-weight: 700; box-shadow: none; }
 
 /* Budget bars: cut into small blocks by a mask over the track, so the fill and its width are as without the theme */
 html:root[data-mono] .track { height: 7px; border-radius: 0; background: var(--m-track);

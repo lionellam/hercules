@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.16.4 — 10 December 2026
+
+**Changed**
+- **Mono Theme** (experimental): on Summary, the two months look like **Appearance** in Settings: outlined, with the chosen month in solid white, in place of an underline.
+
+---
+
 ## 1.16.3 — 10 December 2026
 
 **Changed**

@@ -3191,3 +3191,20 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.
+
+---
+## 10 December 2026 — Version 1.16.4: Mono Months Drawn Like Appearance
+
+### What Was Done
+- The owner noticed that in the Mono Theme, Summary's months (underlined words) and Settings' **Appearance** (outlined segments, the chosen one solid white) look different, though without the theme they share one style. Drawing Appearance as underlined words was recommended; the owner asked to see it the other way round.
+- **Mockup** (`design/mono-month-segments-mockups.html`), drawn in HTML: Summary now, Summary with Appearance's outlined segments, and Settings for reference. The owner chose **Summary drawn like Appearance**.
+- **Code** (`web/app/mono.css` only): Summary's underline rules are removed, and Appearance's rules now apply to every segmented control (`.seg` in place of `.seg:not(.pinned-top .seg)`); Summary keeps only its 12-pixel space above. The halves from 1.16.3 stay.
+- Documents: Specification 0.88 (Section 4.13), Architecture 0.73 (decision 51), Test Plan 1.71 (M-52 updated). Version 1.16.4 (a small change), with a CHANGELOG entry.
+
+### Checks
+- On the demo account at phone size with Mono on: Summary's months span 20 to 355, in line with the box below, with a grey outline; tapping November turned it solid white with black text. Settings' Appearance still has its grey outline and lines, the chosen option solid white. In a 1,280-pixel window the months fill the centred column (172 to 1,108).
+- With Mono off, Summary's months have the usual look (grey track, 12-pixel corners, no outline).
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- No expenses were added. The theme setting was cleared from the test browser, the window size was reset, and the demo account was signed out and removed from the allow-list.

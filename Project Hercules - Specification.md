@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.87 · Draft 
+Version 0.88 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -97,6 +97,7 @@ Produced with AI Assistance (Claude Code)
 | 0.85 | 2026-12-08 | Lionel Lam | Empty screens: with nothing logged today, Log shows only "Nothing logged yet today." (no Today heading or panel); History and Summary name the month, for example "No expenses in November." (Section 4, step 8; Sections 4.11 to 4.13) |
 | 0.86 | 2026-12-09 | Lionel Lam | Glass Theme: the glass is more see-through, so more of the backdrop's colour shows through (Section 4.12) |
 | 0.87 | 2026-12-10 | Lionel Lam | Mono Theme: Summary's two months share the full width, each word centred in its half (Section 4.13) |
+| 0.88 | 2026-12-10 | Lionel Lam | Mono Theme: Summary's months drawn like Appearance, as outlined segments with the chosen one solid white (Section 4.13) |
 
 ---
 
@@ -484,7 +485,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |
-| Selected segment | Summary's month: the two months share the full width, each word centred in its half, as without the theme; the chosen month in white, with a white underline under its whole half, the other in grey. Appearance: outlined segments, the chosen one solid white |
+| Selected segment | Summary's months and Appearance alike, as without the theme: outlined segments sharing the full width, with a grey line between; the chosen one solid white with black text, the others in grey |
 | Text boxes | Outlined in grey, with no fill: the Log box and History's search. The fields on the cards are rows divided by grey lines |
 | Budget bars | Segmented bars of small blocks: white for what's spent, dark grey for what's left, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a white tick |
 | Notes | "Daily budget exceeded" in amber and "Monthly budget exceeded" in red, as without the theme. The "Budget not set" pill is outlined in grey |
