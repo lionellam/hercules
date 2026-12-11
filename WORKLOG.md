@@ -3628,3 +3628,21 @@ Last updated: 11 December 2026
 2. This worklog's "Last updated" line now reads 11 December 2026.
 3. The Specification edits 1.00–1.02 are recorded above.
 - Documents only, so the app version doesn't change.
+
+---
+
+## 11 December 2026 — Version 1.18.4: Documents-Only Pushes Skipped Again on Vercel
+
+### What Was Found
+- Asked whether a deploy had failed recently, the commit checks on GitHub showed Vercel's deploys failing for the last three pushes (`7cdf8a7`, `3b0b4f5`, `0ee85c9`), all documents only. The pushes before them were skipped by the ignored build step as intended. Production stayed on 1.18.3 (`819c3ac`), the last successful deploy, and kept responding.
+- Cause: Vercel copies only the latest 10 commits. The ignored build step (Architecture decision 42) compares `web/` with the last successful deploy; `7cdf8a7` was the 10th commit after 1.18.3, so 1.18.3 was no longer in the copy, `git diff` stopped with an error (exit 128) instead of answering "skip" (0) or "build" (1), and the deploy failed. `74ea449`, the 9th, was still skipped. Reproduced on a 10-commit copy of the repository. The Vercel logs weren't read (the Vercel CLI wasn't allowed in the session); the owner can confirm with `npx vercel inspect dpl_3S1tUmBN5jTnXL5p13LjR59tqJ51 --logs`.
+- Without a fix, the next app release would have failed in the same way.
+
+### What Was Done
+- `web/vercel.json`: the ignored build step first fetches the full history (`git fetch -q --unshallow`), then, if the last deploy's commit still isn't there, answers "build" (`exit 1`); otherwise it compares as before.
+- Version 1.18.4 (a fix under `web/`, so this push builds and redeploys the unchanged app). Architecture 0.86 (decision 42 update), Test Plan 1.86 (S-11 also covers a push more than 10 commits after the last app change), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- On a 10-commit copy: the old step exits 128 for a documents-only push. The new step: documents-only push with 1.18.3 out of reach, 0 (skip); app changed since the given deploy, 1 (build); history that can't be fetched, 1 (build); no previous deploy given, 0; full repository, 0.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- After the push: Vercel should build and deploy 1.18.4; the next documents-only push should show as skipped (S-11).

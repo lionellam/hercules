@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.18.4 — 11 December 2026
+
+**Fixed**
+- Pushes that change only documents failed to deploy on Vercel once more than 10 commits had been pushed since the last app change. They're skipped again, as intended. The app itself is unchanged.
+
+---
+
 ## 1.18.3 — 11 December 2026
 
 **Changed**
