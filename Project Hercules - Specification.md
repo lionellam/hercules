@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.00 · Draft 
+Version 1.01 · Draft 
 Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -110,6 +110,7 @@ Produced with AI Assistance (Claude Code)
 | 0.98 | 2026-12-11 | Lionel Lam | The review card's two buttons are as far apart as a confirmation's, in every theme (step 5) |
 | 0.99 | 2026-12-11 | Lionel Lam | Accuracy and structure review. Title and Purpose cover the whole app, not just logging an expense. Section 8 no longer lists alerts as out of scope (the Log screen's daily budgets and Daily Budget Alerts exist). Section 9 points to the Expense Flow page, Application Screens and the Project Plan's feature breakdown. The review card (step 5) moves to Section 4.15; History and Summary (step 8) to Section 4.16; empty screens, loading and the fixed tops to Section 4.17, with the content unchanged and references updated. "Normal look" and "usual look" are now the classic theme |
 | 1.00 | 2026-12-11 | Lionel Lam | Plainer openings for the experimental features, edited by the owner: each says it's off by default and takes effect only on that device, then what it does (Sections 4.10 to 4.14) |
+| 1.01 | 2026-12-11 | Lionel Lam | Daily Budget Alerts: the "Every time" rule split into three plainer bullets (Section 4.14) |
 
 ---
 
@@ -561,7 +562,9 @@ Tapping on the notification alert toast takes the user to the **Today by categor
 | goes over today's budget | **[Category] is over today's budget** | "$18.70 of $16.67 · $2.03 over" | Full, amber; the amber "!" |
 | goes over its monthly budget | **[Category] is over this month's budget** | "$202.10 of $200.00 this month · $2.10 over" | Full, red; the red "!" |
 
-- **Every time:** each save or edit of today's expense in a category that is nearing or over after it shows the alert for where the category now stands, even if the same alert showed before, or the amount was lowered but is still nearing or over (since 1.17.1; 1.17.0 showed each alert once a day per category). Only the furthest applies: a category over its monthly budget shows that alert, not "over today's budget". A category whose month is spent exactly ("Monthly budget used") gets no alert.
+- **Every time you save:** whenever you save or edit one of today's expenses, the app checks that category afterwards. If it's nearing (75% or more of today's budget) or over, the alert shows, even if the same alert has already been shown today, or the amount was lowered but is still nearing or over. (Since 1.17.1. Version 1.17.0 showed each alert only once a day per category.)
+- **Only the most serious alert:** if a category is over both today's budget and its monthly budget, only the monthly alert shows ("over this month's budget"), not "over today's budget" as well.
+- **No alert when the month is spent exactly:** if a category's spending for the month exactly equals its monthly budget, no alert shows. Today by category already shows "Monthly budget used" for it.
 - **One at a time:** a new alert replaces one still showing, and slides in afresh.
 
 **The alert**
