@@ -3467,6 +3467,7 @@ Last updated: 10 December 2026
   - $12 → $14 (already over): nothing moved. $14 → $3 and $5 → $4 (shorter): drawn at once. Reopening the app: no animation, and no `grow` left on the bar.
   - With Reduce Motion (simulated): $4 → $6.50 was drawn at once. With Mono on, the bar grew and ended at the right length, without `grow`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.18.0; that a save within today's budget makes the bar grow; that a save crossing it fills the bar, turns it amber and fades in "Daily budget exceeded"; that with Daily Budget Alerts on the toast's bar fills just after it appears; and that a bar already over doesn't move.
 
 ### Clean-up
 - Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
