@@ -3444,6 +3444,7 @@ Last updated: 10 December 2026
 - On the demo account (confirmed with `/api/auth/session`), with two `[TEST]` expenses today in Food & Dining and Transport: in light, Log's Today by category tracks measured #c8c8c8; on Summary every track, including the opened category's, #c8c8c8 on the #f4f4f5 box, with the pace marker's ring unchanged. In dark, all tracks #555558, the opened one on the #27272a box.
 - A placeholder bar (`track sk-track`) measured `--soft` (#27272a in dark). A toast's track measured #c8c8c8 in light and #555558 in dark. With Glossy, Glass or Mono on, the tracks measured each theme's own (Glossy's gradient, Glass rgba(255,255,255,.1) in dark, Mono #262626), the same for the placeholder and the toast.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.17.3; that in light and dark the unfilled part of the bars on Log and Summary is a clear grey, including inside an opened Summary category; and that with Glossy, Glass or Mono on, the bars look as before.
 
 ### Clean-up
 - Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme or switches saved.
