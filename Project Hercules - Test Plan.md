@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.78 · Draft
+Version 1.79 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -89,6 +89,7 @@ Produced with AI Assistance (Claude Code)
 | 1.76 | 2026-12-10 | Lionel Lam | New M-56: the themes after being listed in one place (1.16.8) |
 | 1.77 | 2026-12-10 | Lionel Lam | New Section U (U-01 to U-11): the experimental Daily Budget Alerts; M-10, M-19, M-27, M-30 and Q-10 count six experimental features (1.17.0) |
 | 1.78 | 2026-12-10 | Lionel Lam | U-05: an alert after every save into a category that's nearing or over (1.17.1) |
+| 1.79 | 2026-12-11 | Lionel Lam | New M-57: the budget bars' mid-grey track in the classic theme (1.17.3) |
 
 ---
 
@@ -410,6 +411,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-54 | Glossy Theme: buttons | With **Glossy Theme** on, look at **Parse** on Log; parse an expense (the review card's **Save expense** and **Cancel**); Summary's months and **CSV**; History's month arrows; Settings' Appearance and the Experimental features switches; Categories & budgets' **Add category** and a retired category's **Restore**; open an expense and tap **Delete**. Tap a few, and try one while it's greyed out | Every button is a pill with a rounded shine across its top, a fine darker edge and a soft shadow, glowing lighter towards its bottom. Main buttons, the chosen month and Appearance choice, and switches that are on are soft sky blue with navy text; **Cancel**, **CSV**, the arrows and **Restore** light grey with dark grey text; **Delete** in the confirmation soft red with dark red text. All text reads clearly, the shine never covers it, and greyed-out buttons are paler as before. The budget bars are in the same colours (M-55) |
 | M-55 | Glossy Theme: the bars' shine | With **Glossy Theme** on, on a phone and in a browser window about 1,280 pixels wide, look at Summary this month with a category at its budget (a full bar), one with a little spent (a short bar) and one over budget, and at Log's Today by category | Each bar is in the same soft gel colour as the buttons (blue; amber over today's budget; red over budget), with a fine darker edge and faint stripes, and its shine runs its whole length, following the rounded ends, with no dull patch at either end. The notes below keep their strong amber and red, and Summary's pace marker is as before |
 | M-56 | Themes after one list | Switch **Glossy Theme**, **Glass Theme** and **Mono Theme** on in turn (Settings → Experimental features), visiting Log and Settings each time; reload with each on; then switch them all off | Each looks as before and takes effect at once; switching one on turns the others off (their switches flip) and the row reads "1 of 5 on". After a reload the theme shows from the start, with no flash of the normal look. The phone's status bar is white with Glossy, black with Mono, and follows Appearance with Glass and with none on. The switches are in the same order as before. With all off, the app looks as without the themes, and the sign-in screen keeps its usual look throughout |
+| M-57 | Classic theme: bar tracks | With no theme on, in Light and then Dark (Settings → Appearance), look at Today by category on Log and at a month on Summary with budgeted categories, then open one with a pace marker | The unfilled part of every bar is a clear mid grey (lighter grey in dark), so where each budget ends is easy to see, also inside the opened category's box. Fills and the pace marker look as before, and the marker stands out. A Daily Budget Alert's bar has the same grey. While the app loads, the placeholder bars stay pale. With Glossy, Glass or Mono on, the bars look as before |
 
 ### N. Phones
 

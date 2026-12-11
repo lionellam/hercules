@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.17.3 — 11 December 2026
+
+**Changed**
+- Without a theme, the budget bars on Log (Today by category) and Summary have a clearer mid grey for their unfilled part, in light and dark, so it's easy to see where each budget ends. It's the same grey as on Daily Budget Alerts, and an opened category on Summary now shows it too. Glossy, Glass and Mono are unchanged.
+
+---
+
 ## 1.17.2 — 10 December 2026
 
 **Changed (experimental)**

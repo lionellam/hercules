@@ -3429,3 +3429,21 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the 2 `[TEST]` expenses and the 2 `zz-test-` categories in the local database (none remain), and removed the demo account from the allow-list. The test browser is signed out, with no switches or theme saved.
+
+---
+## 11 December 2026 — Version 1.17.3: A Clearer Bar Track in the Classic Theme
+
+### What Was Done
+- The owner found the classic theme's bars on Log (Today by category) and Summary hard to read in light and dark, and asked for the mid grey given to the Daily Budget Alerts bar in 1.17.2. The unfilled part used `--soft` (#f4f4f5 on white, #27272a on #18181b); an opened Summary category's track used `--line`, which in dark is the same #27272a as the opened box, so it vanished.
+- Recommended one track colour for every classic bar, with the loading placeholders kept pale and the themes unchanged. Mockups in `design/classic-track-mockups.html` (today's bars beside the mid grey, Log and Summary, light and dark, with an opened category); the owner chose the proposal.
+- **Code:** `web/app/globals.css` gains the token `--track` (#c8c8c8 light, #555558 in both dark rules); `.track` and `.cat.open .track` use it; the toast's own `--alert-track` from 1.17.2 goes, as the toast now uses the shared token. `components/loading.tsx` marks the placeholder bars `track sk-track`, which keep `--soft`.
+- **Documents:** Specification 0.94 (Sections 4.1, 4.9, 4.14), Architecture 0.81 (new decision 55), Test Plan 1.79 (new M-57). Version 1.17.3, with a CHANGELOG entry.
+- **Public pages (owner-led, shown before committing):** the Application Screens drawings and the user guide's pictures draw the classic tracks with a new `--m-track` (the same greys), for opened categories too; drawing 9.7's own toast-track rules go, as it now uses the shared grey. The Expense Flow page's version is now 1.17.3. All 14 guide pictures are still identical to their drawings.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with two `[TEST]` expenses today in Food & Dining and Transport: in light, Log's Today by category tracks measured #c8c8c8; on Summary every track, including the opened category's, #c8c8c8 on the #f4f4f5 box, with the pace marker's ring unchanged. In dark, all tracks #555558, the opened one on the #27272a box.
+- A placeholder bar (`track sk-track`) measured `--soft` (#27272a in dark). A toast's track measured #c8c8c8 in light and #555558 in dark. With Glossy, Glass or Mono on, the tracks measured each theme's own (Glossy's gradient, Glass rgba(255,255,255,.1) in dark, Mono #262626), the same for the placeholder and the toast.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme or switches saved.

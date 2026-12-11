@@ -43,7 +43,7 @@ export function SkeletonCategories() {
             <SkeletonBar width={name} height={12} />
             <SkeletonBar width={amount} height={12} />
           </div>
-          <div className="track"><SkeletonBar width={bar} height={6} className="sk-fill" /></div>
+          <div className="track sk-track"><SkeletonBar width={bar} height={6} className="sk-fill" /></div>
         </div>
       ))}
     </>

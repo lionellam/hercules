@@ -68,11 +68,11 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
    the extra space goes to the screen's content, with the tab bar staying at the bottom. Raise it if a drawing grows taller */
 .phone { width: 300px; max-width: 100%; min-height: 613px; border-radius: 26px; border: 1px solid var(--frame); overflow: hidden; display: flex; flex-direction: column;
          box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 26px rgba(0,0,0,.07); }
-.m { --m-bg: #fff; --m-text: #18181b; --m-muted: #71717a; --m-line: #e7e7e4; --m-soft: #f4f4f5; --m-edge: #8e8e96; --m-bar: #18181b; --m-bad: #b91c1c; --m-good: #15803d; --m-hl: #fde68a; --m-off: #d4d4d8;
+.m { --m-bg: #fff; --m-text: #18181b; --m-muted: #71717a; --m-line: #e7e7e4; --m-soft: #f4f4f5; --m-track: #c8c8c8; --m-edge: #8e8e96; --m-bar: #18181b; --m-bad: #b91c1c; --m-good: #15803d; --m-hl: #fde68a; --m-off: #d4d4d8;
      --m-pie-1: #2a78d6; --m-pie-2: #eb6834; --m-pie-3: #1baf7a; --m-pie-4: #eda100; --m-pie-5: #e87ba4; --m-pie-rest: #a1a1aa; --m-g-border: #747775; --m-nudge-bg: #fef3c7; --m-nudge-text: #854d0e; --m-warn: #d97706; --m-warn-text: #b45309;
      background: var(--m-bg); color: var(--m-text); font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 13px; line-height: 1.35; color-scheme: light;
      position: relative; flex: 1; display: flex; flex-direction: column; min-height: 560px; }
-.m.dark, body.mdark .m { --m-bg: #18181b; --m-text: #f4f4f5; --m-muted: #a1a1aa; --m-line: #27272a; --m-soft: #27272a; --m-edge: #71717a; --m-bar: #f4f4f5; --m-bad: #f87171; --m-good: #4ade80; --m-hl: #713f12; --m-off: #3f3f46;
+.m.dark, body.mdark .m { --m-bg: #18181b; --m-text: #f4f4f5; --m-muted: #a1a1aa; --m-line: #27272a; --m-soft: #27272a; --m-track: #555558; --m-edge: #71717a; --m-bar: #f4f4f5; --m-bad: #f87171; --m-good: #4ade80; --m-hl: #713f12; --m-off: #3f3f46;
      --m-pie-1: #3987e5; --m-pie-2: #d95926; --m-pie-3: #199e70; --m-pie-4: #c98500; --m-pie-5: #d55181; --m-pie-rest: #71717a; --m-g-border: #8e918f; --m-nudge-bg: #3b2f12; --m-nudge-text: #fcd34d; --m-warn: #f59e0b; --m-warn-text: #fbbf24; color-scheme: dark; }
 .m .fade { opacity: .35; }
 .m .top { padding: 20px 16px 12px; border-bottom: 1px solid var(--m-line); }
@@ -113,8 +113,8 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .cat-top .chev { width: 11px; height: 11px; color: var(--m-muted); margin-left: 3px; vertical-align: -1px; }
 .m .of { color: var(--m-muted); font-weight: 400; }
 .m .meter { position: relative; }
-.m .track { height: 5px; background: var(--m-soft); border-radius: 3px; overflow: hidden; }
-.m .cat.open .track { background: var(--m-line); }
+.m .track { height: 5px; background: var(--m-track); border-radius: 3px; overflow: hidden; }
+.m .cat.open .track { background: var(--m-track); }
 .m .fill { height: 100%; background: var(--m-bar); border-radius: 3px; }
 .m .fill.over { background: var(--m-bad); }
 .m .fill.warn { background: var(--m-warn); }
@@ -124,8 +124,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .ba .bt { flex: 1; min-width: 0; }
 .m .ba .t { font-weight: 600; font-size: 12px; line-height: 1.3; }
 .m .ba .d { color: var(--m-muted); font-size: 10.5px; margin-top: 1px; }
-.m .ba .track { margin-top: 6px; background: #c8c8c8; }
-.m.dark .ba .track, body.mdark .m .ba .track { background: #555558; }
+.m .ba .track { margin-top: 6px; }
 .m .ba .x { color: var(--m-muted); font-size: 15px; line-height: 1; padding: 0 2px; }
 .m .ba .ring { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
 .m .ba .ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }

@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.93 · Draft 
+Version 0.94 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -103,6 +103,7 @@ Produced with AI Assistance (Claude Code)
 | 0.91 | 2026-12-10 | Lionel Lam | New Section 4.14: the experimental Daily Budget Alerts, a toast when a category nears or goes over today's budget or its monthly budget, which goes to the category's row under Today by category when tapped (Sections 4.4 and 4.7) |
 | 0.92 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: an alert shows after every save into a category that's nearing or over, not once per level a day (Section 4.14) |
 | 0.93 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: a darker track for the alert's bar (Section 4.14) |
+| 0.94 | 2026-12-11 | Lionel Lam | The budget bars' unfilled part is a mid grey on Log and Summary too, as on the alert (Sections 4.1, 4.9, 4.14) |
 
 ---
 
@@ -154,6 +155,8 @@ This spec exists to align the team before the process flow diagram (UPN) and fea
 Applies to each category that has a monthly budget and spending in the current month. The previous month shows no pace.
 
 **Expected by today** = budget × today's day of the month ÷ days in the month. Today counts as a full day, so on the last day the expected amount equals the budget. The day is taken from the device's local date. The marker on the bar sits at this amount.
+
+**The bars' unfilled part** is a mid grey, in light and dark, so where the budget ends shows clearly, including in an opened category's box (since 1.17.3). It's the same grey as under Today by category on the Log screen and in the alert (Sections 4.9 and 4.14). With a theme on, the theme's own track is used.
 
 The note under the bar uses the **first** rule that matches:
 
@@ -347,7 +350,7 @@ Below the Today list, **Today by category** lists each category with spending to
 - **The month comes first:** a category over its monthly budget shows red even if it is also over today's budget. Spending exactly the monthly budget isn't over it: it shows "Monthly budget used", as Summary's "Budget used", even if today's spending was more than today's budget. Only otherwise do the daily notes apply. For example, with a $600 monthly budget and nothing spent before 5 December, spending $600 that day shows "Monthly budget used", not "Daily budget exceeded"; one cent more shows "Monthly budget exceeded".
 - **What's left for today:** within today's budget, the note says how much of it is left, so it's clear the bar measures today's budget for that category. It is worded as on Summary (Section 4.1): the label in bold in the usual text colour, then "·" and the amount left in grey. The amount follows the default currency, as on Summary: "$11.67" for a dollar currency, or the code for others, such as "MYR 11.67". There is no "!".
 - **The exceeded notes start with a "!"**: a small filled circle in the note's colour, with the "!" cut out in the screen's background colour. It marks the note as a warning. It does nothing when tapped, and has no bubble, unlike the "i" on "Budget not set". Screen readers skip it, since the note says the same thing.
-- **Colours:** amber is new, with its own shade for each theme; in the light theme the note text is a darker amber than the bar, so it reads well on white. Red is the same as Summary's over budget, and the yellow pill is the same as Summary's "Budget not set".
+- **Colours:** amber is new, with its own shade for each theme; in the light theme the note text is a darker amber than the bar, so it reads well on white. Red is the same as Summary's over budget, and the yellow pill is the same as Summary's "Budget not set". The bar's unfilled part is the same mid grey as on Summary (Section 4.1), so where today's budget ends shows clearly (since 1.17.3).
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
 
@@ -537,7 +540,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 **The alert**
 
-- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a darker grey than on the Log screen, so where today's budget ends shows clearly on the card (since 1.17.2); with a theme on, the theme's own track is used.
+- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used.
 - **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
 - **Tap to go there:** tapping it anywhere but **×** closes it, switches to **Log** if needed, and scrolls until that category's row under Today by category is in view, just below the top band (or as far as the screen scrolls, for a row near the end). The row then flashes softly for about a second: a light tint and outline that fade away.
 - **Inside the app only:** no phone notifications, sounds or badges.
