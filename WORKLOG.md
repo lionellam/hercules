@@ -3568,3 +3568,16 @@ Last updated: 10 December 2026
   - **Structure:** steps 5 and 8 of Section 4 had grown to about 2,000 and 4,600 characters. Their content now sits in new Sections 4.15 (the review card), 4.16 (History and Summary) and 4.17 (empty screens, loading and fixed tops), with short lead-ins; the steps keep a sentence each and point there. Six references to "step 5" or "step 8" are updated. The sections are added after 4.14 so existing section numbers stay the same.
   - **Wording:** "normal look" and "usual look" are now the classic theme.
 - Previewed for the owner in `design/spec-review-preview.html`, which is not committed. Documents only, so the app version doesn't change.
+
+---
+## 11 December 2026 — Architecture: Accuracy Review
+
+### What Was Done
+- The owner asked for the same accuracy check on the Architecture. Architecture 0.85:
+  - The title and Purpose covered only the first version ("Web App v1", Phase 2, which the Project Plan marks complete); they now cover every release.
+  - The overview drawing showed only "Phone (PWA, Safari)"; it now shows phone, tablet or computer, as a home-screen app or in a browser. Its five database tables match `web/db/schema.sql`.
+  - Decision 4 said Intelligent Merchant Selection sends the current month's merchant names; a dated update now says last month's are sent too since 1.5.6, as decision 40 records. Added as an update rather than a rewrite, in keeping with the decision record.
+  - Section 5 said budget alerts were still to come; it now says daily budgets (decision 46) and the experimental Daily Budget Alerts (decision 54) were delivered early. The experiments tidy-up item said it wasn't needed "with one feature"; it now says there are six and that `useExperiment` still accepts any id, so the tidy-up is due for a decision.
+  - "Normal look" (7 times, decisions 47–52) is now the classic theme.
+- Left alone: the long decisions (up to about 5,500 characters), since their dated updates keep the reasons traceable. Still open and accurate: the `sslmode` change (the owner's, in Vercel), the "ntuc health dental" merchant mix-up, and the parse-speed decision waiting on timings.
+- Previewed for the owner in `design/arch-review-preview.html`, which is not committed. Documents only, so the app version doesn't change.
