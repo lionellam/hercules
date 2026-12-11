@@ -3581,3 +3581,13 @@ Last updated: 10 December 2026
   - "Normal look" (7 times, decisions 47–52) is now the classic theme.
 - Left alone: the long decisions (up to about 5,500 characters), since their dated updates keep the reasons traceable. Still open and accurate: the `sslmode` change (the owner's, in Vercel), the "ntuc health dental" merchant mix-up, and the parse-speed decision waiting on timings.
 - Previewed for the owner in `design/arch-review-preview.html`, which is not committed. Documents only, so the app version doesn't change.
+
+---
+## 11 December 2026 — Project Charter and Project Plan: Accuracy Review
+
+### What Was Done
+- The owner asked whether the Charter and Project Plan need the same check. Both were largely accurate, being higher-level; a small pass fixed the gaps:
+  - **Project Charter 0.17:** Phase 3 notes daily budgets on the Log screen and the experimental Daily Budget Alerts, delivered early. The data model now points to Specification Section 5 for the full schema, instead of "project repo / design doc".
+  - **Project Plan 0.17:** Budget Tracking includes Daily Budget Alerts. A new Experimental features line names all six switches (Intelligent Merchant Selection, Loading Screen, Daily Budget Alerts, and the Glossy, Glass and Mono themes). Phase 3 notes the same early deliveries as the Charter. The privacy risk now includes the merchant names sent by Intelligent Merchant Selection, matching the Charter.
+- Raised with the owner, not acted on: both documents set a success criterion of manual correction in under 10% of parses, which has never been measured. The `was_edited` flag on each expense would give the figure, but only through a read-only count over the owner's real expenses, so only if asked.
+- Previewed for the owner in `design/charter-plan-preview.html`, which is not committed. Documents only, so the app version doesn't change.

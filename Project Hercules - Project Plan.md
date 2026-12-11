@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.16 · Draft 
-Last Reviewed: 28 November 2026
+Version 0.17 · Draft 
+Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -26,6 +26,7 @@ Produced with AI Assistance (Claude Code)
 | 0.14 | 2026-11-14 | Lionel Lam | Accuracy review: the CSV download is listed as delivered early under Phase 4 only; Phase 2 notes the review card is a sheet since 1.3.0; Settings lists the System appearance option |
 | 0.15 | 2026-11-16 | Lionel Lam | Settings includes the experimental features page (1.4.0) |
 | 0.16 | 2026-11-28 | Lionel Lam | Budget Tracking includes the Log screen's daily budget bars (1.9.0) |
+| 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Budget Tracking includes the experimental Daily Budget Alerts; new Experimental features line naming all six switches; Phase 3 notes daily budgets and Daily Budget Alerts, delivered early; the privacy risk includes the merchant names sent by Intelligent Merchant Selection, as in the Charter |
 
 ---
 
@@ -75,10 +76,11 @@ A high-level look at the functional pieces of the system. These will be broken d
 - **Confirmation Screen** — editable review step before data is committed to the database
 - **Expense Storage** — structured, queryable storage of logged expenses, scoped per user; edits and soft deletes supported, with a confirmation before deleting and Undo afterwards
 - **History & Summary** — month-by-month list of expenses with a search for the month shown, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
-- **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget
+- **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget, and the experimental Daily Budget Alerts show an alert when a category nears or goes over it
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version
+- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, and three looks for the app — the Glossy, Glass and Mono themes — besides the classic one
 - **Hosting & Deployment** — Vercel, with a Neon Postgres database; installable as a Progressive Web App (PWA)
 
 ## 6. Milestones & Deliverables (Subject to Revision)
@@ -90,7 +92,7 @@ Python CLI with natural language parsing working end-to-end via a local model (P
 - **Phase 2 — Web App v1 (complete — live since 1 November 2026; released as version 1.0.0 on 9 November)**
 Google sign-in with allow-list; Log screen with inline confirmation card (*since 1.3.0, a sheet over the Log screen*); History (month-by-month, with edit and soft delete); Summary (current and previous month). Installable as a PWA. One-off import of existing CLI data.
 - **Phase 3 — Budgets & Queries**
-Budget definitions by category (a simple monthly budget per category was delivered early, in November 2026), and the ability to query/report on spending via natural language or simple views. Searching History by month was delivered early, in November 2026.
+Budget definitions by category (a simple monthly budget per category was delivered early, in November 2026), and the ability to query/report on spending via natural language or simple views. Searching History by month was delivered early, in November 2026. Daily budgets on the Log screen and the experimental Daily Budget Alerts followed, in November and December 2026.
 - **Phase 4 — Polish**
 Allow-list administration and other refinements based on use. Category management (including retiring and restoring) and the monthly CSV export were delivered early, in November 2026.
 
@@ -98,7 +100,7 @@ Allow-list administration and other refinements based on use. Category managemen
 
 - How should multi-item entries in a single input be handled (e.g. "coffee $4 and lunch $12")?
 - Parsing reliability is dependent on the chosen language model's performance on free-form, informal text
-- Expense text is sent to a cloud model provider (Anthropic) for parsing — accepted, on the basis that API data is not used for training
+- Expense text is sent to a cloud model provider (Anthropic) for parsing, and, with the experimental Intelligent Merchant Selection on, this month's and last month's merchant names — accepted, on the basis that API data is not used for training
 - Dependency on third-party services: Anthropic (model), Vercel (hosting), Neon (database), Google (sign-in)
 - Model usage costs — mitigated by a US$5 monthly spend limit on the Anthropic account and a limit of 100 parses per user per day
 - Users need a Google account to sign in

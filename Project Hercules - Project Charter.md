@@ -1,8 +1,8 @@
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.16 · Draft
-Last Reviewed: 22 November 2026
+Version 0.17 · Draft
+Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -26,6 +26,7 @@ Produced with AI Assistance (Claude Code)
 | 0.14 | 2026-11-14 | Lionel Lam | Accuracy review: milestones place category management and the CSV download under Phase 4, and budgets, spending pace and History search under Phase 3; the User data model includes the default currency |
 | 0.15 | 2026-11-20 | Lionel Lam | Integrity check: the security question is marked addressed (Architecture decision 41); merchant names are also sent to the model when Intelligent Merchant Selection is on |
 | 0.16 | 2026-11-22 | Lionel Lam | Constraints: Intelligent Merchant Selection sends this month's and last month's merchant names (1.5.6) |
+| 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Phase 3 notes daily budgets on the Log screen and the experimental Daily Budget Alerts, delivered early; the data model points to Specification Section 5 for the full schema |
 
 ---
 
@@ -94,7 +95,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - **Budget —** an optional monthly limit stored on each category; a fuller budget record (period, history) may follow in Phase 3
 - **Category —** per-user, extensible taxonomy; new users are seeded with a starter list (e.g. Food & Dining, Transport, Groceries, Utilities, Other); users add, rename, retire and restore categories on the Categories & budgets page in Settings
 
-*Full field-level schema maintained separately (see project repo / design doc).*
+*Full field-level schema maintained in the Specification (Section 5).*
 
 ## 7. Success Criteria
 
@@ -116,5 +117,5 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 
 - **Phase 1 —** CLI parsing + local database (complete — proof of concept)
 - **Phase 2 —** Web App v1: sign-in, log with confirmation, history, summary, edit/delete, CLI data import (complete — live since 1 November 2026; version 1.0.0)
-- **Phase 3 —** Budgets & queries (monthly budgets per category, with spending pace, and History search delivered early, November 2026)
+- **Phase 3 —** Budgets & queries (monthly budgets per category, with spending pace, and History search delivered early, November 2026; daily budgets on the Log screen and the experimental Daily Budget Alerts followed, November–December 2026)
 - **Phase 4 —** Polish (allow-list administration; category management, including retiring and restoring, and the monthly CSV download delivered early, November 2026)
