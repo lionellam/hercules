@@ -3530,3 +3530,22 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - The text box was cleared, the demo account was signed out and removed from the allow-list, and the test browser has no theme, Appearance or switches saved. Nothing to delete, as nothing was saved.
+
+---
+## 11 December 2026 — Test Plan: M-59 Removed
+
+### What Was Done
+- The owner asked whether M-59 (the review card's button spacing, added with 1.18.3) is functionally significant to a human tester. It isn't: 4 against 8 px can't be judged reliably by eye, and it changes nothing a tester can do; C-07 already checks that both buttons are there and work. Removed M-59; the 8 px stays recorded in Specification step 5 and beside the rule in `web/app/globals.css`.
+- M-54 (Glossy buttons) named the review card's second button **Cancel**; after Parse it is **Discard**. Corrected.
+- Test Plan 1.84. The 1.83 row and the 1.18.3 entry above are left as written.
+- **Found while doing this:** the Specification, Architecture and Test Plan still showed "Last Reviewed: 10 December 2026", though each was changed on 11 December (from 1.17.3 on). All three now say 11 December 2026; a header date only, so the Specification and Architecture versions don't change.
+- **Audit for testers, pass 1** (asked for by the owner: are the plan's language and instructions useful to a human tester, given that exact values still come down to judgement). Folded into Test Plan 1.84:
+  - Section 2 names three window sizes (phone width, tablet width, wide window) and a **[Developer]** mark for checks that need developer tools, server output, the database or a command line: A-11, B-17, B-20, D-08, O-05, T-11, S-09 and Section P.
+  - Pixel widths in checks replaced by those sizes. M-05 and U-10 describe the layout instead of measuring it.
+  - Switch counts no longer quote a total. "1 of 5 on" in M-37 and M-39 had gone stale with six switches.
+  - M-54, M-55, M-57, U-11 and U-12 no longer compare with an earlier release. Comparisons within a test (C-02, E-03, T-13 and the like) stay, as they make sense on their own.
+  - M-56 removed: it checked the 1.16.8 behind-the-scenes change, and other checks already cover what it saw.
+  - "Normal look" and "usual look" are now the classic theme.
+  - Previewed for the owner in `design/test-plan-audit-pass1-preview.html` before committing.
+- Pass 2 (rewriting the look checks around the drawings, splitting the longest checks and grouping Section M by theme) is still to come.
+- Documents only, so the app version doesn't change.
