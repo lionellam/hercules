@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.02 · Draft 
+Version 1.03 · Draft 
 Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -112,6 +112,7 @@ Produced with AI Assistance (Claude Code)
 | 1.00 | 2026-12-11 | Lionel Lam | Plainer openings for the experimental features, edited by the owner: each says it's off by default and takes effect only on that device, then what it does (Sections 4.10 to 4.14) |
 | 1.01 | 2026-12-11 | Lionel Lam | Daily Budget Alerts: the "Every time" rule split into three plainer bullets (Section 4.14) |
 | 1.02 | 2026-12-11 | Lionel Lam | Daily Budget Alerts: plainer bullet labels and tap wording, edited by the owner (Section 4.14) |
+| 1.03 | 2026-12-11 | Lionel Lam | Document integrity check: the themes say again that only the look changes, and Loading Screen that nothing changes with it off (Sections 4.10 to 4.13) |
 
 ---
 
@@ -380,7 +381,7 @@ Below the Today list, **Today by category** lists each category with spending to
 
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
 
-With **Loading Screen** turned on, launching Hercules will display the app's loading screen, while the app loads and assembles the user interface components in the background.
+With **Loading Screen** turned on, launching Hercules will display the app's loading screen, while the app loads and assembles the user interface components in the background. With it turned off, nothing changes.
 
 **What it shows**
 
@@ -422,7 +423,7 @@ The app never stays stuck on the loading screen.
 
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
 
-With **Glossy Theme** turned on, the app is displayed in a glossy style inspired by early-2000s desktop software design.
+With **Glossy Theme** turned on, the app is displayed in a glossy style inspired by early-2000s desktop software design. Only the look changes; everything works the same as with it turned off.
 
 
 **What changes**
@@ -461,7 +462,7 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
 
-With **Glass Theme** turned on, the app is displayed with an aesthetically pleasing, see through, frosted glass look and feel.
+With **Glass Theme** turned on, the app is displayed with an aesthetically pleasing, see through, frosted glass look and feel. Only the look changes; everything works the same as with it turned off.
 
 **What changes**
 
@@ -503,7 +504,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
 
-With **Mono Theme** turned on, the app is displayed in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes.
+With **Mono Theme** turned on, the app is displayed in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes. Only the look changes; everything works the same as with it turned off.
 
 **What changes**
 

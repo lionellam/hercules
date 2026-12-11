@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 10 December 2026
+Last updated: 11 December 2026
 ```
 
 ---
@@ -3606,4 +3606,25 @@ Last updated: 10 December 2026
 ### Findings and Fixes (applied at the owner's request)
 1. `CLAUDE.md`, step 3 of the routine: the Test Plan guidance now adds today's principles. Add a check only for what a tester can see or do and judge; exact design values go in the Specification; for a look, say what to judge and which drawing to compare with; use the Test Plan's named window sizes and marks instead of pixel widths.
 2. `README.md`: the Specification's description now matches its new Purpose ("logging an expense, every screen and feature, the spending pace rules and the data model"), instead of naming only the "Log an Expense" flow.
+- Documents only, so the app version doesn't change.
+
+---
+
+## 11 December 2026 — Specification 1.00–1.03 and a Document Integrity Check
+
+### Specification Edits (1.00–1.02)
+- 1.00: the owner rewrote the openings of the experimental features' sections (4.10 to 4.14) in plainer words. Each now says the feature is off by default and takes effect only on that device and browser, then what it does. The switches' Settings descriptions stay listed in Section 4.7.
+- 1.01: Daily Budget Alerts' "Every time" rule split into three plainer bullets: an alert after each save into a category that's nearing or over, only the most important alert, and no alert when the month's budget is spent exactly.
+- 1.02: the owner's plainer bullet labels and tap wording in 4.14, with two fixes: tapping anywhere except × goes to the row, and the screen scrolls until the row is in view.
+
+### What Was Checked
+- Changes since the last check (commit b0bb01a): the Specification only, 0.99 to 1.02.
+- Version headers against the last Version History row in all five documents: matching, in order, none repeated. `web/package.json`, the newest CHANGELOG entry and the tag v1.18.3 agree, locally and on GitHub.
+- Wording removed from the Specification isn't referred to by any other document. The switch descriptions are still in 4.7, Mono's colours in its table and Glass's backdrop in its table.
+- The guide and Application Screens are unchanged since the last check, so the 14 guide pictures still match their drawings. The four live Pages match the repository; the Expense Flow shows 1.18.3. The README's description of the Specification is still accurate.
+
+### Findings and Fixes (applied at the owner's request)
+1. The new openings of 4.11 to 4.13 had dropped "Only the look changes", which the Test Plan relies on (M-23), and 4.10 had dropped "With it off, nothing changes". Each now says so in one sentence after "With … turned on" (Specification 1.03).
+2. This worklog's "Last updated" line now reads 11 December 2026.
+3. The Specification edits 1.00–1.02 are recorded above.
 - Documents only, so the app version doesn't change.
