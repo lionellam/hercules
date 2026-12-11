@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.01 · Draft 
+Version 1.02 · Draft 
 Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -111,6 +111,7 @@ Produced with AI Assistance (Claude Code)
 | 0.99 | 2026-12-11 | Lionel Lam | Accuracy and structure review. Title and Purpose cover the whole app, not just logging an expense. Section 8 no longer lists alerts as out of scope (the Log screen's daily budgets and Daily Budget Alerts exist). Section 9 points to the Expense Flow page, Application Screens and the Project Plan's feature breakdown. The review card (step 5) moves to Section 4.15; History and Summary (step 8) to Section 4.16; empty screens, loading and the fixed tops to Section 4.17, with the content unchanged and references updated. "Normal look" and "usual look" are now the classic theme |
 | 1.00 | 2026-12-11 | Lionel Lam | Plainer openings for the experimental features, edited by the owner: each says it's off by default and takes effect only on that device, then what it does (Sections 4.10 to 4.14) |
 | 1.01 | 2026-12-11 | Lionel Lam | Daily Budget Alerts: the "Every time" rule split into three plainer bullets (Section 4.14) |
+| 1.02 | 2026-12-11 | Lionel Lam | Daily Budget Alerts: plainer bullet labels and tap wording, edited by the owner (Section 4.14) |
 
 ---
 
@@ -562,16 +563,16 @@ Tapping on the notification alert toast takes the user to the **Today by categor
 | goes over today's budget | **[Category] is over today's budget** | "$18.70 of $16.67 · $2.03 over" | Full, amber; the amber "!" |
 | goes over its monthly budget | **[Category] is over this month's budget** | "$202.10 of $200.00 this month · $2.10 over" | Full, red; the red "!" |
 
-- **Every time you save:** whenever you save or edit one of today's expenses, the app checks that category afterwards. If it's nearing (75% or more of today's budget) or over, the alert shows, even if the same alert has already been shown today, or the amount was lowered but is still nearing or over. (Since 1.17.1. Version 1.17.0 showed each alert only once a day per category.)
-- **Only the most serious alert:** if a category is over both today's budget and its monthly budget, only the monthly alert shows ("over this month's budget"), not "over today's budget" as well.
-- **No alert when the month is spent exactly:** if a category's spending for the month exactly equals its monthly budget, no alert shows. Today by category already shows "Monthly budget used" for it.
+- **Each time you save an expense:** whenever you save or edit one of today's expenses, the app checks that category afterwards. If it's nearing (75% or more of today's budget) or over, the alert shows, even if the same alert has already been shown today, or the amount was lowered but is still nearing or over. (Since 1.17.1. Version 1.17.0 showed each alert only once a day per category.)
+- **Not all alerts are of equal importance:** if a category is over both today's budget and its monthly budget, only the monthly alert shows ("over this month's budget"), not "over today's budget".
+- **No alert when the month's budget is spent exactly:** if a category's spending for the month exactly equals its monthly budget, no alert shows. Today by category already shows "Monthly budget used" for it.
 - **One at a time:** a new alert replaces one still showing, and slides in afresh.
 
 **The alert**
 
 - **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save (from empty for a category's first expense of the day, since 1.18.1), as on the Log screen (Section 4.9), and in the nearing case the ring fills with it; neither moves with Reduce Motion on.
 - **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
-- **Tap to go there:** tapping it anywhere but **×** closes it, switches to **Log** if needed, and scrolls until that category's row under Today by category is in view, just below the top band (or as far as the screen scrolls, for a row near the end). The row then flashes softly for about a second: a light tint and outline that fade away.
+- **Tap to navigate:** tapping anywhere on the toast except **×** closes it, switches to the **Log** screen if needed, and scrolls down until that expense category's row under the **Today by category** section is in view. The row then flashes softly for about a second: a light tint and outline that fade away.
 - **Inside the app only:** no phone notifications, sounds or badges.
 
 **How it works with the rest of the app**
