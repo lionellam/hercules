@@ -3526,6 +3526,7 @@ Last updated: 10 December 2026
 ### Checks
 - On the demo account (confirmed with `/api/auth/session`), one Parse of "[TEST] coffee $3" opened the review card; the gap between the two buttons measured 8 px with no theme, Glossy, Glass and Mono, the same as the confirmation. The card was then discarded, so nothing was saved (no `[TEST]` rows in the local database).
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.18.3, and that after Parse **Save expense** and **Discard** sit as far apart as the buttons in the delete confirmation, in Glass and Glossy too.
 
 ### Clean-up
 - The text box was cleared, the demo account was signed out and removed from the allow-list, and the test browser has no theme, Appearance or switches saved. Nothing to delete, as nothing was saved.
