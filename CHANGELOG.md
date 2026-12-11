@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.18.1 — 11 December 2026
+
+**Changed**
+- A category's first expense of the day now animates too: its new row under Today by category appears with an empty bar that fills up, and a Daily Budget Alerts toast for it fills from empty. Opening the app still shows the bars as they are.
+
+---
+
 ## 1.18.0 — 11 December 2026
 
 **Added**

@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.95 · Draft 
+Version 0.96 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -105,6 +105,7 @@ Produced with AI Assistance (Claude Code)
 | 0.93 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: a darker track for the alert's bar (Section 4.14) |
 | 0.94 | 2026-12-11 | Lionel Lam | The budget bars' unfilled part is a mid grey on Log and Summary too, as on the alert (Sections 4.1, 4.9, 4.14) |
 | 0.95 | 2026-12-11 | Lionel Lam | Today by category's bars, and the alert's bar and ring, fill up after a save within today's budget or crossing into Daily budget exceeded (Sections 4.9, 4.14) |
+| 0.96 | 2026-12-11 | Lionel Lam | A category's first expense of the day: its new row's bar, and the alert's bar and ring, fill from empty (Sections 4.9, 4.14) |
 
 ---
 
@@ -355,6 +356,7 @@ Below the Today list, **Today by category** lists each category with spending to
 - **Bars that fill up (since 1.18.0):** when a bar's figures go up while it's on screen, as after saving an expense, it grows from its old length to the new one in about 0.6 seconds, easing to a stop. This happens only in two cases:
   - **Within today's budget:** the bar grows in the usual colour; the amount left changes at once.
   - **Crossing into Daily budget exceeded:** the bar fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in under it.
+  - **A category's first expense of the day (since 1.18.1):** its row appears under Today by category with an empty bar, which then fills by the same rules: in the usual colour within today's budget, or to the end and then amber if that one expense goes over it. This includes the day's very first expense, when Today by category itself appears.
   In every other case the bar changes at once: already over today's budget, over the monthly budget, "Monthly budget used", or a bar getting shorter (after a delete or a lower amount). Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
@@ -545,7 +547,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 **The alert**
 
-- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save, as on the Log screen (Section 4.9), and in the nearing case the ring fills with it; neither moves with Reduce Motion on.
+- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save (from empty for a category's first expense of the day, since 1.18.1), as on the Log screen (Section 4.9), and in the nearing case the ring fills with it; neither moves with Reduce Motion on.
 - **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
 - **Tap to go there:** tapping it anywhere but **×** closes it, switches to **Log** if needed, and scrolls until that category's row under Today by category is in view, just below the top band (or as far as the screen scrolls, for a row near the end). The row then flashes softly for about a second: a light tint and outline that fade away.
 - **Inside the app only:** no phone notifications, sounds or badges.

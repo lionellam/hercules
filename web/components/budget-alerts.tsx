@@ -12,7 +12,7 @@ import { daysInMonth, localToday } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
 import { useHomeCurrency, useMoney } from "./currency";
 import { useExperiment } from "./experiments";
-import { TodayBar, WarnMark } from "./screens/log";
+import { emptyRow, TodayBar, WarnMark } from "./screens/log";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
 const SHOW_FOR = 5000;
@@ -124,6 +124,8 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
 function AlertBody({ alert: { level, row, before, monthSpent, budget } }: { alert: Alert }) {
   const money = useMoney();
   const allowance = row.allowance ?? 0;
+  // Before the save; a category's first expense of the day starts from an empty bar (1.18.1)
+  const start = before ?? emptyRow(row);
   const [title, detail] =
     level === 1
       ? [`${row.category} is nearing today's budget`, `${money(row.total)} of ${money(allowance)} · ${money(allowance - row.total)} left`]
@@ -132,11 +134,11 @@ function AlertBody({ alert: { level, row, before, monthSpent, budget } }: { aler
         : [`${row.category} is over this month's budget`, `${money(monthSpent)} of ${money(budget)} this month · ${money(monthSpent - budget)} over`];
   return (
     <>
-      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} from={before?.state === "ok" && before.allowance ? Math.min(before.total / before.allowance, 1) : undefined} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
+      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} from={start.state === "ok" && start.allowance ? Math.min(start.total / start.allowance, 1) : undefined} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
       <span className="budget-alert-text">
         <span className="t">{title}</span>
         <span className="d">{detail}</span>
-        <TodayBar row={row} from={before} delay={FILL_AFTER} />
+        <TodayBar row={row} from={start} delay={FILL_AFTER} />
       </span>
     </>
   );

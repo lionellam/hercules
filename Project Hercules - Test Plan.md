@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.80 · Draft
+Version 1.81 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -91,6 +91,7 @@ Produced with AI Assistance (Claude Code)
 | 1.78 | 2026-12-10 | Lionel Lam | U-05: an alert after every save into a category that's nearing or over (1.17.1) |
 | 1.79 | 2026-12-11 | Lionel Lam | New M-57: the budget bars' mid-grey track in the classic theme (1.17.3) |
 | 1.80 | 2026-12-11 | Lionel Lam | New M-58 and U-12: the bars fill up after a save (1.18.0) |
+| 1.81 | 2026-12-11 | Lionel Lam | M-58 and U-12: a category's first expense of the day fills from empty (1.18.1) |
 
 ---
 
@@ -413,7 +414,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-55 | Glossy Theme: the bars' shine | With **Glossy Theme** on, on a phone and in a browser window about 1,280 pixels wide, look at Summary this month with a category at its budget (a full bar), one with a little spent (a short bar) and one over budget, and at Log's Today by category | Each bar is in the same soft gel colour as the buttons (blue; amber over today's budget; red over budget), with a fine darker edge and faint stripes, and its shine runs its whole length, following the rounded ends, with no dull patch at either end. The notes below keep their strong amber and red, and Summary's pace marker is as before |
 | M-56 | Themes after one list | Switch **Glossy Theme**, **Glass Theme** and **Mono Theme** on in turn (Settings → Experimental features), visiting Log and Settings each time; reload with each on; then switch them all off | Each looks as before and takes effect at once; switching one on turns the others off (their switches flip) and the row reads "1 of 5 on". After a reload the theme shows from the start, with no flash of the normal look. The phone's status bar is white with Glossy, black with Mono, and follows Appearance with Glass and with none on. The switches are in the same order as before. With all off, the app looks as without the themes, and the sign-in screen keeps its usual look throughout |
 | M-57 | Classic theme: bar tracks | With no theme on, in Light and then Dark (Settings → Appearance), look at Today by category on Log and at a month on Summary with budgeted categories, then open one with a pace marker | The unfilled part of every bar is a clear mid grey (lighter grey in dark), so where each budget ends is easy to see, also inside the opened category's box. Fills and the pace marker look as before, and the marker stands out. A Daily Budget Alert's bar has the same grey. While the app loads, the placeholder bars stay pale. With Glossy, Glass or Mono on, the bars look as before |
-| M-58 | Bars that fill up | On Log, with a budgeted category within today's budget: (a) save an expense that keeps it within; (b) save one that takes it over today's budget; (c) save another into it; (d) delete one of them; (e) reload the app; (f) repeat (a) with Reduce Motion on, and (g) with each theme on | (a) The bar grows from its old length to the new in about half a second, in the usual colour. (b) It fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in. (c) Nothing moves; only the amount changes. (d) The bar changes at once. (e) The bars show as they are, with no animation. (f) No animation. (g) The same animation in each theme's own bar. A category over its monthly budget never animates |
+| M-58 | Bars that fill up | On Log, with a budgeted category within today's budget: (a) save an expense that keeps it within; (b) save one that takes it over today's budget; (c) save another into it; (d) delete one of them; (e) reload the app; (f) repeat (a) with Reduce Motion on, and (g) with each theme on; (h) save the first expense of the day into a budgeted category, once within its daily budget and once (another category) over it in one go | (a) The bar grows from its old length to the new in about half a second, in the usual colour. (b) It fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in. (c) Nothing moves; only the amount changes. (d) The bar changes at once. (e) The bars show as they are, with no animation. (f) No animation. (g) The same animation in each theme's own bar. (h) The new row appears with an empty bar, which fills: in the usual colour, or to the end and then amber with "Daily budget exceeded" fading in. Rows already there when the Log screen opens never animate. A category over its monthly budget never animates |
 
 ### N. Phones
 
@@ -515,7 +516,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 | U-09 | Themes and Appearance | Trigger an alert in Light and Dark, then with **Glossy Theme**, **Glass Theme** and **Mono Theme** on in turn, and tap one in Mono | Light: a white card; Dark: a dark grey card. Glossy: a glossy white panel with a gel bar; Glass: frosted glass; Mono: a black card with a white outline and a segmented bar, and the row flashes dark grey with a white outline |
 | U-10 | Wider screens and Reduce Motion | Trigger an alert in a browser window about 1,280 pixels wide; then on a phone with Reduce Motion on, trigger one and tap it | Wide: the alert sits centred over the app's column, at most 456 pixels wide. Reduce Motion: it fades in and out instead of sliding, and the screen jumps straight to the row |
 | U-11 | Switched off | Switch **Daily Budget Alerts** off and repeat U-02 and U-03 | No alerts. The app looks and works exactly as before |
-| U-12 | The alert's bar fills | With **Daily Budget Alerts** on, save expenses that take a category (a) to 75% or more of today's budget, then (b) over it | (a) Just after the card slides in, its bar grows from where it was before the save, and the ring fills with it. (b) The bar fills to the end in the usual colour, then turns amber. The Log screen's bar behind does the same. With Reduce Motion on, neither moves |
+| U-12 | The alert's bar fills | With **Daily Budget Alerts** on, save expenses that take a category (a) to 75% or more of today's budget, then (b) over it; (c) save a category's first expense of the day at 75% or more of its daily budget | (a) Just after the card slides in, its bar grows from where it was before the save, and the ring fills with it. (c) The card's bar and ring fill from empty. (b) The bar fills to the end in the usual colour, then turns amber. The Log screen's bar behind does the same. With Reduce Motion on, neither moves |
 
 ---
 

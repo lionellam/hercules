@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { api, expensesUrl, fmt, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday } from "@/lib/dates";
 import { cents, todayRows, type TodayRow } from "@/lib/pace";
@@ -16,7 +16,14 @@ import { CategorySheet } from "./categories";
 
 // Today's spending by category, each budgeted category against today's budget (Specification 4.9, Architecture decision 46).
 // Default currency only, as in Summary; `expenses` is this month's, so spending before today sets today's budget.
-function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Expense[]; categories: Category[]; today: string; onSet: (c: Category) => void }) {
+// `drawn`: the categories the Log screen has already drawn a row for today, so a new row can fill from empty (decision 56)
+function TodayByCategory({ expenses, categories, today, onSet, drawn }: {
+  expenses: Expense[];
+  categories: Category[];
+  today: string;
+  onSet: (c: Category) => void;
+  drawn: RefObject<Set<number> | null>;
+}) {
   const money = useMoney();
   const rows = todayRows(expenses, categories, today, daysInMonth(today.slice(0, 7)));
 
@@ -39,7 +46,7 @@ function TodayByCategory({ expenses, categories, today, onSet }: { expenses: Exp
                 {measured && <span className="of">of {fmt(r.allowance!)}</span>}
               </span>
             </div>
-            <TodayBar row={r} />
+            <TodayBar row={r} drawn={drawn} />
             {/* Within today's budget: what's left of it, worded as on Summary (Specification 4.9) */}
             {r.state === "ok" && r.allowance != null && (
               <p className="pace">
@@ -73,6 +80,9 @@ function barOf(r: TodayRow) {
     cls: r.state === "over" ? "fill over" : r.state === "warn" ? "fill warn" : "fill",
   };
 }
+
+// The row as it was before a category's first expense of the day: nothing spent, an empty bar (1.18.1)
+export const emptyRow = (r: TodayRow): TodayRow => ({ ...r, count: 0, total: 0, state: "ok" });
 
 // Whether a change plays the fill animation (Architecture decision 56): only from within today's budget, either growing
 // within it or crossing into "Daily budget exceeded". Already over, over the month, "Monthly budget used" and a bar getting
@@ -112,16 +122,19 @@ function playGrow(el: HTMLDivElement, from: TodayRow, to: TodayRow, delay: numbe
 
 // A category's bar under Today by category. Also shown in a Daily Budget Alerts toast (Architecture decision 54), so the two match.
 // When its figures go up while it's on screen, or when a toast shows it with `from` (the row before the save) after `delay`
-// milliseconds, the fill grows from the old length to the new (Architecture decision 56)
-export function TodayBar({ row: r, from, delay = 0 }: { row: TodayRow; from?: TodayRow; delay?: number }) {
+// milliseconds, the fill grows from the old length to the new (Architecture decision 56). With `drawn`, a row that's new to a
+// Log screen that had already drawn today's rows (a category's first expense of the day) fills from empty (1.18.1)
+export function TodayBar({ row: r, from, delay = 0, drawn }: { row: TodayRow; from?: TodayRow; delay?: number; drawn?: RefObject<Set<number> | null> }) {
   const fill = useRef<HTMLDivElement>(null);
   const shown = useRef<TodayRow | undefined>(from);
-  // Before the screen is painted, so the new length never shows before the animation starts
+  // Before the screen is painted, so the new length never shows before the animation starts. This runs before the Log
+  // screen's own update of `drawn`, so `drawn` still holds the rows drawn before this change
   useLayoutEffect(() => {
+    if (!shown.current && drawn?.current && !drawn.current.has(r.id)) shown.current = emptyRow(r);
     const prev = shown.current;
     shown.current = r;
     if (fill.current && prev && grows(prev, r) && !reduceMotion()) playGrow(fill.current, prev, r, delay);
-  }, [r, delay]);
+  }, [r, delay, drawn]);
   const measured = r.allowance != null && (r.state === "ok" || r.state === "warn");
   if (!measured && r.state !== "over" && r.state !== "used") return null;
   const bar = barOf(r);
@@ -177,6 +190,13 @@ export default function LogScreen({
   const home = useHomeCurrency();
   const todaysHome = todays.filter((e) => e.currency === home);
   const monthHome = monthRows?.filter((e) => e.currency === home) ?? [];
+  // The categories with a row under Today by category as last drawn, once this month's expenses have arrived: a row that's new
+  // after that (a category's first expense of the day) fills from empty (Architecture decision 56, 1.18.1). Updated after each
+  // drawing, after the bars' own effects have read it; null until then, so opening the Log screen plays nothing
+  const drawn = useRef<Set<number> | null>(null);
+  useLayoutEffect(() => {
+    if (monthRows) drawn.current = new Set(todaysHome.map((e) => e.category_id));
+  });
 
   // Intelligent Merchant Selection, if switched on on this device (Architecture decision 40)
   const knownMerchants = useExperiment("known-merchants");
@@ -324,7 +344,7 @@ export default function LogScreen({
           {/* Shown only when today has spending in the default currency, which is all it counts */}
           {todaysHome.length > 0 && (
             <div>
-              <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} />
+              <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
             </div>
           )}
         </div>

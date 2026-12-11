@@ -3471,3 +3471,24 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
+
+---
+## 11 December 2026 — Version 1.18.1: A Category's First Expense of the Day Fills Too
+
+### What Was Done
+- The owner asked for the 1.18.0 animation to cover a category's first log of the day, filling from the starting position. In 1.18.0 a new row had nothing to grow from, so it appeared at its length. Recommended: a row that's new to a Log screen that has already drawn today's rows fills from empty, by the same rules (within, or to the end then amber); rows there when the screen opens still just appear; the toast fills from empty too. A patch version.
+- Mockup: scenario 4 added to `design/bar-fill-animation-mockups.html` (a first Food & Dining expense, its row appearing above Transport with an empty bar, and the toast); scenarios 1 to 3 marked as built in 1.18.0. The owner chose the proposal.
+- **Code:** `components/screens/log.tsx`: the Log screen keeps `drawn`, the categories it last drew a row for, set in a layout effect after each drawing once this month's expenses have arrived (null before). A `TodayBar` drawn for the first time whose category isn't in `drawn` starts from `emptyRow` (nothing spent, within budget); its layout effect runs before the screen's, so `drawn` still holds the rows from before the change. `components/budget-alerts.tsx`: the toast starts from `emptyRow` when there was no row before the change, for its bar and ring.
+- **Documents:** Specification 0.96 (Sections 4.9, 4.14), Architecture 0.83 (an update note in decision 56), Test Plan 1.81 (M-58 step h, U-12 step c). Version 1.18.1, with a CHANGELOG entry. The Expense Flow page's version is now 1.18.1.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with Daily Budget Alerts on and one `[TEST]` expense, edited in the app, sampling every 60 ms:
+  - Opening the Log screen with a Transport row: drawn at once (no `grow`).
+  - Moving it to Food & Dining at $20 (today's budget $23.81), Food & Dining's first expense of the day: the new row's bar grew 0 → 370 px; the toast's bar (0 → 302 px) and ring filled from empty just after it slid in.
+  - Deleting it (Today by category disappeared) and tapping Undo, as the day's first expense: Today by category reappeared and the bar filled from empty.
+  - Moving it to Groceries at $40, over today's budget in one go: the new bar filled to the end in the usual colour, then turned amber, and "Daily budget exceeded" faded in; the toast's bar did the same.
+  - Reopening the app: the Groceries bar drawn at once, full amber.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.

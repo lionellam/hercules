@@ -71,6 +71,7 @@ body.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 <main>
   <h1>Bars that fill up after a save</h1>
   <p class="lead">After a save, the bar under <b>Today by category</b> on the Log screen, and the bar in a Daily Budget Alerts toast, grow from the old length to the new one. They animate only <b>within today's budget</b> and when <b>crossing into "Daily budget exceeded"</b>. A crossing bar fills to the end in the usual colour, then turns amber, and the note appears. In every other case (already over, over the month, a bar getting shorter) the bar changes at once. Opening the app doesn't replay it, and with Reduce Motion on nothing animates. Each card below is one save: the toast drops in, and its bar fills just after. The Log screen's bar fills at the same time behind it.</p>
+  <p class="lead"><b>Chosen</b> (11 December 2026): scenarios 1 to 3, built in 1.18.0. <b>New, scenario 4:</b> a category's first log of the day. Before the save it has no row under Today by category; after it, the new row's bar starts empty and fills, with the toast's bar and ring doing the same. Rows that are already there when the app or the Log screen opens still just appear.</p>
   <div class="controls">
     <button class="ctl" id="playall">▶ Play all</button>
     <button class="ctl on" id="light">Light</button>
@@ -90,9 +91,15 @@ const S = [
   { id: "c", title: "3. Already over today's budget (no animation)", cat: "Food &amp; Dining", n: [3, 4], of: "14.24", amt: ["17.60", "20.60"], from: 100, to: 100, already: true,
     toast: { kind: "over", t: "Food &amp; Dining is over today's budget", d: "$20.60 of $14.24 · $6.36 over" },
     cap: "<b>Saved: Bubble tea $3.00.</b> The bar was already full and amber, so nothing moves. Only the amount changes, and the toast shows its full amber bar as it is." },
+  { id: "d", title: "4. A category's first log of the day (proposed)", cat: "Food &amp; Dining", n: [0, 1], of: "14.24", amt: ["0.00", "11.25"], from: 0, to: 79, first: true, left: [null, "$2.99"],
+    toast: { kind: "near", t: "Food &amp; Dining is nearing today's budget", d: "$11.25 of $14.24 · $2.99 left" },
+    cap: "<b>Saved: Chicken rice and kopi $11.25,</b> the first Food &amp; Dining expense today. Its row appears above Transport with an empty bar, which fills to 79%. The toast's ring and bar fill from empty too. A first log that goes straight over today's budget would fill to the end, then turn amber, as in 2." },
 ];
 const note = `<p class="day-note"><span class="mark"><span>!</span></span>Daily budget exceeded</p>`;
+const other = `<div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div>
+    <div class="track"><div class="fill" style="width:42%"></div></div><p class="pace"><b>Daily budget</b> · $2.90 left</p></div>`;
 function card(s) {
+  if (s.first) return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div><div class="rows">${other}</div></div>`;
   return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div>
     <div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">${s.n[0]}</span></span><span><strong class="amt">${s.amt[0]}</strong> <span class="of">of ${s.of}</span></span></div>
     <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div>
@@ -121,6 +128,8 @@ async function play(id) {
     : `<span class="mark"><span>!</span></span>`;
   fresh.insertAdjacentHTML("afterbegin", `<div class="ta">${ring}<div class="body"><div class="t">${s.toast.t}</div><div class="d">${s.toast.d}</div>
     <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
+  if (s.first) fresh.querySelector(".rows").insertAdjacentHTML("afterbegin", `<div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">1</span></span><span><strong class="amt">${s.amt[1]}</strong> <span class="of">of ${s.of}</span></span></div>
+    <div class="track"><div class="fill" style="width:0%"></div></div><div class="under"><p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p></div></div>`);
   fresh.querySelector(".cat .amt").textContent = s.amt[1];
   fresh.querySelector(".cat .n").textContent = s.n[1];
   if (s.left[1]) fresh.querySelector(".under").innerHTML = `<p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p>`;
