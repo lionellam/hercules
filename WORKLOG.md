@@ -3645,4 +3645,5 @@ Last updated: 11 December 2026
 ### Checks
 - On a 10-commit copy: the old step exits 128 for a documents-only push. The new step: documents-only push with 1.18.3 out of reach, 0 (skip); app changed since the given deploy, 1 (build); history that can't be fetched, 1 (build); no previous deploy given, 0; full repository, 0.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
-- After the push: Vercel should build and deploy 1.18.4; the next documents-only push should show as skipped (S-11).
+- After the push: Vercel built and deployed 1.18.4 (`bb855f7`), its first successful deploy since 1.18.3; the next documents-only push should show as skipped (S-11).
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.18.4 with today's "Last updated", and that logging, editing and deleting a `[TEST]` expense work as before.
