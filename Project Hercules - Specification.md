@@ -1,7 +1,7 @@
-# Project Hercules — Specification Sheet: "Log an Expense" Flow
+# Project Hercules — Specification
 
 ```
-Version 0.98 · Draft 
+Version 0.99 · Draft 
 Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -84,7 +84,7 @@ Produced with AI Assistance (Claude Code)
 | 0.72 | 2026-12-06 | Lionel Lam | Glass Theme: on tablets and computers, the top band spans the whole window, with its contents lined up with the centred column (Section 4.12) |
 | 0.73 | 2026-12-06 | Lionel Lam | Glossy Theme: on tablets and computers, the top band and the tab bar span the whole window, with their contents lined up with the centred column (Section 4.11) |
 | 0.74 | 2026-12-06 | Lionel Lam | On computers that always show scroll bars, the page keeps the scroll bar's space on every screen, so nothing shifts sideways between screens (step 8) |
-| 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the normal look; in the middle on tablets and computers (Section 4.12) |
+| 0.75 | 2026-12-06 | Lionel Lam | Glass Theme: on a phone, confirmations are a floating glass card at the bottom that slides up, as in the classic theme; in the middle on tablets and computers (Section 4.12) |
 | 0.76 | 2026-12-06 | Lionel Lam | Today by category: when the month's spending, counting today, is exactly the monthly budget, the row shows "Monthly budget used · $0.00 left", as Summary's "Budget used" (Section 4.9) |
 | 0.77 | 2026-12-06 | Lionel Lam | New Section 4.13: an experimental Mono Theme (high contrast, black and white, monospaced, dark only, including the sign-in screen), listed in Section 4.7; only one of the Glossy, Glass and Mono themes can be on (Sections 4.11 to 4.13); the sign-in picture in the Mono Theme (Section 4.8) |
 | 0.78 | 2026-12-07 | Lionel Lam | Glossy Theme: the pinstripe background is even all the way down, however long the screen (Section 4.11) |
@@ -92,7 +92,7 @@ Produced with AI Assistance (Claude Code)
 | 0.80 | 2026-12-07 | Lionel Lam | Log: today's date sits just below the **Log an expense** heading, in every look (Section 4, step 1; Section 4.13) |
 | 0.81 | 2026-12-07 | Lionel Lam | Mono Theme: Log, History and Summary have the same bold heading as Settings (Section 4.13) |
 | 0.82 | 2026-12-07 | Lionel Lam | Glossy, Glass and Mono themes: an empty panel isn't drawn, so Summary in a month with no expenses shows no empty panel (Sections 4.11 to 4.13) |
-| 0.83 | 2026-12-07 | Lionel Lam | Mono Theme: no ship or name above the headings, and the sign-in screen keeps its usual look, as in the other themes (Sections 4.8, 4.13) |
+| 0.83 | 2026-12-07 | Lionel Lam | Mono Theme: no ship or name above the headings, and the sign-in screen keeps the classic theme's look, as in the other themes (Sections 4.8, 4.13) |
 | 0.84 | 2026-12-07 | Lionel Lam | Document integrity check: the Settings example reads "1 of 5 on" (Section 4.4) |
 | 0.85 | 2026-12-08 | Lionel Lam | Empty screens: with nothing logged today, Log shows only "Nothing logged yet today." (no Today heading or panel); History and Summary name the month, for example "No expenses in November." (Section 4, step 8; Sections 4.11 to 4.13) |
 | 0.86 | 2026-12-09 | Lionel Lam | Glass Theme: the glass is more see-through, so more of the backdrop's colour shows through (Section 4.12) |
@@ -108,14 +108,15 @@ Produced with AI Assistance (Claude Code)
 | 0.96 | 2026-12-11 | Lionel Lam | A category's first expense of the day: its new row's bar, and the alert's bar and ring, fill from empty (Sections 4.9, 4.14) |
 | 0.97 | 2026-12-11 | Lionel Lam | A bar crossing from within today's budget into Monthly budget exceeded fills, then turns red (Sections 4.9, 4.14) |
 | 0.98 | 2026-12-11 | Lionel Lam | The review card's two buttons are as far apart as a confirmation's, in every theme (step 5) |
+| 0.99 | 2026-12-11 | Lionel Lam | Accuracy and structure review. Title and Purpose cover the whole app, not just logging an expense. Section 8 no longer lists alerts as out of scope (the Log screen's daily budgets and Daily Budget Alerts exist). Section 9 points to the Expense Flow page, Application Screens and the Project Plan's feature breakdown. The review card (step 5) moves to Section 4.15; History and Summary (step 8) to Section 4.16; empty screens, loading and the fixed tops to Section 4.17, with the content unchanged and references updated. "Normal look" and "usual look" are now the classic theme |
 
 ---
 
 ## 1. Purpose
 
-Define, at an implementation-ready level of detail, how a user logs an expense via natural language — from text input through to a saved, structured record — including the data model, the boundary of AI involvement, and open questions still to be resolved.
+Define, at an implementation-ready level of detail, how the Hercules web app behaves: logging an expense in natural language, from text input through to a saved, structured record (Section 4), and the screens and features around it — History, Summary, Settings, categories and budgets, currencies, the CSV download and the experimental features (Sections 4.1–4.17) — together with the data model, the boundary of AI involvement, and the open questions still to be resolved.
 
-This spec exists to align the team before the process flow diagram (UPN) and feature breakdown/backlog are produced.
+It is the reference for what the app should do. The Architecture describes how it is built, and the Test Plan how to check it. Exact values such as sizes and timings are recorded here, so changes can be made deliberately.
 
 ---
 
@@ -145,14 +146,14 @@ This spec exists to align the team before the process flow diagram (UPN) and fea
 
 ## 4. Process Flow (Narrative)
 
-1. **User enters expense** — free text, e.g. *"spent $12 on lunch at McDonald's yesterday"*. The Log screen's heading, **Log an expense**, has today's date in grey just below it (for example "Monday, 7 December"), in the normal look and every theme. The heading and text input stay fixed at the top of the Log screen while the content below scrolls, so a new expense can be entered from anywhere in the list. Once there is text in the box, an "×" button at its top right clears it in one tap, without asking. Pressing **Enter** in the box does the same as tapping **Parse**, and only when Parse can be used (there is text, the device is online, no parse is running and the review card isn't open); otherwise it does nothing. On a computer, **Shift + Enter** starts a new line instead. On a phone, the keyboard's Enter key is labelled **Go** and parses, so a new line can't be typed there; pasted text with line breaks is kept. When Enter parses, the keyboard closes, so the review card isn't hidden behind it. While a keyboard is still composing a word (for example in Chinese or Japanese), Enter confirms the word as usual and doesn't parse. Text typed but not yet saved stays in the box when switching to another tab and back, online or offline, until it is cleared with the "×" or the expense is saved. It is held only while the app is open, and is never stored on the device, so closing or reloading the app, or signing out, clears it. Directly below the input, this section also shows today's total spend (counting only the default currency; other currencies are listed under it as not included, Section 4.6)
+1. **User enters expense** — free text, e.g. *"spent $12 on lunch at McDonald's yesterday"*. The Log screen's heading, **Log an expense**, has today's date in grey just below it (for example "Monday, 7 December"), in the classic theme and every theme. The heading and text input stay fixed at the top of the Log screen while the content below scrolls, so a new expense can be entered from anywhere in the list. Once there is text in the box, an "×" button at its top right clears it in one tap, without asking. Pressing **Enter** in the box does the same as tapping **Parse**, and only when Parse can be used (there is text, the device is online, no parse is running and the review card isn't open); otherwise it does nothing. On a computer, **Shift + Enter** starts a new line instead. On a phone, the keyboard's Enter key is labelled **Go** and parses, so a new line can't be typed there; pasted text with line breaks is kept. When Enter parses, the keyboard closes, so the review card isn't hidden behind it. While a keyboard is still composing a word (for example in Chinese or Japanese), Enter confirms the word as usual and doesn't parse. Text typed but not yet saved stays in the box when switching to another tab and back, online or offline, until it is cleared with the "×" or the expense is saved. It is held only while the app is open, and is never stored on the device, so closing or reloading the app, or signing out, clears it. Directly below the input, this section also shows today's total spend (counting only the default currency; other currencies are listed under it as not included, Section 4.6)
 2. **Application fetches active categories** — before calling the language model, the application queries the Category table for the user's active categories and injects the list into the prompt. This is an application-side step; no AI is involved.
 3. **Language model parses input** — the AI step. Produces structured fields (amount, category, merchant, date, etc.) from the raw text, returned via structured outputs so the response is always valid JSON in the expected shape. The currency is returned only when the text names one; otherwise the application uses the default currency from Settings (Section 4.6). For category, the language model is instructed to return exactly one name from the injected category list, or "Other" if nothing fits. No free-text category invention. With the experimental **Intelligent Merchant Selection** switched on, the application also injects the merchant names from this month's and last month's expenses, and the model returns a listed name when the text clearly refers to it (Section 4.7).
 4. **Application resolves `category_id`** — the returned category name is matched via exact lookup against the Category table. If the name doesn't match, the application falls back to the category named "Other", which always sorts last and can't be renamed (Section 5.2). No fuzzy matching required.
-5. **Confirmation screen is presented** — parsed fields shown as editable form elements (not a static summary). The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference. A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. **Clearing a field:** while the amount, Merchant or Remarks is being typed in and has something in it, a round grey × shows at its right, in place of the pencil for Merchant and Remarks. Tapping the × empties the field and leaves the cursor in it, with the keyboard still open, ready for new text; once the field is empty the pencil comes back. Category and Date have none, as they are picked rather than typed. The app draws these icons itself, so they look the same on every device, and every value, the date included, sits flush right. Below the fields are two full-width buttons, **Save expense** and **Discard**, one above the other with the same gap between them as in a confirmation such as "Delete this expense?" (8 pixels, since 1.18.3), so the two stay clearly apart in the themes that draw Discard as a button. Tapping outside the sheet does the same as Discard: the sheet closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The sheet slides up into view and back down when it closes (Section 4.2). The sheet for editing a saved expense has the same pencil and calendar icons, and keeps its **Save** button and its Delete, Cancel and Save row. The currency code beside the amount is a small button that opens a list of the 20 currencies in Section 4.6, to change the currency of this expense only; the same applies when editing a saved expense.
+5. **Confirmation screen is presented** — parsed fields shown as editable form elements (not a static summary). The review card is described in Section 4.15.
 6. **User reviews and optionally edits fields directly** — this is the human-in-the-loop step. No re-prompting of the model occurs; corrections are direct field edits.
 7. **User confirms/saves** — the system checks the fields, then writes the structured record, the original raw text, and a flag indicating whether any edit occurred. The date must be a real calendar date in the years 2000 to 2099 (so not, for example, 31 February); otherwise the save is refused with a message to check the fields.
-8. **Record is available for viewing** — in History and Summary, and in the "Today" list on the Log screen for expenses dated today. **When there is nothing to show:** with nothing logged today, the Log screen shows only "Nothing logged yet today." as a plain grey line below **Spent today**, with no Today heading and, in the themes, no panel around it; the heading and panel come back once something is logged today. History and Summary, for a month with no expenses, show "No expenses in [month].", naming the month shown, for example "No expenses in November.". These look the same in the normal look and every theme. A saved record can be reopened from History or from the Today list in the same editable card to be edited or deleted (soft delete, after a confirmation, with Undo; see Section 4.2). Below the Today list, the Log screen shows today's spending by category, each budgeted category measured against its budget for today (Section 4.9). For the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over/under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table. Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)". History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field sits below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before. On a short screen, such as a phone held sideways (under 500 pixels tall), nothing is fixed on any screen, so there is room to scroll. On a computer that always shows scroll bars (for example a Mac set to show them always, or with a mouse plugged in), the page keeps the scroll bar's space on every screen, so the content and the tab bar stay in the same place whether or not a screen is long enough to scroll. Screens show the last-loaded data straight away and refresh it in the background; saving, editing or deleting a record reloads it. Until a screen's data has arrived for the first time (for example when the app is opened after a quiet spell, or History is moved to a month not yet loaded), grey placeholders the shape of what's coming stand in for it, with a soft shimmer (still when the device's Reduce Motion setting is on): on Log, three placeholder rows under Today and a short bar for the "Spent today" figure; on History, two placeholder day headings with rows; on Summary, a bar for the month's total and four placeholder category bars. Empty messages ("Nothing logged yet today.", "No expenses in [month].") and totals appear only once the data has arrived, so nothing shows as empty or $0.00 while it's still loading. If loading takes more than 3 seconds, a line under the placeholders reads "Taking a little longer than usual. Hercules is starting up after a quiet spell." The text box, Parse, the month buttons, search and CSV work while the data loads. Later refreshes keep showing the current data, without placeholders. With the experimental **Loading Screen** switched on, opening the app shows a loading screen over the Log screen while it loads, instead of the "Loading…" line and placeholders (Section 4.10). A month's expenses can be downloaded as a CSV file from Summary (Section 4.5).
+8. **Record is available for viewing** — in History and Summary (Section 4.16), and in the "Today" list on the Log screen for expenses dated today. A saved record can be reopened from History or from the Today list in the same editable card to be edited or deleted (soft delete, after a confirmation, with Undo; see Section 4.2). Below the Today list, the Log screen shows today's spending by category, each budgeted category measured against its budget for today (Section 4.9). Empty screens, loading placeholders and the screens' fixed tops are described in Section 4.17. A month's expenses can be downloaded as a CSV file from Summary (Section 4.5).
 
 ### 4.1 Spending Pace Rules (Summary, Current Month)
 
@@ -386,7 +387,7 @@ An experimental feature (Section 4.7), off until switched on, on each device. Wi
 **When it shows**
 
 - When the app is opened or reloaded while signed in, including straight after signing in.
-- Not when switching tabs, or months on Summary and History. Those show the grey placeholders (step 8).
+- Not when switching tabs, or months on Summary and History. Those show the grey placeholders (Section 4.17).
 - Not on the sign-in screen.
 
 **When it goes**
@@ -400,7 +401,7 @@ An experimental feature (Section 4.7), off until switched on, on each device. Wi
 | Situation | What happens |
 |---|---|
 | Still loading after 3 seconds | "Still loading..." appears under "Hercules", in grey |
-| Still loading after 10 seconds | It gives way to the Log screen, which shows its grey placeholders and its slow-start note (step 8) until the data arrives |
+| Still loading after 10 seconds | It gives way to the Log screen, which shows its grey placeholders and its slow-start note (Section 4.17) until the data arrives |
 | Loading fails, or the device goes offline | It gives way to the Log screen straight away, which shows what it shows with the switch off |
 
 The app never stays stuck on the loading screen.
@@ -421,7 +422,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Part of the app | With Glossy Theme on |
 |---|---|
 | Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
-| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4, step 8) |
+| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
 | Main buttons | Sky-blue "gel" pills with dark navy text: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. Every gel button glows lighter towards its bottom, has a rounded shine across its top, a fine edge that is darker along the bottom, and a soft shadow |
 | Delete and sign out buttons | Soft red gel pills with dark red text (**Delete expense**, **Sign out** in its confirmation) |
@@ -443,7 +444,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 **How it works with the rest of the app**
 
 - **Light only:** with the switch on, the app uses its light colours whatever the Appearance setting, including the phone's status-bar colour. Switching it off brings back the chosen appearance.
-- **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the normal look first.
+- **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the classic theme first.
 - **No movement:** the bar stripes are still, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
 - **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12) and the Mono Theme (Section 4.13) off, and switching either of them on switches Glossy Theme off.
@@ -457,9 +458,9 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Part of the app | With Glass Theme on |
 |---|---|
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
-| Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the normal look, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
+| Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen; the current tab is lit, in blue. The content scrolls underneath it |
-| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11). A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4, step 8) |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11). A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules: **Cancel**, **Keep editing**, **CSV**, the round month arrows on History |
@@ -467,7 +468,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Text boxes | Glass: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), and the fields on the cards |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |
-| Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the normal look; on tablets and computers, a glass dialog in the middle, as in the normal look. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
+| Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the classic theme; on tablets and computers, a glass dialog in the middle, as in the classic theme. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
 | Switches | Capsules, blue when on, with a glassy knob |
 | Undo bar | A glass pill above the tab bar, **Undo** in blue |
 
@@ -500,7 +501,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
 | Top of each screen | The screen's own heading at the top, as without the theme. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
 | Headings | Every screen's heading is bold and white, in the monospaced font, the same size on Log, History, Summary, Settings and Settings' pages; on Log, today's date sits in grey just below it |
-| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4, step 8) |
+| Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |
@@ -522,7 +523,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 **How it works with the rest of the app**
 
 - **Dark only:** with the switch on, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when the switch is turned off.
-- **Not on the sign-in screen:** as with the Glossy and Glass themes, the sign-in screen keeps its usual look, in light or dark as Appearance sets, whatever theme is on, so it is the same for everyone.
+- **Not on the sign-in screen:** as with the Glossy and Glass themes, the sign-in screen keeps the classic theme's look, in light or dark as Appearance sets, whatever theme is on, so it is the same for everyone.
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Only one theme at a time:** switching Mono Theme on switches the Glossy and Glass themes off, and switching either of them on switches Mono Theme off.
 - **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.
@@ -563,6 +564,38 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 - **Nothing kept:** nothing about the alerts is saved, on the device or in the account.
 - **With the switch off,** the app looks and works exactly as it does without the feature.
 
+### 4.15 The Review Card
+
+After Parse (Section 4, step 5), the parsed fields are shown in the review card for checking and editing before anything is saved.
+
+The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
+
+A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon.
+
+**Clearing a field:** while the amount, Merchant or Remarks is being typed in and has something in it, a round grey × shows at its right, in place of the pencil for Merchant and Remarks. Tapping the × empties the field and leaves the cursor in it, with the keyboard still open, ready for new text; once the field is empty the pencil comes back. Category and Date have none, as they are picked rather than typed. The app draws these icons itself, so they look the same on every device, and every value, the date included, sits flush right.
+
+Below the fields are two full-width buttons, **Save expense** and **Discard**, one above the other with the same gap between them as in a confirmation such as "Delete this expense?" (8 pixels, since 1.18.3), so the two stay clearly apart in the themes that draw Discard as a button.
+
+Tapping outside the sheet does the same as Discard: the sheet closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The sheet slides up into view and back down when it closes (Section 4.2).
+
+The sheet for editing a saved expense has the same pencil and calendar icons, and keeps its **Save** button and its Delete, Cancel and Save row. The currency code beside the amount is a small button that opens a list of the 20 currencies in Section 4.6, to change the currency of this expense only; the same applies when editing a saved expense.
+
+### 4.16 History and Summary
+
+**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over/under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table. Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
+
+**Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field sits below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
+
+### 4.17 Empty Screens, Loading and Fixed Tops
+
+**When there is nothing to show:** with nothing logged today, the Log screen shows only "Nothing logged yet today." as a plain grey line below **Spent today**, with no Today heading and, in the themes, no panel around it; the heading and panel come back once something is logged today. History and Summary, for a month with no expenses, show "No expenses in [month].", naming the month shown, for example "No expenses in November.". These look the same in the classic theme and every theme.
+
+**Short screens and scroll bars:** on a short screen, such as a phone held sideways (under 500 pixels tall), nothing is fixed on any screen, so there is room to scroll. On a computer that always shows scroll bars (for example a Mac set to show them always, or with a mouse plugged in), the page keeps the scroll bar's space on every screen, so the content and the tab bar stay in the same place whether or not a screen is long enough to scroll.
+
+**While loading:** screens show the last-loaded data straight away and refresh it in the background; saving, editing or deleting a record reloads it. Until a screen's data has arrived for the first time (for example when the app is opened after a quiet spell, or History is moved to a month not yet loaded), grey placeholders the shape of what's coming stand in for it, with a soft shimmer (still when the device's Reduce Motion setting is on): on Log, three placeholder rows under Today and a short bar for the "Spent today" figure; on History, two placeholder day headings with rows; on Summary, a bar for the month's total and four placeholder category bars. Empty messages ("Nothing logged yet today.", "No expenses in [month].") and totals appear only once the data has arrived, so nothing shows as empty or $0.00 while it's still loading. If loading takes more than 3 seconds, a line under the placeholders reads "Taking a little longer than usual. Hercules is starting up after a quiet spell." The text box, Parse, the month buttons, search and CSV work while the data loads. Later refreshes keep showing the current data, without placeholders. With the experimental **Loading Screen** switched on, opening the app shows a loading screen over the Log screen while it loads, instead of the "Loading…" line and placeholders (Section 4.10).
+
+---
+
 ## 5. Data Model (Draft)
 
 ### 5.1 `Expense`
@@ -602,7 +635,7 @@ Per-user and extensible — this is a **user preference**, not a global constant
 
 **Preset behavior:** each new user is seeded with their own copy of the starter list — Food & Dining, Transport, Groceries, Entertainment, Utilities, Health & Medical, Household, Shopping, Rent, Clothes, Education, Professional Development, Travel — plus an **"Other"** catch-all. The Categories & budgets page, opened from Settings (Section 4.4), adds and renames categories and sets their monthly budgets; its heading and add button stay fixed at the top while the list scrolls. Names must be unique for the user regardless of capitalisation, with a limit of 50 active categories per user. "Other" cannot be renamed or retired and stays last in the list, because the application falls back to it by name.
 
-**The category sheet:** Edit category and Add category show a pencil beside the Name and the Monthly budget, as on the review and edit expense sheets, so it's clear both can be changed; tapping the pencil puts the cursor in that box. The Name of "Other" has no pencil, as it can't be renamed. While the Name or the budget is being typed in and has something in it, its pencil turns into a ×, which empties it as on the expense sheets (step 5).
+**The category sheet:** Edit category and Add category show a pencil beside the Name and the Monthly budget, as on the review and edit expense sheets, so it's clear both can be changed; tapping the pencil puts the cursor in that box. The Name of "Other" has no pencil, as it can't be renamed. While the Name or the budget is being typed in and has something in it, its pencil turns into a ×, which empties it as on the expense sheets (Section 4.15).
 
 **Encouraging budgets:** budgets are what let Hercules show spending against a plan, so the page nudges people to set them. The line under the Categories & budgets heading reads "Manage your expense categories and category budgets.", and an empty budget box shows "Set amount". A budget can still be left blank.
 
@@ -695,7 +728,7 @@ Carried forward, not yet resolved:
 
 ## 8. Explicitly Out of Scope (This Spec)
 
-- Budget tracking beyond showing the current month's spend against each category's budget (alerts, budget history, rollover)
+- Budget tracking beyond each category's monthly budget, its share for today on the Log screen (Section 4.9) and the experimental Daily Budget Alerts (Section 4.14): no budget history, rollover, or alerts sent outside the app
 - Querying expenses beyond History search, and exports other than the monthly CSV download (Section 4.5)
 - Shared or collaborative visibility between user accounts
 - Receipt photo / OCR capture
@@ -710,5 +743,5 @@ Carried forward, not yet resolved:
 ## 9. Next Steps
 
 1. Review and resolve (or explicitly defer) the open questions in Section 7
-2. Redraw the UPN process flow diagram to reflect this spec (single bounded AI activity box, no re-parse loop, edit happens inline at confirmation). The flow diagram, Entity Relationship Diagram and Application Wireframes in the repository date from July 2026 and still show the proof-of-concept design (profile picker, local model); treat them as historical until they are redrawn
-3. Break this spec down into a feature breakdown structure → initial backlog → user story map
+2. The Expense Flow page now shows the process flow for this spec (one bounded AI step, no re-parse loop, edits made at the review card), and Application Screens shows the current screens. The Log an Expense Flow (draw.io), Entity Relationship Diagram and Application Wireframes in the repository date from July 2026 and still show the proof-of-concept design (profile picker, local model); treat them as historical. The Entity Relationship Diagram has not been redrawn; Section 5 is the current data model
+3. The feature breakdown is in the Project Plan (Section 5); keep it in step with this spec as features are added

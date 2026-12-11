@@ -3558,3 +3558,13 @@ Last updated: 10 December 2026
 - The look checks (M-19, M-22–M-25, M-27, M-31, M-35, M-37, M-40, M-41, M-45, M-47, M-51 and M-52) now describe what a tester can judge, pointing to drawings 9.4–9.6, instead of listing design detail. M-25, M-35 and M-45 no longer ask for screenshots from before each theme. M-54 is folded into M-23 (buttons), and M-55 into M-22 (bars).
 - The long checks are split: M-58 into M-58 (within today's budget), M-60 (first expense of the day), M-61 (the monthly budget) and M-62 (Reduce Motion and themes); U-12 into U-12 and U-13 (the monthly budget); S-12's phone part into S-14; C-17's review-sheet part into C-18. B-19 is marked **[Developer]**.
 - Previewed for the owner in `design/test-plan-audit-pass2-preview.html`, which is not committed. Documents only, so the app version doesn't change.
+
+---
+## 11 December 2026 — Specification: Accuracy and Structure Review
+
+### What Was Done
+- The owner asked whether the Specification needs an audit like the Test Plan's. Unlike the Test Plan, it's the place for exact values, so detail stays; the review looked at accuracy and structure instead. Specification 0.99:
+  - **Accuracy:** the title and Purpose now cover the whole app, not just logging an expense, and say how the Specification relates to the Architecture and the Test Plan. Section 8 listed budget alerts as out of scope, which contradicted Section 4.14 (Daily Budget Alerts) and the daily budgets in 4.9; now corrected. Section 9 pointed to redrawing the July 2026 diagrams and building a backlog; it now points to the Expense Flow page, Application Screens and the Project Plan's feature breakdown, and notes the Entity Relationship Diagram hasn't been redrawn. The open questions (multi-item entries, low-confidence parsing, `was_edited` detail) are still open: the parser handles neither of the first two.
+  - **Structure:** steps 5 and 8 of Section 4 had grown to about 2,000 and 4,600 characters. Their content now sits in new Sections 4.15 (the review card), 4.16 (History and Summary) and 4.17 (empty screens, loading and fixed tops), with short lead-ins; the steps keep a sentence each and point there. Six references to "step 5" or "step 8" are updated. The sections are added after 4.14 so existing section numbers stay the same.
+  - **Wording:** "normal look" and "usual look" are now the classic theme.
+- Previewed for the owner in `design/spec-review-preview.html`, which is not committed. Documents only, so the app version doesn't change.
