@@ -5,7 +5,7 @@
 // It carries the category's bar from Today by category; tapping it goes to that row on the Log screen, which flashes briefly.
 // Since 1.17.1 it shows after every save into a category that's nearing or over, not once a day.
 // Rendered once by the app shell; with the switch off it draws nothing.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { expensesUrl, type ApiCache } from "@/lib/client";
 import { alertFor, type Alert } from "@/lib/budget-alerts";
 import { daysInMonth, localToday } from "@/lib/dates";
@@ -16,6 +16,8 @@ import { TodayBar, WarnMark } from "./screens/log";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
 const SHOW_FOR = 5000;
+// The bar and ring fill just after the toast has slid in (.25s, alert-in in globals.css), Architecture decision 56
+const FILL_AFTER = 400;
 // 1.17.0 kept the alerts shown today on the device under this key; no longer used, so it's removed when the feature runs
 const OLD_SHOWN_KEY = "hercules-budget-alerts";
 
@@ -119,7 +121,7 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
   );
 }
 
-function AlertBody({ alert: { level, row, monthSpent, budget } }: { alert: Alert }) {
+function AlertBody({ alert: { level, row, before, monthSpent, budget } }: { alert: Alert }) {
   const money = useMoney();
   const allowance = row.allowance ?? 0;
   const [title, detail] =
@@ -130,24 +132,35 @@ function AlertBody({ alert: { level, row, monthSpent, budget } }: { alert: Alert
         : [`${row.category} is over this month's budget`, `${money(monthSpent)} of ${money(budget)} this month · ${money(monthSpent - budget)} over`];
   return (
     <>
-      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
+      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} from={before?.state === "ok" && before.allowance ? Math.min(before.total / before.allowance, 1) : undefined} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
       <span className="budget-alert-text">
         <span className="t">{title}</span>
         <span className="d">{detail}</span>
-        <TodayBar row={row} />
+        <TodayBar row={row} from={before} delay={FILL_AFTER} />
       </span>
     </>
   );
 }
 
-// How much of today's budget is used, as a ring
-function Ring({ share }: { share: number }) {
+// How much of today's budget is used, as a ring. With `from`, it fills from there with the bar (Architecture decision 56)
+function Ring({ share, from }: { share: number; from?: number }) {
   const r = 9;
   const c = 2 * Math.PI * r;
+  const arc = useRef<SVGCircleElement>(null);
+  useLayoutEffect(() => {
+    const el = arc.current;
+    if (!el || from == null || from >= share || reduceMotion()) return;
+    el.setAttribute("stroke-dasharray", `${c * from} ${c}`);
+    void el.getBoundingClientRect();
+    setTimeout(() => {
+      el.classList.add("grow");
+      el.setAttribute("stroke-dasharray", `${c * share} ${c}`);
+    }, FILL_AFTER);
+  }, [share, from, c]);
   return (
     <svg className="budget-alert-ring" viewBox="0 0 22 22" aria-hidden="true">
       <circle className="bg" cx="11" cy="11" r={r} fill="none" strokeWidth="3" />
-      <circle cx="11" cy="11" r={r} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${c * share} ${c}`} transform="rotate(-90 11 11)" />
+      <circle ref={arc} cx="11" cy="11" r={r} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${c * share} ${c}`} transform="rotate(-90 11 11)" />
     </svg>
   );
 }

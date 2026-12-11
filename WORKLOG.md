@@ -3448,3 +3448,25 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme or switches saved.
+
+---
+## 11 December 2026 — Version 1.18.0: Bars That Fill Up
+
+### What Was Done
+- The owner asked for Today by category's bars on Log, and the Daily Budget Alerts toast's bar, to show themselves filling up, but only within today's budget and when crossing into "Daily budget exceeded". Recommended: play it only when the bar's figures go up while it's on screen (not on opening the app); a crossing bar fills to the end in the usual colour, then turns amber, with the note fading in; the toast's bar (and ring) fill just after it slides in; nothing with Reduce Motion; the same in every theme; no switch, a minor version.
+- Mockups in `design/bar-fill-animation-mockups.html`: three saves (within, crossing, already over), each with the toast over the Log card, with Play buttons and light and dark. The owner chose the proposal.
+- **Code:** `components/screens/log.tsx`: `TodayBar` remembers the row it last drew and, when the change is from within today's budget to a longer bar or to exceeded, plays the animation on the drawn element before paint (`playGrow`): old length and colour, then the `grow` class and the new length; a crossing bar takes its amber class after 0.6 s and the row's note gets `after-fill`; `grow` is taken off once finished. Optional `from` and `delay` props let the toast start from the row before the change. `lib/budget-alerts.ts`: `Alert` gains `before`. `components/budget-alerts.tsx`: the toast passes `from` and a 400 ms delay, and the ring fills from the old share. `app/globals.css`: `.fill.grow`, `.day-note.after-fill`, the ring's transition, and Reduce Motion turning them off.
+- **Found while testing, and fixed:** after a bar grew, it kept `grow`, so a later shorter bar would also have animated; `grow` is now removed once the animation finishes.
+- **Documents:** Specification 0.95 (Sections 4.9, 4.14), Architecture 0.82 (new decision 56), Test Plan 1.80 (new M-58 and U-12). Version 1.18.0, with a CHANGELOG entry. The Expense Flow page's version is now 1.18.0. The Application Screens drawings and the guide's pictures are still pictures, so they don't change.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with Daily Budget Alerts on and one `[TEST]` expense in Transport (today's budget $9.52), edited in the app, sampling the fill's width every 50 to 60 ms:
+  - $2 → $5 (within): the Log bar grew 92 → 230 px over about 0.6 s; no toast (below 75%).
+  - $5 → $8 (nearing): the Log bar grew 231 → 370 px; the toast's bar held at its old length until it had slid in, then grew 189 → 303 px, and its ring with it.
+  - $8 → $12 (crossing): the Log bar filled to the end in the usual colour, then turned amber, and "Daily budget exceeded" faded in (opacity 0 → 1); the toast's bar did the same just after.
+  - $12 → $14 (already over): nothing moved. $14 → $3 and $5 → $4 (shorter): drawn at once. Reopening the app: no animation, and no `grow` left on the bar.
+  - With Reduce Motion (simulated): $4 → $6.50 was drawn at once. With Mono on, the bar grew and ended at the right length, without `grow`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.

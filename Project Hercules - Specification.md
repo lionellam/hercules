@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.94 · Draft 
+Version 0.95 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -104,6 +104,7 @@ Produced with AI Assistance (Claude Code)
 | 0.92 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: an alert shows after every save into a category that's nearing or over, not once per level a day (Section 4.14) |
 | 0.93 | 2026-12-10 | Lionel Lam | Daily Budget Alerts: a darker track for the alert's bar (Section 4.14) |
 | 0.94 | 2026-12-11 | Lionel Lam | The budget bars' unfilled part is a mid grey on Log and Summary too, as on the alert (Sections 4.1, 4.9, 4.14) |
+| 0.95 | 2026-12-11 | Lionel Lam | Today by category's bars, and the alert's bar and ring, fill up after a save within today's budget or crossing into Daily budget exceeded (Sections 4.9, 4.14) |
 
 ---
 
@@ -351,6 +352,10 @@ Below the Today list, **Today by category** lists each category with spending to
 - **What's left for today:** within today's budget, the note says how much of it is left, so it's clear the bar measures today's budget for that category. It is worded as on Summary (Section 4.1): the label in bold in the usual text colour, then "·" and the amount left in grey. The amount follows the default currency, as on Summary: "$11.67" for a dollar currency, or the code for others, such as "MYR 11.67". There is no "!".
 - **The exceeded notes start with a "!"**: a small filled circle in the note's colour, with the "!" cut out in the screen's background colour. It marks the note as a warning. It does nothing when tapped, and has no bubble, unlike the "i" on "Budget not set". Screen readers skip it, since the note says the same thing.
 - **Colours:** amber is new, with its own shade for each theme; in the light theme the note text is a darker amber than the bar, so it reads well on white. Red is the same as Summary's over budget, and the yellow pill is the same as Summary's "Budget not set". The bar's unfilled part is the same mid grey as on Summary (Section 4.1), so where today's budget ends shows clearly (since 1.17.3).
+- **Bars that fill up (since 1.18.0):** when a bar's figures go up while it's on screen, as after saving an expense, it grows from its old length to the new one in about 0.6 seconds, easing to a stop. This happens only in two cases:
+  - **Within today's budget:** the bar grows in the usual colour; the amount left changes at once.
+  - **Crossing into Daily budget exceeded:** the bar fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in under it.
+  In every other case the bar changes at once: already over today's budget, over the monthly budget, "Monthly budget used", or a bar getting shorter (after a delete or a lower amount). Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
 
@@ -540,7 +545,7 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 **The alert**
 
-- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used.
+- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save, as on the Log screen (Section 4.9), and in the nearing case the ring fills with it; neither moves with Reduce Motion on.
 - **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
 - **Tap to go there:** tapping it anywhere but **×** closes it, switches to **Log** if needed, and scrolls until that category's row under Today by category is in view, just below the top band (or as far as the screen scrolls, for a row near the end). The row then flashes softly for about a second: a light tint and outline that fade away.
 - **Inside the app only:** no phone notifications, sounds or badges.

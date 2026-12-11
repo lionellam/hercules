@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: bars that fill up after a save</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: after a save, Today by category's bar and the Daily Budget Alerts toast's bar grow from the old length to the new.
+   Three saves: within today's budget, crossing into "Daily budget exceeded", and already over (no animation).
+   Sizes and colours from web/app/globals.css (classic theme, light and dark). Press Play to run each one again. */
+:root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1300px; margin: 0 auto; padding: 36px 16px 80px; }
+h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
+h2 { font-size: 18px; margin: 40px 0 6px; display: flex; align-items: center; gap: 12px; }
+.lead { color: var(--page-muted); max-width: 900px; line-height: 1.55; font-size: 15px; margin-bottom: 8px; }
+.lead b { color: var(--page-text); }
+.controls { display: flex; gap: 10px; margin: 14px 0 0; flex-wrap: wrap; }
+button.ctl { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px; border: 1px solid #c9c9c4; background: #fff; color: #18181b; cursor: pointer; }
+button.ctl.on { background: #18181b; color: #fff; border-color: #18181b; }
+.row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 14px; }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--page-muted); margin-top: 8px; max-width: 380px; line-height: 1.5; }
+figcaption b { color: var(--page-text); }
+
+.app { --bg: #fff; --text: #18181b; --muted: #71717a; --line: #e7e7e4; --track: #c8c8c8; --bar: #18181b; --bad: #b91c1c; --warn: #d97706; --warn-text: #b45309;
+       --toast: #fff; --toast-line: #e7e7e4;
+       position: relative; overflow: hidden; background: var(--bg); color: var(--text); padding: 18px 18px 20px; border-radius: 18px; width: 380px; height: 300px; border: 1px solid #dcdcd8; }
+body.dark .app { --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --track: #555558; --bar: #f4f4f5; --bad: #f87171; --warn: #f59e0b; --warn-text: #fbbf24;
+                 --toast: #232326; --toast-line: #34343a; border-color: #18181b; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 110px 0 2px; }
+.cat { margin-top: 14px; }
+.cat-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.of { color: var(--muted); }
+.track { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; background: var(--bar); border-radius: 3px; }
+.fill.warn { background: var(--warn); }
+/* The animation: the length eases out over 0.6s; the colour turns amber in 0.2s once the bar reaches the end */
+.fill.animate { transition: width .6s cubic-bezier(.22,.8,.3,1), background-color .2s ease; }
+.pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.pace b { color: var(--text); font-weight: 600; }
+.day-note { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--warn-text); display: flex; align-items: center; gap: 6px; }
+.day-note.appear { animation: note-in .2s ease-out; }
+@keyframes note-in { from { opacity: 0; } }
+.mark { width: 14px; height: 14px; border-radius: 50%; background: currentColor; display: inline-grid; place-items: center; }
+.mark span { color: var(--bg); font-size: 10px; font-weight: 800; line-height: 1; }
+
+.ta { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 12px; align-items: flex-start; background: var(--toast); color: var(--text);
+      border: 1px solid var(--toast-line); border-radius: 16px; padding: 12px 6px 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08);
+      animation: alert-in .25s ease-out; }
+body.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+@keyframes alert-in { from { transform: translateY(calc(-100% - 20px)); opacity: 0; } }
+.ta .body { flex: 1; min-width: 0; }
+.ta .t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.ta .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.ta .track { margin-top: 8px; }
+.ta .x { width: 30px; text-align: center; color: var(--muted); font-size: 20px; line-height: 1; }
+.ta .mark { color: var(--warn); margin-top: 2px; width: 18px; height: 18px; }
+.ta .mark span { font-size: 12px; color: var(--toast); }
+.ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+.ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
+.ring .fg { transition: stroke-dasharray .6s cubic-bezier(.22,.8,.3,1); }
+.none { margin-top: 10px; font-size: 12px; color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bars that fill up after a save</h1>
+  <p class="lead">After a save, the bar under <b>Today by category</b> on the Log screen, and the bar in a Daily Budget Alerts toast, grow from the old length to the new one. They animate only <b>within today's budget</b> and when <b>crossing into "Daily budget exceeded"</b>. A crossing bar fills to the end in the usual colour, then turns amber, and the note appears. In every other case (already over, over the month, a bar getting shorter) the bar changes at once. Opening the app doesn't replay it, and with Reduce Motion on nothing animates. Each card below is one save: the toast drops in, and its bar fills just after. The Log screen's bar fills at the same time behind it.</p>
+  <div class="controls">
+    <button class="ctl" id="playall">▶ Play all</button>
+    <button class="ctl on" id="light">Light</button>
+    <button class="ctl" id="darkb">Dark</button>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+const C = 2 * Math.PI * 9;
+const S = [
+  { id: "a", title: "1. Within today's budget", cat: "Transport", n: [1, 2], of: "5.00", amt: ["2.10", "4.00"], from: 42, to: 80, left: ["$2.90", "$1.00"],
+    toast: { kind: "near", t: "Transport is nearing today's budget", d: "$4.00 of $5.00 · $1.00 left" },
+    cap: "<b>Saved: MRT $1.90.</b> The bar grows from 42% to 80% in the usual colour. The toast's ring and bar fill to the same point. The amount left updates at once." },
+  { id: "b", title: "2. Crossing into “Daily budget exceeded”", cat: "Food &amp; Dining", n: [2, 3], of: "14.24", amt: ["13.10", "17.60"], from: 92, to: 100, cross: true, left: ["$1.14", null],
+    toast: { kind: "over", t: "Food &amp; Dining is over today's budget", d: "$17.60 of $14.24 · $3.36 over" },
+    cap: "<b>Saved: Kopi and toast $4.50.</b> The bar fills to the end in the usual colour, then turns amber, and “Daily budget exceeded” fades in. The toast's bar does the same." },
+  { id: "c", title: "3. Already over today's budget (no animation)", cat: "Food &amp; Dining", n: [3, 4], of: "14.24", amt: ["17.60", "20.60"], from: 100, to: 100, already: true,
+    toast: { kind: "over", t: "Food &amp; Dining is over today's budget", d: "$20.60 of $14.24 · $6.36 over" },
+    cap: "<b>Saved: Bubble tea $3.00.</b> The bar was already full and amber, so nothing moves. Only the amount changes, and the toast shows its full amber bar as it is." },
+];
+const note = `<p class="day-note"><span class="mark"><span>!</span></span>Daily budget exceeded</p>`;
+function card(s) {
+  return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div>
+    <div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">${s.n[0]}</span></span><span><strong class="amt">${s.amt[0]}</strong> <span class="of">of ${s.of}</span></span></div>
+    <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div>
+    <div class="under">${s.already ? note : `<p class="pace"><b>Daily budget</b> · ${s.left[0]} left</p>`}</div></div></div>`;
+}
+document.getElementById("out").innerHTML = S.map((s) =>
+  `<h2>${s.title} <button class="ctl" data-play="${s.id}">▶ Play</button></h2><div class="row"><figure>${card(s)}<figcaption>${s.cap}</figcaption></figure></div>`).join("");
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+async function grow(fill, s, onCross) {
+  if (s.already) return;
+  fill.classList.add("animate");
+  fill.style.width = s.to + "%";
+  if (s.cross) { await wait(600); fill.classList.add("warn"); onCross && onCross(); }
+}
+async function play(id) {
+  const s = S.find((x) => x.id === id);
+  const app = document.getElementById("app-" + id);
+  app.outerHTML = card(s);
+  const fresh = document.getElementById("app-" + id);
+  await wait(400);
+  // The save: the Log bar fills behind, and the toast drops in
+  const ring = s.toast.kind === "near"
+    ? `<svg class="ring" viewBox="0 0 22 22"><circle class="bg" cx="11" cy="11" r="9" fill="none" stroke-width="3"/><circle class="fg" cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C * s.from / 100} ${C}" transform="rotate(-90 11 11)"/></svg>`
+    : `<span class="mark"><span>!</span></span>`;
+  fresh.insertAdjacentHTML("afterbegin", `<div class="ta">${ring}<div class="body"><div class="t">${s.toast.t}</div><div class="d">${s.toast.d}</div>
+    <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
+  fresh.querySelector(".cat .amt").textContent = s.amt[1];
+  fresh.querySelector(".cat .n").textContent = s.n[1];
+  if (s.left[1]) fresh.querySelector(".under").innerHTML = `<p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p>`;
+  await frame();
+  const under = fresh.querySelector(".under");
+  grow(fresh.querySelector(".cat .fill"), s, () => { under.innerHTML = note; under.firstChild.classList.add("appear"); });
+  await wait(250 + 150); // after the toast has slid in
+  grow(fresh.querySelector(".ta .fill"), s);
+  const fg = fresh.querySelector(".ring .fg");
+  if (fg) fg.setAttribute("stroke-dasharray", `${C * s.to / 100} ${C}`);
+}
+document.querySelectorAll("[data-play]").forEach((b) => b.addEventListener("click", () => play(b.dataset.play)));
+document.getElementById("playall").addEventListener("click", () => S.forEach((s) => play(s.id)));
+const setMode = (dark) => { document.body.classList.toggle("dark", dark); document.getElementById("light").classList.toggle("on", !dark); document.getElementById("darkb").classList.toggle("on", dark); };
+document.getElementById("light").onclick = () => setMode(false);
+document.getElementById("darkb").onclick = () => setMode(true);
+window.addEventListener("load", () => setTimeout(() => S.forEach((s) => play(s.id)), 500));
+</script>
+</body>
+</html>

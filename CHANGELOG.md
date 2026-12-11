@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.18.0 — 11 December 2026
+
+**Added**
+- After a save, the bars under Today by category on the Log screen fill up from where they were: smoothly within today's budget, and to the end before turning amber when crossing into "Daily budget exceeded". The bar in a Daily Budget Alerts toast does the same just after the toast appears. Bars that are already over, or getting shorter, change at once, and nothing moves with Reduce Motion on.
+
+---
+
 ## 1.17.3 — 11 December 2026
 
 **Changed**

@@ -16,7 +16,8 @@ export function levelOf(r: TodayRow | undefined): AlertLevel {
   return 0;
 }
 
-export type Alert = { level: 1 | 2 | 3; row: TodayRow; monthSpent: number; budget: number };
+// `before`: the category's row before the change, so the toast's bar can fill from there (Architecture decision 56)
+export type Alert = { level: 1 | 2 | 3; row: TodayRow; before?: TodayRow; monthSpent: number; budget: number };
 
 // An expense counts as changed when it's new, or its amount, currency, category or date differ
 const same = (a: Expense, b: Expense) => a.amount === b.amount && a.currency === b.currency && a.category_id === b.category_id && a.date === b.date;
@@ -31,6 +32,7 @@ export function alertFor(before: Expense[], after: Expense[], categories: Catego
   );
   if (!touched.size) return null;
   const rowsAfter = todayRows(after, categories, today, days);
+  const rowsBefore = todayRows(before, categories, today, days);
   let best: Alert | null = null;
   for (const id of touched) {
     const row = rowsAfter.find((r) => r.id === id);
@@ -39,7 +41,7 @@ export function alertFor(before: Expense[], after: Expense[], categories: Catego
     if (best && best.level >= level) continue;
     const category = categories.find((c) => c.id === id)!;
     const monthSpent = after.filter((e) => e.category_id === id && e.date <= today).reduce((sum, e) => sum + cents(e.amount), 0) / 100;
-    best = { level, row, monthSpent, budget: category.monthly_budget ?? 0 };
+    best = { level, row, before: rowsBefore.find((r) => r.id === id), monthSpent, budget: category.monthly_budget ?? 0 };
   }
   return best;
 }
