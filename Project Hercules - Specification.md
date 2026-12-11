@@ -1,7 +1,7 @@
 # Project Hercules — Specification Sheet: "Log an Expense" Flow
 
 ```
-Version 0.96 · Draft 
+Version 0.97 · Draft 
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -106,6 +106,7 @@ Produced with AI Assistance (Claude Code)
 | 0.94 | 2026-12-11 | Lionel Lam | The budget bars' unfilled part is a mid grey on Log and Summary too, as on the alert (Sections 4.1, 4.9, 4.14) |
 | 0.95 | 2026-12-11 | Lionel Lam | Today by category's bars, and the alert's bar and ring, fill up after a save within today's budget or crossing into Daily budget exceeded (Sections 4.9, 4.14) |
 | 0.96 | 2026-12-11 | Lionel Lam | A category's first expense of the day: its new row's bar, and the alert's bar and ring, fill from empty (Sections 4.9, 4.14) |
+| 0.97 | 2026-12-11 | Lionel Lam | A bar crossing from within today's budget into Monthly budget exceeded fills, then turns red (Sections 4.9, 4.14) |
 
 ---
 
@@ -353,11 +354,12 @@ Below the Today list, **Today by category** lists each category with spending to
 - **What's left for today:** within today's budget, the note says how much of it is left, so it's clear the bar measures today's budget for that category. It is worded as on Summary (Section 4.1): the label in bold in the usual text colour, then "·" and the amount left in grey. The amount follows the default currency, as on Summary: "$11.67" for a dollar currency, or the code for others, such as "MYR 11.67". There is no "!".
 - **The exceeded notes start with a "!"**: a small filled circle in the note's colour, with the "!" cut out in the screen's background colour. It marks the note as a warning. It does nothing when tapped, and has no bubble, unlike the "i" on "Budget not set". Screen readers skip it, since the note says the same thing.
 - **Colours:** amber is new, with its own shade for each theme; in the light theme the note text is a darker amber than the bar, so it reads well on white. Red is the same as Summary's over budget, and the yellow pill is the same as Summary's "Budget not set". The bar's unfilled part is the same mid grey as on Summary (Section 4.1), so where today's budget ends shows clearly (since 1.17.3).
-- **Bars that fill up (since 1.18.0):** when a bar's figures go up while it's on screen, as after saving an expense, it grows from its old length to the new one in about 0.6 seconds, easing to a stop. This happens only in two cases:
+- **Bars that fill up (since 1.18.0):** when a bar's figures go up while it's on screen, as after saving an expense, it grows from its old length to the new one in about 0.6 seconds, easing to a stop. This happens only in these cases:
   - **Within today's budget:** the bar grows in the usual colour; the amount left changes at once.
   - **Crossing into Daily budget exceeded:** the bar fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in under it.
-  - **A category's first expense of the day (since 1.18.1):** its row appears under Today by category with an empty bar, which then fills by the same rules: in the usual colour within today's budget, or to the end and then amber if that one expense goes over it. This includes the day's very first expense, when Today by category itself appears.
-  In every other case the bar changes at once: already over today's budget, over the monthly budget, "Monthly budget used", or a bar getting shorter (after a delete or a lower amount). Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
+  - **Crossing into Monthly budget exceeded (since 1.18.2):** from within today's budget, the bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in under it.
+  - **A category's first expense of the day (since 1.18.1):** its row appears under Today by category with an empty bar, which then fills by the same rules: in the usual colour within today's budget, or to the end and then amber (red if it also takes the month over its budget) if that one expense goes over it. This includes the day's very first expense, when Today by category itself appears.
+  In every other case the bar changes at once: already over today's budget (amber to red included), already over the monthly budget, from "Monthly budget used" (the bar is already full), or a bar getting shorter (after a delete or a lower amount). Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
 

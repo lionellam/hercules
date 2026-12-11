@@ -85,11 +85,11 @@ function barOf(r: TodayRow) {
 export const emptyRow = (r: TodayRow): TodayRow => ({ ...r, count: 0, total: 0, state: "ok" });
 
 // Whether a change plays the fill animation (Architecture decision 56): only from within today's budget, either growing
-// within it or crossing into "Daily budget exceeded". Already over, over the month, "Monthly budget used" and a bar getting
-// shorter change at once
+// within it, crossing into "Daily budget exceeded", or (since 1.18.2) crossing into "Monthly budget exceeded". From amber or
+// "Monthly budget used" (already full), and a bar getting shorter, the bar changes at once
 function grows(from: TodayRow, to: TodayRow) {
   if (from.state !== "ok" || !from.allowance) return false;
-  return to.state === "warn" || (to.state === "ok" && barOf(to).width > barOf(from).width);
+  return to.state === "warn" || to.state === "over" || (to.state === "ok" && barOf(to).width > barOf(from).width);
 }
 
 const GROW_MS = 600; // as .fill.grow in globals.css
@@ -97,7 +97,7 @@ const COLOUR_MS = 200;
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Runs the fill animation on the drawn element: from the old length and colour to the new; a crossing bar fills to the end in
-// the usual colour, then turns amber, and the row's "Daily budget exceeded" note fades in then. Not undone if the bar is drawn
+// the usual colour, then turns amber (or red, over the month), and the row's exceeded note fades in then. Not undone if the bar is drawn
 // again meanwhile, so the animation always finishes (React leaves the element alone while its own props are unchanged)
 function playGrow(el: HTMLDivElement, from: TodayRow, to: TodayRow, delay: number) {
   const a = barOf(from);
@@ -111,9 +111,9 @@ function playGrow(el: HTMLDivElement, from: TodayRow, to: TodayRow, delay: numbe
   };
   if (delay) setTimeout(start, delay);
   else start();
-  const crossing = to.state === "warn";
+  const crossing = to.state === "warn" || to.state === "over";
   if (crossing) {
-    el.closest(".cat")?.querySelector(".day-note.warn")?.classList.add("after-fill");
+    el.closest(".cat")?.querySelector(`.day-note.${to.state}`)?.classList.add("after-fill");
     setTimeout(() => (el.className = `${b.cls} grow`), delay + GROW_MS);
   }
   // Once it has finished, the bar loses `grow`, so a later change that shouldn't animate (a shorter bar) is drawn at once

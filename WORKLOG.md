@@ -3492,3 +3492,22 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
+
+---
+## 11 December 2026 — Version 1.18.2: Crossing the Monthly Budget Fills, Then Turns Red
+
+### What Was Done
+- The owner asked for an animation when a save takes a category over its monthly budget from below it: the bar filling up, then turning red. From amber to red (already over today's budget) there should be none. Recommended: from within today's budget, fill to the end in the usual colour, then red, with "Monthly budget exceeded" fading in; a first expense of the day doing it in one go fills from empty; from "Monthly budget used" (already full) it turns red at once, like amber to red; the toast the same. A patch version.
+- Mockup: scenarios 5 (within today's budget, then over the month) and 6 (amber to red, no animation) added to `design/bar-fill-animation-mockups.html`; scenario 4 marked as built in 1.18.1. A small fault in the mockup's script (scenario 6 has no "left" amounts) was fixed while checking. The owner chose the proposal.
+- **Code:** `components/screens/log.tsx`: `grows` also accepts a change from within today's budget to `over`; `playGrow` treats it as a crossing, giving the red class once full and fading in the row's `.day-note.over`. From `warn` or `used` to `over` is still drawn at once.
+- **Documents:** Specification 0.97 (Sections 4.9, 4.14), Architecture 0.84 (an update note in decision 56), Test Plan 1.82 (M-58 steps i and j, U-12 step d). Version 1.18.2, with a CHANGELOG entry. The Expense Flow page's version is now 1.18.2.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), with Daily Budget Alerts on, a `[TEST]` Transport expense of $190 on 1 December (so $10 of the $200 budget left, today's budget $0.48) and a `[TEST]` expense of $0.40 today, edited in the app, sampling every 60 ms:
+  - $0.40 → $15 (within today's budget to over the month): the bar filled to the end in the usual colour, then turned red, and "Monthly budget exceeded" faded in (opacity 0 → 1); the toast "Transport is over this month's budget" filled its bar, then turned red, just after it slid in.
+  - $15 → $0.40 (shorter): drawn at once. $0.40 → $5 (crossing today's budget): filled, then amber, as in 1.18.0.
+  - $5 → $15 (amber to red): drawn at once, red, with the note already shown; the toast's bar full and red from the start.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.

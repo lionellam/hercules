@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.18.2 — 11 December 2026
+
+**Changed**
+- A save that takes a category from within today's budget to over its monthly budget now animates too: the bar fills to the end, then turns red, and "Monthly budget exceeded" fades in, on the Log screen and in a Daily Budget Alerts toast. From amber to red there is still no animation.
+
+---
+
 ## 1.18.1 — 11 December 2026
 
 **Changed**

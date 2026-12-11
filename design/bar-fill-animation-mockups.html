@@ -39,6 +39,7 @@ body.dark .app { --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --line: #2727
 .track { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
 .fill { height: 100%; background: var(--bar); border-radius: 3px; }
 .fill.warn { background: var(--warn); }
+.fill.over { background: var(--bad); }
 /* The animation: the length eases out over 0.6s; the colour turns amber in 0.2s once the bar reaches the end */
 .fill.animate { transition: width .6s cubic-bezier(.22,.8,.3,1), background-color .2s ease; }
 .pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
@@ -60,6 +61,8 @@ body.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .ta .track { margin-top: 8px; }
 .ta .x { width: 30px; text-align: center; color: var(--muted); font-size: 20px; line-height: 1; }
 .ta .mark { color: var(--warn); margin-top: 2px; width: 18px; height: 18px; }
+.ta .mark.over { color: var(--bad); }
+.day-note.over { color: var(--bad); }
 .ta .mark span { font-size: 12px; color: var(--toast); }
 .ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
 .ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
@@ -71,7 +74,7 @@ body.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 <main>
   <h1>Bars that fill up after a save</h1>
   <p class="lead">After a save, the bar under <b>Today by category</b> on the Log screen, and the bar in a Daily Budget Alerts toast, grow from the old length to the new one. They animate only <b>within today's budget</b> and when <b>crossing into "Daily budget exceeded"</b>. A crossing bar fills to the end in the usual colour, then turns amber, and the note appears. In every other case (already over, over the month, a bar getting shorter) the bar changes at once. Opening the app doesn't replay it, and with Reduce Motion on nothing animates. Each card below is one save: the toast drops in, and its bar fills just after. The Log screen's bar fills at the same time behind it.</p>
-  <p class="lead"><b>Chosen</b> (11 December 2026): scenarios 1 to 3, built in 1.18.0. <b>New, scenario 4:</b> a category's first log of the day. Before the save it has no row under Today by category; after it, the new row's bar starts empty and fills, with the toast's bar and ring doing the same. Rows that are already there when the app or the Log screen opens still just appear.</p>
+  <p class="lead"><b>Chosen</b> (11 December 2026): scenarios 1 to 3, built in 1.18.0; scenario 4 (a category's first log of the day fills from empty), built in 1.18.1. <b>New, scenarios 5 and 6:</b> crossing the <b>monthly</b> budget line. From within today's budget, the bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in. From amber (already over today's budget), it turns red at once, with no animation.</p>
   <div class="controls">
     <button class="ctl" id="playall">▶ Play all</button>
     <button class="ctl on" id="light">Light</button>
@@ -94,16 +97,26 @@ const S = [
   { id: "d", title: "4. A category's first log of the day (proposed)", cat: "Food &amp; Dining", n: [0, 1], of: "14.24", amt: ["0.00", "11.25"], from: 0, to: 79, first: true, left: [null, "$2.99"],
     toast: { kind: "near", t: "Food &amp; Dining is nearing today's budget", d: "$11.25 of $14.24 · $2.99 left" },
     cap: "<b>Saved: Chicken rice and kopi $11.25,</b> the first Food &amp; Dining expense today. Its row appears above Transport with an empty bar, which fills to 79%. The toast's ring and bar fill from empty too. A first log that goes straight over today's budget would fill to the end, then turn amber, as in 2." },
+  { id: "e", title: "5. Within today's budget, then over the monthly budget (proposed)", cat: "Shopping", n: [1, 2], of: "30.00", amt: ["12.40", "58.00"], from: 41, to: 100, cross: "over", ofAfter: "", left: ["$17.60", null],
+    toast: { kind: "month", t: "Shopping is over this month's budget", d: "$1,042.00 of $1,000.00 this month · $42.00 over" },
+    cap: "<b>Saved: Shoes $45.60.</b> Shopping was within today's budget and under its monthly budget ($996.40 of $1,000). The bar fills to the end in the usual colour, then turns red, and “Monthly budget exceeded” fades in. The toast's bar does the same just after it slides in. A category's first log of the day that goes over the month in one go would fill from empty, then turn red." },
+  { id: "f", title: "6. Already over today's budget, then over the monthly budget (no animation)", cat: "Food &amp; Dining", n: [3, 4], of: "14.24", amt: ["17.60", "26.10"], from: 100, to: 100, already: true, startCls: "warn", startNote: "daily", endCls: "over", endNote: "monthly", ofAfter: "",
+    toast: { kind: "month", t: "Food &amp; Dining is over this month's budget", d: "$508.10 of $500.00 this month · $8.10 over" },
+    cap: "<b>Saved: Dinner $8.50.</b> The bar was already full and amber, so it simply turns red at once, and the note changes to “Monthly budget exceeded”. The toast shows its full red bar as it is. The same happens from “Monthly budget used”, where the bar is already full." },
 ];
-const note = `<p class="day-note"><span class="mark"><span>!</span></span>Daily budget exceeded</p>`;
+const notes = {
+  daily: `<p class="day-note"><span class="mark"><span>!</span></span>Daily budget exceeded</p>`,
+  monthly: `<p class="day-note over"><span class="mark"><span>!</span></span>Monthly budget exceeded</p>`,
+};
+const note = notes.daily;
 const other = `<div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div>
     <div class="track"><div class="fill" style="width:42%"></div></div><p class="pace"><b>Daily budget</b> · $2.90 left</p></div>`;
 function card(s) {
   if (s.first) return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div><div class="rows">${other}</div></div>`;
   return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div>
     <div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">${s.n[0]}</span></span><span><strong class="amt">${s.amt[0]}</strong> <span class="of">of ${s.of}</span></span></div>
-    <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div>
-    <div class="under">${s.already ? note : `<p class="pace"><b>Daily budget</b> · ${s.left[0]} left</p>`}</div></div></div>`;
+    <div class="track"><div class="fill ${s.already ? (s.startCls || "warn") : ""}" style="width:${s.from}%"></div></div>
+    <div class="under">${s.already ? notes[s.startNote || "daily"] : `<p class="pace"><b>Daily budget</b> · ${s.left[0]} left</p>`}</div></div></div>`;
 }
 document.getElementById("out").innerHTML = S.map((s) =>
   `<h2>${s.title} <button class="ctl" data-play="${s.id}">▶ Play</button></h2><div class="row"><figure>${card(s)}<figcaption>${s.cap}</figcaption></figure></div>`).join("");
@@ -111,10 +124,14 @@ document.getElementById("out").innerHTML = S.map((s) =>
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 async function grow(fill, s, onCross) {
-  if (s.already) return;
+  if (s.already) {
+    // No animation: a change of colour (amber to red) happens at once
+    if (s.endCls) { fill.className = "fill " + s.endCls; onCross && onCross(false); }
+    return;
+  }
   fill.classList.add("animate");
   fill.style.width = s.to + "%";
-  if (s.cross) { await wait(600); fill.classList.add("warn"); onCross && onCross(); }
+  if (s.cross) { await wait(600); fill.classList.add(s.cross === "over" ? "over" : "warn"); onCross && onCross(true); }
 }
 async function play(id) {
   const s = S.find((x) => x.id === id);
@@ -125,17 +142,19 @@ async function play(id) {
   // The save: the Log bar fills behind, and the toast drops in
   const ring = s.toast.kind === "near"
     ? `<svg class="ring" viewBox="0 0 22 22"><circle class="bg" cx="11" cy="11" r="9" fill="none" stroke-width="3"/><circle class="fg" cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C * s.from / 100} ${C}" transform="rotate(-90 11 11)"/></svg>`
-    : `<span class="mark"><span>!</span></span>`;
+    : `<span class="mark${s.toast.kind === "month" ? " over" : ""}"><span>!</span></span>`;
   fresh.insertAdjacentHTML("afterbegin", `<div class="ta">${ring}<div class="body"><div class="t">${s.toast.t}</div><div class="d">${s.toast.d}</div>
-    <div class="track"><div class="fill ${s.already ? "warn" : ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
+    <div class="track"><div class="fill ${s.already ? (s.endCls || "warn") : ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
   if (s.first) fresh.querySelector(".rows").insertAdjacentHTML("afterbegin", `<div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">1</span></span><span><strong class="amt">${s.amt[1]}</strong> <span class="of">of ${s.of}</span></span></div>
     <div class="track"><div class="fill" style="width:0%"></div></div><div class="under"><p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p></div></div>`);
   fresh.querySelector(".cat .amt").textContent = s.amt[1];
   fresh.querySelector(".cat .n").textContent = s.n[1];
-  if (s.left[1]) fresh.querySelector(".under").innerHTML = `<p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p>`;
+  if (s.ofAfter != null) fresh.querySelector(".cat .of").textContent = s.ofAfter;
+  if (s.left?.[1]) fresh.querySelector(".under").innerHTML = `<p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p>`;
   await frame();
   const under = fresh.querySelector(".under");
-  grow(fresh.querySelector(".cat .fill"), s, () => { under.innerHTML = note; under.firstChild.classList.add("appear"); });
+  const endNote = notes[s.endNote || (s.cross === "over" ? "monthly" : "daily")];
+  grow(fresh.querySelector(".cat .fill"), s, (fade) => { under.innerHTML = endNote; if (fade) under.firstChild.classList.add("appear"); });
   await wait(250 + 150); // after the toast has slid in
   grow(fresh.querySelector(".ta .fill"), s);
   const fg = fresh.querySelector(".ring .fg");
