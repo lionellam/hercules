@@ -3549,3 +3549,12 @@ Last updated: 10 December 2026
   - Previewed for the owner in `design/test-plan-audit-pass1-preview.html` before committing.
 - Pass 2 (rewriting the look checks around the drawings, splitting the longest checks and grouping Section M by theme) is still to come.
 - Documents only, so the app version doesn't change.
+
+---
+## 11 December 2026 — Test Plan: Audit for Testers, Pass 2
+
+### What Was Done
+- Test Plan 1.85. Section M is now grouped by subject: layout in every look, loading, budget bars, then Glossy, Glass and Mono. The IDs are kept, so earlier entries still point to the right checks. A note at its top explains how to judge a look: compare it with the drawing on Application Screens. It passes if it clearly has that look, reads easily, and nothing is cut off or missing; small differences in shade, size or spacing don't fail it.
+- The look checks (M-19, M-22–M-25, M-27, M-31, M-35, M-37, M-40, M-41, M-45, M-47, M-51 and M-52) now describe what a tester can judge, pointing to drawings 9.4–9.6, instead of listing design detail. M-25, M-35 and M-45 no longer ask for screenshots from before each theme. M-54 is folded into M-23 (buttons), and M-55 into M-22 (bars).
+- The long checks are split: M-58 into M-58 (within today's budget), M-60 (first expense of the day), M-61 (the monthly budget) and M-62 (Reduce Motion and themes); U-12 into U-12 and U-13 (the monthly budget); S-12's phone part into S-14; C-17's review-sheet part into C-18. B-19 is marked **[Developer]**.
+- Previewed for the owner in `design/test-plan-audit-pass2-preview.html`, which is not committed. Documents only, so the app version doesn't change.
