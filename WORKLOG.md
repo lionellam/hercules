@@ -3513,3 +3513,19 @@ Last updated: 10 December 2026
 
 ### Clean-up
 - Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
+
+---
+## 11 December 2026 — Version 1.18.3: Review Card Button Spacing
+
+### What Was Done
+- The owner found **Save expense** and **Discard** on the review card too close together (Glass, dark, in their screenshot) and suggested the delete confirmation as the reference. The review card stacked them 4 px apart (`.actions.stacked`); a confirmation uses 8 px (`.confirm-actions`). Where Discard is a capsule (Glass, Glossy) the two nearly touched. Recommended the confirmation's 8 px in every theme, keeping the 14 px above the buttons; the Edit expense card (side by side, already 8 px) unchanged. A patch version.
+- Mockups in `design/review-buttons-spacing-mockups.html`: today's 4 px beside 8 px, with the confirmation alongside, in Glass (dark), Glossy, Mono and classic. The owner chose the proposal.
+- **Code:** `web/app/globals.css`: `.actions.stacked` gap 4 px → 8 px. No theme sets its own gap there.
+- **Documents:** Specification 0.98 (step 5), Test Plan 1.83 (new M-59). Version 1.18.3, with a CHANGELOG entry. The Expense Flow page's version is now 1.18.3. The Architecture describes nothing that changed. The Application Screens drawing 2.4 and its guide copy draw Discard as plain text, as in the classic theme, at a smaller scale, so they stay as they are.
+
+### Checks
+- On the demo account (confirmed with `/api/auth/session`), one Parse of "[TEST] coffee $3" opened the review card; the gap between the two buttons measured 8 px with no theme, Glossy, Glass and Mono, the same as the confirmation. The card was then discarded, so nothing was saved (no `[TEST]` rows in the local database).
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+
+### Clean-up
+- The text box was cleared, the demo account was signed out and removed from the allow-list, and the test browser has no theme, Appearance or switches saved. Nothing to delete, as nothing was saved.

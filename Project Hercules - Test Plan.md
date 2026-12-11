@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.82 · Draft
+Version 1.83 · Draft
 Last Reviewed: 10 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -93,6 +93,7 @@ Produced with AI Assistance (Claude Code)
 | 1.80 | 2026-12-11 | Lionel Lam | New M-58 and U-12: the bars fill up after a save (1.18.0) |
 | 1.81 | 2026-12-11 | Lionel Lam | M-58 and U-12: a category's first expense of the day fills from empty (1.18.1) |
 | 1.82 | 2026-12-11 | Lionel Lam | M-58 and U-12: crossing into Monthly budget exceeded (1.18.2) |
+| 1.83 | 2026-12-11 | Lionel Lam | New M-59: the review card's buttons spaced as a confirmation's (1.18.3) |
 
 ---
 
@@ -416,6 +417,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-56 | Themes after one list | Switch **Glossy Theme**, **Glass Theme** and **Mono Theme** on in turn (Settings → Experimental features), visiting Log and Settings each time; reload with each on; then switch them all off | Each looks as before and takes effect at once; switching one on turns the others off (their switches flip) and the row reads "1 of 5 on". After a reload the theme shows from the start, with no flash of the normal look. The phone's status bar is white with Glossy, black with Mono, and follows Appearance with Glass and with none on. The switches are in the same order as before. With all off, the app looks as without the themes, and the sign-in screen keeps its usual look throughout |
 | M-57 | Classic theme: bar tracks | With no theme on, in Light and then Dark (Settings → Appearance), look at Today by category on Log and at a month on Summary with budgeted categories, then open one with a pace marker | The unfilled part of every bar is a clear mid grey (lighter grey in dark), so where each budget ends is easy to see, also inside the opened category's box. Fills and the pace marker look as before, and the marker stands out. A Daily Budget Alert's bar has the same grey. While the app loads, the placeholder bars stay pale. With Glossy, Glass or Mono on, the bars look as before |
 | M-58 | Bars that fill up | On Log, with a budgeted category within today's budget: (a) save an expense that keeps it within; (b) save one that takes it over today's budget; (c) save another into it; (d) delete one of them; (e) reload the app; (f) repeat (a) with Reduce Motion on, and (g) with each theme on; (h) save the first expense of the day into a budgeted category, once within its daily budget and once (another category) over it in one go; (i) with a category within today's budget and close to its monthly budget, save an expense that takes the month over; (j) with a category over today's budget, save one that takes the month over | (a) The bar grows from its old length to the new in about half a second, in the usual colour. (b) It fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in. (c) Nothing moves; only the amount changes. (d) The bar changes at once. (e) The bars show as they are, with no animation. (f) No animation. (g) The same animation in each theme's own bar. (h) The new row appears with an empty bar, which fills: in the usual colour, or to the end and then amber with "Daily budget exceeded" fading in. Rows already there when the Log screen opens never animate. (i) The bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in. (j) The bar turns red at once, with no animation. A category already over its monthly budget never animates |
+| M-59 | Review card button spacing | Parse an expense and look at **Save expense** and **Discard**; then tap **Delete** on a saved expense and look at **Delete expense** and **Cancel**; repeat with no theme, Glossy, Glass and Mono | The gap between the review card's two buttons is the same as between the confirmation's two (8 pixels), in every theme; in Glossy and Glass the two capsules are clearly apart. The space above the buttons and the Edit expense card's side-by-side buttons are as before |
 
 ### N. Phones
 

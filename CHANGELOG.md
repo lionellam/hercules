@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.18.3 — 11 December 2026
+
+**Changed**
+- On the review card after Parse, **Save expense** and **Discard** have a little more space between them, the same as the buttons in a confirmation such as "Delete this expense?", so they stay clearly apart in every theme.
+
+---
+
 ## 1.18.2 — 11 December 2026
 
 **Changed**

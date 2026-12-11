@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: spacing between the review card's buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: the review card shown after Parse stacks "Save expense" and "Discard" 4px apart (.actions.stacked in globals.css);
+   the delete confirmation stacks its buttons 8px apart (.confirm-actions). Today's 4px beside the proposed 8px, in each theme,
+   with the confirmation alongside. Button styles from glass.css, glossy.css, mono.css and globals.css. */
+:root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--page-text); font-family: Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1300px; margin: 0 auto; padding: 36px 16px 80px; }
+h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
+h2 { font-size: 18px; margin: 36px 0 6px; }
+.lead { color: var(--page-muted); max-width: 900px; line-height: 1.55; font-size: 15px; margin-bottom: 8px; }
+.lead b { color: var(--page-text); }
+.row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 14px; align-items: flex-start; }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--page-muted); margin-top: 8px; max-width: 300px; line-height: 1.5; }
+figcaption b { color: var(--page-text); }
+
+.card { width: 300px; border-radius: 22px; padding: 18px 16px 18px; }
+.h { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.field { display: flex; justify-content: space-between; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field span:first-child { opacity: .65; }
+.ttl { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.sub { font-size: 13px; opacity: .7; }
+.stack { display: flex; flex-direction: column; margin-top: 14px; }
+.stack.now { gap: 4px; }
+.stack.new { gap: 8px; }
+.stack.confirm { gap: 8px; margin-top: 18px; }
+.btn { height: 48px; width: 100%; border: none; font: inherit; font-size: 16px; font-weight: 600; border-radius: 12px; }
+
+/* Classic, light */
+.classic { --line: #e7e7e4; background: #fff; color: #18181b; border: 1px solid #dcdcd8; }
+.classic .primary { background: #18181b; color: #fff; }
+.classic .ghost { background: transparent; color: #71717a; }
+.classic .red { background: #b91c1c; color: #fff; }
+
+/* Glass, dark */
+.glass { --line: rgba(255,255,255,.1); background: linear-gradient(160deg, #2c2f38, #25272e); color: #f4f4f5; border: 1px solid rgba(255,255,255,.14);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+.glass .btn { border-radius: 999px; }
+.glass .primary { color: #fff; border: 1px solid rgba(255,255,255,.35); background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96));
+                  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+.glass .red { color: #fff; border: 1px solid rgba(255,255,255,.3); background: linear-gradient(180deg, rgba(240,80,70,.96), rgba(200,35,25,.96));
+              box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(200,35,25,.3); }
+.glass .ghost { color: #f4f4f5; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+
+/* Glossy, light */
+.glossy { --line: #e2e2e2; background: #fff; color: #18181b; border: 1px solid #cfcfcf; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.glossy .btn { position: relative; isolation: isolate; border: 1px solid; border-radius: 999px; }
+.glossy .btn::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 48%; border-radius: 999px;
+                       background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.18)); }
+.glossy .primary { background: linear-gradient(180deg, #94b8e4 0%, #6a9ed6 45%, #74ade0 72%, #aedcf6 100%); border-color: #5a82b4 #5a82b4 #4a5f80; color: #152c57;
+                   text-shadow: 0 1px 0 rgba(255,255,255,.35); box-shadow: 0 3px 6px rgba(40,100,180,.28), 0 1px 1px rgba(0,0,0,.15); }
+.glossy .red { background: linear-gradient(180deg, #e9a097 0%, #d6756b 45%, #dd877e 72%, #f5c3bc 100%); border-color: #a95a52 #a95a52 #7d443f; color: #4d0f0c;
+               text-shadow: 0 1px 0 rgba(255,255,255,.35); box-shadow: 0 3px 6px rgba(180,60,50,.25), 0 1px 1px rgba(0,0,0,.15); }
+.glossy .ghost { background: linear-gradient(180deg, #ececec 0%, #e2e2e2 45%, #e8e8e8 72%, #f7f7f7 100%); border-color: #b9b9bd #b9b9bd #9d9da3; color: #3a3a3f;
+                 text-shadow: 0 1px 0 rgba(255,255,255,.6); box-shadow: 0 3px 5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.1); }
+
+/* Mono */
+.mono { --line: #2e2e2e; background: #000; color: #fff; border: 1px solid #5a5a5a; font-family: "JetBrains Mono", ui-monospace, monospace; border-radius: 10px; }
+.mono .btn { border-radius: 8px; font-family: inherit; }
+.mono .primary { background: #fff; color: #000; font-weight: 700; }
+.mono .ghost { background: transparent; color: #8f8f8f; }
+.mono .red { background: #ff6b6b; color: #000; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Review card: spacing between the buttons</h1>
+  <p class="lead">After Parse, the review card stacks <b>Save expense</b> and <b>Discard</b> only <b>4 px</b> apart. The delete confirmation stacks its buttons <b>8 px</b> apart. Where Discard is a capsule (Glass and Glossy), the two nearly touch. Proposed: the confirmation's <b>8 px</b> gap on the review card, in every theme, with the space above the buttons kept as it is. The Edit expense card (buttons side by side) is unchanged.</p>
+  <div id="out"></div>
+</main>
+<script>
+const fields = `<div class="h">Review before saving</div>
+  <div class="field"><span>Category</span><span>Food &amp; Dining</span></div>
+  <div class="field"><span>Merchant</span><span>Starbucks</span></div>
+  <div class="field"><span>Date</span><span>Dec 11, 2026</span></div>`;
+const review = (gap) => `${fields}<div class="stack ${gap}"><button class="btn primary">Save expense</button><button class="btn ghost">Discard</button></div>`;
+const confirm = `<div class="ttl">Delete this expense?</div><div class="sub">It will be removed from History and Summary.</div>
+  <div class="stack confirm"><button class="btn red">Delete expense</button><button class="btn ghost">Cancel</button></div>`;
+const themes = [
+  ["glass", "Glass (dark, as in the screenshot)", "The two capsules nearly touch today; 8 px matches the confirmation."],
+  ["glossy", "Glossy", "The gel buttons' shadows run into each other today; 8 px gives each its own space."],
+  ["mono", "Mono", "Discard is plain text, so today's spacing reads fine; 8 px keeps it the same as the confirmation."],
+  ["classic", "Classic (no theme)", "Discard is plain text, so the change is slight; it keeps the two cards the same."],
+];
+document.getElementById("out").innerHTML = themes.map(([cls, name, cap]) => `<h2>${name}</h2><div class="row">
+  <figure><div class="card ${cls}">${review("now")}</div><figcaption><b>Today: 4 px.</b> ${cap}</figcaption></figure>
+  <figure><div class="card ${cls}">${review("new")}</div><figcaption><b>Proposed: 8 px.</b></figcaption></figure>
+  <figure><div class="card ${cls}">${confirm}</div><figcaption><b>Delete confirmation (reference):</b> 8 px, unchanged.</figcaption></figure>
+</div>`).join("");
+</script>
+</body>
+</html>
