@@ -375,7 +375,9 @@ Below the Today list, **Today by category** lists each category with spending to
 
 ### 4.10 Loading Screen (Experimental)
 
-An experimental feature (Section 4.7), off until switched on, on each device. With **Loading Screen** on, opening Hercules shows a screen with the app's picture while it starts, in place of the "Loading…" line, until the Log screen can be shown with its figures in place. With it off, nothing changes.
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Loading Screen** turned on, launching Hercules will display the app's loading screen, while the app loads and assembles the user interface components in the background.
 
 **What it shows**
 
@@ -415,7 +417,10 @@ The app never stays stuck on the loading screen.
 
 ### 4.11 Glossy Theme (Experimental)
 
-An experimental feature (Section 4.7), off until switched on, on each device: **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."). With it on, the app is shown in a glossy style inspired by early-2000s desktop software. Only the look changes: every screen, button and figure works exactly as with it off.
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Glossy Theme** turned on, the app is displayed in a glossy style inspired by early-2000s desktop software design.
+
 
 **What changes**
 
@@ -451,7 +456,9 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 ### 4.12 Glass Theme (Experimental)
 
-An experimental feature (Section 4.7), off until switched on, on each device: **Glass Theme** ("Show the app with frosted glass surfaces."). With it on, the app is shown with see-through, frosted-glass surfaces floating over a soft, colourful backdrop, in the style of recent phone software. Only the look changes: every screen, button and figure works exactly as with it off.
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Glass Theme** turned on, the app is displayed with an aesthetically pleasing, see through, frosted glass look and feel.
 
 **What changes**
 
@@ -491,7 +498,9 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 ### 4.13 Mono Theme (Experimental)
 
-An experimental feature (Section 4.7), off until switched on, on each device: **Mono Theme** ("Show the app in high-contrast black and white."). With it on, the app is shown in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes. Colour is kept for meaning only. Only the look changes: every screen, button and figure works exactly as with it off.
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Mono Theme** turned on, the app is displayed in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes.
 
 **What changes**
 
@@ -532,13 +541,18 @@ An experimental feature (Section 4.7), off until switched on, on each device: **
 
 ### 4.14 Daily Budget Alerts (Experimental)
 
-An experimental feature (Section 4.7), off until switched on, on each device: **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."). With it on, a short alert drops in at the top of the screen straight after you save or edit an expense that takes a category towards or over its budget for today. It's a nudge towards **Today by category** (Section 4.9), which can be out of sight below the Log box and today's list: the alert carries that category's own bar, and tapping it goes there.
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Daily Budget Alerts** turned on, a notification alert toast drops in at the top of the screen straight after you save or edit an expense that brings the total daily spend for that expense category close to, or past the daily budget. In principle, this feature is designed to "nudge" users towards better awareness of one's spending habits.
+
+Tapping on the notification alert toast takes the user to the **Today by category** (Section 4.9) section on the **Log** screen.
+
 
 **When an alert shows**
 
-- **Straight after a change you make in the app:** saving an expense on Log, editing one (on Log or History), or bringing a deleted one back with **Undo**. Opening the app, switching screens or loading the latest data never shows one, so nothing is repeated.
-- **Only for today's spending:** a new or changed expense dated today, in the default currency, in a category with a monthly budget, measured as Today by category measures it: against **today's budget**, the monthly budget left before today spread over the days left, which stays the same all day.
-- **Three alerts, by how far the category has gone:**
+- **Straight after a change you make in the app:** saving an expense while on the Log screen, editing one (in the Log or History screen), or restoring a deleted expense item by tapping on **Undo**. Opening the app, switching screens or loading the latest data does not show the alert toast, reducing excessive notifications.
+- **Applicable only for today's spending:** a new or changed expense dated today, in the default currency, in a category with a monthly budget, measured as Today by category measures it: against **today's budget**, the monthly budget left before today spread over the days left, which stays the same all day.
+- **Three notification alert toasts, based on the following rules:**
 
 | The category… | Alert | Second line | Bar and mark |
 |---|---|---|---|
