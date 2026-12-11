@@ -3489,6 +3489,7 @@ Last updated: 10 December 2026
   - Moving it to Groceries at $40, over today's budget in one go: the new bar filled to the end in the usual colour, then turned amber, and "Daily budget exceeded" faded in; the toast's bar did the same.
   - Reopening the app: the Groceries bar drawn at once, full amber.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their iPad and phone that a category's first expense of the day makes its new row appear with an empty bar that fills up (or fills and turns amber when over today's budget); that with Daily Budget Alerts on, the toast for it fills from empty; and that bars already there when the app opens don't move.
 
 ### Clean-up
 - Deleted the `[TEST]` expense (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
@@ -3508,6 +3509,7 @@ Last updated: 10 December 2026
   - $15 → $0.40 (shorter): drawn at once. $0.40 → $5 (crossing today's budget): filled, then amber, as in 1.18.0.
   - $5 → $15 (amber to red): drawn at once, red, with the note already shown; the toast's bar full and red from the start.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- **Confirmed (11 December 2026):** after the deploy, the owner checked on their iPad and phone that Settings shows version 1.18.2; that a save taking a category from within today's budget to over its monthly budget fills the bar, turns it red and fades in "Monthly budget exceeded", with the toast doing the same; and that from amber to red the bar just turns red, with no animation.
 
 ### Clean-up
 - Deleted the 2 `[TEST]` expenses (none remain); the demo account was signed out and removed from the allow-list; the test browser has no theme, Appearance or switches saved.
