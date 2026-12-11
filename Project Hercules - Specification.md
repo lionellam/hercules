@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 0.99 · Draft 
+Version 1.00 · Draft 
 Last Reviewed: 11 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -109,6 +109,7 @@ Produced with AI Assistance (Claude Code)
 | 0.97 | 2026-12-11 | Lionel Lam | A bar crossing from within today's budget into Monthly budget exceeded fills, then turns red (Sections 4.9, 4.14) |
 | 0.98 | 2026-12-11 | Lionel Lam | The review card's two buttons are as far apart as a confirmation's, in every theme (step 5) |
 | 0.99 | 2026-12-11 | Lionel Lam | Accuracy and structure review. Title and Purpose cover the whole app, not just logging an expense. Section 8 no longer lists alerts as out of scope (the Log screen's daily budgets and Daily Budget Alerts exist). Section 9 points to the Expense Flow page, Application Screens and the Project Plan's feature breakdown. The review card (step 5) moves to Section 4.15; History and Summary (step 8) to Section 4.16; empty screens, loading and the fixed tops to Section 4.17, with the content unchanged and references updated. "Normal look" and "usual look" are now the classic theme |
+| 1.00 | 2026-12-11 | Lionel Lam | Plainer openings for the experimental features, edited by the owner: each says it's off by default and takes effect only on that device, then what it does (Sections 4.10 to 4.14) |
 
 ---
 
