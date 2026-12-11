@@ -24,7 +24,7 @@ The app is invite-only: sign-in is with Google, for invited email addresses only
 |---|---|
 | [Project Charter](Project%20Hercules%20-%20Project%20Charter.md) | Purpose, goals, scope and phases |
 | [Project Plan](Project%20Hercules%20-%20Project%20Plan.md) | Features, milestones, risks and personas |
-| [Specification](Project%20Hercules%20-%20Specification.md) | How the app behaves, including the "Log an Expense" flow, spending pace rules and data model |
+| [Specification](Project%20Hercules%20-%20Specification.md) | How the app behaves: logging an expense, every screen and feature, the spending pace rules and the data model |
 | [Architecture](Project%20Hercules%20-%20Architecture.md) | The system and the decision record behind it |
 | [Go-Live Checklist](Project%20Hercules%20-%20Go-Live%20Checklist.md) | Steps taken to put the web app live |
 | [Test Plan](Project%20Hercules%20-%20Test%20Plan.md) | Step-by-step manual tests for the web app, with expected results |

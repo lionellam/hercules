@@ -3591,3 +3591,19 @@ Last updated: 10 December 2026
   - **Project Plan 0.17:** Budget Tracking includes Daily Budget Alerts. A new Experimental features line names all six switches (Intelligent Merchant Selection, Loading Screen, Daily Budget Alerts, and the Glossy, Glass and Mono themes). Phase 3 notes the same early deliveries as the Charter. The privacy risk now includes the merchant names sent by Intelligent Merchant Selection, matching the Charter.
 - Raised with the owner, not acted on: both documents set a success criterion of manual correction in under 10% of parses, which has never been measured. The `was_edited` flag on each expense would give the figure, but only through a read-only count over the owner's real expenses, so only if asked.
 - Previewed for the owner in `design/charter-plan-preview.html`, which is not committed. Documents only, so the app version doesn't change.
+
+---
+## 11 December 2026 — Document Integrity Check After the Document Reviews
+
+### What Was Checked
+- Changes since the last check (commit bf6a1c9): versions 1.17.0–1.18.3 and today's reviews of the Test Plan (1.84, 1.85), Specification (0.99), Architecture (0.85), Project Charter (0.17) and Project Plan (0.17).
+- Version headers against the last Version History row, all five matching and dated 11 December 2026, rows in order with none repeated.
+- `web/package.json`, the newest CHANGELOG entry and the tag v1.18.3, locally and on GitHub, agreed; 1.17.0–1.18.3 each have a CHANGELOG entry, a tag, a worklog entry and a Confirmed line.
+- References: every test ID the Test Plan mentions exists, with none used twice among its 278 checks (the second "A-01" is the Results Record template); every "Section 4.x" reference in the Specification, Architecture and Test Plan exists, including the new 4.15–4.17; decisions 1–56 have no gaps or repeats, and every decision cited in the five documents exists.
+- No "normal look", "usual look", stale switch count or removed check number left in any document, README or public page.
+- All 14 guide pictures are identical to their Application Screens drawings; the public pages follow the content rules; the Expense Flow shows 1.18.3; the four live Pages matched the repository; `WORKLOG.md` is dated.
+
+### Findings and Fixes (applied at the owner's request)
+1. `CLAUDE.md`, step 3 of the routine: the Test Plan guidance now adds today's principles. Add a check only for what a tester can see or do and judge; exact design values go in the Specification; for a look, say what to judge and which drawing to compare with; use the Test Plan's named window sizes and marks instead of pixel widths.
+2. `README.md`: the Specification's description now matches its new Purpose ("logging an expense, every screen and feature, the spending pace rules and the data model"), instead of naming only the "Log an Expense" flow.
+- Documents only, so the app version doesn't change.
