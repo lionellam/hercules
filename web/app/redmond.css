@@ -240,15 +240,12 @@ html:root[data-redmond] .budget-alert-flash { --flash-tint: color-mix(in srgb, v
 html:root[data-redmond] .splash { font-family: var(--font-inter), -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 
 /* Tablets and computers: the app as a window on a teal desktop, with the taskbar along the bottom of the whole window.
-   The taskbar is fixed to the window's bottom edge, from side to side, with its four buttons centred (1.19.1); the app
-   window leaves room for it at the bottom, so nothing is hidden behind it */
+   The taskbar is fixed to the bottom of the screen, as wide as the app window and lined up under it, with desktop on
+   either side and its four buttons centred (1.19.3); the app window leaves room for it at the bottom, so nothing is
+   hidden behind it */
 @media (min-width: 768px) {
+  html:root[data-redmond],
   html:root[data-redmond] body { background: var(--d-desk); }
-  /* The space kept for a scroll bar at the right shows only the page's own background, which no element can cover; its
-     bottom 40 pixels are drawn as the taskbar (its colour and top edge), so the taskbar runs right to the window's edge;
-     only while the taskbar is on the page, not while the app is loading */
-  html:root[data-redmond] { background: var(--d-desk); }
-  html:root[data-redmond]:has(.tabs) { background: linear-gradient(to top, var(--bg) 0 38px, var(--d-hi) 38px 39px, var(--d-lt) 39px 40px, var(--d-desk) 40px) fixed; }
   html:root[data-redmond] .app { background: var(--bg); box-shadow: var(--d-window); margin-top: 16px; min-height: calc(100dvh - 16px); padding: 3px 3px 44px; }
   /* When a long page such as History scrolls, the window stays below a band of desktop, as a window would (1.19.2): the
      band is fixed across the top, hiding what scrolls under it, and the title bar stops just below it, drawing the
@@ -257,9 +254,13 @@ html:root[data-redmond] .splash { font-family: var(--font-inter), -apple-system,
   html:root[data-redmond] .pinned-top { top: 16px; margin: -3px -35px 0; padding: 3px 35px 0;
     box-shadow: inset 1px 1px var(--d-lt), inset 2px 2px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); }
   html:root[data-redmond] .pinned-top h1 { margin: 0 -32px 12px; }
-  html:root[data-redmond] .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; justify-content: center; padding: 4px 4px calc(env(safe-area-inset-bottom) + 4px); }
+  html:root[data-redmond] .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-width: 820px; margin: 0 auto; justify-content: center;
+    padding: 4px 4px calc(env(safe-area-inset-bottom) + 4px); box-shadow: inset 1px 1px var(--d-lt), inset 2px 2px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); }
   html:root[data-redmond] .tabs button { flex: 0 0 150px; height: 32px; }
   html:root[data-redmond] .sheet { padding-bottom: 12px; }
   html:root[data-redmond] .confirm-sheet { padding-bottom: 14px; }
   html:root[data-redmond] .budget-alert-region { bottom: 56px; }
 }
+/* The taskbar keeps to the app window's width as it widens (globals.css) */
+@media (min-width: 1024px) { html:root[data-redmond] .tabs { max-width: 920px; } }
+@media (min-width: 1280px) { html:root[data-redmond] .tabs { max-width: 1000px; } }

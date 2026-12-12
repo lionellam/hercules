@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.06 · Draft 
+Version 1.07 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -116,6 +116,7 @@ Produced with AI Assistance (Claude Code)
 | 1.04 | 2026-12-12 | Lionel Lam | New Section 4.18: an experimental Redmond Theme (a late-1990s desktop program's look: grey bevelled panels, title bars, group boxes, block progress bars and a taskbar; grey in light, high-contrast black in dark), listed in Section 4.7; only one of the four themes can be on (Sections 4.11 to 4.13, 4.18); its budget alert is a balloon tip above the tab bar (Section 4.14) |
 | 1.05 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar sits flush along the bottom of the whole window with its four buttons centred (1.19.1) |
 | 1.06 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, a band of desktop stays above the window when a long page such as History scrolls (1.19.2) |
+| 1.07 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar is as wide as the app window, with desktop on either side (1.19.3) |
 
 ---
 
@@ -656,7 +657,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Only one theme at a time:** switching Redmond Theme on switches the Glossy, Glass and Mono themes off, and switching any of them on switches Redmond Theme off.
 - **Daily Budget Alerts** (Section 4.14): the alert is a pale yellow balloon tip with a black edge and a tail, rising from just above the tab bar rather than dropping in at the top. It works as without the theme: tapping it goes to the category's row, which flashes in navy.
-- **Tablets and computers:** the app becomes a window on a teal desktop (black in dark), centred and as wide as without the theme, with its title bar across the top. The taskbar sits flush along the bottom of the whole window, from side to side, with the four tab buttons at a fixed width, centred. When a long page such as History scrolls, the window's title bar stays below a band of desktop at the top, as a window would, rather than scrolling to the top edge of the screen.
+- **Tablets and computers:** the app becomes a window on a teal desktop (black in dark), centred and as wide as without the theme, with its title bar across the top. The taskbar sits flush along the bottom of the screen, as wide as the app window and lined up under it, with desktop on either side, and the four tab buttons at a fixed width, centred. When a long page such as History scrolls, the window's title bar stays below a band of desktop at the top, as a window would, rather than scrolling to the top edge of the screen.
 - **No new movement:** the theme adds no animation of its own; the alert's slide is replaced by a short rise. With Reduce Motion on, the alert only fades, as without the theme.
 - **With the switch off,** the app looks exactly as it does without the feature.
 

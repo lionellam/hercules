@@ -3705,3 +3705,18 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
 
+---
+
+## 12 December 2026 — Version 1.19.3: Redmond Theme's Taskbar as Wide as the Window
+
+### What Was Done
+- After 1.19.1, the owner viewed the app as a full-screen web app on a laptop and decided that desktop showing to the left and right of the taskbar would suit wider screens better than a bar from edge to edge. In the same screenshot (Firefox), the strip kept for a scroll bar at the right showed white below the taskbar, so the painted band from 1.19.1 hadn't worked in that browser.
+- `web/app/redmond.css`, wide screens only: the taskbar stays fixed and flush along the bottom of the screen but is as wide as the app window (820, 920 or 1,000 pixels, as the window is), centred under it, with the window's side edges carried down its ends. The band painted into the scroll-bar strip (1.19.1) is removed; the page's background is plain desktop again. Phones are unchanged.
+- Version 1.19.3. Specification 1.07 (Section 4.18), Test Plan 1.90 (M-70), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses and the theme on: the taskbar's left and right matched the window's at 1,280 pixels wide (132.5 to 1,132.5), 1,024 (44.5 to 964.5) and 800 (0 to 785, where the window fills the page), with its bottom at the screen's bottom each time.
+- Every rule in `web/app/redmond.css` still starts with `html:root[data-redmond]`, so the look with the switch off is unchanged.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+

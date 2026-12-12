@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.3 — 12 December 2026
+
+**Changed**
+- **Redmond Theme** (experimental), on tablets and computers: the taskbar is now as wide as the app window and lined up under it, with desktop showing on either side, which suits a full-screen window on a computer. It still sits flush along the bottom, with its buttons centred.
+
+---
+
 ## 1.19.2 — 12 December 2026
 
 **Fixed**
