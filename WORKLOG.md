@@ -3779,3 +3779,4 @@ Last updated: 12 December 2026
 - Not checked: the date picker opening from a click in Firefox, the Redmond Theme in dark, and the review sheet after Parse, which uses the same card.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed, with the Firefox-only rules present in the built stylesheet.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked in Firefox that the date shows one calendar and that the date picker opens.
