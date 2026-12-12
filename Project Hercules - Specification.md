@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.09 · Draft 
+Version 1.10 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -119,6 +119,7 @@ Produced with AI Assistance (Claude Code)
 | 1.07 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar is as wide as the app window, with desktop on either side (1.19.3) |
 | 1.08 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): the expense card's boxes line up and are the same length (1.19.4) |
 | 1.09 | 2026-12-12 | Lionel Lam | Section 4.15: on a computer, the date on the review and edit sheets also sits at the right in Safari; clicking the date or its calendar opens the date picker (1.19.5) |
+| 1.10 | 2026-12-12 | Lionel Lam | Section 4.15: one calendar beside Date in Firefox on a computer too; Section 4.18: with the Redmond Theme, Firefox's own calendar, inside the box (1.19.6) |
 
 ---
 
@@ -597,7 +598,7 @@ After Parse (Section 4, step 5), the parsed fields are shown in the review card 
 
 The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
 
-A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device. On a computer, clicking the date or its calendar opens the date picker; on a phone, tapping the empty space beside the date does too.
+A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device, with one calendar beside it. On a computer, clicking the date or its calendar opens the date picker; on a phone, tapping the empty space beside the date does too.
 
 **Clearing a field:** while the amount, Merchant or Remarks is being typed in and has something in it, a round grey × shows at its right, in place of the pencil for Merchant and Remarks. Tapping the × empties the field and leaves the cursor in it, with the keyboard still open, ready for new text; once the field is empty the pencil comes back. Category and Date have none, as they are picked rather than typed. The app draws these icons itself, so they look the same on every device, and every value, the date included, sits flush right.
 
@@ -636,7 +637,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Top of each screen | The screen's own heading becomes a title bar: white bold text on a navy-to-blue bar (purple in dark), with the ship as a small pixelated icon at its left. It is always the first thing at the top, including on Settings' pages, where **‹ Settings** sits just below it |
 | Content | Grouped in group boxes: a thin etched line around each group, with the group's heading sitting on the top line. These are Log and Summary's columns, the Settings groups, the currency list and the experimental features list. On History, each day is one box, with the day in bold at the top, in searches too. A panel with nothing in it isn't drawn (Section 4.17) |
 | Buttons | Square grey buttons with a raised edge, which look pressed in while tapped. The main button (**Parse**, **Save expense**, **Save**, **Add category** and the like) has an extra black outline. **Delete**, **Retire**, **Delete expense** and **Sign out** have red text. A button that can't be used has greyed, engraved text |
-| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length |
+| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length. In Firefox on a computer, the calendar is Firefox's own, inside the Date box |
 | Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark) |
 | Budget bars | Block progress bars: small navy blocks (cyan in dark) in a sunken white track, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a black line across the bar |
 | Notes and tooltips | Summary's chart tooltip and the "Not included" bubble are pale yellow with a black edge, like the period's tooltips, and the "Budget not set" pill matches them; in dark, all three are black with a white edge |

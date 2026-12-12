@@ -3760,3 +3760,22 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, `npm run allow -- remove demo@example.com` run, and the test program deleted.
 - **Confirmed (12 December 2026):** after the deploy, the owner checked on their MacBook and iPhone that the date is right-aligned. They later confirmed that the date picker opens.
+
+---
+
+## 12 December 2026 — Version 1.19.6: One Calendar Beside the Date in Firefox
+
+### What Was Found
+- The owner asked why the date on the edit sheet showed two calendars in Firefox. One is the app's (since 1.3.1); the other is Firefox's own, built into its date box. The app hides the browser's calendar with a rule that Firefox ignores, and Firefox has no equivalent. It shows with the rules from before 1.19.5 too. Both had been visible in the test page for 1.19.5 and weren't raised then.
+
+### What Was Done
+- The owner chose hiding Firefox's calendar over hiding the app's. `web/app/globals.css`: in Firefox on a computer only (`@supports (-moz-appearance: none)`, with a mouse or trackpad), the last 22 pixels of the date box are clipped off, and the box is moved 26 pixels right so the date lines up with the other values. The sizes come from measuring Firefox 162.
+- `web/app/redmond.css`: with the Redmond Theme, clipping would cut off the end of the white box, so there Firefox's calendar stays, inside the box, and the app's is hidden with its space kept.
+- Version 1.19.6. Specification 1.10 (Sections 4.15 and 4.18), Architecture 0.89 (decision 38), Test Plan 1.93 (C-19), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- The local app in Firefox 162 (run without a window, with a temporary profile), signed in as the demo account (confirmed with `/api/auth/session`), with a `[TEST]` expense's edit sheet open: one calendar, and the date lined up with the other values, in the normal look (light and dark), Glass (dark), Glossy and Mono, and in a 600-pixel window, where the text is larger. With the Redmond Theme, the Date box is the same length as Merchant's, with one calendar inside it. The date and the app's calendar are each still what a click there lands on.
+- Chrome's engine and the Mac's Safari engine both report that they don't know `-moz-appearance`, so they skip the new rules.
+- Not checked: the date picker opening from a click in Firefox, the Redmond Theme in dark, and the review sheet after Parse, which uses the same card.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed, with the Firefox-only rules present in the built stylesheet.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.

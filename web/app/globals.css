@@ -107,6 +107,14 @@ textarea::placeholder { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
   .field input[type="date"] { width: auto; margin-left: auto; }
 }
+/* Firefox on a computer draws its own calendar at the end of the date box, beside the app's, and has no rule to hide it. So
+   the end of the box is clipped off, and the box moved right by the same space, which lines the date up with the values above
+   and below (1.19.6). Measured in Firefox 162; only Firefox knows -moz-appearance */
+@supports (-moz-appearance: none) {
+  @media (hover: hover) and (pointer: fine) {
+    .field input[type="date"] { clip-path: inset(0 22px 0 0); margin-right: -26px; }
+  }
+}
 .toast { margin-top: 12px; color: var(--good); font-size: 14px; font-weight: 500; text-align: center; }
 .error { margin-top: 12px; color: var(--bad); font-size: 14px; text-align: center; }
 .recent-h { margin-top: 28px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }

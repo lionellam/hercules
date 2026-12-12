@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.6 — 12 December 2026
+
+**Fixed**
+- In Firefox on a computer, the date on the review and edit sheets showed two calendars, Firefox's own and the app's. It now shows one.
+
+---
+
 ## 1.19.5 — 12 December 2026
 
 **Fixed**
