@@ -6,6 +6,7 @@ import { THEMES } from "@/lib/themes";
 import "./glossy.css";
 import "./glass.css";
 import "./mono.css";
+import "./redmond.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Used only by the Mono Theme (app/mono.css); not preloaded, so it downloads only when that theme draws with it

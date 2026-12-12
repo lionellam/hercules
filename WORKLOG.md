@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 ```
 
 ---
@@ -3647,3 +3647,24 @@ Last updated: 11 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - After the push: Vercel built and deployed 1.18.4 (`bb855f7`), its first successful deploy since 1.18.3; the next documents-only push should show as skipped (S-11).
 - **Confirmed (11 December 2026):** after the deploy, the owner checked on their phone that Settings shows version 1.18.4 with today's "Last updated", and that logging, editing and deleting a `[TEST]` expense work as before.
+
+---
+
+## 12 December 2026 — Version 1.19.0: the Redmond Theme (Experimental)
+
+### What Was Done
+- The owner asked for mockups of the app in a Windows 98 style (`design/classic-desktop-theme-mockups.html`, committed and pushed as `26edf2f`), then asked for it as an experimental theme. Seven points were settled with the owner first: the name (first "Classic Desktop Theme", then **Redmond Theme**) ("Show the app in a late-1990s desktop style."); it follows Appearance (grey in light, the period's high-contrast black in dark); "Saved" and History's result count stay where they are (no status bar); the title bar is made from each screen's heading; History gets no column headers; the sign-in screen keeps its usual look; and Verdana stands in on phones, which lack Tahoma.
+- `web/app/redmond.css`, whose rules apply only under `:root[data-redmond]`, an entry in `web/lib/themes.ts` (id `redmond-theme`, attribute `redmond`, no fixed status-bar colour) and its import in `web/app/layout.tsx`. No screen's code changed. A 16-pixel ship icon for the title bar, `web/public/hercules-ship-16.png`, cut from `design/logo-ship-source.webp` with the near-white made clear.
+- With Daily Budget Alerts on, the alert is a pale yellow balloon tip with a tail, above the tab bar, rising rather than dropping in from the top.
+- Specification 1.04 (new Section 4.18; Sections 4.7, 4.11 to 4.14), Architecture 0.87 (decision 57; the experiments tidy-up item counts seven), Test Plan 1.87 (M-63 to M-71; U-09), Application Screens (new drawing 9.8, and the switch on drawing 9.1), the Expense Flow's version, `CLAUDE.md` (the theme's files) and the CHANGELOG.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses and four test budgets: every tab, Categories & budgets, Currency and Experimental features, on a phone-sized screen in light and dark, and Summary in a 1,280-pixel window; the edit card, **Delete this expense?**, an opened category's chart, and the Daily Budget Alerts balloon after editing a `[TEST]` expense. Switching Mono on turned this theme off, and switching this theme back on turned Mono off.
+- **Switch-off look unchanged:** with the switch off, a fingerprint of every element's computed style (including `::before` and `::after`) on Log, History, Summary and Settings, in light and dark, on a 375-pixel screen, was identical with the new code and with it set aside (`git stash`), eight of eight.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out (`/api/auth/session` empty) with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+- After the rename to Redmond Theme: every rule in `web/app/redmond.css` checked to start with `html:root[data-redmond]`, the switch shown as **Redmond Theme** and the look applied on the local app, and `npx tsc --noEmit`, `npx eslint .` and `npm run build` passed again.
+
+### Assumptions and Notes
+- The theme was built under the working name "Classic Desktop Theme", then renamed **Redmond Theme** by the owner before release, to keep it apart from "the classic theme", the documents' name for the app's own look (Specification 0.99). Its id, attribute and stylesheet follow the new name (`redmond-theme`, `data-redmond`, `web/app/redmond.css`); the mockup page keeps its file name.
+- The mockup's status bar, column headers, × buttons on the dialogs and Welcome window on the sign-in screen weren't built, as agreed; the mockup page notes this.

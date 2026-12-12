@@ -251,6 +251,32 @@ body .m.mo, body.mdark .m.mo { --m-bg: #000; --m-text: #fff; --m-muted: #8f8f8f;
 .m.mo .tabs svg { display: none; }
 .m.mo .tabs span { position: relative; font-size: 10.5px; padding-top: 5px; }
 .m.mo .tabs span.on::before { content: ""; position: absolute; top: -8px; left: 22%; right: 22%; height: 2px; background: #fff; }
+/* 9.8: the experimental Redmond Theme, as in the app's redmond.css, in its Standard (light) scheme whatever the App theme */
+body .m.cd, body.mdark .m.cd { --m-bg: #c0c0c0; --m-text: #000; --m-muted: #3c3c3c; --m-line: #a0a0a0; --m-soft: #fff; --m-bar: #000080; --m-bad: #a00000; --m-warn: #d97706; --m-warn-text: #7a3f00; color-scheme: light;
+  --cd-raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --cd-sunken: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  background: #c0c0c0; color: #000; font-family: Tahoma, Verdana, Geneva, sans-serif; -webkit-font-smoothing: none; }
+.m.cd .top { padding: 4px 12px 8px; border-bottom: 0; }
+/* The title bar: the screen's heading, with the ship as a 16-pixel icon */
+.m.cd h5 { display: flex; align-items: center; gap: 5px; margin: 0 -8px 8px; padding: 4px 6px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: #fff; background: linear-gradient(90deg, #000080, #1084d0); }
+.m.cd h5::before { content: ""; width: 16px; height: 16px; flex: none; image-rendering: pixelated; background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAACV0lEQVR42rWRS08TcRTFf9N2GFraKViKSCECPpAgkKgkaHRrMK4kbl36GfgIrvwKJq7camJQSFQMECwBBPrgUSgWCtgXpQxtp522fxdGg2ITNp7Vvcm5J+ecC/8Tc/M+cXLfWAmIvzmmasdLvjWRzx4SXPQKgMjqjFBthVM8SzWB6P4BYX+Qyx4H069fiOO9DaRG19kFpFyCm30erLKByOscxWKYJZ0zRfBOjIl6ReN6fzutHhVFHNMzNISrs4vw7Kio6iC0sipkKU8xF6dUgcCHd9htJsrJKPvzEzSpCqVY5rSD6c8zYurTpLBaihzHQtRYysjOFvyBKNGdFJLTzezoe8JrOxwnE3z9+Oa3C+nXEFhaFqZKhXgkiFpbpFg242l3U2NVOAguUCjBwVGRXGyXzrsP6L79UPqjg57+PmlqfAxncxuptCAVT5Da/U5m08duaJvDQh2Kq4NzvfdobOv4d4lPR0akrcACuewhJcnGt604Wvk8muymoaObtJbHPznOl9G31d+oupp4+fwZbqeVC80qe0E7eWElHPKxHVxFlQVSucSpDk5i+PEjsTfn5U5vK5eaZIqlMnaHjQoWVqMZnAP3GRx+QjqjIb1aXhTxQhYtX8K7sE69q4HWhloiPj+KrHAUjaBgcGSYESaZwwIUrSoW1cnAxRYsSgnqJQsZXeNqm5vddIZg0qDS3oWmF0hkFQzdQKvo2G215PQMDksd5qJEaiv5M8Li2qbImgTrepq1SJz5lSi6lsfhsFODmdh2EpejFiOjUTYq3LpxjcErrXjcDfwAC7wUPItyZckAAAAASUVORK5CYII=") center / 16px no-repeat; }
+.m.cd .input { background: transparent; border-radius: 0; padding: 0; }
+.m.cd .input .txt { background: #fff; box-shadow: var(--cd-sunken); padding: 6px 26px 6px 7px; min-height: 46px; }
+.m.cd .mx { top: 6px; right: 5px; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--cd-raised); }
+.m.cd .input .row { margin-top: 6px; }
+.m.cd .btn { border-radius: 0; background: #c0c0c0; color: #000; font-weight: 700;
+  box-shadow: inset 0 0 0 1px #0a0a0a, inset -2px -2px #0a0a0a, inset 2px 2px #fff, inset -3px -3px #808080, inset 3px 3px #dfdfdf; }
+.m.cd .spent { padding: 5px 7px; color: #000; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+.m.cd .cd-box { position: relative; border: 1px solid #808080; box-shadow: inset 1px 1px #fff, 1px 1px #fff; padding: 4px 9px 8px; margin-top: 14px; }
+.m.cd .cd-box .h { position: absolute; top: -7px; left: 6px; margin: 0; padding: 0 3px; background: #c0c0c0; color: #000; font-weight: 400; letter-spacing: 0; }
+.m.cd .cd-box .cat:nth-child(2) { margin-top: 8px; }
+.m.cd .track { height: 12px; padding: 2px; border-radius: 0; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+.m.cd .fill { border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
+/* The taskbar: the tab bar, with the current tab pressed in */
+.m.cd .tabs { gap: 3px; padding: 4px 3px 9px; border-top: 0; background: #c0c0c0; box-shadow: inset 0 1px #dfdfdf, inset 0 2px #fff; }
+.m.cd .tabs span { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 0; color: #000; font-size: 9.5px; box-shadow: var(--cd-raised); }
+.m.cd .tabs svg { width: 12px; height: 12px; margin: 0; }
+.m.cd .tabs span.on { font-weight: 700; box-shadow: var(--cd-sunken); background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -1103,6 +1129,7 @@ html.wv-lock { overflow: hidden; }
           <div class="xrow"><div><div class="t">Glossy Theme</div><div class="d">Show the app in a glossy, early-2000s desktop style.</div></div><span class="switch"></span></div>
           <div class="xrow"><div><div class="t">Glass Theme</div><div class="d">Show the app with frosted glass surfaces.</div></div><span class="switch"></span></div>
           <div class="xrow"><div><div class="t">Mono Theme</div><div class="d">Show the app in high-contrast black and white.</div></div><span class="switch"></span></div>
+          <div class="xrow"><div><div class="t">Redmond Theme</div><div class="d">Show the app in a late-1990s desktop style.</div></div><span class="switch"></span></div>
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
@@ -1223,6 +1250,26 @@ html.wv-lock { overflow: hidden; }
         <div class="tabs" data-on="log"></div>
       </div></div>
       <figcaption><span class="no">9.7</span><b>Experimental Feature - Daily Budget Alerts.</b> Straight after you save an expense, an alert at the top tells you when a category is nearing or over today's budget, with its bar from <b>Today by category</b>. Tap it to go to that category's row.</figcaption>
+    </figure>
+    <figure id="s9-8">
+      <div class="phone"><div class="m cd">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="cd-box">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.8</span><b>Experimental Feature - Redmond Theme.</b> Gives the app the look of a late-1990s desktop program, with grey bevelled buttons, a blue title bar and block progress bars, in light or high-contrast dark.</figcaption>
     </figure>
   </div>
 

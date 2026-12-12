@@ -38,4 +38,12 @@ export const THEMES: Theme[] = [
     attribute: "mono",
     statusBar: "#000000",
   },
+  // Architecture decision 57: a late-1990s desktop program's look (app/redmond.css). Follows Appearance: grey in light,
+  // high-contrast black in dark
+  {
+    id: "redmond-theme",
+    name: "Redmond Theme",
+    description: "Show the app in a late-1990s desktop style.",
+    attribute: "redmond",
+  },
 ];

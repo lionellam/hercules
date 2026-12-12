@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.0 — 12 December 2026
+
+**New (experimental)**
+- **Redmond Theme**, a new switch in Settings → Experimental features: the app drawn as a late-1990s desktop program. Grey panels with raised and sunken edges, a blue title bar with a small ship on each screen, group boxes, white sunken text boxes, budget bars made of blocks, checkboxes for the switches, and the tab bar as a taskbar. Cards and confirmations open as small windows, and with Daily Budget Alerts on, the alert is a yellow balloon tip above the tab bar. Grey in Light; the period's high-contrast black in Dark. Only the look changes, and only one theme can be on at a time.
+
+---
+
 ## 1.18.4 — 11 December 2026
 
 **Fixed**

@@ -1,0 +1,255 @@
+/* The experimental Redmond Theme (Specification 4.18, Architecture decision 57): the app drawn as a late-1990s desktop
+   program. Grey bevelled panels, a navy title bar made from each screen's heading, group boxes, sunken white fields, block
+   progress bars, checkboxes and radio buttons, a taskbar for the tab bar, dialog windows for the sheets, and a yellow balloon
+   tip for the budget alert. Light follows the Standard grey scheme; Dark follows High Contrast Black, as Appearance sets.
+   Every rule here applies only while data-redmond is set on the page's root element, which happens only with the switch on,
+   so with it off none of this file applies. As with the other themes, the sign-in page keeps its usual look.
+   Mockups: design/classic-desktop-theme-mockups.html */
+
+/* Standard: grey, with navy title bars */
+html:root[data-redmond] {
+  color-scheme: light;
+  --bg: #c0c0c0; --surface: #c0c0c0; --text: #000000; --muted: #3c3c3c;
+  --line: #a0a0a0; --accent: #c0c0c0; --accent-text: #000000; --soft: #ffffff; --edge: #000000; --track: #ffffff; --sk: #b2b2b2; --sk-hi: #cdcdcd;
+  --bar: #000080; --good: #006400; --bad: #a00000; --hl: #000080; --nudge-bg: #ffffe1; --nudge-text: #000000; --warn: #d97706; --warn-text: #7a3f00;
+  --pie-1: #000080; --pie-2: #008080; --pie-3: #800000; --pie-4: #808000; --pie-5: #800080; --pie-6: #008000; --pie-rest: #808080;
+  --d-hi: #ffffff; --d-lt: #dfdfdf; --d-sh: #808080; --d-dk: #0a0a0a; --d-field: #ffffff;
+  --d-t1: #000080; --d-t2: #1084d0; --d-desk: #008080; --d-tip: #ffffe1; --d-tip-text: #000000; --d-tip-edge: #000000; --d-sel-text: #ffffff; --d-emboss: #ffffff; --d-dither: #ffffff;
+}
+/* High Contrast Black, as the Appearance setting chooses */
+@media (prefers-color-scheme: dark) {
+  html:root[data-redmond]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000; --surface: #000000; --text: #ffffff; --muted: #c0c0c0;
+    --line: #808080; --accent: #000000; --accent-text: #ffffff; --soft: #000000; --edge: #ffffff; --track: #000000; --sk: #262626; --sk-hi: #3a3a3a;
+    --bar: #00ffff; --good: #00ff00; --bad: #ff5050; --hl: #800080; --nudge-bg: #000000; --nudge-text: #ffffff; --warn: #ffb000; --warn-text: #ffd040;
+    --pie-1: #0080ff; --pie-2: #00ffff; --pie-3: #ff4040; --pie-4: #ffff00; --pie-5: #ff00ff; --pie-6: #00ff00; --pie-rest: #c0c0c0;
+    --d-hi: #ffffff; --d-lt: #808080; --d-sh: #808080; --d-dk: #ffffff; --d-field: #000000;
+    --d-t1: #800080; --d-t2: #800080; --d-desk: #000000; --d-tip: #000000; --d-tip-text: #ffffff; --d-tip-edge: #ffffff; --d-sel-text: #ffffff; --d-emboss: transparent; --d-dither: #4a4a4a;
+  }
+}
+html:root[data-redmond][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #000000; --text: #ffffff; --muted: #c0c0c0;
+  --line: #808080; --accent: #000000; --accent-text: #ffffff; --soft: #000000; --edge: #ffffff; --track: #000000; --sk: #262626; --sk-hi: #3a3a3a;
+  --bar: #00ffff; --good: #00ff00; --bad: #ff5050; --hl: #800080; --nudge-bg: #000000; --nudge-text: #ffffff; --warn: #ffb000; --warn-text: #ffd040;
+  --pie-1: #0080ff; --pie-2: #00ffff; --pie-3: #ff4040; --pie-4: #ffff00; --pie-5: #ff00ff; --pie-6: #00ff00; --pie-rest: #c0c0c0;
+  --d-hi: #ffffff; --d-lt: #808080; --d-sh: #808080; --d-dk: #ffffff; --d-field: #000000;
+  --d-t1: #800080; --d-t2: #800080; --d-desk: #000000; --d-tip: #000000; --d-tip-text: #ffffff; --d-tip-edge: #ffffff; --d-sel-text: #ffffff; --d-emboss: transparent; --d-dither: #4a4a4a;
+}
+html:root[data-redmond] {
+  /* The bevels: raised (buttons, windows), sunken (fields, lists) and a thin sunken edge (status strips, bar tracks) */
+  --d-raised: inset -1px -1px var(--d-dk), inset 1px 1px var(--d-hi), inset -2px -2px var(--d-sh), inset 2px 2px var(--d-lt);
+  --d-sunken: inset -1px -1px var(--d-hi), inset 1px 1px var(--d-sh), inset -2px -2px var(--d-lt), inset 2px 2px var(--d-dk);
+  --d-thin: inset 1px 1px var(--d-sh), inset -1px -1px var(--d-hi);
+  /* The default button: the raised bevel inside a one-pixel dark outline */
+  --d-default: inset 0 0 0 1px var(--d-dk), inset -2px -2px var(--d-dk), inset 2px 2px var(--d-hi), inset -3px -3px var(--d-sh), inset 3px 3px var(--d-lt);
+  --d-window: inset -1px -1px var(--d-dk), inset 1px 1px var(--d-lt), inset -2px -2px var(--d-sh), inset 2px 2px var(--d-hi);
+}
+
+/* A system font with no smoothing: Tahoma where it's installed, Verdana on phones */
+html:root[data-redmond] body { font-family: Tahoma, Verdana, Geneva, sans-serif; -webkit-font-smoothing: none; }
+
+/* Title bar: each screen's heading, in a navy-to-blue bar across the top with the ship as a 16-pixel icon. The heading moves
+   to the top of the band (order) on pages where the back button comes first */
+html:root[data-redmond] .pinned-top { display: flex; flex-direction: column; border-bottom: 0; padding-top: calc(env(safe-area-inset-top) + 4px); }
+html:root[data-redmond] .pinned-top .greet { display: contents; }
+html:root[data-redmond] .pinned-top h1 { order: -1; display: flex; align-items: center; gap: 6px; margin: 0 -16px 10px; padding: 5px 8px; font-size: 15px; font-weight: 700;
+  letter-spacing: 0; color: #ffffff; background: linear-gradient(90deg, var(--d-t1), var(--d-t2)); }
+html:root[data-redmond] .pinned-top h1::before { content: ""; flex: none; width: 16px; height: 16px; background: url("/hercules-ship-16.png") center / 16px no-repeat; image-rendering: pixelated; }
+html:root[data-redmond] .pinned-top .back-link { align-self: flex-start; }
+html:root[data-redmond] .greet .sub { margin: 0 0 10px; }
+html:root[data-redmond] .sub { color: var(--muted); }
+
+/* Buttons: square and raised; the main action is the default button, outlined in black. Pressed, they sink */
+html:root[data-redmond] .btn,
+html:root[data-redmond] .btn-small,
+html:root[data-redmond] .csv-button,
+html:root[data-redmond] .back-link,
+html:root[data-redmond] .month-switch button { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-raised); font-weight: 400; }
+html:root[data-redmond] .btn { height: 40px; }
+html:root[data-redmond] .btn-primary,
+html:root[data-redmond] .btn-red { box-shadow: var(--d-default); }
+html:root[data-redmond] .btn-primary { font-weight: 700; }
+html:root[data-redmond] .btn-danger,
+html:root[data-redmond] .btn-red { color: var(--bad); font-weight: 700; }
+html:root[data-redmond] .btn:active:not(:disabled),
+html:root[data-redmond] .btn-small:active,
+html:root[data-redmond] .csv-button:active,
+html:root[data-redmond] .back-link:active,
+html:root[data-redmond] .month-switch button:active:not(:disabled) { box-shadow: var(--d-sunken); }
+html:root[data-redmond] .btn:disabled,
+html:root[data-redmond] .month-switch button:disabled { opacity: 1; color: var(--d-sh); text-shadow: 1px 1px var(--d-emboss); }
+html:root[data-redmond] .back-link { padding: 4px 10px; margin: 0 0 8px; font-size: 13px; }
+html:root[data-redmond] .csv-button { margin-bottom: 4px; }
+/* The little × buttons: raised squares */
+html:root[data-redmond] .text-clear span,
+html:root[data-redmond] .search-clear span,
+html:root[data-redmond] .field-clear span { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-raised); }
+
+/* Fields: sunken and white */
+html:root[data-redmond] .input-wrap { background: transparent; border-radius: 0; padding: 0; }
+html:root[data-redmond] .input-wrap textarea { display: block; height: 64px; padding: 6px 34px 6px 7px; background: var(--d-field); box-shadow: var(--d-sunken); }
+html:root[data-redmond] .text-clear { top: 4px; right: 2px; }
+html:root[data-redmond] .input-wrap .row-end { margin-top: 8px; }
+html:root[data-redmond] .search-field { border-radius: 0; background: var(--d-field); box-shadow: var(--d-sunken); }
+html:root[data-redmond] .search-field:focus-within { box-shadow: var(--d-sunken); }
+html:root[data-redmond] .field input,
+html:root[data-redmond] .field select { background: var(--d-field); box-shadow: var(--d-sunken); padding: 5px 7px; text-align: left; text-align-last: left; font-weight: 400; }
+html:root[data-redmond] .field input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+html:root[data-redmond] .field { border-top: 0; padding: 4px 0; }
+html:root[data-redmond] .amount-field input { background: var(--d-field); box-shadow: var(--d-sunken); padding: 2px 8px; font-size: 28px; }
+html:root[data-redmond] .currency-pick { border-radius: 0; background: var(--bg); box-shadow: var(--d-raised); }
+html:root[data-redmond] .today-total { box-shadow: var(--d-thin); padding: 6px 8px; color: var(--text); }
+html:root[data-redmond] .offline { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-thin); }
+
+/* Group boxes: an etched line, with the section's heading sitting on it */
+html:root[data-redmond] .columns > div,
+html:root[data-redmond] .panel-group,
+html:root[data-redmond] .currency-list,
+html:root[data-redmond] .experiment-list {
+  display: block; position: relative; border: 1px solid var(--d-sh); box-shadow: inset 1px 1px var(--d-hi), 1px 1px var(--d-hi); padding: 4px 12px 8px; margin-top: 22px;
+}
+html:root[data-redmond] .columns > div:empty { display: none; }
+html:root[data-redmond] .columns > div > .cat:first-child,
+html:root[data-redmond] .columns > div > .pie:first-child { margin-top: 10px; }
+html:root[data-redmond] .columns > div > .recent-h:first-child,
+html:root[data-redmond] .panel-group > .settings-h:first-child {
+  position: absolute; top: -9px; left: 8px; margin: 0; padding: 0 4px; background: var(--bg); color: var(--text);
+}
+html:root[data-redmond] .columns > div > .recent-h:first-child + *,
+html:root[data-redmond] .panel-group > .settings-h:first-child + * { margin-top: 6px; }
+html:root[data-redmond] .recent-h,
+html:root[data-redmond] .settings-h,
+html:root[data-redmond] .card-title,
+html:root[data-redmond] .retired-toggle { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--text); }
+html:root[data-redmond] .panel-group > :last-child:not(.seg),
+html:root[data-redmond] .columns > div > .item:last-child,
+html:root[data-redmond] .currency-list li:last-child button,
+html:root[data-redmond] .experiment-list li:last-child { border-bottom: none; }
+
+/* Lists */
+html:root[data-redmond] .item .c,
+html:root[data-redmond] .settings-text .d,
+html:root[data-redmond] .experiment-text .d { color: var(--muted); }
+html:root[data-redmond] .item mark { background: var(--hl); color: var(--d-sel-text); border-radius: 0; }
+html:root[data-redmond] .edited { border-radius: 0; border-color: var(--d-sh); }
+/* History: each day a group box, with the day in bold as its heading, as the Mono Theme draws its days from their rows (h-row) */
+html:root[data-redmond] .day { font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+html:root[data-redmond] .h-row { border-left: 1px solid var(--d-sh); border-right: 1px solid var(--d-sh); padding: 0 12px; }
+html:root[data-redmond] .h-row:has(> .day) { border-top: 1px solid var(--d-sh); margin-top: 14px; }
+html:root[data-redmond] .h-row:has(> .day) > .day { margin-top: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--d-sh); }
+html:root[data-redmond] .h-row:has(+ .h-row > .day),
+html:root[data-redmond] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--d-sh); padding-bottom: 2px; }
+html:root[data-redmond] .h-row:has(+ .h-row > .day) .item,
+html:root[data-redmond] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; }
+
+/* Summary's months: property-sheet tabs, the chosen one raised in front */
+html:root[data-redmond] .pinned-top .seg { background: none; padding: 0 0 0 2px; border-radius: 0; margin-top: 4px; gap: 0; box-shadow: inset 0 -1px var(--d-hi); }
+html:root[data-redmond] .pinned-top .seg button { flex: none; height: 30px; margin-top: 3px; padding: 0 14px; border-radius: 4px 4px 0 0; background: var(--bg); color: var(--text);
+  box-shadow: inset 1px 1px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); }
+html:root[data-redmond] .pinned-top .seg button.on { height: 33px; margin-top: 0; font-weight: 700; box-shadow: inset 1px 1px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); position: relative; z-index: 1; }
+/* Appearance: radio buttons */
+html:root[data-redmond] .panel-group .seg { background: none; padding: 2px 0; margin-top: 4px; gap: 18px; border-radius: 0; }
+html:root[data-redmond] .panel-group .seg button { flex: none; display: flex; align-items: center; gap: 7px; padding: 0; height: 32px; background: none; box-shadow: none; color: var(--text); font-weight: 400; }
+html:root[data-redmond] .panel-group .seg button::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--d-field);
+  box-shadow: inset 1px 1px var(--d-sh), inset -1px -1px var(--d-hi), inset 2px 2px var(--d-dk), inset -2px -2px var(--d-lt); }
+html:root[data-redmond] .panel-group .seg button.on::before { background: radial-gradient(circle, var(--text) 0 2.5px, var(--d-field) 3px); }
+
+/* Budget bars: navy blocks in a sunken white track, cut by a mask over the fill, so its width is as without the theme */
+html:root[data-redmond] .track { height: 16px; padding: 2px; border-radius: 0; background: var(--track); box-shadow: var(--d-thin); }
+html:root[data-redmond] .fill { border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px); }
+html:root[data-redmond] .tick { top: -3px; height: 22px; border-radius: 0; background: var(--text); box-shadow: none; }
+html:root[data-redmond] .cat.open { background: var(--d-field); border-radius: 0; box-shadow: var(--d-sunken); margin-left: -6px; margin-right: -6px; padding: 10px 8px; }
+html:root[data-redmond] .cat.open .chart { margin-left: -4px; margin-right: -4px; }
+html:root[data-redmond] .cat.open .track { background: var(--track); }
+html:root[data-redmond] .cat.open .tick { box-shadow: none; }
+
+/* Tooltips and notes: pale yellow with a black edge */
+html:root[data-redmond] .tip,
+html:root[data-redmond] .ni-tip { background: var(--d-tip); color: var(--d-tip-text); border: 1px solid var(--d-tip-edge); border-radius: 0; box-shadow: 2px 2px 0 rgba(0,0,0,.3); }
+html:root[data-redmond] .tip-k { color: var(--d-tip-text); }
+html:root[data-redmond] .ni-tip::before { background: var(--d-tip); border-left: 1px solid var(--d-tip-edge); border-top: 1px solid var(--d-tip-edge); }
+html:root[data-redmond] .no-budget-line { border-radius: 0; border: 1px solid var(--d-tip-edge); }
+html:root[data-redmond] .pie .swatch { border-radius: 0; outline: 1px solid var(--text); }
+html:root[data-redmond] .pie path { stroke: var(--text); stroke-width: .8; }
+
+/* Settings */
+html:root[data-redmond] .settings-icon { border-radius: 0; background: var(--bg); box-shadow: var(--d-raised); }
+html:root[data-redmond] .settings-chev { font-size: 14px; padding: 1px 8px 3px; box-shadow: var(--d-raised); color: var(--text); }
+html:root[data-redmond] .settings-row.center .settings-text { padding: 8px 22px; box-shadow: var(--d-raised); }
+html:root[data-redmond] .settings-row.center:active .settings-text { box-shadow: var(--d-sunken); }
+html:root[data-redmond] .settings-row.center { border-bottom: 0; }
+/* Switches: checkboxes, before the feature's name. The box is drawn inside a finger-sized button */
+html:root[data-redmond] .experiment-list li { gap: 8px; }
+html:root[data-redmond] .switch { order: -1; width: 30px; height: 30px; margin: -5px 0 0 -6px; border-radius: 0; background: none; box-shadow: none; transition: none; }
+html:root[data-redmond] .switch::before { content: ""; position: absolute; inset: 7px; background: var(--d-field); box-shadow: var(--d-sunken); }
+html:root[data-redmond] .switch::after { display: none; }
+html:root[data-redmond] .switch.on::after { display: block; content: "✓"; position: absolute; inset: 7px; top: 7px; left: 7px; width: auto; height: auto; border-radius: 0;
+  background: none; box-shadow: none; transform: none; text-align: center; font: 700 13px/16px Tahoma, Verdana, sans-serif; color: var(--text); }
+html:root[data-redmond] .currency-list button.on { background: var(--hl); color: var(--d-sel-text); }
+
+/* Taskbar: the tab bar, with the current tab pressed in */
+html:root[data-redmond] .tabs { gap: 4px; padding: 5px 4px calc(env(safe-area-inset-bottom) + 6px); border-top: 0; background: var(--bg); box-shadow: inset 0 1px var(--d-lt), inset 0 2px var(--d-hi); }
+html:root[data-redmond] .tabs button { flex-direction: row; justify-content: center; gap: 5px; height: 38px; font-size: 12.5px; font-weight: 400; color: var(--text); background: var(--bg); box-shadow: var(--d-raised); }
+html:root[data-redmond] .tabs button.on { font-weight: 700; box-shadow: var(--d-sunken);
+  background: repeating-conic-gradient(var(--bg) 0 25%, var(--d-dither) 0 50%) 0 0 / 2px 2px; }
+html:root[data-redmond] .tabs svg { width: 16px; height: 16px; flex: none; }
+
+/* Sheets and confirmations: dialog windows, with their title in a title bar */
+html:root[data-redmond] .sheet-backdrop,
+html:root[data-redmond] .confirm-backdrop { background: rgba(0,0,0,.2); }
+html:root[data-redmond] .sheet,
+html:root[data-redmond] .confirm-sheet { border-radius: 0; background: var(--bg); box-shadow: var(--d-window), 0 -2px 0 rgba(0,0,0,.25); }
+html:root[data-redmond] .sheet { padding: 3px 3px calc(env(safe-area-inset-bottom) + 12px); }
+html:root[data-redmond] .sheet .card { margin: 0; padding: 0 10px 4px; background: transparent; border: 0; border-radius: 0; }
+html:root[data-redmond] .card-title { margin: 0 -10px 10px; padding: 5px 8px; text-transform: none; font-weight: 700; color: #ffffff; background: linear-gradient(90deg, var(--d-t1), var(--d-t2)); }
+html:root[data-redmond] .raw { color: var(--muted); }
+html:root[data-redmond] .confirm-sheet { padding: 3px 3px calc(env(safe-area-inset-bottom) + 14px); }
+html:root[data-redmond] .confirm-sheet h2 { padding: 5px 8px; font-size: 14px; letter-spacing: 0; color: #ffffff; background: linear-gradient(90deg, var(--d-t1), var(--d-t2)); }
+html:root[data-redmond] .confirm-body { margin: 12px 12px 0; color: var(--text); }
+/* A warning icon beside a confirmation whose button deletes, discards or signs out */
+html:root[data-redmond] .confirm-sheet:has(.btn-red) .confirm-body { position: relative; padding-left: 46px; min-height: 34px; }
+html:root[data-redmond] .confirm-sheet:has(.btn-red) .confirm-body::before { content: ""; position: absolute; left: 0; top: 0; width: 32px; height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L30 28H2z' fill='%23ffff00' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M16 10v10M16 22.5v3' stroke='%23000' stroke-width='3.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+html:root[data-redmond] .confirm-ref { margin: 12px 12px 0; border: 0; border-radius: 0; background: var(--d-field); box-shadow: var(--d-sunken); }
+html:root[data-redmond] .confirm-actions { flex-direction: row; justify-content: center; gap: 8px; margin: 16px 12px 0; }
+html:root[data-redmond] .confirm-actions .btn { width: auto; flex: 1; max-width: 170px; }
+html:root[data-redmond] .undo-bar { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-window), 2px 2px 0 rgba(0,0,0,.3); }
+
+/* Daily Budget Alerts (Specification 4.14): a balloon tip rising from the taskbar, pale yellow with a black edge and a tail */
+html:root[data-redmond] .budget-alert-region { top: auto; bottom: calc(env(safe-area-inset-bottom) + 64px); }
+html:root[data-redmond] .budget-alert { position: relative; background: var(--d-tip); color: var(--d-tip-text); border: 1px solid var(--d-tip-edge); border-radius: 10px;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.3); animation-name: redmond-alert-in; }
+html:root[data-redmond] .budget-alert.leaving { animation-name: redmond-alert-out; }
+html:root[data-redmond] .budget-alert::before,
+html:root[data-redmond] .budget-alert::after { content: ""; position: absolute; left: 30px; border: 10px solid transparent; border-bottom: 0; pointer-events: none; }
+html:root[data-redmond] .budget-alert::before { bottom: -11px; border-top-color: var(--d-tip-edge); }
+html:root[data-redmond] .budget-alert::after { bottom: -9px; border-top-color: var(--d-tip); }
+html:root[data-redmond] .budget-alert-text .d { color: var(--d-tip-text); }
+html:root[data-redmond] .budget-alert-close { color: var(--d-tip-text); }
+@keyframes redmond-alert-in { from { transform: translateY(16px); opacity: 0; } }
+@keyframes redmond-alert-out { to { transform: translateY(16px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-redmond] .budget-alert { animation-name: alert-fade-in; }
+  html:root[data-redmond] .budget-alert.leaving { animation-name: alert-fade-out; }
+}
+html:root[data-redmond] .budget-alert-flash { --flash-tint: color-mix(in srgb, var(--hl) 18%, transparent); --flash-edge: var(--hl); border-radius: 0; }
+
+/* The loading screen stays as without the theme (Specification 4.10): white, in the app's usual font */
+html:root[data-redmond] .splash { font-family: var(--font-inter), -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Tablets and computers: the app as a window on a teal desktop, with the taskbar along the bottom of the whole window */
+@media (min-width: 768px) {
+  html:root[data-redmond],
+  html:root[data-redmond] body { background: var(--d-desk); }
+  html:root[data-redmond] body { overflow-x: clip; }
+  html:root[data-redmond] .app { background: var(--bg); box-shadow: var(--d-window); margin-top: 16px; min-height: calc(100dvh - 16px); padding: 3px; }
+  html:root[data-redmond] .pinned-top { padding-top: 0; }
+  html:root[data-redmond] .pinned-top h1 { margin: 0 -32px 12px; }
+  html:root[data-redmond] .tabs { justify-content: flex-start; margin: 0 calc(50% - 50vw) 0; padding: 4px 4px 4px calc(50vw - 50%); }
+  html:root[data-redmond] .tabs button { flex: 0 0 150px; height: 32px; }
+  html:root[data-redmond] .sheet { padding-bottom: 12px; }
+  html:root[data-redmond] .confirm-sheet { padding-bottom: 14px; }
+  html:root[data-redmond] .budget-alert-region { bottom: 56px; }
+}

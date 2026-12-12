@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.86 · Draft
-Last Reviewed: 11 December 2026
+Version 1.87 · Draft
+Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -97,6 +97,7 @@ Produced with AI Assistance (Claude Code)
 | 1.84 | 2026-12-11 | Lionel Lam | Audit for testers, pass 1. M-59 removed: the review card's button spacing is a design value, not something a tester can judge or that changes what they can do (it stays in Specification step 5). M-56 removed: it checked a behind-the-scenes change, and M-21, M-25, M-30, M-32, M-35, M-39, M-43 and M-45 already cover what it saw. Section 2 names three window sizes (phone width, tablet width, wide window) and a **[Developer]** mark, now on A-11, B-17, B-20, D-08, O-05, T-11, S-09 and Section P; checks use these in place of pixel widths, and M-05 and U-10 describe the layout instead of measuring it. Switch counts no longer quote a total ("1 of 5 on" in M-37 and M-39 had gone stale). M-54, M-55, M-57, U-11 and U-12 no longer compare with an earlier release. "Normal look" and "usual look" are now the classic theme. M-54 names the review card's **Discard**, not Cancel |
 | 1.85 | 2026-12-11 | Lionel Lam | Audit for testers, pass 2. Section M grouped by subject (layout, loading, budget bars, then each theme), with a note on judging the look against the drawings on Application Screens; IDs kept. Look checks (M-19, M-22–M-25, M-27, M-31, M-35, M-37, M-40, M-41, M-45, M-47, M-51, M-52) rewritten around what a tester can judge, pointing to drawings 9.4–9.6; M-25, M-35 and M-45 no longer need screenshots from before each theme. M-54 folded into M-23 and M-55 into M-22. Long checks split: M-58 into M-58, M-60, M-61 and M-62; U-12 into U-12 and U-13; S-12's phone part into S-14; C-17's review-sheet part into C-18. B-19 marked **[Developer]** |
 | 1.86 | 2026-12-11 | Lionel Lam | S-11: also when more than 10 commits have been pushed since the last app change (1.18.4) |
+| 1.87 | 2026-12-12 | Lionel Lam | New M-63 to M-71: the experimental Redmond Theme; U-09 covers its balloon-tip alert (1.19.0) |
 
 ---
 
@@ -460,6 +461,22 @@ Drawing 9.6 on Application Screens shows the look.
 | M-44 | Wider screens | With it on, use a wide window | The content stays in the centred column, with Log and Summary in two columns. The line under the top band and the line above the tab bar run the whole width of the window. Cards and confirmations open as black dialogs with a white outline in the middle |
 | M-45 | Switched off | Switch Mono Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again |
 
+#### Redmond Theme
+
+Drawing 9.8 on Application Screens shows the look in light.
+
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| M-63 | Redmond Theme | Switch **Redmond Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like drawing 9.8: grey panels, a blue title bar with a small ship holding the screen's heading, group boxes with their heading on the top line, white sunken text boxes, block progress bars, and a taskbar of four raised buttons with the current one pressed in. The Settings row counts it as on |
+| M-64 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: white on black with purple title bars and cyan bars, everything readable. Light: grey with navy title bars. It follows each change at once |
+| M-65 | Only one theme | With it on, switch **Mono Theme** on; then switch Redmond Theme on again; then try **Glossy Theme** and **Glass Theme** | Each switch turns the others off at once (their checkboxes or switches flip), and only the newest theme shows |
+| M-66 | Bars, notes and buttons | With it on: look at Today by category and Summary, with a category over today's budget and one over its monthly budget; open a category on Summary and touch the chart; search History for a merchant; tap and hold a button | The bars are rows of blocks in a white track: navy within budget, amber over today's budget, red over the monthly budget; Summary's pace marker is a black line. The chart's tooltip is pale yellow with a black edge. Search matches are white on navy. A held button looks pressed in |
+| M-67 | Settings | With it on, open Settings, Experimental features, Categories & budgets and Currency | Each page starts with its title bar, with **‹ Settings** below it on the inner pages. **Appearance** is three radio buttons that work as before; the experimental features have checkboxes before their names, which switch as before; the chosen currency is white on navy |
+| M-68 | Cards, confirmations and undo | With it on: parse an expense; open an expense and tap **Delete**; delete one and use **Undo**; open a category's card | Each card is a grey window with its title in a blue bar; its fields are white and sunken, and **Save expense** or **Save** has a black outline. **Delete this expense?** shows a yellow warning triangle and its two buttons side by side, **Delete expense** in red text. **Undo** works |
+| M-69 | Sign-in, reopening and the loading screen | With it on, reload the app, and close and reopen the home-screen app; then switch **Loading Screen** on and reopen; then sign out | The theme shows from the start; the classic theme never flashes first. The loading screen stays white. The sign-in screen has the classic look, and signing in again opens the app in this theme |
+| M-70 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The app is a grey window, centred on a teal desktop (black in dark), with its title bar across the top and two columns on Log and Summary. The taskbar runs along the bottom of the whole window, with the four tab buttons lined up with the app. Cards and confirmations open as windows in the middle |
+| M-71 | Switched off | Switch Redmond Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with the switches back after the feature names |
+
 ### N. Phones
 
 | ID | Test | Steps | Expected result |
@@ -557,7 +574,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 | U-06 | Nothing to say | Delete an expense; edit an expense dated before today; save an expense in a category with no budget; open Log, History and Summary; reload the app | No alert for any of them |
 | U-07 | Tap to go there | Log enough `[TEST]` expenses that Today by category is below the screen; trigger an alert and tap it (not ×) straight away. Then trigger one from History and tap it | The alert closes; the screen scrolls until the category's row is in view (just below the top band, or as far as it scrolls), and the row flashes softly for about a second. From History, it switches to Log first |
 | U-08 | Closing | Trigger an alert and tap **×**; trigger another and swipe it up | Each closes at once and the screen stays where it is |
-| U-09 | Themes and Appearance | Trigger an alert in Light and Dark, then with **Glossy Theme**, **Glass Theme** and **Mono Theme** on in turn, and tap one in Mono | Light: a white card; Dark: a dark grey card. Glossy: a glossy white panel with a gel bar; Glass: frosted glass; Mono: a black card with a white outline and a segmented bar, and the row flashes dark grey with a white outline |
+| U-09 | Themes and Appearance | Trigger an alert in Light and Dark, then with **Glossy Theme**, **Glass Theme**, **Mono Theme** and **Redmond Theme** on in turn, and tap one in Mono | Light: a white card; Dark: a dark grey card. Glossy: a glossy white panel with a gel bar; Glass: frosted glass; Mono: a black card with a white outline and a segmented bar, and the row flashes dark grey with a white outline. Redmond: a pale yellow balloon tip with a black edge, rising from just above the tab bar with its tail pointing down |
 | U-10 | Wider screens and Reduce Motion | Trigger an alert in a wide window; then on a phone with Reduce Motion on, trigger one and tap it | Wide: the alert sits centred over the app's column, narrower than the column, not stretched across the window. Reduce Motion: it fades in and out instead of sliding, and the screen jumps straight to the row |
 | U-11 | Switched off | Switch **Daily Budget Alerts** off and repeat U-02 and U-03 | No alerts, and nothing else about saving changes |
 | U-12 | The alert's bar fills | With **Daily Budget Alerts** on: (1) save an expense that takes a category to 75% or more of today's budget; (2) save one that takes it over; (3) save a category's first expense of the day at 75% or more of its daily budget | (1) Just after the card slides in, its bar grows from where it was before the save, and the ring fills with it. (2) The bar fills to the end in its within-budget colour, then turns amber. (3) The card's bar and ring fill from empty. Each time, the Log screen's bar behind does the same. With Reduce Motion on, neither moves |
