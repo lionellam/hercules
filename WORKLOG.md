@@ -3863,3 +3863,16 @@ Last updated: 12 December 2026
 - M-48, M-49 and M-50 run with the Redmond Theme first, on the local app in a phone-sized window, signed in as the demo account (confirmed with `/api/auth/session`): the date is below the title bar on Log; with no expenses, Log, Summary and History show their plain line with no box around it; with a `[TEST]` expense, Summary shows its category in a group box. Log and Summary were empty in light only, and History in both light and dark. Settings read "1 of 7 on" with the theme on.
 - After the edits: each version header matches its last history row, and the guide pictures still match their drawings.
 - Clean-up: the `[TEST]` expense deleted from the local database, with no `[TEST]` rows left, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+
+---
+
+## 12 December 2026 — Application Screens: Experimental Features in Switch Order
+
+### What Was Done
+- The owner asked for the experimental features' drawings on Application Screens to follow the order of their switches in the app; Daily Budget Alerts was out of place, after the Mono Theme (drawing 9.7), as it was drawn after the first three themes.
+- `Project Hercules - Screens at a Glance.html`: Daily Budget Alerts is now 9.4, after Loading Screen, and the Glossy, Glass and Mono themes move to 9.5, 9.6 and 9.7. The Redmond Theme stays at 9.8. The drawings and captions are otherwise unchanged.
+- Test Plan 1.98: its references to those drawings updated. Earlier worklog, CHANGELOG and Version History entries keep the numbers of their day.
+- Documents only, so the app version stays at 1.19.9.
+
+### Checks
+- The drawings' order matches the Experimental features drawing (9.1), which lists the switches as the app does. No links elsewhere in the repository point at these drawings' anchors. The guide's 14 pictures still match their drawings.

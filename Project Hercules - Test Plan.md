@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.97 · Draft
+Version 1.98 · Draft
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -108,6 +108,7 @@ Produced with AI Assistance (Claude Code)
 | 1.95 | 2026-12-12 | Lionel Lam | C-19: choosing a day closes the date picker (1.19.8) |
 | 1.96 | 2026-12-12 | Lionel Lam | New M-72: the Redmond Theme's confirmation buttons on a phone (1.19.9) |
 | 1.97 | 2026-12-12 | Lionel Lam | Document integrity check: M-48, M-49, M-50 and M-57 cover the Redmond Theme, and M-39 no longer assumes three themes; version header corrected, which had stayed at 1.94 |
+| 1.98 | 2026-12-12 | Lionel Lam | Drawing numbers updated, as Application Screens now shows the experimental features in the order of their switches: Glossy 9.5, Glass 9.6, Mono 9.7 |
 
 ---
 
@@ -422,27 +423,27 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 
 #### Glossy Theme
 
-Drawing 9.4 on Application Screens shows the look.
+Drawing 9.5 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-19 | Glossy Theme | Switch **Glossy Theme** on (Settings → Experimental features), then go to each tab; then look at Log in a narrow, a medium and a wide computer window | It takes effect at once, with no reload, and each tab looks like drawing 9.4: a light pinstriped background, content in white panels, glossy blue buttons and bars, a glossy top band and tab bar with the current tab in blue. The Settings row counts it as on. In every window the top band and tab bar run edge to edge, the title lines up with the content, and the page never scrolls sideways |
+| M-19 | Glossy Theme | Switch **Glossy Theme** on (Settings → Experimental features), then go to each tab; then look at Log in a narrow, a medium and a wide computer window | It takes effect at once, with no reload, and each tab looks like drawing 9.5: a light pinstriped background, content in white panels, glossy blue buttons and bars, a glossy top band and tab bar with the current tab in blue. The Settings row counts it as on. In every window the top band and tab bar run edge to edge, the title lines up with the content, and the page never scrolls sideways |
 | M-20 | Light only | With it on, set Appearance to **Dark**, then **System** on a device in dark mode; then switch Glossy Theme off | With it on, the app stays light, including the phone's status bar. Switched off, the app turns dark, as chosen |
 | M-21 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glossy look shows from the start; the classic theme never flashes first |
 | M-22 | Bars | With it on, on a phone and in a wide window: look at Today by category on Log (one row within today's budget, one over it, one over the month's), and at Summary this month with a full bar, a short bar and one over budget | The bars are glossy: blue, amber over today's budget, red over budget, and how full each one is is easy to see, even a short one. The shine covers the whole bar, with no dull patch at either end. The notes below keep their strong amber and red, and Summary's pace marker shows clearly |
 | M-23 | Buttons | With it on, use the buttons: **Parse** and the review card's **Save expense** and **Discard**; Summary's months and **CSV**; History's month arrows; Settings' Appearance and the Experimental features switches; **Add category** and a retired category's **Restore**; **Delete** on an expense and **Sign out** in Settings, with their confirmations. Try one while it's greyed out | Main buttons, the chosen month and Appearance choice, and switches that are on are glossy blue; **Delete expense** and **Sign out** in their confirmations glossy red; the rest glossy grey. Every label reads clearly, a greyed-out button looks paler than the rest, and every button works as with no theme |
-| M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards, text boxes and undo bar have the glossy look of drawing 9.4, and everything in them reads clearly. **Undo** works |
+| M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards, text boxes and undo bar have the glossy look of drawing 9.5, and everything in them reads clearly. **Undo** works |
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
 | M-25 | Switched off | Switch Glossy Theme off, then visit each tab, Settings and Categories & budgets, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, with nothing glossy left behind |
 | M-26 | Other screens and devices | With it on, sign out; reopen with Loading Screen on; open the app on another device | The sign-in screen and the loading screen look as with it off. On another device or browser where it was never switched on, it is off |
 
 #### Glass Theme
 
-Drawing 9.5 on Application Screens shows the look.
+Drawing 9.6 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-27 | Glass Theme | Switch **Glass Theme** on (Settings → Experimental features), then go to each tab; then look at Log in a narrow, a medium and a wide computer window | It takes effect at once, with no reload, and each tab looks like drawing 9.5: see-through frosted cards over a soft colourful backdrop, a frosted band across the top, a floating tab bar with the current tab in blue, and a solid blue **Parse**. The Settings row counts it as on. In every window the top band runs edge to edge, the title lines up with the content, and the page never scrolls sideways |
+| M-27 | Glass Theme | Switch **Glass Theme** on (Settings → Experimental features), then go to each tab; then look at Log in a narrow, a medium and a wide computer window | It takes effect at once, with no reload, and each tab looks like drawing 9.6: see-through frosted cards over a soft colourful backdrop, a frosted band across the top, a floating tab bar with the current tab in blue, and a solid blue **Parse**. The Settings row counts it as on. In every window the top band runs edge to edge, the title lines up with the content, and the page never scrolls sideways |
 | M-28 | Top band and floating tab bar | With it on, scroll Log, History and Summary to the bottom and back | The content scrolls under the top band and the tab bar and shows through them, blurred. The last row of each screen can be scrolled clear of the tab bar; nothing is hidden for good |
 | M-29 | Light and dark | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in dark mode | The glass follows the choice: bright frosted glass in light, smoky glass over a dark backdrop in dark, and the status bar matches |
 | M-30 | Only one theme | With Glass Theme on, switch **Glossy Theme** on; then switch Glass Theme on again | Switching Glossy on turns Glass off at once (its switch flips), and the glossy look shows; switching Glass on turns Glossy off. Only one theme switch is on at a time |
@@ -456,11 +457,11 @@ Drawing 9.5 on Application Screens shows the look.
 
 #### Mono Theme
 
-Drawing 9.6 on Application Screens shows the look.
+Drawing 9.7 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-37 | Mono Theme | Switch **Mono Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload, and each tab looks like drawing 9.6: white text on black in a typewriter-style font, content in boxes with a thin grey outline, a solid white **Parse** and a tab bar of words only, the current one white. Each tab starts with its heading (**Log an expense**, **History**, **Summary**, **Settings**), all the same size, with no ship or name above. The Settings row counts it as on |
+| M-37 | Mono Theme | Switch **Mono Theme** on (Settings → Experimental features), then go to each tab | It takes effect at once, with no reload, and each tab looks like drawing 9.7: white text on black in a typewriter-style font, content in boxes with a thin grey outline, a solid white **Parse** and a tab bar of words only, the current one white. Each tab starts with its heading (**Log an expense**, **History**, **Summary**, **Settings**), all the same size, with no ship or name above. The Settings row counts it as on |
 | M-38 | Dark only | With it on, set Appearance to **Light**, then **Dark**, then **System** with the device in light mode; then switch Mono Theme off | The app stays black whatever Appearance says, and so does the phone's status bar. With the switch off, the app follows the Appearance choice again |
 | M-39 | Only one theme | With Mono Theme on, switch **Glass Theme** on; then **Glossy Theme**; then Mono Theme again | Each switch turns the theme that was on off at once (its switch flips), and only the newest theme shows. Only one theme switch is on at a time |
 | M-40 | Bars, notes and buttons | With it on: look at Today by category and Summary, with a category over today's budget and one over its monthly budget; open a category on Summary; search History for a merchant | The bars are rows of small blocks, white for what's spent and dark grey for what's left, amber when over today's budget and red when over the monthly budget; how full each one is is easy to see. "Daily budget exceeded" is amber and "Monthly budget exceeded" red. The pace marker and chart show clearly; the pie chart keeps its colours. Search matches stand out |

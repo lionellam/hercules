@@ -191,7 +191,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .splash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 22px 50px; text-align: center; background: #ffffff; color: #18181b; }
 .m .splash .art { width: 130px; height: 130px; border-radius: 23px; margin: 0 auto; }
 .m .splash h6 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin: 15px 0 0; }
-/* 9.4: the experimental Glossy Theme, as in the app's glossy.css: light whatever the App theme */
+/* 9.5: the experimental Glossy Theme, as in the app's glossy.css: light whatever the App theme */
 body .m.gl, body.mdark .m.gl { --m-bg: #fff; --m-text: #18181b; --m-muted: #6b6b73; --m-line: #e2e2e2; --m-soft: #f1f1f1; --m-bar: #1660c9; --m-bad: #b91c1c; --m-warn-text: #b45309; color-scheme: light;
   --gl-shine: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)) center 1px / calc(100% - 6px) 48% no-repeat;
   --gl-blue: linear-gradient(180deg, #94b8e4 0%, #6a9ed6 45%, #74ade0 72%, #aedcf6 100%);
@@ -213,7 +213,7 @@ body .m.gl, body.mdark .m.gl { --m-bg: #fff; --m-text: #18181b; --m-muted: #6b6b
 .m.gl .dn .wm span { color: #fff; }
 .m.gl .tabs { border-top: 1px solid #9a9a9a; background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 50%, #d6d6d6 51%, #ececec 100%); box-shadow: inset 0 1px 0 #fff; }
 .m.gl .tabs .on { color: #1660c9; }
-/* 9.5: the experimental Glass Theme, as in the app's glass.css, shown in light whatever the App theme */
+/* 9.6: the experimental Glass Theme, as in the app's glass.css, shown in light whatever the App theme */
 body .m.gs, body.mdark .m.gs { --m-bg: #fff; --m-text: #111; --m-muted: rgba(17,17,17,.6); --m-line: rgba(0,0,0,.08); --m-soft: rgba(120,120,128,.14); --m-bar: #0a64e0; --m-bad: #d92d20; --m-warn: #e08a00; --m-warn-text: #a45a00; color-scheme: light;
   --gs-edge: rgba(255,255,255,.7); --gs-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
   background: radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
@@ -233,7 +233,7 @@ body .m.gs, body.mdark .m.gs { --m-bg: #fff; --m-text: #111; --m-muted: rgba(17,
   -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: var(--gs-hi), 0 8px 20px rgba(30,40,70,.12); }
 .m.gs .tabs span { padding: 4px 0; border-radius: 999px; }
 .m.gs .tabs .on { color: #0a64e0; background: rgba(255,255,255,.8); box-shadow: var(--gs-hi); }
-/* 9.6: the experimental Mono Theme, as in the app's mono.css: dark only, whatever the App theme */
+/* 9.7: the experimental Mono Theme, as in the app's mono.css: dark only, whatever the App theme */
 body .m.mo, body.mdark .m.mo { --m-bg: #000; --m-text: #fff; --m-muted: #8f8f8f; --m-line: #2e2e2e; --m-soft: #1a1a1a; --m-bar: #fff; --m-bad: #ff6b6b; --m-warn: #f59e0b; --m-warn-text: #fbbf24; color-scheme: dark;
   background: #000; color: #fff; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 /* Log: the label, then the date just below it */
@@ -1166,66 +1166,6 @@ html.wv-lock { overflow: hidden; }
       <figcaption><span class="no">9.3</span><b>Experimental Feature - Loading Screen.</b> Shows the app logo while the app starts, then fades to the <b>Log</b> screen once your expenses have loaded.</figcaption>
     </figure>
     <figure id="s9-4">
-      <div class="phone"><div class="m gl">
-        <div class="top">
-          <h5>Log an expense</h5>
-          <div class="sub">Saturday, 7 November</div>
-          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
-          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
-        </div>
-        <div class="body">
-          <div class="gl-panel">
-            <div class="h">TODAY BY CATEGORY</div>
-            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
-          </div>
-        </div>
-        <div class="tabs" data-on="log"></div>
-      </div></div>
-      <figcaption><span class="no">9.4</span><b>Experimental Feature - Glossy Theme.</b> Gives the app a glossy, early-2000s look, with shiny buttons and bars, pinstripes and soft panels.</figcaption>
-    </figure>
-    <figure id="s9-5">
-      <div class="phone"><div class="m gs">
-        <div class="top">
-          <h5>Log an expense</h5>
-          <div class="sub">Saturday, 7 November</div>
-          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
-          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
-        </div>
-        <div class="body">
-          <div class="gs-card">
-            <div class="h">TODAY BY CATEGORY</div>
-            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
-          </div>
-        </div>
-        <div class="tabs" data-on="log"></div>
-      </div></div>
-      <figcaption><span class="no">9.5</span><b>Experimental Feature - Glass Theme.</b> Gives the app frosted, see-through surfaces that float over your expenses, in light or dark.</figcaption>
-    </figure>
-    <figure id="s9-6">
-      <div class="phone"><div class="m mo">
-        <div class="top">
-          <h5>Log an expense</h5>
-          <div class="sub">Saturday, 7 November</div>
-          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
-          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
-        </div>
-        <div class="body">
-          <div class="mo-box">
-            <div class="h">TODAY BY CATEGORY</div>
-            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
-            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
-          </div>
-        </div>
-        <div class="tabs" data-on="log"></div>
-      </div></div>
-      <figcaption><span class="no">9.6</span><b>Experimental Feature - Mono Theme.</b> Shows the app in high-contrast white on black, with a monospaced font and outlined boxes, in dark only.</figcaption>
-    </figure>
-    <figure id="s9-7">
       <div class="phone"><div class="m">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1249,7 +1189,67 @@ html.wv-lock { overflow: hidden; }
         </div>
         <div class="tabs" data-on="log"></div>
       </div></div>
-      <figcaption><span class="no">9.7</span><b>Experimental Feature - Daily Budget Alerts.</b> Straight after you save an expense, an alert at the top tells you when a category is nearing or over today's budget, with its bar from <b>Today by category</b>. Tap it to go to that category's row.</figcaption>
+      <figcaption><span class="no">9.4</span><b>Experimental Feature - Daily Budget Alerts.</b> Straight after you save an expense, an alert at the top tells you when a category is nearing or over today's budget, with its bar from <b>Today by category</b>. Tap it to go to that category's row.</figcaption>
+    </figure>
+    <figure id="s9-5">
+      <div class="phone"><div class="m gl">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="gl-panel">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.5</span><b>Experimental Feature - Glossy Theme.</b> Gives the app a glossy, early-2000s look, with shiny buttons and bars, pinstripes and soft panels.</figcaption>
+    </figure>
+    <figure id="s9-6">
+      <div class="phone"><div class="m gs">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="gs-card">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.6</span><b>Experimental Feature - Glass Theme.</b> Gives the app frosted, see-through surfaces that float over your expenses, in light or dark.</figcaption>
+    </figure>
+    <figure id="s9-7">
+      <div class="phone"><div class="m mo">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="mo-box">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.7</span><b>Experimental Feature - Mono Theme.</b> Shows the app in high-contrast white on black, with a monospaced font and outlined boxes, in dark only.</figcaption>
     </figure>
     <figure id="s9-8">
       <div class="phone"><div class="m cd">
