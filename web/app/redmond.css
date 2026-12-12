@@ -95,9 +95,13 @@ html:root[data-redmond] .input-wrap .row-end { margin-top: 8px; }
 html:root[data-redmond] .search-field { border-radius: 0; background: var(--d-field); box-shadow: var(--d-sunken); }
 html:root[data-redmond] .search-field:focus-within { box-shadow: var(--d-sunken); }
 html:root[data-redmond] .field input,
-html:root[data-redmond] .field select { background: var(--d-field); box-shadow: var(--d-sunken); padding: 5px 7px; text-align: left; text-align-last: left; font-weight: 400; }
+html:root[data-redmond] .field select { background: var(--d-field); box-shadow: var(--d-sunken); padding: 5px 7px; border-radius: 0; text-align: left; text-align-last: left; font-weight: 400; }
 html:root[data-redmond] .field input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 html:root[data-redmond] .field { border-top: 0; padding: 4px 0; }
+/* One label width on the expense card, so its boxes line up and are the same length whatever the label (1.19.4). Wide
+   enough for "Merchant" in Verdana, the phones' font, which is wider than Tahoma. Not on the category card: its long
+   "Monthly budget" label would leave too little room for the name on a phone */
+html:root[data-redmond] .field > label[for^="f-"]:first-child { width: 78px; }
 html:root[data-redmond] .amount-field input { background: var(--d-field); box-shadow: var(--d-sunken); padding: 2px 8px; font-size: 28px; }
 html:root[data-redmond] .currency-pick { border-radius: 0; background: var(--bg); box-shadow: var(--d-raised); }
 html:root[data-redmond] .today-total { box-shadow: var(--d-thin); padding: 6px 8px; color: var(--text); }

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.90 · Draft
+Version 1.91 · Draft
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -101,6 +101,7 @@ Produced with AI Assistance (Claude Code)
 | 1.88 | 2026-12-12 | Lionel Lam | M-70: the taskbar sits flush along the bottom of a wide window, side to side, with its buttons centred (1.19.1) |
 | 1.89 | 2026-12-12 | Lionel Lam | M-70: when History scrolls, a band of desktop stays above the window (1.19.2) |
 | 1.90 | 2026-12-12 | Lionel Lam | M-70: the taskbar is as wide as the app window, with desktop on either side (1.19.3) |
+| 1.91 | 2026-12-12 | Lionel Lam | M-68: the expense card's boxes line up and are the same length (1.19.4) |
 
 ---
 
@@ -475,7 +476,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 | M-65 | Only one theme | With it on, switch **Mono Theme** on; then switch Redmond Theme on again; then try **Glossy Theme** and **Glass Theme** | Each switch turns the others off at once (their checkboxes or switches flip), and only the newest theme shows |
 | M-66 | Bars, notes and buttons | With it on: look at Today by category and Summary, with a category over today's budget and one over its monthly budget; open a category on Summary and touch the chart; search History for a merchant; tap and hold a button | The bars are rows of blocks in a white track: navy within budget, amber over today's budget, red over the monthly budget; Summary's pace marker is a black line. The chart's tooltip is pale yellow with a black edge. Search matches are white on navy. A held button looks pressed in |
 | M-67 | Settings | With it on, open Settings, Experimental features, Categories & budgets and Currency | Each page starts with its title bar, with **‹ Settings** below it on the inner pages. **Appearance** is three radio buttons that work as before; the experimental features have checkboxes before their names, which switch as before; the chosen currency is white on navy |
-| M-68 | Cards, confirmations and undo | With it on: parse an expense; open an expense and tap **Delete**; delete one and use **Undo**; open a category's card | Each card is a grey window with its title in a blue bar; its fields are white and sunken, and **Save expense** or **Save** has a black outline. **Delete this expense?** shows a yellow warning triangle and its two buttons side by side, **Delete expense** in red text. **Undo** works |
+| M-68 | Cards, confirmations and undo | With it on: parse an expense; open an expense and tap **Delete**; delete one and use **Undo**; open a category's card | Each card is a grey window with its title in a blue bar; its fields are white and sunken with square corners (on the expense card, Category, Merchant, Date and Remarks line up and are the same length), and **Save expense** or **Save** has a black outline. **Delete this expense?** shows a yellow warning triangle and its two buttons side by side, **Delete expense** in red text. **Undo** works |
 | M-69 | Sign-in, reopening and the loading screen | With it on, reload the app, and close and reopen the home-screen app; then switch **Loading Screen** on and reopen; then sign out | The theme shows from the start; the classic theme never flashes first. The loading screen stays white. The sign-in screen has the classic look, and signing in again opens the app in this theme |
 | M-70 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The app is a grey window, centred on a teal desktop (black in dark), with its title bar across the top and two columns on Log and Summary. The taskbar sits flush against the bottom of the screen with no gap below it, as wide as the app window and lined up under it, with desktop on either side, and the four tab buttons centred; the end of a long History list isn't hidden behind it. Scrolling a long History list, a band of desktop stays above the window's title bar, and nothing shows through it. Cards and confirmations open as windows in the middle |
 | M-71 | Switched off | Switch Redmond Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with the switches back after the feature names |

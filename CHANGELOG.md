@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.4 — 12 December 2026
+
+**Fixed**
+- **Redmond Theme** (experimental): on the expense card, the Category, Merchant, Date and Remarks boxes now line up and are the same length. Before, each started where its label ended, so Date was the longest. The Category box no longer has rounded corners in some browsers.
+
+---
+
 ## 1.19.3 — 12 December 2026
 
 **Changed**

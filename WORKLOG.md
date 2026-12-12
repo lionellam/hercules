@@ -3719,4 +3719,22 @@ Last updated: 12 December 2026
 - Every rule in `web/app/redmond.css` still starts with `html:root[data-redmond]`, so the look with the switch off is unchanged.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked on their MacBook that the Redmond Theme's taskbar lines up with the app window.
 
+---
+
+## 12 December 2026 — Version 1.19.4: Redmond Theme's Expense Card Boxes Line Up
+
+### What Was Found
+- The owner sent a screenshot of the expense card with the Date box longer than the others. Cause: each box fills the row from the end of its label, and "Date" is the shortest label. Without the theme this doesn't show, as the fields have no box. The Category box also had the browser's own rounded corners.
+
+### What Was Done
+- `web/app/redmond.css`: one label width (78 pixels) on the expense card, and square corners on every card field. The width fits the longest label, "Merchant", in Verdana (70 pixels), the phones' font.
+- The category card keeps its boxes as they were. Lining them up was tried and dropped: the long "Monthly budget (SGD)" label would leave the Name box 139 pixels on a phone instead of 273, too short for names such as "Professional Development".
+- Version 1.19.4. Specification 1.08 (Section 4.18), Test Plan 1.91 (M-68), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses and the theme on: the four boxes start at the same place and are the same length on a 375-pixel screen (233 pixels, in light and dark) and in a 1,280-pixel window (338 pixels). The Date box is still 2 pixels taller than the others, as before.
+- The only new rule starts with `html:root[data-redmond]`, so the look with the switch off is unchanged.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.07 · Draft 
+Version 1.08 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -117,6 +117,7 @@ Produced with AI Assistance (Claude Code)
 | 1.05 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar sits flush along the bottom of the whole window with its four buttons centred (1.19.1) |
 | 1.06 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, a band of desktop stays above the window when a long page such as History scrolls (1.19.2) |
 | 1.07 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar is as wide as the app window, with desktop on either side (1.19.3) |
+| 1.08 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): the expense card's boxes line up and are the same length (1.19.4) |
 
 ---
 
@@ -634,7 +635,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Top of each screen | The screen's own heading becomes a title bar: white bold text on a navy-to-blue bar (purple in dark), with the ship as a small pixelated icon at its left. It is always the first thing at the top, including on Settings' pages, where **‹ Settings** sits just below it |
 | Content | Grouped in group boxes: a thin etched line around each group, with the group's heading sitting on the top line. These are Log and Summary's columns, the Settings groups, the currency list and the experimental features list. On History, each day is one box, with the day in bold at the top, in searches too. A panel with nothing in it isn't drawn (Section 4.17) |
 | Buttons | Square grey buttons with a raised edge, which look pressed in while tapped. The main button (**Parse**, **Save expense**, **Save**, **Add category** and the like) has an extra black outline. **Delete**, **Retire**, **Delete expense** and **Sign out** have red text. A button that can't be used has greyed, engraved text |
-| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left |
+| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length |
 | Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark) |
 | Budget bars | Block progress bars: small navy blocks (cyan in dark) in a sunken white track, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a black line across the bar |
 | Notes and tooltips | Summary's chart tooltip and the "Not included" bubble are pale yellow with a black edge, like the period's tooltips, and the "Budget not set" pill matches them; in dark, all three are black with a white edge |
