@@ -3841,3 +3841,25 @@ Last updated: 12 December 2026
 - Lesson: check the Redmond Theme's text with Verdana as well as Tahoma, since phones use the wider one.
 - Clean-up: the `[TEST]` expense deleted from the local database, with no `[TEST]` rows left, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
 - **Confirmed (12 December 2026):** after the deploy, the owner checked on their iPhone that the confirmation button labels stay on one line.
+
+---
+
+## 12 December 2026 — Document Integrity Check After 1.19.9
+
+### What Was Found
+- Covered everything since the last check: 1.18.4 and 1.19.0 to 1.19.9. The app version, CHANGELOG and tags agree; Architecture decisions and Test Plan IDs have no gaps or duplicates; the 14 guide pictures match their Application Screens drawings; and the four live pages matched the repository. Five things to fix, agreed by the owner:
+  1. The version headers of the Specification, Architecture and Test Plan were behind their Version History. A slip in 1.19.8 and 1.19.9, where the history rows were added but the headers weren't changed.
+  2. The Project Plan named three themes, without the Redmond Theme.
+  3. The Specification's Settings example read "1 of 6 on"; there are seven switches since 1.19.0.
+  4. The Settings drawing in the user guide and on Application Screens read "2 of 6 on".
+  5. Some Test Plan checks and Architecture decision 53 still assumed three themes.
+
+### What Was Done
+- Specification 1.14, Architecture 0.92, Test Plan 1.97 and Project Plan 0.18, with their headers corrected. Both drawings read "2 of 7 on", and the guide's "Updated" date is today's.
+- Documents only, so the app version stays at 1.19.9.
+- Lesson: when adding a Version History row, change the version header in the same edit.
+
+### Checks
+- M-48, M-49 and M-50 run with the Redmond Theme first, on the local app in a phone-sized window, signed in as the demo account (confirmed with `/api/auth/session`): the date is below the title bar on Log; with no expenses, Log, Summary and History show their plain line with no box around it; with a `[TEST]` expense, Summary shows its category in a group box. Log and Summary were empty in light only, and History in both light and dark. Settings read "1 of 7 on" with the theme on.
+- After the edits: each version header matches its last history row, and the guide pictures still match their drawings.
+- Clean-up: the `[TEST]` expense deleted from the local database, with no `[TEST]` rows left, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.

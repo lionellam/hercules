@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.17 · Draft 
-Last Reviewed: 11 December 2026
+Version 0.18 · Draft 
+Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -27,6 +27,7 @@ Produced with AI Assistance (Claude Code)
 | 0.15 | 2026-11-16 | Lionel Lam | Settings includes the experimental features page (1.4.0) |
 | 0.16 | 2026-11-28 | Lionel Lam | Budget Tracking includes the Log screen's daily budget bars (1.9.0) |
 | 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Budget Tracking includes the experimental Daily Budget Alerts; new Experimental features line naming all six switches; Phase 3 notes daily budgets and Daily Budget Alerts, delivered early; the privacy risk includes the merchant names sent by Intelligent Merchant Selection, as in the Charter |
+| 0.18 | 2026-12-12 | Lionel Lam | Document integrity check: the Experimental features line names the Redmond Theme too |
 
 ---
 
@@ -80,7 +81,7 @@ A high-level look at the functional pieces of the system. These will be broken d
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version
-- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, and three looks for the app — the Glossy, Glass and Mono themes — besides the classic one
+- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, and four looks for the app — the Glossy, Glass, Mono and Redmond themes — besides the classic one
 - **Hosting & Deployment** — Vercel, with a Neon Postgres database; installable as a Progressive Web App (PWA)
 
 ## 6. Milestones & Deliverables (Subject to Revision)

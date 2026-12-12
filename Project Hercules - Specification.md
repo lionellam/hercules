@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.11 · Draft 
+Version 1.14 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -123,6 +123,7 @@ Produced with AI Assistance (Claude Code)
 | 1.11 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme in Firefox, the calendar is outside the Date box, as in other browsers (1.19.7) |
 | 1.12 | 2026-12-12 | Lionel Lam | Section 4.15: in Safari on a Mac, choosing a day closes the date picker (1.19.8) |
 | 1.13 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme, a confirmation's button labels stay on one line (1.19.9) |
+| 1.14 | 2026-12-12 | Lionel Lam | Document integrity check: the Settings example reads "1 of 7 on", counting the Redmond Theme (Section 4.4); version header corrected, which had stayed at 1.11 |
 
 ---
 
@@ -253,7 +254,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget"). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 6 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 7 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
