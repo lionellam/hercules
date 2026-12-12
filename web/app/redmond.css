@@ -98,12 +98,13 @@ html:root[data-redmond] .field input,
 html:root[data-redmond] .field select { background: var(--d-field); box-shadow: var(--d-sunken); padding: 5px 7px; border-radius: 0; text-align: left; text-align-last: left; font-weight: 400; }
 html:root[data-redmond] .field input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 html:root[data-redmond] .field input[type="date"] { width: 100%; margin-left: 0; } /* full length, unlike globals.css on a computer */
-/* Firefox on a computer: clipping its calendar off, as globals.css does, would cut off the end of the box. It stays, inside the
-   box, and the app's own is hidden, keeping its space so the box stays as long as the others (1.19.6) */
+/* Firefox on a computer: its calendar is clipped off, as in globals.css, leaving the app's outside the box (1.19.7). The box
+   runs 22 pixels past its end so that only the extra is cut; its right edge goes with it, so it's drawn again as a background,
+   in the two colours of --d-sunken's right side */
 @supports (-moz-appearance: none) {
   @media (hover: hover) and (pointer: fine) {
-    html:root[data-redmond] .field input[type="date"] { clip-path: none; margin-right: 0; }
-    html:root[data-redmond] .field input[type="date"] + .field-icon { visibility: hidden; }
+    html:root[data-redmond] .field input[type="date"] { margin-right: -22px; padding-right: 0;
+      background: linear-gradient(var(--d-hi), var(--d-hi)) right 22px top 0 / 1px 100% no-repeat, linear-gradient(var(--d-lt), var(--d-lt)) right 23px top 0 / 1px 100% no-repeat, var(--d-field); }
   }
 }
 html:root[data-redmond] .field { border-top: 0; padding: 4px 0; }

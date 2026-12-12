@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.7 — 12 December 2026
+
+**Fixed**
+- **Redmond Theme** (experimental), in Firefox on a computer: the calendar beside the date is now outside the Date box, in line with the pencils, as in other browsers and the other themes.
+
+---
+
 ## 1.19.6 — 12 December 2026
 
 **Fixed**

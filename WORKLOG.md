@@ -3780,3 +3780,19 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed, with the Firefox-only rules present in the built stylesheet.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.
 - **Confirmed (12 December 2026):** after the deploy, the owner checked in Firefox that the date shows one calendar and that the date picker opens.
+
+---
+
+## 12 December 2026 — Version 1.19.7: Redmond Theme's Calendar Outside the Box in Firefox
+
+### What Was Done
+- The owner asked for the Redmond Theme's calendar to be outside the Date box in Firefox, as in the other themes. 1.19.6 had left Firefox's own calendar inside the box there and hidden the app's.
+- `web/app/redmond.css`, Firefox on a computer only: Firefox's calendar is clipped off as in the normal look, and the app's shows beside the box. The box runs 22 pixels past its end so that only the extra is cut off, and its right edge, lost with the clip, is drawn again.
+- Version 1.19.7. Specification 1.11 (Section 4.18), Architecture 0.90 (decision 38), Test Plan 1.94 (C-19), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- The local app in Firefox 162 (run without a window, with a temporary profile), signed in as the demo account (confirmed with `/api/auth/session`), with a `[TEST]` expense's edit sheet open and the Redmond Theme on, in light and dark and in a 600-pixel window: one calendar, outside the box and in line with the pencils, and the Date box starts and ends level with Merchant's. A click on the date, the end of the box or the calendar lands on the date or the calendar. The Glass Theme (dark) is as in 1.19.6.
+- The new rules start with `html:root[data-redmond]` and apply only in Firefox, so the look with the switch off and in other browsers is unchanged.
+- Not checked: the date picker opening from a click in Firefox with the Redmond Theme on.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.

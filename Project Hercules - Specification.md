@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.10 · Draft 
+Version 1.11 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -120,6 +120,7 @@ Produced with AI Assistance (Claude Code)
 | 1.08 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): the expense card's boxes line up and are the same length (1.19.4) |
 | 1.09 | 2026-12-12 | Lionel Lam | Section 4.15: on a computer, the date on the review and edit sheets also sits at the right in Safari; clicking the date or its calendar opens the date picker (1.19.5) |
 | 1.10 | 2026-12-12 | Lionel Lam | Section 4.15: one calendar beside Date in Firefox on a computer too; Section 4.18: with the Redmond Theme, Firefox's own calendar, inside the box (1.19.6) |
+| 1.11 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme in Firefox, the calendar is outside the Date box, as in other browsers (1.19.7) |
 
 ---
 
@@ -637,7 +638,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Top of each screen | The screen's own heading becomes a title bar: white bold text on a navy-to-blue bar (purple in dark), with the ship as a small pixelated icon at its left. It is always the first thing at the top, including on Settings' pages, where **‹ Settings** sits just below it |
 | Content | Grouped in group boxes: a thin etched line around each group, with the group's heading sitting on the top line. These are Log and Summary's columns, the Settings groups, the currency list and the experimental features list. On History, each day is one box, with the day in bold at the top, in searches too. A panel with nothing in it isn't drawn (Section 4.17) |
 | Buttons | Square grey buttons with a raised edge, which look pressed in while tapped. The main button (**Parse**, **Save expense**, **Save**, **Add category** and the like) has an extra black outline. **Delete**, **Retire**, **Delete expense** and **Sign out** have red text. A button that can't be used has greyed, engraved text |
-| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length. In Firefox on a computer, the calendar is Firefox's own, inside the Date box |
+| Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length. Their pencils and calendar are outside the boxes |
 | Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark) |
 | Budget bars | Block progress bars: small navy blocks (cyan in dark) in a sunken white track, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a black line across the bar |
 | Notes and tooltips | Summary's chart tooltip and the "Not included" bubble are pale yellow with a black edge, like the period's tooltips, and the "Budget not set" pill matches them; in dark, all three are black with a white edge |
