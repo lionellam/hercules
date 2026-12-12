@@ -3796,3 +3796,4 @@ Last updated: 12 December 2026
 - Not checked: the date picker opening from a click in Firefox with the Redmond Theme on.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked in Firefox that the Redmond Theme's calendar is outside the Date box and that the date picker opens.
