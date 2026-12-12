@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.2 — 12 December 2026
+
+**Fixed**
+- **Redmond Theme** (experimental), on tablets and computers: scrolling a long page such as History no longer takes the window up to the top edge of the screen. A band of desktop stays above it, as with a real window.
+
+---
+
 ## 1.19.1 — 12 December 2026
 
 **Fixed**

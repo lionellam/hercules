@@ -250,7 +250,12 @@ html:root[data-redmond] .splash { font-family: var(--font-inter), -apple-system,
   html:root[data-redmond] { background: var(--d-desk); }
   html:root[data-redmond]:has(.tabs) { background: linear-gradient(to top, var(--bg) 0 38px, var(--d-hi) 38px 39px, var(--d-lt) 39px 40px, var(--d-desk) 40px) fixed; }
   html:root[data-redmond] .app { background: var(--bg); box-shadow: var(--d-window); margin-top: 16px; min-height: calc(100dvh - 16px); padding: 3px 3px 44px; }
-  html:root[data-redmond] .pinned-top { padding-top: 0; }
+  /* When a long page such as History scrolls, the window stays below a band of desktop, as a window would (1.19.2): the
+     band is fixed across the top, hiding what scrolls under it, and the title bar stops just below it, drawing the
+     window's top and side edges itself (the window's own top edge has scrolled away). Unscrolled, it looks as before */
+  html:root[data-redmond]:has(.tabs)::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 16px; z-index: 2; background: var(--d-desk); }
+  html:root[data-redmond] .pinned-top { top: 16px; margin: -3px -35px 0; padding: 3px 35px 0;
+    box-shadow: inset 1px 1px var(--d-lt), inset 2px 2px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); }
   html:root[data-redmond] .pinned-top h1 { margin: 0 -32px 12px; }
   html:root[data-redmond] .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; justify-content: center; padding: 4px 4px calc(env(safe-area-inset-bottom) + 4px); }
   html:root[data-redmond] .tabs button { flex: 0 0 150px; height: 32px; }

@@ -3687,3 +3687,21 @@ Last updated: 12 December 2026
 - Every rule in `web/app/redmond.css` still starts with `html:root[data-redmond]`, so the look with the switch off is unchanged (the 1.19.0 proof stands).
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+
+---
+
+## 12 December 2026 — Version 1.19.2: Redmond Theme's Window Keeps Its Place When Scrolling
+
+### What Was Found
+- The owner noticed on a computer that scrolling History, the only page long enough to scroll there, took the whole window up to the top edge of the screen, losing the band of desktop above it, so it no longer looked like a window. Cause: the page scrolls as a whole and the title bar, kept in view at the very top (`top: 0`), followed it.
+
+### What Was Done
+- `web/app/redmond.css`, wide screens only: a 16-pixel band of desktop is fixed across the top of the screen, hiding what scrolls under it, and the title bar stays in view just below it (`top: 16px`), drawing the window's top and side edges itself, since the window's own top edge scrolls away. Unscrolled, the page is laid out exactly as before. Only the look changed: History, Summary and Settings still scroll the whole page, as without the theme.
+- Version 1.19.2. Specification 1.06 (Section 4.18), Test Plan 1.89 (M-70), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses, the theme on, in a 1,024 by 600 window: at the end of History (scrolled 321 pixels), the title bar's top stays at 16, under the desktop band, the same as unscrolled. Unscrolled, the window, the section at the top and the title bar line up as in 1.19.1 (16 from the top; the title bar 3 pixels in from the window's edge).
+- Every rule in `web/app/redmond.css` still starts with `html:root[data-redmond]`, so the look with the switch off is unchanged.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+
