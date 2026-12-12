@@ -3818,3 +3818,4 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Slip: the first run on the review sheet tested the edit sheet again, as the test program hadn't closed it. The output showed the wrong card title, and the test was run again on the right sheet.
 - Clean-up: the `[TEST]` expense and the test's parse entry deleted from the local database, with no `[TEST]` rows left, the test browser signed out, the test programs deleted, and `npm run allow -- remove demo@example.com` run.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked in Safari on their Mac that choosing a day closes the date picker.
