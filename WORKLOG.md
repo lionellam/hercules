@@ -3840,3 +3840,4 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Lesson: check the Redmond Theme's text with Verdana as well as Tahoma, since phones use the wider one.
 - Clean-up: the `[TEST]` expense deleted from the local database, with no `[TEST]` rows left, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked on their iPhone that the confirmation button labels stay on one line.
