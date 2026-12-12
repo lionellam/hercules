@@ -3758,3 +3758,4 @@ Last updated: 12 December 2026
 - Not checked: opening the date picker by clicking in Safari, and the review sheet after Parse, which uses the same card.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, `npm run allow -- remove demo@example.com` run, and the test program deleted.
+- **Confirmed (12 December 2026):** after the deploy, the owner checked on their MacBook and iPhone that the date is right-aligned.
