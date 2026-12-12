@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules: the date in Safari on a Mac (mockup)</title>
+<style>
+:root { --bg:#fff; --text:#18181b; --muted:#71717a; --line:#e7e7e4; --accent:#18181b; --at:#fff; --soft:#f4f4f5; --bad:#b91c1c; --page:#d9d9dc; --hit:#2a78d6; }
+body.dark { --bg:#18181b; --text:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --accent:#f4f4f5; --at:#18181b; --soft:#27272a; --bad:#f87171; --page:#09090b; --hit:#6da7ec; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif; background:var(--page); color:var(--text); padding:28px 20px 40px; -webkit-font-smoothing:antialiased; }
+main { max-width:1020px; margin:0 auto; }
+h1 { font-size:20px; } .lead { margin:8px 0 16px; font-size:14px; line-height:1.5; max-width:720px; }
+.bar { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:22px; font-size:14px; } .bar label { display:flex; gap:7px; align-items:center; cursor:pointer; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:28px; }
+h2 { font-size:15px; margin-bottom:10px; } .note { font-size:13px; line-height:1.5; margin-top:10px; }
+.sheet { background:var(--bg); border-radius:20px; padding:24px 20px 20px; max-width:480px; }
+.title { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px; }
+.raw { font-size:13px; color:var(--muted); font-style:italic; margin-bottom:10px; }
+.amt { display:flex; align-items:center; gap:6px; margin-bottom:14px; } .cur { background:var(--soft); border-radius:8px; padding:4px 9px; font-size:16px; font-weight:600; } .cur small { font-size:10px; } .n { font-size:34px; line-height:1.2; }
+.field { display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line); font-size:15px; }
+.l { color:var(--muted); } .v { flex:1; text-align:right; font-weight:500; }
+.field i { width:18px; height:18px; margin-left:-4px; display:grid; place-items:center; color:var(--muted); } .field svg { width:16px; height:16px; }
+.date .v { font-variant-numeric:tabular-nums; letter-spacing:.03em; min-height:22px; display:flex; align-items:center; }
+.now .v { justify-content:flex-start; } .new .v { flex:none; margin-left:auto; }
+.hits .date .v, .hits .date i { outline:1.5px dashed var(--hit); outline-offset:2px; border-radius:3px; }
+.actions { display:flex; justify-content:space-between; margin-top:14px; font-size:15px; font-weight:600; } .actions span > span, .del { height:44px; padding:0 20px; display:inline-flex; align-items:center; border-radius:12px; }
+.r { display:flex; gap:8px; } .del { color:var(--bad); } .can { color:var(--muted); } .save { background:var(--accent); color:var(--at); }
+</style></head><body><main>
+<h1>The date in Safari on a Mac</h1>
+<p class="lead">Edit expense in the app's normal look. Only the Date row changes. These are drawings, so they look the same in every browser. Built as proposed in 1.19.5 (12 December 2026).</p>
+<div class="bar"><label><input type="checkbox" onchange="document.body.classList.toggle('dark',this.checked)"> Dark</label>
+<label><input type="checkbox" onchange="document.body.classList.toggle('hits',this.checked)"> Outline where a click opens the date picker</label></div>
+<div class="grid">
+<section><h2>Now, in Safari on a Mac</h2><div class="sheet"><div class="title">Edit expense</div><p class="raw">“Lunch at LJS for $4.50”</p>
+<div class="amt"><b class="cur">SGD <small>▾</small></b><b class="n">4.50</b></div>
+<div class="field "><span class="l">Category</span><span class="v">Food &amp; Dining</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div><div class="field "><span class="l">Merchant</span><span class="v">Long John Silver's</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div><div class="field date now"><span class="l">Date</span><span class="v">12/12/2026</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i></div><div class="field "><span class="l">Remarks</span><span class="v">with the team</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div>
+<div class="actions"><span class="del">Delete</span><span class="r"><span class="can">Cancel</span><span class="save">Save</span></span></div></div><p class="note">The date box fills the row, and Safari puts the date at its left.</p></section>
+<section><h2>Proposed</h2><div class="sheet"><div class="title">Edit expense</div><p class="raw">“Lunch at LJS for $4.50”</p>
+<div class="amt"><b class="cur">SGD <small>▾</small></b><b class="n">4.50</b></div>
+<div class="field "><span class="l">Category</span><span class="v">Food &amp; Dining</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div><div class="field "><span class="l">Merchant</span><span class="v">Long John Silver's</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div><div class="field date new"><span class="l">Date</span><span class="v">12/12/2026</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i></div><div class="field "><span class="l">Remarks</span><span class="v">with the team</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></div>
+<div class="actions"><span class="del">Delete</span><span class="r"><span class="can">Cancel</span><span class="save">Save</span></span></div></div><p class="note">The date sits at the right, as it does on the iPhone and in Chrome and Firefox. Its box is only as wide as the date, so the empty space beside "Date" no longer opens the date picker; the date and the calendar still do.</p></section>
+</div></main></body></html>

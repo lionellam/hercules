@@ -102,6 +102,11 @@ textarea::placeholder { color: var(--muted); }
 .field input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 1.4em; cursor: pointer; }
 .field input[type="date"]::-webkit-date-and-time-value { text-align: right; margin: 0; }
 .field input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+/* Safari on a Mac ignores both right alignments above and draws the date at the left of its box. With a mouse or trackpad, the box is
+   only as wide as the date and sits at the right (1.19.5). Phones keep the full-width box, which is easier to tap */
+@media (hover: hover) and (pointer: fine) {
+  .field input[type="date"] { width: auto; margin-left: auto; }
+}
 .toast { margin-top: 12px; color: var(--good); font-size: 14px; font-weight: 500; text-align: center; }
 .error { margin-top: 12px; color: var(--bad); font-size: 14px; text-align: center; }
 .recent-h { margin-top: 28px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.5 — 12 December 2026
+
+**Fixed**
+- In Safari on a Mac, the date on the review and edit sheets now sits at the right, in line with the other values, as it already did on iPhone and in Chrome and Firefox. On a computer, click the date or its calendar to open the date picker; the empty space beside the date no longer does.
+
+---
+
 ## 1.19.4 — 12 December 2026
 
 **Fixed**

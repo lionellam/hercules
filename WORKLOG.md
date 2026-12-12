@@ -3738,3 +3738,23 @@ Last updated: 12 December 2026
 - The only new rule starts with `html:root[data-redmond]`, so the look with the switch off is unchanged.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.
+
+---
+
+## 12 December 2026 — Version 1.19.5: the Date at the Right in Safari on a Mac
+
+### What Was Found
+- The owner sent a screenshot of the edit sheet on a computer, with the date at the left of its row, though it sits at the right on their iPhone. A test page with the app's own rules showed it at the right in Chrome and Firefox and at the left only in the Mac's Safari engine. Safari ignores `text-align` on date boxes; the rule added in 1.3.1 (`::-webkit-date-and-time-value`) works only on iPhone, as Safari on a Mac builds its date box differently. It wasn't caused by the Redmond Theme.
+
+### What Was Done
+- The owner chose the fix from a mockup (`design/mac-date-alignment-mockups.html`). `web/app/globals.css`: with a mouse or trackpad (`hover: hover` and `pointer: fine`), the date box is only as wide as the date and is pushed to the right. Trade-off, as shown on the mockup: the empty space beside the date no longer opens the date picker; the date and its calendar still do. Phones keep the full-width box.
+- `web/app/redmond.css`: the Redmond Theme keeps its full-length Date box.
+- Two other ways were tried on the test page and made no difference in Safari: aligning the date's inner part (`::-webkit-datetime-edit`) with `text-align` or with flex.
+- Version 1.19.5. Specification 1.09 (Section 4.15), Architecture 0.88 (decision 38), Test Plan 1.92 (new C-19), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- The local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses, run in the Mac's Safari engine (WebKit, in a small test program rather than Safari itself): on the edit sheet, the date's box ends level with Merchant's in the normal look (light and dark) and in the Glass, Glossy and Mono themes; with the Redmond Theme it is the same length as Merchant's.
+- In the built-in browser (Chromium): the same in a 1,280-pixel window, and on a phone-sized touch screen the date box still fills its row.
+- Not checked: opening the date picker by clicking in Safari, and the review sheet after Parse, which uses the same card.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, `npm run allow -- remove demo@example.com` run, and the test program deleted.

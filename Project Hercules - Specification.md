@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.08 · Draft 
+Version 1.09 · Draft 
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -118,6 +118,7 @@ Produced with AI Assistance (Claude Code)
 | 1.06 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, a band of desktop stays above the window when a long page such as History scrolls (1.19.2) |
 | 1.07 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): on tablets and computers, the taskbar is as wide as the app window, with desktop on either side (1.19.3) |
 | 1.08 | 2026-12-12 | Lionel Lam | Redmond Theme (Section 4.18): the expense card's boxes line up and are the same length (1.19.4) |
+| 1.09 | 2026-12-12 | Lionel Lam | Section 4.15: on a computer, the date on the review and edit sheets also sits at the right in Safari; clicking the date or its calendar opens the date picker (1.19.5) |
 
 ---
 
@@ -596,7 +597,7 @@ After Parse (Section 4, step 5), the parsed fields are shown in the review card 
 
 The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
 
-A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon.
+A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device. On a computer, clicking the date or its calendar opens the date picker; on a phone, tapping the empty space beside the date does too.
 
 **Clearing a field:** while the amount, Merchant or Remarks is being typed in and has something in it, a round grey × shows at its right, in place of the pencil for Merchant and Remarks. Tapping the × empties the field and leaves the cursor in it, with the keyboard still open, ready for new text; once the field is empty the pencil comes back. Category and Date have none, as they are picked rather than typed. The app draws these icons itself, so they look the same on every device, and every value, the date included, sits flush right.
 
