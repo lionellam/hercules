@@ -239,15 +239,20 @@ html:root[data-redmond] .budget-alert-flash { --flash-tint: color-mix(in srgb, v
 /* The loading screen stays as without the theme (Specification 4.10): white, in the app's usual font */
 html:root[data-redmond] .splash { font-family: var(--font-inter), -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 
-/* Tablets and computers: the app as a window on a teal desktop, with the taskbar along the bottom of the whole window */
+/* Tablets and computers: the app as a window on a teal desktop, with the taskbar along the bottom of the whole window.
+   The taskbar is fixed to the window's bottom edge, from side to side, with its four buttons centred (1.19.1); the app
+   window leaves room for it at the bottom, so nothing is hidden behind it */
 @media (min-width: 768px) {
-  html:root[data-redmond],
   html:root[data-redmond] body { background: var(--d-desk); }
-  html:root[data-redmond] body { overflow-x: clip; }
-  html:root[data-redmond] .app { background: var(--bg); box-shadow: var(--d-window); margin-top: 16px; min-height: calc(100dvh - 16px); padding: 3px; }
+  /* The space kept for a scroll bar at the right shows only the page's own background, which no element can cover; its
+     bottom 40 pixels are drawn as the taskbar (its colour and top edge), so the taskbar runs right to the window's edge;
+     only while the taskbar is on the page, not while the app is loading */
+  html:root[data-redmond] { background: var(--d-desk); }
+  html:root[data-redmond]:has(.tabs) { background: linear-gradient(to top, var(--bg) 0 38px, var(--d-hi) 38px 39px, var(--d-lt) 39px 40px, var(--d-desk) 40px) fixed; }
+  html:root[data-redmond] .app { background: var(--bg); box-shadow: var(--d-window); margin-top: 16px; min-height: calc(100dvh - 16px); padding: 3px 3px 44px; }
   html:root[data-redmond] .pinned-top { padding-top: 0; }
   html:root[data-redmond] .pinned-top h1 { margin: 0 -32px 12px; }
-  html:root[data-redmond] .tabs { justify-content: flex-start; margin: 0 calc(50% - 50vw) 0; padding: 4px 4px 4px calc(50vw - 50%); }
+  html:root[data-redmond] .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; justify-content: center; padding: 4px 4px calc(env(safe-area-inset-bottom) + 4px); }
   html:root[data-redmond] .tabs button { flex: 0 0 150px; height: 32px; }
   html:root[data-redmond] .sheet { padding-bottom: 12px; }
   html:root[data-redmond] .confirm-sheet { padding-bottom: 14px; }

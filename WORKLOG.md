@@ -3668,3 +3668,22 @@ Last updated: 12 December 2026
 ### Assumptions and Notes
 - The theme was built under the working name "Classic Desktop Theme", then renamed **Redmond Theme** by the owner before release, to keep it apart from "the classic theme", the documents' name for the app's own look (Specification 0.99). Its id, attribute and stylesheet follow the new name (`redmond-theme`, `data-redmond`, `web/app/redmond.css`); the mockup page keeps its file name.
 - The mockup's status bar, column headers, × buttons on the dialogs and Welcome window on the sign-in screen weren't built, as agreed; the mockup page notes this.
+
+---
+
+## 12 December 2026 — Version 1.19.1: Redmond Theme's Taskbar on Wide Screens
+
+### What Was Found
+- After the 1.19.0 release, the owner sent a screenshot from a computer's browser: the taskbar stopped short of the window's bottom and sides, leaving gaps of the teal desktop below and beside it, and its buttons started at the app's left edge instead of being centred.
+- Cause: the taskbar was stretched from the app's centred column out to the window's edges with a sum of the window's width (`100vw`) and the column's. On a computer whose browser keeps room for a scroll bar (`scrollbar-gutter: stable`, in `globals.css`), `100vw` and the page's width differ, so the sum came out wrong; and the bar stayed part of the page's flow, not the window's bottom edge.
+
+### What Was Done
+- `web/app/redmond.css`, wide screens only: the taskbar is fixed to the bottom of the window, from its left edge to its right, with the buttons centred; the app window leaves 44 pixels at its bottom so nothing is hidden behind it. The strip kept for a scroll bar can't be covered by any element, so its bottom 40 pixels are painted as the taskbar on the page's own background. Phones are unchanged.
+- Version 1.19.1. Specification 1.05 (Section 4.18, tablets and computers), Test Plan 1.88 (M-70), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses, the theme on, in a 1,280 by 800 window: the taskbar's bottom at 800 (the window's bottom), its left at 0, running into the scroll-bar strip at the right, and the buttons centred (their middle at 632.5, the middle of the page's 1,265 pixels); at the end of History, the last item ends at 707.5, above the taskbar's top at 760. Cards and confirmations still open above it (their layers are 10 and 20, the taskbar's 5).
+- The same in **Dark** (black desktop, black taskbar). While the app is loading, no taskbar band is drawn.
+- Every rule in `web/app/redmond.css` still starts with `html:root[data-redmond]`, so the look with the switch off is unchanged (the 1.19.0 proof stands).
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.

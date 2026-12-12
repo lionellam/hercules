@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.87 · Draft
+Version 1.88 · Draft
 Last Reviewed: 12 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -98,6 +98,7 @@ Produced with AI Assistance (Claude Code)
 | 1.85 | 2026-12-11 | Lionel Lam | Audit for testers, pass 2. Section M grouped by subject (layout, loading, budget bars, then each theme), with a note on judging the look against the drawings on Application Screens; IDs kept. Look checks (M-19, M-22–M-25, M-27, M-31, M-35, M-37, M-40, M-41, M-45, M-47, M-51, M-52) rewritten around what a tester can judge, pointing to drawings 9.4–9.6; M-25, M-35 and M-45 no longer need screenshots from before each theme. M-54 folded into M-23 and M-55 into M-22. Long checks split: M-58 into M-58, M-60, M-61 and M-62; U-12 into U-12 and U-13; S-12's phone part into S-14; C-17's review-sheet part into C-18. B-19 marked **[Developer]** |
 | 1.86 | 2026-12-11 | Lionel Lam | S-11: also when more than 10 commits have been pushed since the last app change (1.18.4) |
 | 1.87 | 2026-12-12 | Lionel Lam | New M-63 to M-71: the experimental Redmond Theme; U-09 covers its balloon-tip alert (1.19.0) |
+| 1.88 | 2026-12-12 | Lionel Lam | M-70: the taskbar sits flush along the bottom of a wide window, side to side, with its buttons centred (1.19.1) |
 
 ---
 
@@ -474,7 +475,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 | M-67 | Settings | With it on, open Settings, Experimental features, Categories & budgets and Currency | Each page starts with its title bar, with **‹ Settings** below it on the inner pages. **Appearance** is three radio buttons that work as before; the experimental features have checkboxes before their names, which switch as before; the chosen currency is white on navy |
 | M-68 | Cards, confirmations and undo | With it on: parse an expense; open an expense and tap **Delete**; delete one and use **Undo**; open a category's card | Each card is a grey window with its title in a blue bar; its fields are white and sunken, and **Save expense** or **Save** has a black outline. **Delete this expense?** shows a yellow warning triangle and its two buttons side by side, **Delete expense** in red text. **Undo** works |
 | M-69 | Sign-in, reopening and the loading screen | With it on, reload the app, and close and reopen the home-screen app; then switch **Loading Screen** on and reopen; then sign out | The theme shows from the start; the classic theme never flashes first. The loading screen stays white. The sign-in screen has the classic look, and signing in again opens the app in this theme |
-| M-70 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The app is a grey window, centred on a teal desktop (black in dark), with its title bar across the top and two columns on Log and Summary. The taskbar runs along the bottom of the whole window, with the four tab buttons lined up with the app. Cards and confirmations open as windows in the middle |
+| M-70 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The app is a grey window, centred on a teal desktop (black in dark), with its title bar across the top and two columns on Log and Summary. The taskbar sits flush against the bottom of the whole window, from edge to edge with no gap below or at either side, with the four tab buttons centred; the end of a long History list isn't hidden behind it. Cards and confirmations open as windows in the middle |
 | M-71 | Switched off | Switch Redmond Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with the switches back after the feature names |
 
 ### N. Phones

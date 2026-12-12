@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.1 — 12 December 2026
+
+**Fixed**
+- **Redmond Theme** (experimental), on tablets and computers: the taskbar now sits flush along the bottom of the window, from edge to edge, with its four buttons centred. Before, it could leave gaps below it and at the sides, with the buttons off to the left.
+
+---
+
 ## 1.19.0 — 12 December 2026
 
 **New (experimental)**
