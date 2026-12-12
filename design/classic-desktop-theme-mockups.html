@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: a late-1990s desktop theme (Windows 98 style), every screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup: the app drawn in the style of a late-1990s desktop (Windows 98): grey bevelled panels, a navy title bar,
+   group boxes, sunken white fields, block progress bars, checkboxes and radio buttons, a taskbar for the tab bar,
+   dialog windows for the sheets and a yellow balloon tip for the budget alert. No operating-system logos or names
+   are drawn in the app itself. Wording and figures are the app's own and the Product Brief's demo day (Saturday, 7 November),
+   as on design/mono-theme-mockups.html. */
+:root { --page: #ececea; --text: #18181b; --muted: #5f5f66; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1180px; margin: 0 auto; padding: 36px 16px 80px; }
+h1.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+h2.t { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 21px; margin: 40px 0 6px; }
+p.lead { color: var(--muted); max-width: 860px; line-height: 1.55; margin-bottom: 10px; }
+p.lead b { color: var(--text); }
+.row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 16px; align-items: flex-start; }
+figure { margin: 0; }
+.cap { font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; max-width: 340px; }
+.cap b { color: var(--text); }
+.switch { display: inline-flex; border: 1px solid #c9c9c4; border-radius: 9px; overflow: hidden; margin: 6px 0 4px; }
+.switch button { font: 600 14px "Source Sans 3", system-ui, sans-serif; padding: 7px 14px; border: 0; background: #fff; color: var(--text); cursor: pointer; }
+.switch button.on { background: #18181b; color: #fff; }
+
+/* ---- The theme: the standard grey scheme ---- */
+.phone, .win {
+  --desk: #008080; --face: #c0c0c0; --hi: #ffffff; --lt: #dfdfdf; --sh: #808080; --dk: #0a0a0a;
+  --field: #ffffff; --fg: #000000; --dim: #5a5a5a; --sel: #000080; --seltx: #ffffff;
+  --t1: #000080; --t2: #1084d0; --ti1: #808080; --ti2: #b5b5b5; --titx: #ffffff; --titxi: #d4d0c8;
+  --red: #c00000; --green: #006400; --tip: #ffffe1; --tipfg: #000000; --bar: #000080;
+}
+/* ---- Variant: the high-contrast black scheme (for Appearance: Dark) ---- */
+body.hc .phone, body.hc .win {
+  --desk: #000000; --face: #000000; --hi: #ffffff; --lt: #c0c0c0; --sh: #808080; --dk: #ffffff;
+  --field: #000000; --fg: #ffffff; --dim: #c0c0c0; --sel: #800080; --seltx: #ffffff;
+  --t1: #800080; --t2: #800080; --ti1: #008000; --ti2: #008000; --titx: #ffffff; --titxi: #ffffff;
+  --red: #ff4040; --green: #00ff00; --tip: #000000; --tipfg: #ffffff; --bar: #00ffff;
+}
+body.hc .phone .balloon, body.hc .win .balloon { border-color: #fff; }
+
+.phone { width: 340px; height: 770px; border-radius: 42px; border: 10px solid #1c1c1c; overflow: hidden; position: relative;
+  background: var(--desk); color: var(--fg); font: 12px/1.35 Tahoma, Geneva, Verdana, sans-serif; -webkit-font-smoothing: none; }
+.status { display: flex; justify-content: space-between; padding: 11px 22px 0; height: 32px; font: 11px -apple-system, system-ui, sans-serif; color: #fff; }
+
+/* Bevels */
+.r, .btn, .task b, .xb, .dd, .lvh span { background: var(--face); box-shadow: inset -1px -1px var(--dk), inset 1px 1px var(--hi), inset -2px -2px var(--sh), inset 2px 2px var(--lt); }
+.f { background: var(--field); box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--sh), inset -2px -2px var(--lt), inset 2px 2px var(--dk); }
+.thin { box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi); }
+
+/* The app's main window */
+.app { position: absolute; top: 32px; left: 0; right: 0; bottom: 40px; padding: 3px; display: flex; flex-direction: column; }
+.title { height: 20px; background: linear-gradient(90deg, var(--t1), var(--t2)); color: var(--titx); font-weight: bold; display: flex; align-items: center; gap: 4px; padding: 0 2px 0 3px; flex: none; }
+.inactive > .title { background: linear-gradient(90deg, var(--ti1), var(--ti2)); color: var(--titxi); }
+.xb { margin-left: auto; width: 16px; height: 14px; display: grid; place-items: center; color: var(--fg); font: bold 10px/1 Tahoma, sans-serif; }
+.body { flex: 1; overflow: hidden; padding: 6px 7px; position: relative; }
+.sbar { display: flex; gap: 2px; flex: none; margin-top: 2px; }
+.sbar span { padding: 2px 5px; flex: 1; font-size: 11px; }
+.sbar span + span { flex: 0 0 auto; }
+.ship { display: inline-block; flex: none; image-rendering: pixelated; }
+
+/* Taskbar: the tab bar */
+.task { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--face); box-shadow: inset 0 1px var(--lt), inset 0 2px var(--hi);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 5px 4px 9px; }
+.task b { display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: normal; color: var(--fg); font-size: 11.5px; }
+.task b.on { font-weight: bold; box-shadow: inset 1px 1px var(--dk), inset -1px -1px var(--hi), inset 2px 2px var(--sh), inset -2px -2px var(--lt);
+  background: repeating-conic-gradient(var(--face) 0 25%, var(--hi) 0 50%) 0 0 / 2px 2px; }
+body.hc .task b.on { background: repeating-conic-gradient(#000 0 25%, #555 0 50%) 0 0 / 2px 2px; }
+.task svg { flex: none; }
+
+/* Controls */
+.btn { display: inline-block; padding: 4px 10px; min-width: 72px; text-align: center; color: var(--fg); }
+.btn.def { box-shadow: inset 0 0 0 1px var(--dk), inset -2px -2px var(--dk), inset 2px 2px var(--hi), inset -3px -3px var(--sh), inset 3px 3px var(--lt); }
+.btn.def u { text-decoration: none; outline: 1px dotted var(--fg); outline-offset: 1px; }
+.btn.dis { color: var(--sh); text-shadow: 1px 1px var(--hi); }
+body.hc .btn.dis { text-shadow: none; }
+.btn.sm { min-width: 0; padding: 2px 7px; font-size: 11px; }
+fieldset.g { border: 1px solid var(--sh); box-shadow: inset 1px 1px var(--hi), 1px 1px var(--hi); padding: 4px 7px 7px; margin: 8px 0 0; min-width: 0; }
+fieldset.g legend { padding: 0 3px; background: var(--face); }
+.lbl { margin: 8px 0 3px; }
+.entry { min-height: 50px; padding: 4px 5px; }
+.entry .ph { color: var(--sh); }
+.caret { display: inline-block; width: 1px; height: 13px; background: var(--fg); vertical-align: -2px; margin-left: 1px; animation: blink 1.06s infinite steps(1); }
+@keyframes blink { 50% { opacity: 0; } }
+.foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+.spent { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 7px; margin-top: 8px; }
+.spent b { font-size: 15px; }
+
+/* List views */
+.lv { padding: 2px; }
+.lvh { display: grid; grid-template-columns: 1fr 92px 54px; }
+.lvh span { padding: 1px 4px; font-size: 11px; }
+.it { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 2px 4px; }
+.lv.cols .it { grid-template-columns: 1fr 92px 54px; }
+.it > :last-child { text-align: right; }
+.it .sub { color: var(--dim); }
+.it.sel { background: var(--sel); color: var(--seltx); outline: 1px dotted var(--hi); outline-offset: -1px; }
+.it.sel .sub { color: var(--seltx); }
+.dayrow { font-weight: bold; padding: 4px 4px 1px; border-bottom: 1px solid var(--sh); margin: 0 2px 1px; }
+mark { background: var(--sel); color: var(--seltx); }
+
+/* Block progress bars: the budget bars */
+.cat + .cat { margin-top: 7px; }
+.cat .hd { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.cat .hd i { font-style: normal; color: var(--dim); }
+.pbw { position: relative; margin: 3px 0 2px; }
+.pb { height: 16px; padding: 2px; display: flex; gap: 2px; background: var(--face); }
+.pb s { flex: 1; text-decoration: none; }
+.pb s.on { background: var(--bar); }
+.pb s.ov { background: var(--red); }
+.tk { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+.note { font-size: 11px; color: var(--dim); }
+.note.warn { color: var(--red); font-weight: bold; }
+.note b { color: var(--fg); font-weight: normal; }
+.note .r2 { color: var(--red); font-weight: bold; }
+.note .gr { color: var(--green); }
+
+/* Property-sheet tabs (Summary's months) */
+.ptabs { display: flex; padding-left: 2px; position: relative; z-index: 1; }
+.ptabs span { padding: 3px 10px 2px; margin-top: 2px; background: var(--face); box-shadow: inset 1px 1px var(--hi), inset -1px 0 var(--dk), inset -2px 0 var(--sh); border-radius: 3px 3px 0 0; }
+.ptabs .on { margin: 0 -2px -2px; padding: 4px 12px 5px; font-weight: bold; position: relative; }
+.ppanel { padding: 8px 7px; }
+
+/* Radio buttons and checkboxes */
+.rad, .chk { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.rad i { width: 12px; height: 12px; border-radius: 50%; flex: none; position: relative; background: var(--field);
+  box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi), inset 2px 2px var(--dk), inset -2px -2px var(--lt); }
+body.hc .rad.lt i::after { display: none; }
+body:not(.hc) .rad.dkm i::after { display: none; }
+.rad.on i::after, body.hc .rad.dkm i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--fg); }
+.chk { align-items: flex-start; padding: 4px 0; }
+.chk i { width: 13px; height: 13px; flex: none; margin-top: 1px; display: grid; place-items: center; font: bold 11px/1 Tahoma, sans-serif; font-style: normal; color: var(--fg); }
+.chk .d { color: var(--dim); font-size: 11px; }
+
+/* Settings rows */
+.srow { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.srow .tx { flex: 1; min-width: 0; }
+.srow .d { color: var(--dim); font-size: 11px; }
+.ver { color: var(--dim); font-size: 11px; text-align: center; margin: 10px 0; }
+
+/* Dialog windows: the sheets */
+.dlg { position: absolute; left: 12px; right: 12px; bottom: 48px; padding: 3px; z-index: 5; box-shadow: inset -1px -1px var(--dk), inset 1px 1px var(--lt), inset -2px -2px var(--sh), inset 2px 2px var(--hi), 2px 2px 0 rgba(0,0,0,.35); }
+.dlg .in { padding: 8px 7px 6px; }
+.dlg .q { color: var(--dim); margin-bottom: 6px; }
+.frow { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 6px; margin-top: 5px; }
+.frow .f { padding: 3px 5px; display: flex; justify-content: space-between; align-items: center; min-height: 21px; }
+.frow .f .opt { color: var(--sh); }
+.cb { display: flex; align-items: stretch; padding: 2px; }
+.cb span:first-child { flex: 1; padding: 1px 3px; }
+.dd { width: 16px; display: grid; place-items: center; font-size: 8px; color: var(--fg); }
+.amt { display: grid; grid-template-columns: 74px 1fr; gap: 6px; align-items: center; }
+.amt > .f:not(.cb) { font-size: 18px; font-weight: bold; padding: 2px 6px; }
+.brow { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.brow .rt { display: flex; gap: 6px; }
+.msg { display: flex; gap: 10px; align-items: flex-start; }
+.msg p + p { margin-top: 6px; }
+.ref { display: flex; justify-content: space-between; padding: 4px 6px; margin-top: 8px; }
+.center { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+
+/* Balloon tip: the budget alert */
+.balloon { position: absolute; left: 8px; right: 8px; bottom: 68px; z-index: 6; background: var(--tip); color: var(--tipfg); border: 1px solid #000; border-radius: 9px; padding: 7px 9px 9px; box-shadow: 2px 2px 0 rgba(0,0,0,.3); }
+.balloon::after, .balloon::before { content: ""; position: absolute; left: 34px; border: 9px solid transparent; border-bottom: 0; }
+.balloon::before { bottom: -10px; border-top-color: #000; }
+.balloon::after { bottom: -8px; border-top-color: var(--tip); }
+body.hc .balloon::before { border-top-color: #fff; }
+.balloon .bt { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+.balloon .bt .xb { width: 14px; height: 13px; }
+.balloon .bd { margin: 3px 0 5px 22px; }
+.balloon .pb { margin-left: 22px; background: var(--tip); }
+
+/* Summary's chart */
+.chart { margin-top: 6px; padding: 4px; position: relative; }
+.ch .c-ln { stroke: var(--fg); } .ch .c-sh { stroke: var(--sh); } .ch .c-sel { stroke: var(--sel); } .ch .t-dim { fill: var(--dim); } .ch .t-fg { fill: var(--fg); }
+body.hc .ch .c-sel { stroke: #ffff00; }
+.tip { position: absolute; left: 112px; top: 40px; background: var(--tip); color: var(--tipfg); border: 1px solid var(--fg); padding: 3px 6px; font-size: 11px; line-height: 1.45; }
+.tip .r2 { color: var(--red); font-weight: bold; }
+.big { font-size: 22px; font-weight: bold; }
+.csvrow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+/* Sign-in */
+.welcome { position: absolute; left: 20px; right: 20px; top: 170px; padding: 3px; box-shadow: inset -1px -1px var(--dk), inset 1px 1px var(--lt), inset -2px -2px var(--sh), inset 2px 2px var(--hi), 3px 3px 0 rgba(0,0,0,.35); }
+.welcome .in { padding: 16px 14px 14px; text-align: center; }
+.welcome .wm { font-size: 22px; font-weight: bold; letter-spacing: .03em; margin-top: 10px; }
+.welcome .tag { color: var(--dim); margin: 4px 0 16px; }
+.welcome .btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 7px; }
+.welcome .gl { width: 16px; height: 16px; display: grid; place-items: center; font-weight: bold; }
+
+/* ---- Wider screens: the app as a window on a desktop ---- */
+.win { width: 100%; max-width: 1140px; height: 560px; position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #c9c9c4; box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  background: var(--desk); color: var(--fg); font: 12px/1.35 Tahoma, Geneva, Verdana, sans-serif; -webkit-font-smoothing: none; }
+.win .app { top: 18px; left: 50%; transform: translateX(-50%); width: 960px; bottom: 54px; }
+.win .task { height: 34px; grid-template-columns: repeat(4, 150px) 1fr; padding: 4px 4px; }
+.win .task .tray { justify-self: end; padding: 0 10px; display: flex; align-items: center; font-weight: normal; }
+.wcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pie { display: flex; gap: 16px; align-items: center; padding: 8px; }
+.legend { flex: 1; }
+.legend .it { grid-template-columns: 14px 1fr auto 40px; align-items: center; }
+.legend .sw { width: 12px; height: 12px; border: 1px solid var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="t">Classic Desktop Theme (Windows 98 style)</h1>
+  <div class="switch" role="group" aria-label="Scheme"><button class="on" data-v="std">Standard (Light)</button><button data-v="hc">High Contrast Black (Dark)</button></div>
+  <p class="lead">The app drawn as a <b>late-1990s desktop program</b>: grey panels with raised and sunken bevels, a navy-to-blue <b>title bar</b> naming the screen, a <b>status bar</b> at the bottom of the window, square buttons with the default button outlined in black, and a system font (Tahoma) with no smoothing. The working name is <b>Classic Desktop Theme</b>. It would be an experimental feature beside Glossy, Glass and Mono, described as "Show the app in a late-1990s desktop style." Like the other themes, only the look would change.</p>
+  <p class="lead">The pieces map onto the period's own controls. The <b>tab bar</b> becomes a <b>taskbar</b>, with the current tab pressed in. <b>Budget bars</b> become <b>block progress bars</b> (navy blocks, red past the budget). <b>Sections</b> become <b>group boxes</b>. <b>Sheets</b> become <b>dialog windows</b>, and the main window's title bar turns grey behind them. <b>Summary's months</b> become <b>property-sheet tabs</b>. <b>Settings switches</b> become <b>checkboxes</b> and <b>radio buttons</b>. The <b>budget alert</b> becomes a <b>yellow balloon tip</b> rising from the taskbar. The ship icon is shrunk to a pixelated 16-pixel icon in the title bar.</p>
+  <p class="lead">The switch above swaps every drawing between the <b>Standard</b> grey scheme (for Light) and the period's <b>High Contrast Black</b> scheme (for Dark): white on black, purple title bars, cyan bar blocks and a yellow line on the chart; Dark is chosen under Appearance.</p>
+
+  <h2 class="t">Logging one expense</h2>
+  <div class="row" id="log"></div>
+
+  <h2 class="t">History</h2>
+  <p class="lead">A <b>details list</b> with raised column headers (Merchant, Category, Amount), each day as a bold row with a rule under it. A search shows its matches <b>selected</b> (white on navy), and the result count sits in the status bar.</p>
+  <div class="row" id="history"></div>
+
+  <h2 class="t">Summary</h2>
+  <p class="lead">The months as <b>property-sheet tabs</b>; each budget as a block progress bar with a black tick for today. Opening a category draws its chart in a sunken white box, with the yellow <b>tooltip</b> of the period.</p>
+  <div class="row" id="summary"></div>
+
+  <h2 class="t">Settings</h2>
+  <p class="lead">Each group as a <b>group box</b>. <b>Appearance</b> is a row of <b>radio buttons</b>, and each experimental feature is a <b>checkbox</b> with its description beneath.</p>
+  <div class="row" id="settings"></div>
+
+  <h2 class="t">Editing and confirming</h2>
+  <p class="lead">Every sheet opens as a <b>dialog window</b> with its own title bar and a <b>×</b> (which does the same as Cancel). Fields are sunken white boxes, and Category is a drop-down list. The main button (<b>Save</b>) is the default button, outlined in black. Delete confirmations are <b>message boxes</b> with a warning icon. Button order stays the app's own (Cancel, then Save).</p>
+  <div class="row" id="editing"></div>
+
+  <h2 class="t">Sign-in</h2>
+  <p class="lead">A <b>Welcome</b> window on the teal desktop, with the ship drawn at a larger pixel size.</p>
+  <div class="row" id="signin"></div>
+
+  <h2 class="t">Wider screens</h2>
+  <p class="lead">From 768 pixels across, the app becomes a <b>window on a teal desktop</b>, centred and up to 1,000 pixels wide, with the taskbar along the bottom of the screen (and a clock at its right). <b>Summary</b> splits into two columns as it does now, and <b>Share of spend</b> uses the period's 16-colour palette.</p>
+  <div id="wide" style="display:flex; flex-direction:column; gap:30px; margin-top:16px"></div>
+</main>
+<script>
+// ---- Small icons, drawn in the period's style ----
+const ICON = {
+  log: `<svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="9" height="12" fill="#fff" stroke="#000"/><path d="M4 4h5M4 6h5M4 8h4" stroke="#000080"/><path d="M9 9l4-4 1 1-4 4H9z" fill="#ffff00" stroke="#000" stroke-width=".8"/></svg>`,
+  history: `<svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="11" fill="#fff" stroke="#000"/><rect x="1" y="2" width="12" height="3" fill="#000080"/><path d="M3 7h2M6 7h2M9 7h2M3 9h2M6 9h2M9 9h2M3 11h2M6 11h2" stroke="#808080"/></svg>`,
+  summary: `<svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" fill="#fff" stroke="#000"/><rect x="3" y="7" width="2" height="5" fill="#008000"/><rect x="6" y="4" width="2" height="8" fill="#000080"/><rect x="9" y="6" width="2" height="6" fill="#c00000"/></svg>`,
+  settings: `<svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" fill="#c0c0c0" stroke="#000"/><path d="M3 4h8M3 7h8M3 10h8" stroke="#808080"/><rect x="5" y="3" width="2" height="3" fill="#000080"/><rect x="8" y="6" width="2" height="3" fill="#000080"/><rect x="4" y="9" width="2" height="3" fill="#000080"/></svg>`,
+  warn: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L15 14H1z" fill="#ffff00" stroke="#000"/><path d="M8 5v5M8 11.5v1.5" stroke="#000" stroke-width="2"/></svg>`,
+  warnBig: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 2L30 28H2z" fill="#ffff00" stroke="#000" stroke-width="1.5"/><path d="M16 10v10M16 22.5v3" stroke="#000" stroke-width="3.2"/></svg>`,
+  quest: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="15" cy="15" r="12" fill="#fff" stroke="#000"/><path d="M11 12a4 4 0 1 1 6 3.5c-1 .6-1.5 1.2-1.5 2.5v1" fill="none" stroke="#000080" stroke-width="2.6"/><rect x="14" y="21" width="3" height="3" fill="#000080"/></svg>`,
+  ring: `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#fff" stroke="#000"/><path d="M8 8V1.5A6.5 6.5 0 1 1 1.8 10z" fill="#000080"/></svg>`,
+};
+const shipCv = (px, size) => `<canvas class="ship" data-px="${px}" width="${px}" height="${px}" style="width:${size}px;height:${size}px"></canvas>`;
+
+// ---- Shared pieces ----
+const head = `<div class="status"><span>20:34</span><span>100%</span></div>`;
+const task = (on) => `<div class="task">${[["Log", "log"], ["History", "history"], ["Summary", "summary"], ["Settings", "settings"]]
+  .map(([t, i]) => `<b class="${t === on ? "on" : ""}">${ICON[i]}${t}</b>`).join("")}</div>`;
+const app = (tab, title, body, status, { inactive } = {}) => `<div class="app r ${inactive ? "inactive" : ""}">
+  <div class="title">${shipCv(16, 16)}Hercules - ${title}</div>
+  <div class="body">${body}</div>
+  <div class="sbar"><span class="thin">${status[0]}</span>${status[1] ? `<span class="thin">${status[1]}</span>` : ""}</div></div>`;
+const phone = (tab, title, body, status, over = "", opts) => `<div class="phone">${head}${app(tab, title, body, status, opts)}${task(tab)}${over}</div>`;
+const fig = (id, list) => { document.getElementById(id).innerHTML = list.map(([h, c]) => `<figure>${h}<p class="cap">${c}</p></figure>`).join(""); };
+
+const pb = (spent, of, n = 24) => {
+  const over = spent > of;
+  const on = over ? Math.round((of / spent) * n) : Math.round((spent / of) * n);
+  return `<div class="pb thin">${Array.from({ length: n }, (_, i) => `<s class="${i < on ? "on" : over ? "ov" : ""}"></s>`).join("")}</div>`;
+};
+const money = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cat = (name, n, spent, of, note, tick) => `<div class="cat"><div class="hd"><span>${name} <i>(${n})</i></span><span>${money(spent)}${of ? ` <i>of ${money(of)}</i>` : ""}</span></div>${of ? `<div class="pbw">${pb(spent, of)}${tick ? `<span class="tk" style="left:${tick * 100}%"></span>` : ""}</div>` : ""}${note}</div>`;
+const overDay = `<p class="note warn">Daily budget exceeded</p>`;
+const left = `<p class="note"><b>Daily budget</b> · <span class="gr">$2.90 left</span></p>`;
+
+// ---- Log ----
+const it = (name, c, amt, sel) => `<div class="it ${sel ? "sel" : ""}"><div>${name}<div class="sub">${c}</div></div><div>${amt}</div></div>`;
+const toast = it("Toast Box", "Food &amp; Dining", "30.00"), mrt = it("MRT", "Transport", "2.10"), yakun = it("Ya Kun", "Food &amp; Dining", "4.50", true);
+const logBody = ({ text, busy, total, items, food }) => `
+  <div class="lbl">Saturday, 7 November</div>
+  <fieldset class="g"><legend>Log an expense</legend>
+    <div class="f entry">${text ? `${text}${busy ? "" : `<span class="caret"></span>`}` : `<span class="ph">e.g. Lunch at LJS for $4.50 yesterday</span><span class="caret"></span>`}</div>
+    <div class="foot">${text ? `<span class="btn">Clear</span>` : ""}<span class="btn def ${busy ? "dis" : ""}">${busy ? "Parsing…" : "<u>Parse</u>"}</span></div>
+  </fieldset>
+  <div class="spent thin"><span>Spent today</span><b>$${total}</b></div>
+  <div class="lbl">Today</div>
+  <div class="f lv">${items}</div>
+  <fieldset class="g"><legend>Today by category</legend>${food}${cat("Transport", 1, 2.1, 5, left)}</fieldset>`;
+const review = `<div class="dlg r"><div class="title">Review before saving<span class="xb r">×</span></div><div class="in">
+  <p class="q">"Lunch at Ya Kun for $4.50"</p>
+  <div class="amt"><div class="cb f"><span>SGD</span><span class="dd">▼</span></div><div class="f">4.50</div></div>
+  <div class="frow"><span>Category:</span><div class="cb f"><span>Food &amp; Dining</span><span class="dd">▼</span></div></div>
+  <div class="frow"><span>Merchant:</span><div class="f">Ya Kun</div></div>
+  <div class="frow"><span>Date:</span><div class="f">07/11/2026<span>▦</span></div></div>
+  <div class="frow"><span>Remarks:</span><div class="f"><span class="opt">Optional</span></div></div>
+  <div class="brow"><span></span><div class="rt"><span class="btn">Discard</span><span class="btn def"><u>Save expense</u></span></div></div></div></div>`;
+const balloon = `<div class="balloon"><div class="bt">${ICON.warn}Food &amp; Dining is over today's budget<span class="xb r">×</span></div>
+  <div class="bd">$34.50 of $16.67 · $17.83 over</div>${pb(34.5, 16.67, 18)}</div>`;
+const nearing = `<div class="balloon"><div class="bt">${ICON.ring}Transport is nearing today's budget<span class="xb r">×</span></div>
+  <div class="bd">$4.10 of $5.00 · $0.90 left</div>${pb(4.1, 5, 18)}</div>`;
+
+fig("log", [
+  [phone("Log", "Log", logBody({ text: "Lunch at Ya Kun for $4.50", total: "32.10", items: toast + mrt, food: cat("Food &amp; Dining", 1, 30, 16.67, overDay) }), ["Ready"]),
+   "<b>1. Typing.</b> The text box is sunken and white, with a blinking text cursor. <b>Parse</b> is the default button, outlined in black. Food &amp; Dining is over its daily budget, so its bar runs red past the budget."],
+  [phone("Log", "Log", logBody({ text: "Lunch at Ya Kun for $4.50", busy: true, total: "32.10", items: toast + mrt, food: cat("Food &amp; Dining", 1, 30, 16.67, overDay) }), ["Parsing…"], review, { inactive: true }),
+   "<b>2. Review before saving.</b> The sheet is a dialog window; the main window's title bar turns grey behind it. <b>Currency</b> and <b>Category</b> are drop-down lists; <b>Save expense</b> is the default button."],
+  [phone("Log", "Log", logBody({ total: "36.60", items: yakun + toast + mrt, food: cat("Food &amp; Dining", 2, 34.5, 16.67, overDay) }), ["✓ Saved", "3 expenses"], balloon),
+   "<b>3. Saved, with a budget alert.</b> <b>Saved</b> shows in the status bar, and the new expense is selected (white on navy) in <b>Today</b>. With Daily Budget Alerts on, the alert rises from the taskbar as a <b>balloon tip</b> with its own block bar."],
+]);
+
+// ---- History ----
+const hrow = (m, c, a) => `<div class="it"><div>${m}</div><div class="sub">${c}</div><div>${a}</div></div>`;
+const day = (d, rows) => `<div class="dayrow">${d}</div>${rows}`;
+const histTop = (q) => `
+  <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px"><span class="btn sm">◄</span><b style="flex:1; text-align:center">November 2026</b><span class="btn sm dis">►</span></div>
+  <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px"><span>Search:</span><div class="f" style="flex:1; padding:3px 5px; display:flex; justify-content:space-between">${q ? `<span>${q}<span class="caret"></span></span><span>×</span>` : `<span style="color:var(--sh)">Search expenses</span>`}</div></div>`;
+const lv = (rows) => `<div class="f lv cols"><div class="lvh"><span>Merchant</span><span>Category</span><span>Amount</span></div>${rows}</div>`;
+const histAll = lv(
+  day("Sat, 7 Nov", hrow("Toast Box", "Food &amp; Dining", "30.00") + hrow("MRT", "Transport", "2.10")) +
+  day("Fri, 6 Nov", hrow("Grab", "Transport", "18.90") + hrow("NTUC FairPrice", "Groceries", "23.80") + hrow("Kopitiam", "Food &amp; Dining", "6.80")) +
+  day("Thu, 5 Nov", hrow("Golden Village", "Entertainment", "24.00") + hrow("Ya Kun", "Food &amp; Dining", "4.50")) +
+  day("Wed, 4 Nov", hrow("Grab", "Transport", "26.40") + hrow("Toast Box", "Food &amp; Dining", "12.00")));
+const mk = `<mark>Grab</mark>`;
+const histFind = lv(day("Fri, 6 Nov", hrow(mk, "Transport", "18.90")) + day("Wed, 4 Nov", hrow(mk, "Transport", "26.40")) + day("Mon, 2 Nov", hrow(mk, "Transport", "7.50")));
+fig("history", [
+  [phone("History", "History", histTop() + histAll, ["November 2026", "$3,184.40"]),
+   "<b>1. A month of expenses.</b> The month switcher's arrows are small buttons; the next-month arrow is greyed out in the current month."],
+  [phone("History", "History", histTop("grab") + histFind, ["3 results", "$52.80"]),
+   "<b>2. Searching.</b> The matching word is selected in each row; <b>3 results</b> and their total are in the status bar."],
+]);
+
+// ---- Summary ---- (day 7 of 30)
+const T = 7 / 30;
+const pace = (t) => `<p class="note">${t}</p>`;
+const food = (extra) => cat("Food &amp; Dining", 7, 210, 500, pace(`<span class="r2">$93.33 over pace</span> · <span class="gr">$290.00 left</span>, about $12.61/day`), T) + extra;
+const rest = cat("Transport", 6, 60.1, 150, pace(`<span class="r2">$25.10 over pace</span> · <span class="gr">$89.90 left</span>, about $3.91/day`), T) +
+  cat("Groceries", 3, 92.4, 400, pace(`<b>On pace</b> · <span class="gr">$307.60 left</span>, about $13.37/day`), T) +
+  cat("Entertainment", 2, 120, 100, `<p class="note warn">Over budget by $20.00</p>`, T) +
+  cat("Utilities", 3, 559.3, 0, `<p class="note">Budget not set for this category ⓘ</p>`) +
+  cat("Rent", 1, 2000, 2000, pace(`<b>Budget used</b> · $0.00 left`), T);
+const run = [15, 42, 78, 120, 150, 182, 210];
+const W = 270, H = 124, x = (d) => 8 + ((d - 1) / 29) * (W - 16), y = (v) => H - 14 - (v / 500) * (H - 30);
+let step = `M${x(1) - 4},${y(0)}`; run.forEach((v, i) => { step += ` H${x(i + 1)} V${y(v)}`; });
+const chart = `<div class="chart f"><svg class="ch" width="${W}" height="${H}" font-family="Tahoma, Geneva, sans-serif" font-size="9.5">
+  <line x1="8" x2="${W - 8}" y1="${y(500)}" y2="${y(500)}" class="c-sh" stroke-dasharray="1 2"/><text x="${W - 8}" y="${y(500) - 4}" text-anchor="end" class="t-dim">Budget 500</text>
+  <line x1="${x(1)}" y1="${y(500 / 30)}" x2="${x(30)}" y2="${y(500)}" class="c-sh" stroke-dasharray="3 2"/>
+  <line x1="${x(7)}" x2="${x(7)}" y1="${y(500) + 6}" y2="${y(0)}" class="c-ln"/><text x="${x(7)}" y="${y(500) + 16}" text-anchor="middle" class="t-fg">Today</text>
+  <path d="${step}" fill="none" class="c-sel" stroke-width="2"/><rect x="${x(4) - 3}" y="${y(120) - 3}" width="6" height="6" fill="var(--field)" class="c-sel" stroke-width="1.5"/>
+  <line x1="8" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}" class="c-ln"/>
+  ${[1, 10, 20, 30].map((d) => `<text x="${x(d)}" y="${H - 1}" text-anchor="${d === 1 ? "start" : d === 30 ? "end" : "middle"}" class="t-dim">${d === 1 ? "1 Nov" : d}</text>`).join("")}
+</svg><div class="tip"><b>Wed, 4 Nov</b><br>Spent $120.00<br>Expected $66.67<br><span class="r2">$53.33 over pace</span></div></div>
+<p class="note" style="margin-top:3px">▸ Daily figures</p>`;
+const sumBody = (inner) => `<div class="csvrow"><div><div>Spent so far this month</div><div class="big">$3,184.40</div></div><span class="btn sm">↓ CSV</span></div>
+  <div class="ptabs"><span class="on">November</span><span>October</span></div>
+  <div class="ppanel r"><fieldset class="g" style="margin-top:0"><legend>Categories</legend>${inner}</fieldset></div>`;
+fig("summary", [
+  [phone("Summary", "Summary", sumBody(food("") + rest), ["Day 7 of 30", "Sat, 7 Nov"]),
+   "<b>1. The month so far.</b> Each budget's block bar has a black tick at today (day 7 of 30). <b>Entertainment</b> is over budget, so its bar runs red past the budget; <b>Utilities</b> has no budget yet. Day 7 of 30 moves to the status bar."],
+  [phone("Summary", "Summary", sumBody(food(chart) + rest), ["Day 7 of 30", "Sat, 7 Nov"]),
+   "<b>2. A category opened.</b> Food &amp; Dining's chart in a sunken white box: the running total as a navy step line, the expected pace dashed, and the tooltip for <b>Wed, 4 Nov</b> in pale yellow."],
+]);
+
+// ---- Settings ----
+const srow = (ico, t, d, btn = "…") => `<div class="srow">${ico}<div class="tx">${t}${d ? `<div class="d">${d}</div>` : ""}</div>${btn ? `<span class="btn sm">${btn}</span>` : ""}</div>`;
+const settingsBody = `
+  <fieldset class="g" style="margin-top:2px"><legend>Spending</legend>${srow(ICON.summary, "Categories &amp; budgets", "8 categories · 5 with a budget")}${srow(ICON.history, "Currency", "SGD · Singapore Dollar")}</fieldset>
+  <fieldset class="g"><legend>Appearance</legend><div style="display:flex; gap:16px"><span class="rad"><i></i>System</span><span class="rad on lt"><i></i>Light</span><span class="rad dkm"><i></i>Dark</span></div></fieldset>
+  <fieldset class="g"><legend>Experimental</legend>${srow(ICON.settings, "Experimental features", "2 of 7 on")}</fieldset>
+  <fieldset class="g"><legend>Account</legend>${srow("", "Signed in", "demo@example.com", "")}<div style="text-align:center; margin-top:4px"><span class="btn">Sign out</span></div></fieldset>
+  <p class="ver">Version 1.18.4</p>`;
+const chk = (n, d, on) => `<div class="chk"><i class="f">${on ? "✓" : ""}</i><div>${n}<div class="d">${d}</div></div></div>`;
+const expBody = `<p style="margin:2px 0 4px"><span class="btn sm">◄ Settings</span></p>
+  <p style="color:var(--dim); font-size:11px">These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device.</p>
+  <fieldset class="g"><legend>Features</legend>
+  ${chk("Intelligent Merchant Selection", "Infer merchant names from this month's and last month's expenses.", false)}
+  ${chk("Loading Screen", "Show the app loading screen while the app starts.", false)}
+  ${chk("Daily Budget Alerts", "Show an alert when a category nears or goes over today's budget.", true)}</fieldset>
+  <fieldset class="g"><legend>Themes</legend>
+  ${chk("Glossy Theme", "Show the app in a glossy, early-2000s desktop style.", false)}
+  ${chk("Glass Theme", "Show the app with frosted glass surfaces.", false)}
+  ${chk("Mono Theme", "Show the app in high-contrast black and white.", false)}
+  ${chk("Classic Desktop Theme", "Show the app in a late-1990s desktop style.", true)}</fieldset>`;
+fig("settings", [
+  [phone("Settings", "Settings", settingsBody, ["Ready"]),
+   "<b>1. Settings.</b> Each group in a group box, and each row opens with a small <b>…</b> button. <b>Appearance</b> is three radio buttons. <b>Sign out</b> is an ordinary button."],
+  [phone("Settings", "Experimental features", expBody, ["2 of 7 on"]),
+   "<b>2. Experimental features.</b> Each switch becomes a checkbox with its description beneath; features and themes sit in two group boxes. The new theme is listed last, as <b>Classic Desktop Theme</b>."],
+]);
+
+// ---- Editing and confirming ----
+const histBg = histTop() + lv(day("Sat, 7 Nov", hrow("Toast Box", "Food &amp; Dining", "30.00") + hrow("MRT", "Transport", "2.10")) + day("Fri, 6 Nov", hrow("Grab", "Transport", "18.90") + hrow("NTUC FairPrice", "Groceries", "23.80")));
+const editDlg = `<div class="dlg r"><div class="title">Edit expense<span class="xb r">×</span></div><div class="in">
+  <p class="q">"Lunch at Toast Box $30"</p>
+  <div class="amt"><div class="cb f"><span>SGD</span><span class="dd">▼</span></div><div class="f">30.00</div></div>
+  <div class="frow"><span>Category:</span><div class="cb f"><span>Food &amp; Dining</span><span class="dd">▼</span></div></div>
+  <div class="frow"><span>Merchant:</span><div class="f">Toast Box</div></div>
+  <div class="frow"><span>Date:</span><div class="f">07/11/2026<span>▦</span></div></div>
+  <div class="frow"><span>Remarks:</span><div class="f"><span class="opt">Optional</span></div></div>
+  <div class="brow"><span class="btn">Delete</span><div class="rt"><span class="btn">Cancel</span><span class="btn def"><u>Save</u></span></div></div></div></div>`;
+const delDlg = `<div class="dlg r" style="bottom:150px"><div class="title">Delete this expense?<span class="xb r">×</span></div><div class="in">
+  <div class="msg">${ICON.warnBig}<div><p>It will be removed from History and Summary.</p>
+  <div class="ref f"><div>Toast Box<div style="color:var(--dim)">Food &amp; Dining · 7 Nov</div></div><b>30.00</b></div></div></div>
+  <div class="center"><span class="btn def"><u>Delete expense</u></span><span class="btn">Cancel</span></div></div></div>`;
+const catBg = `<p style="margin:2px 0 4px"><span class="btn sm">◄ Settings</span></p><p style="color:var(--dim); font-size:11px">Manage your expense categories and category budgets.</p>
+  <div class="f lv" style="margin-top:6px">${it("Food &amp; Dining", "", "500.00", true)}${it("Transport", "", "150.00")}${it("Groceries", "", "400.00")}${it("Entertainment", "", "100.00")}</div>`;
+const catDlg = `<div class="dlg r"><div class="title">Edit category<span class="xb r">×</span></div><div class="in">
+  <div class="frow" style="grid-template-columns:110px 1fr"><span>Name:</span><div class="f">Food &amp; Dining</div></div>
+  <div class="frow" style="grid-template-columns:110px 1fr"><span>Monthly budget (SGD):</span><div class="f">500.00</div></div>
+  <div class="brow"><span class="btn">Retire</span><div class="rt"><span class="btn">Cancel</span><span class="btn def"><u>Save</u></span></div></div></div></div>`;
+fig("editing", [
+  [phone("History", "History", histBg, ["November 2026", "$3,184.40"], editDlg, { inactive: true }),
+   "<b>1. Edit expense</b>, opened from History. <b>Delete</b> at the left; <b>Cancel</b> and the default <b>Save</b> at the right. The × in the title bar cancels."],
+  [phone("History", "History", histBg, ["November 2026", "$3,184.40"], delDlg, { inactive: true }),
+   "<b>2. Delete this expense?</b> A message box with the warning icon. The expense sits in a sunken box; <b>Delete expense</b> is the default button."],
+  [phone("Settings", "Categories &amp; budgets", catBg, ["8 categories"], catDlg, { inactive: true }),
+   "<b>3. Edit category.</b> Name and monthly budget as labelled fields, with <b>Retire</b> at the left."],
+]);
+
+// ---- Sign-in, and signing out ----
+const signin = `<div class="phone">${head}<div class="welcome r"><div class="title">Welcome<span class="xb r" style="visibility:hidden">×</span></div><div class="in">
+  ${shipCv(48, 144)}<div class="wm">HERCULES</div><p class="tag">Log expenses the way you'd say them.</p>
+  <span class="btn def"><span class="gl">G</span><u>Sign in with Google</u></span></div></div></div>`;
+const signoutDlg = `<div class="dlg r" style="bottom:240px"><div class="title">Sign out?<span class="xb r">×</span></div><div class="in">
+  <div class="msg">${ICON.quest}<p>You'll need to sign in with Google again to use Hercules on this device. Your expenses stay safe in your account.</p></div>
+  <div class="center"><span class="btn def"><u>Sign out</u></span><span class="btn">Cancel</span></div></div></div>`;
+fig("signin", [
+  [signin, "<b>1. Sign-in.</b> A Welcome window on the teal desktop, with no taskbar until you're signed in. The ship is pixelated at 48 pixels and drawn three times larger."],
+  [phone("Settings", "Settings", settingsBody, ["Ready"], signoutDlg, { inactive: true }), "<b>2. Sign out?</b> A message box with the question icon and the app's wording."],
+]);
+
+// ---- Wider screens ----
+const shares = [["Rent", 2000], ["Utilities", 559.3], ["Food &amp; Dining", 210], ["Health &amp; Medical", 142.6], ["Entertainment", 120], ["Groceries", 92.4], ["Transport", 60.1]];
+const pal = ["#000080", "#008080", "#800000", "#808000", "#800080", "#008000", "#c0c0c0"];
+const sum = shares.reduce((a, [, v]) => a + v, 0);
+let acc = 0;
+const ptp = (f) => `${50 + 50 * Math.sin(2 * Math.PI * f)} ${50 - 50 * Math.cos(2 * Math.PI * f)}`;
+const slices = shares.map(([, v], i) => { const a = acc / sum, f = v / sum; acc += v;
+  return `<path d="M50 50 L${ptp(a)} A50 50 0 ${f > 0.5 ? 1 : 0} 1 ${ptp(a + f)} Z" fill="${pal[i]}" stroke="#000" stroke-width=".6"/>`; }).join("");
+const pc = (v) => { const p = (v / sum) * 100; return p < 1 ? "<1%" : `${Math.round(p)}%`; };
+const legend = shares.map(([n, v], i) => `<div class="it"><span class="sw" style="background:${pal[i]}"></span><span>${n}</span><span>${money(v)}</span><span class="sub" style="text-align:right">${pc(v)}</span></div>`).join("");
+const wtask = `<div class="task">${[["Log", "log"], ["History", "history"], ["Summary", "summary"], ["Settings", "settings"]].map(([t, i]) => `<b class="${t === "Summary" ? "on" : ""}">${ICON[i]}${t}</b>`).join("")}<b class="tray thin">20:34</b></div>`;
+const restNoRent = rest.replace(/<div class="cat"><div class="hd"><span>Rent[\s\S]*$/, "") + cat("Health &amp; Medical", 2, 142.6, 0, `<p class="note">Budget not set for this category ⓘ</p>`);
+const summaryWide = `<div class="win"><div class="app r"><div class="title">${shipCv(16, 16)}Hercules - Summary</div>
+  <div class="body" style="padding:10px 14px">
+    <div class="csvrow"><div><div>Spent so far this month</div><div class="big">$3,184.40</div></div><span class="btn sm">↓ CSV</span></div>
+    <div class="ptabs"><span class="on">November</span><span>October</span></div>
+    <div class="ppanel r"><div class="wcols">
+      <fieldset class="g" style="margin-top:0"><legend>Categories</legend>${food("") + restNoRent}</fieldset>
+      <fieldset class="g" style="margin-top:0"><legend>Share of spend</legend><div class="pie"><svg viewBox="-1 -1 102 102" width="170" height="170">${slices}</svg><div class="legend">${legend}</div></div></fieldset>
+    </div></div>
+  </div>
+  <div class="sbar"><span class="thin">Day 7 of 30</span><span class="thin">Sat, 7 Nov</span></div></div>${wtask}</div>`;
+document.getElementById("wide").innerHTML = `<figure>${summaryWide}<p class="cap" style="max-width:860px"><b>Summary, wide.</b> The window keeps the app's two columns: the categories with their block bars on the left, and <b>Share of spend</b> on the right, as a pie in the period's palette with its legend. The taskbar runs the width of the screen, with the clock at its right.</p></figure>`;
+
+// ---- The pixelated ship: drawn small from the logo, near-white made clear, then scaled up without smoothing ----
+const img = new Image();
+img.onload = () => document.querySelectorAll("canvas.ship").forEach((c) => {
+  const px = +c.dataset.px, g = c.getContext("2d");
+  g.imageSmoothingEnabled = true;
+  g.drawImage(img, 130, 140, 760, 760, 0, 0, px, px);
+  const d = g.getImageData(0, 0, px, px);
+  for (let i = 0; i < d.data.length; i += 4) {
+    const [r, gg, b] = [d.data[i], d.data[i + 1], d.data[i + 2]];
+    if (r > 215 && gg > 215 && b > 215) d.data[i + 3] = 0;
+  }
+  g.putImageData(d, 0, 0);
+});
+img.src = "logo-ship-source.webp";
+
+document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".switch button").forEach((x) => x.classList.toggle("on", x === b));
+  document.body.classList.toggle("hc", b.dataset.v === "hc");
+}));
+</script>
+</body>
+</html>
