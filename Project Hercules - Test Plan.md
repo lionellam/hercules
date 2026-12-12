@@ -105,6 +105,7 @@ Produced with AI Assistance (Claude Code)
 | 1.92 | 2026-12-12 | Lionel Lam | New C-19: the date sits at the right in Safari on a Mac (1.19.5) |
 | 1.93 | 2026-12-12 | Lionel Lam | C-19: also in Firefox, with one calendar beside the date (1.19.6) |
 | 1.94 | 2026-12-12 | Lionel Lam | C-19: with the Redmond Theme in Firefox, the calendar is outside the box (1.19.7) |
+| 1.95 | 2026-12-12 | Lionel Lam | C-19: choosing a day closes the date picker (1.19.8) |
 
 ---
 
@@ -236,7 +237,7 @@ After Parse, the review card opens in a sheet over the Log screen. Its save butt
 | C-16 | Reduce Motion **[Phone]** | Turn on the phone's Reduce Motion (iPhone: Settings → Accessibility → Motion), then repeat C-13's first step | The sheet fades in and out without sliding |
 | C-17 | Clearing a field | Open a saved `[TEST]` expense with a merchant and remarks; tap **Merchant**; tap the × that appears; type a new merchant; do the same with **Remarks** and the amount; **Cancel** | Before tapping, Merchant and Remarks show their pencils and the amount has no icon. **Merchant:** while it's being typed in, a round grey × replaces its pencil. Tapping the × empties it, showing "—", with the cursor still in it and the keyboard open, and the pencil comes back; typing brings the × back. **Remarks:** the same, showing "Optional" when empty. **Amount:** a × shows at its right; clearing it shows "0.00" |
 | C-18 | Clearing on the review sheet | Parse a `[TEST]` expense; clear its Merchant with the ×; then tap **Category**, **Date**, and the empty Remarks; **Discard** | Merchant clears as in C-17. Category and Date never show a ×. An empty field shows its pencil, and a × appears once something is typed |
-| C-19 | Date on a computer | On a Mac, in Safari or the app installed from it, open a saved `[TEST]` expense; click the date, then its calendar. Repeat with **Redmond Theme** on, and in Firefox and Chrome | The date sits at the right, lined up with the values above and below, with one calendar beside it. Clicking either one opens the date picker. With Redmond Theme on, the date is at the left of a box as long as the others, with the one calendar outside the box |
+| C-19 | Date on a computer | On a Mac, in Safari or the app installed from it, open a saved `[TEST]` expense; click the date and choose a different day, then click its calendar, move to another month and choose a day. Repeat with **Redmond Theme** on, and in Firefox and Chrome | The date sits at the right, lined up with the values above and below, with one calendar beside it. Clicking either one opens the date picker. It stays open while you move between months, and closes when you choose a day, with the new date showing. With Redmond Theme on, the date is at the left of a box as long as the others, with the one calendar outside the box |
 
 ### D. Fixing, Deleting and Undo
 

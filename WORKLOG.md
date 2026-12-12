@@ -3797,3 +3797,24 @@ Last updated: 12 December 2026
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
 - Clean-up: the `[TEST]` expenses (8) deleted and the four test budgets cleared on the local database, the temporary Firefox profile and test scripts deleted, and `npm run allow -- remove demo@example.com` run.
 - **Confirmed (12 December 2026):** after the deploy, the owner checked in Firefox that the Redmond Theme's calendar is outside the Date box and that the date picker opens.
+
+---
+
+## 12 December 2026 — Version 1.19.8: Choosing a Day Closes the Date Picker in Safari on a Mac
+
+### What Was Found
+- The owner asked whether the calendar beside the date can be clicked in Safari, and reported that choosing a date there doesn't close the date picker. The calendar does open the picker, on both the review and edit sheets. A test page in the Mac's Safari engine showed the same fault: Safari leaves its picker open after a day is chosen. It also showed that clicking the calendar opened the picker without putting the cursor in the date field, and the picker then stayed open even after clicking another field.
+
+### What Was Done
+- The owner agreed the fix; no mockup, as nothing looks different. `web/components/review-card.tsx`, in Safari on a Mac only: choosing a day takes the cursor out of the date field, which closes the picker, and clicking the calendar puts the cursor in the field first.
+- The first idea was to keep track of whether the last change was typed, so that typing wouldn't close the picker. It wasn't needed: Safari sends its `change` event when a day is chosen, not for each key typed.
+- Version 1.19.8. Specification 1.12 (Section 4.15), Architecture 0.91 (decision 38), Test Plan 1.95 (C-19), the Expense Flow's version and the CHANGELOG.
+
+### Checks
+- The local app, signed in as the demo account (confirmed with `/api/auth/session`), run in the Mac's Safari engine (WebKit, in a small test program rather than Safari itself), on both the edit sheet and the review sheet after Parse: the date and the calendar each open the picker; it stays open while moving to the next month and closes when a day is chosen, with the new date in the field; clicking Merchant closes it; typing in the date, or using the arrow keys, leaves it open, and choosing a day after that closes it.
+- Known limit: choosing the day already set leaves the picker open until a click elsewhere, as Safari tells the app nothing then.
+- In the built-in browser (Chromium), a change to the date leaves the cursor in the field, so the new code doesn't run there.
+- Not checked: Safari itself, Firefox, and an iPhone or iPad.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Slip: the first run on the review sheet tested the edit sheet again, as the test program hadn't closed it. The output showed the wrong card title, and the test was run again on the right sheet.
+- Clean-up: the `[TEST]` expense and the test's parse entry deleted from the local database, with no `[TEST]` rows left, the test browser signed out, the test programs deleted, and `npm run allow -- remove demo@example.com` run.

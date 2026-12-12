@@ -51,6 +51,9 @@ const CalendarIcon = () => (
   </svg>
 );
 
+// Safari on a Mac, or an app installed from it: an Apple browser with no touch screen, so not an iPhone or iPad (Architecture decision 38)
+const isMacSafari = () => navigator.vendor.startsWith("Apple") && navigator.maxTouchPoints === 0;
+
 export type Fields = {
   amount: number | null;
   currency: string;
@@ -89,12 +92,23 @@ export default function ReviewCard({ title, initial, categories, rawInput, onSav
   const dateInput = useRef<HTMLInputElement>(null);
   // The browser's own date icon is hidden, so tapping the date or its icon opens the picker
   const openDatePicker = () => {
+    // Without the cursor in the field, Safari on a Mac has nothing to close the picker by (see below)
+    if (isMacSafari()) dateInput.current?.focus();
     try {
       dateInput.current?.showPicker();
     } catch {
       dateInput.current?.focus();
     }
   };
+  // Safari on a Mac leaves the picker open after a day is chosen, until the field loses the cursor. The browser's own change
+  // event comes when a day is chosen, not while moving between months; React's onChange also fires for each key typed
+  useEffect(() => {
+    const el = dateInput.current;
+    if (!el || !isMacSafari()) return;
+    const close = () => el.blur();
+    el.addEventListener("change", close);
+    return () => el.removeEventListener("change", close);
+  }, []);
   const dirty =
     amount !== (initial.amount == null ? "" : initial.amount.toFixed(2)) ||
     currency !== initial.currency ||

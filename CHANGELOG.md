@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.8 — 12 December 2026
+
+**Fixed**
+- In Safari on a Mac, choosing a day on the review and edit sheets now closes the date picker. Before, it stayed open until you clicked elsewhere.
+
+---
+
 ## 1.19.7 — 12 December 2026
 
 **Fixed**

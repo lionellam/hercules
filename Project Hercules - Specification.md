@@ -121,6 +121,7 @@ Produced with AI Assistance (Claude Code)
 | 1.09 | 2026-12-12 | Lionel Lam | Section 4.15: on a computer, the date on the review and edit sheets also sits at the right in Safari; clicking the date or its calendar opens the date picker (1.19.5) |
 | 1.10 | 2026-12-12 | Lionel Lam | Section 4.15: one calendar beside Date in Firefox on a computer too; Section 4.18: with the Redmond Theme, Firefox's own calendar, inside the box (1.19.6) |
 | 1.11 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme in Firefox, the calendar is outside the Date box, as in other browsers (1.19.7) |
+| 1.12 | 2026-12-12 | Lionel Lam | Section 4.15: in Safari on a Mac, choosing a day closes the date picker (1.19.8) |
 
 ---
 
@@ -599,7 +600,7 @@ After Parse (Section 4, step 5), the parsed fields are shown in the review card 
 
 The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
 
-A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device, with one calendar beside it. On a computer, clicking the date or its calendar opens the date picker; on a phone, tapping the empty space beside the date does too.
+A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device, with one calendar beside it. On a computer, clicking the date or its calendar opens the date picker, and choosing a different day closes it; moving between months, or typing the date instead, doesn't. On a phone, tapping the empty space beside the date opens the picker too, and it closes in the phone's usual way.
 
 **Clearing a field:** while the amount, Merchant or Remarks is being typed in and has something in it, a round grey × shows at its right, in place of the pencil for Merchant and Remarks. Tapping the × empties the field and leaves the cursor in it, with the keyboard still open, ready for new text; once the field is empty the pencil comes back. Category and Date have none, as they are picked rather than typed. The app draws these icons itself, so they look the same on every device, and every value, the date included, sits flush right.
 
