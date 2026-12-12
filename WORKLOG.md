@@ -3876,3 +3876,10 @@ Last updated: 12 December 2026
 
 ### Checks
 - The drawings' order matches the Experimental features drawing (9.1), which lists the switches as the app does. No links elsewhere in the repository point at these drawings' anchors. The guide's 14 pictures still match their drawings.
+
+---
+
+## 12 December 2026 — Application Screens: Daily Budget Alerts' Caption
+
+- The owner rewrote the caption of drawing 9.4 by hand, then chose a plainer version of two phrases: "an alert" for "an alert toast", and "that category" for "the category row item". Only the caption changed; the guide's 14 pictures still match their drawings.
+- Documents only, so the app version stays at 1.19.9.
