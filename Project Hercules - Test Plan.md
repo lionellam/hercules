@@ -106,6 +106,7 @@ Produced with AI Assistance (Claude Code)
 | 1.93 | 2026-12-12 | Lionel Lam | C-19: also in Firefox, with one calendar beside the date (1.19.6) |
 | 1.94 | 2026-12-12 | Lionel Lam | C-19: with the Redmond Theme in Firefox, the calendar is outside the box (1.19.7) |
 | 1.95 | 2026-12-12 | Lionel Lam | C-19: choosing a day closes the date picker (1.19.8) |
+| 1.96 | 2026-12-12 | Lionel Lam | New M-72: the Redmond Theme's confirmation buttons on a phone (1.19.9) |
 
 ---
 
@@ -485,6 +486,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 | M-69 | Sign-in, reopening and the loading screen | With it on, reload the app, and close and reopen the home-screen app; then switch **Loading Screen** on and reopen; then sign out | The theme shows from the start; the classic theme never flashes first. The loading screen stays white. The sign-in screen has the classic look, and signing in again opens the app in this theme |
 | M-70 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The app is a grey window, centred on a teal desktop (black in dark), with its title bar across the top and two columns on Log and Summary. The taskbar sits flush against the bottom of the screen with no gap below it, as wide as the app window and lined up under it, with desktop on either side, and the four tab buttons centred; the end of a long History list isn't hidden behind it. Scrolling a long History list, a band of desktop stays above the window's title bar, and nothing shows through it. Cards and confirmations open as windows in the middle |
 | M-71 | Switched off | Switch Redmond Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with the switches back after the feature names |
+| M-72 | Confirmation buttons **[Phone]** | With **Redmond Theme** on, on a phone, change a saved `[TEST]` expense and tap **Cancel**, then **Keep editing**; tap **Delete**, then **Cancel**. In Categories & budgets, open a category, tap **Retire**, then **Cancel** | Each confirmation's two buttons sit side by side, every label on one line and inside its button |
 
 ### N. Phones
 

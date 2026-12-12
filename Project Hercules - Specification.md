@@ -122,6 +122,7 @@ Produced with AI Assistance (Claude Code)
 | 1.10 | 2026-12-12 | Lionel Lam | Section 4.15: one calendar beside Date in Firefox on a computer too; Section 4.18: with the Redmond Theme, Firefox's own calendar, inside the box (1.19.6) |
 | 1.11 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme in Firefox, the calendar is outside the Date box, as in other browsers (1.19.7) |
 | 1.12 | 2026-12-12 | Lionel Lam | Section 4.15: in Safari on a Mac, choosing a day closes the date picker (1.19.8) |
+| 1.13 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme, a confirmation's button labels stay on one line (1.19.9) |
 
 ---
 
@@ -646,7 +647,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Switches | Square checkboxes, before the feature's name instead of after it; a tick when on |
 | Settings | Row icons in small raised squares; each row's arrow in a small raised button |
 | Tab bar | A taskbar: four raised buttons side by side, each with its icon beside the word; the current tab is pressed in, in bold, on a fine chequered pattern |
-| Cards that slide up, and confirmations | Grey dialog windows with a raised edge. The card's title (for example **Review before saving** or **Edit expense**) and a confirmation's question are in a title bar across the top. A confirmation whose button deletes, discards or signs out shows a yellow warning triangle beside its text, and its two buttons sit side by side |
+| Cards that slide up, and confirmations | Grey dialog windows with a raised edge. The card's title (for example **Review before saving** or **Edit expense**) and a confirmation's question are in a title bar across the top. A confirmation whose button deletes, discards or signs out shows a yellow warning triangle beside its text. Its two buttons sit side by side, each label on one line; on a phone too narrow for both, they stack |
 | Undo bar | A grey raised window |
 | Pie chart | The period's 16-colour palette: navy, teal, maroon, olive, purple, green and grey in light; brighter versions in dark |
 

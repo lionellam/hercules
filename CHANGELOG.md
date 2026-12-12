@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.19.9 — 12 December 2026
+
+**Fixed**
+- **Redmond Theme** (experimental), on iPhone: "Discard changes" no longer wraps onto two lines in its button when the app asks whether to discard your changes.
+
+---
+
 ## 1.19.8 — 12 December 2026
 
 **Fixed**

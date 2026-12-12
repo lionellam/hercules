@@ -3819,3 +3819,24 @@ Last updated: 12 December 2026
 - Slip: the first run on the review sheet tested the edit sheet again, as the test program hadn't closed it. The output showed the wrong card title, and the test was run again on the right sheet.
 - Clean-up: the `[TEST]` expense and the test's parse entry deleted from the local database, with no `[TEST]` rows left, the test browser signed out, the test programs deleted, and `npm run allow -- remove demo@example.com` run.
 - **Confirmed (12 December 2026):** after the deploy, the owner checked in Safari on their Mac that choosing a day closes the date picker.
+
+---
+
+## 12 December 2026 — Version 1.19.9: Redmond Theme's Confirmation Buttons Stay on One Line
+
+### What Was Found
+- The owner sent a screenshot from their iPhone, with the Redmond Theme on: in "Discard changes?", the **Discard changes** label wrapped onto two lines in its button. iPhones don't have Tahoma, so the theme uses Verdana there, which is wider: the label needs 138 pixels, and the button had room for 130. The checks recorded for 1.19.0 used a phone-sized window on the local app and included "Delete this expense?" but not this dialog, and don't mention testing with Verdana. The other themes stack these buttons at full width, so they have room.
+
+### What Was Done
+- The owner agreed the recommended fix: less space at the sides of the two buttons (10 pixels instead of 20), and labels that never wrap, with the buttons stacking if a phone is too narrow for both. Set aside: shortening the label to "Discard" (different wording), stacking the buttons always (loses the message-box look) and smaller text (harder to read). No mockup, as the buttons keep their size and place.
+- `web/app/redmond.css` only.
+- Version 1.19.9. Specification 1.13 (Section 4.18), Test Plan 1.96 (new M-72), the Expense Flow's version and the CHANGELOG. Architecture not changed: no decision is affected.
+
+### Checks
+- The local app in the built-in browser (Chromium), signed in as the demo account (confirmed with `/api/auth/session`), with the Redmond Theme on and its font set to Verdana, as on an iPhone. With the old rule put back, "Discard changes" wrapped at every phone width tried, as in the screenshot, and "Delete expense" and "Retire category" did at 375 pixels and narrower. With the new rule, "Discard changes?" shows each label on one line in a 440-pixel window (light and dark) and a 320-pixel one (light).
+- The label pairs of all six kinds of confirmation, put in turn into that dialog at eight widths from 320 to 440 pixels: every label on one line, inside its button, with the two buttons side by side. At 320 pixels the longer label's button is a little wider than the other. No width tried needed them to stack.
+- The changed rules start with `html:root[data-redmond]`, so the look with the switch off and the other themes are unchanged.
+- Not checked: an iPhone itself, and a phone narrower than 320 pixels, where the buttons would stack.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Lesson: check the Redmond Theme's text with Verdana as well as Tahoma, since phones use the wider one.
+- Clean-up: the `[TEST]` expense deleted from the local database, with no `[TEST]` rows left, the test browser signed out with its switches cleared, and `npm run allow -- remove demo@example.com` run.

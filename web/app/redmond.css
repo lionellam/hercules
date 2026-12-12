@@ -227,8 +227,10 @@ html:root[data-redmond] .confirm-sheet:has(.btn-red) .confirm-body { position: r
 html:root[data-redmond] .confirm-sheet:has(.btn-red) .confirm-body::before { content: ""; position: absolute; left: 0; top: 0; width: 32px; height: 32px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L30 28H2z' fill='%23ffff00' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M16 10v10M16 22.5v3' stroke='%23000' stroke-width='3.2'/%3E%3C/svg%3E") center / contain no-repeat; }
 html:root[data-redmond] .confirm-ref { margin: 12px 12px 0; border: 0; border-radius: 0; background: var(--d-field); box-shadow: var(--d-sunken); }
-html:root[data-redmond] .confirm-actions { flex-direction: row; justify-content: center; gap: 8px; margin: 16px 12px 0; }
-html:root[data-redmond] .confirm-actions .btn { width: auto; flex: 1; max-width: 170px; }
+/* Labels stay on one line: iPhones have no Tahoma and use the wider Verdana, in which "Discard changes" needs 138px, so the buttons
+   have less space at the sides than elsewhere (1.19.9). On a very narrow phone they stack */
+html:root[data-redmond] .confirm-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 12px 0; }
+html:root[data-redmond] .confirm-actions .btn { width: auto; flex: 1; max-width: 170px; padding: 0 10px; white-space: nowrap; }
 html:root[data-redmond] .undo-bar { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-window), 2px 2px 0 rgba(0,0,0,.3); }
 
 /* Daily Budget Alerts (Specification 4.14): a balloon tip rising from the taskbar, pale yellow with a black edge and a tail */
