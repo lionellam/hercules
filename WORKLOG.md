@@ -4032,4 +4032,4 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - In the Mono Theme on a phone, two rows stay taller because their descriptions need three lines in its wider letters; they show in full, as option A intends.
-- The owner's phone check is still to come after release.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that every row on the Experimental features page is the same height.
