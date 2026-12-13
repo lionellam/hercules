@@ -3938,3 +3938,14 @@ Last updated: 13 December 2026
 - **Lesson:** the check compared the guide's pictures' HTML with their drawings', which can't catch a missing or older style. Step 5 of the check in `CLAUDE.md` now also compares the guide's drawing styles with Application Screens', and the guide section says to copy a changed drawing style to the guide too.
 - **Lesson:** tag a release with `git tag -a vX.Y.Z -m "Version X.Y.Z"`, as the routine says; v1.20.0 was first made without `-a`.
 - Documents only, so the app version stays at 1.20.0.
+
+---
+
+## 13 December 2026 — Document Integrity Check After the 1.20.0 Check's Fixes
+
+- Since the last check, one commit: its own fixes (`58d80c8`). All six steps run again; nothing found.
+- Version headers matched their last Version History rows (Specification 1.15, Architecture 0.93, Test Plan 2.00, Charter 0.17, Project Plan 0.19). `web/package.json`, its lock file and the CHANGELOG read 1.20.0; the v1.20.0 tag is annotated, local and on GitHub, on the last app commit (`ec2e96e`); the Expense Flow shows 1.20.0.
+- No theme list or switch count left from before Brushed Metal, and no note left saying to raise the phone height.
+- The 14 user guide pictures were identical to their Application Screens drawings, and, with the check's new step, the guide's drawing styles matched Application Screens' with none missing or extra. The public pages broke no content rule; the guide's "Updated" date is 13 December 2026; the live home page, guide, screens and flow pages matched the repository.
+- The READMEs' links all lead to files that exist, and the worklog is dated.
+- Documents only, so the app version stays at 1.20.0.
