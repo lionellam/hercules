@@ -9,7 +9,7 @@
 export type Theme = {
   id: string; // its switch's id, the key the switch is saved under; never changes while the theme is listed
   name: string;
-  description: string; // one line, shown under the switch
+  description: string; // short (at most two lines on a phone), shown under the switch
   attribute: string; // set as data-<attribute>="on" on the root element while the theme is on (the stylesheet's hook)
   statusBar?: string; // for a theme with a fixed look whatever Appearance says: the phone's status-bar colour
 };

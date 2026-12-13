@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.3 — 13 December 2026
+
+**Improved**
+- **Experimental features:** on a phone, every row in the list is now the same height, whether its description takes one line or two.
+
+---
+
 ## 1.20.2 — 13 December 2026
 
 **Changed (experimental)**

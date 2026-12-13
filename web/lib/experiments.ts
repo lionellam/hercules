@@ -10,7 +10,7 @@ import { THEMES } from "./themes";
 export type Experiment = {
   id: string; // stays the same for as long as the feature is listed; it's the key its switch is saved under
   name: string;
-  description: string; // one line
+  description: string; // short: one line wide, at most two on a phone
   // Features that can't be on at the same time as this one: switching this on switches them off (Architecture decision 50)
   excludes?: string[];
 };

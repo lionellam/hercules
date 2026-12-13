@@ -410,6 +410,9 @@ textarea::placeholder { color: var(--muted); }
 /* Phones: Safari on iPhone zooms in when a field with text under 16px is tapped, and stays zoomed (Architecture decision 24) */
 @media (max-width: 767px) {
   .field input, .field select, .dev-form input { font-size: 16px; }
+  /* Experimental features: each description keeps room for two lines, so the rows are even whether it wraps or not (wider, each
+     fits on one line); a longer one still shows in full. 2.8em is two lines at its line height of 1.4 */
+  .experiment-text .d { min-height: 2.8em; }
 }
 
 @media (min-width: 768px) {

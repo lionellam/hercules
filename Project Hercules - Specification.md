@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.17 · Draft 
+Version 1.18 · Draft 
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -127,6 +127,7 @@ Produced with AI Assistance (Claude Code)
 | 1.15 | 2026-12-13 | Lionel Lam | New Section 4.19: an experimental Brushed Metal Theme (brushed aluminium in light, graphite in dark, with metal buttons) (1.20.0). Section 4.7 lists it; the other themes' sections and Section 4.14 include it; the Settings example reads "1 of 8 on" (Section 4.4) |
 | 1.16 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: the plates and the fields on the cards are solid metal, so the background no longer shows through them (Section 4.19) (1.20.1) |
 | 1.17 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: a spotlit background, chrome and glossy pill-shaped buttons, a raised spun-metal current tab, raised chrome segments, plates with a bright rim (darker in dark), glowing bars and embossed titles (Section 4.19) (1.20.2) |
+| 1.18 | 2026-12-13 | Lionel Lam | Experimental features: on a phone each description has room for two lines, so every row is the same height (Section 4.7) (1.20.3) |
 
 ---
 
@@ -321,7 +322,7 @@ The language model is asked to report a currency only when the text names one; t
 A page for trying out features that are built and deployed but not yet switched on for everyone, so each can be turned on and off without a new release.
 
 - **Who sees it:** everyone signed in.
-- **The page:** "‹ Settings" to go back, the heading **Experimental features**, and a short note: "These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device." Below it, one row per feature with its name, a one-line description and a switch. A switch takes effect at once, with no Save step.
+- **The page:** "‹ Settings" to go back, the heading **Experimental features**, and a short note: "These features are experimental, and may be turned on to improve your experience with the app. Changes are applied only to this device." Below it, one row per feature with its name, a short description and a switch. On a phone each description has room for two lines, so every row is the same height whether its description takes one line or two (a description that needs more, on a very small screen, still shows in full); on tablets and computers each description fits on one line, so the rows are one line high. A switch takes effect at once, with no Save step.
 - **No features:** the page says "Nothing to try right now" and "New features being tested will appear here.", and the Settings row reads "None right now". The page started this way, with no features, in 1.4.0.
 - **Remembered on the device:** each switch is saved on that device and browser only, not in the account, so a feature switched on at the computer is off on the phone until switched on there too. Every feature is off until switched on.
 - **What a switch can and can't do:** a feature's code is built and deployed once, hidden behind its switch; after that it can be turned on and off as often as needed without another release. A feature that needs a database change still needs that change first.

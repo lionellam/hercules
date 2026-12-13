@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.02 · Draft
+Version 2.03 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -113,6 +113,7 @@ Produced with AI Assistance (Claude Code)
 | 2.00 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: points to drawing 9.9 on Application Screens |
 | 2.01 | 2026-12-13 | Lionel Lam | New M-83: the Brushed Metal Theme's solid plates and fields (1.20.1) |
 | 2.02 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: M-73, M-76 to M-78 describe the chrome and glossy buttons, the spun-metal tab, the chrome segment and the glowing bars (1.20.2) |
+| 2.03 | 2026-12-13 | Lionel Lam | New Q-11: the Experimental features rows are the same height (1.20.3) |
 
 ---
 
@@ -556,6 +557,7 @@ These need a look at the local database; ask Claude to run them.
 | Q-08 | Version and last updated | Look at the bottom of Settings; compare with `CHANGELOG.md` and the latest deploy; then try a short window (for example a phone held sideways) | The line sits at the bottom of the screen, just above the tab bar (on a short window, after Sign out once scrolled). The version number matches the newest entry in the changelog (for example 1.0.0), followed by a short code for the exact version and the date and time of the latest deploy |
 | Q-09 | Experimental features, none **[when no feature is listed]** | Settings → look at the Experimental row, then tap **Experimental features**, then **‹ Settings** | The row reads "None right now". The page shows the heading, the note that the features are experimental and changes apply only to this device, and "Nothing to try right now"; "‹ Settings" returns to the list. Switching to another tab and back to Settings shows the list |
 | Q-10 | Experimental switch | Open Experimental features and switch **Intelligent Merchant Selection** on; check it works (B-15); reload the page; then switch it off | The Settings row counts it as on, and back down when it is switched off. The feature works straight away, is still on after the reload, and stops when switched off (merchants come back as typed, B-17). On another device or browser it is off |
+| Q-11 | Experimental features rows | Open **Experimental features** on a phone; then in a wide window | On the phone every row is the same height, whether its description takes one line or two, and every description shows in full, as in drawing 9.1. In the wide window each description is on one line and the rows are the same height |
 
 ### R. Downloading Expenses (CSV)
 

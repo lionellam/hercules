@@ -4009,3 +4009,27 @@ Last updated: 13 December 2026
 - The reference pictures are idealised renders; the reflections are approximations in CSS gradients.
 - How it looks and scrolls on a phone still needs the owner's check on an iPhone after release.
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone the Brushed Metal Theme's new look: the spotlit background, chrome and glossy buttons, the spun-metal tab, the rimmed plates, the glowing bars and the embossed titles.
+
+---
+
+## 13 December 2026 — Version 1.20.3: Experimental Features Rows the Same Height
+
+### What Was Done
+- The owner noticed that the rows on the Experimental features page had different heights, because some descriptions take one line and others wrap onto two, and asked for the rows to be standardised to two lines.
+- Options, drawn in `design/experiments-row-height-mockups.html` with the app's own stylesheets and the page's markup (light and dark, the classic theme and Brushed Metal, 390 and 320 wide, and later 820 wide): **A**, room for at least two lines, with a longer description still shown in full; **B**, exactly two lines, cutting anything longer off with "…". At 320 wide some descriptions need three lines, and B cut them mid-sentence. The owner then asked about wider screens: there every description fits on one line, so A was changed to apply on phones only (below 768 pixels), leaving one-line, even rows on tablets and computers, while B would leave an empty second line. **The owner chose A.**
+- `web/app/globals.css`: in the existing phone section (`max-width: 767px`), `.experiment-text .d { min-height: 2.8em; }` (two lines at its line height of 1.4). The comments on `description` in `web/lib/experiments.ts` and `web/lib/themes.ts` no longer say "one line".
+- Specification 1.18 (Section 4.7), Test Plan 2.03 (new Q-11), Application Screens and the user guide (the `.m .xrow .d` drawing style gives two lines, so drawing 9.1's rows are even; the guide only keeps the style in step and has no picture using it), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.3 (a patch: a small layout tweak). The Experimental features page runs with every switch off, so this is ordinary app code, not an experiment's; the rule matches only the descriptions on that page.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), on Experimental features, measuring every row's height:
+  - **390 wide:** every row 85 pixels in the classic theme and the Glossy, Glass, Redmond and Brushed Metal themes, in light and dark (the last row is 1 pixel shorter in the themes, as it has no line under it). In the Mono Theme, whose monospaced letters are wider, Intelligent Merchant Selection and Daily Budget Alerts need three lines and those two rows are taller, shown in full.
+  - **320 wide:** a few descriptions need three lines (one in the classic theme, two in Brushed Metal, more in Mono) and show in full.
+  - **1,024 wide:** every description is on one line and every row the same height in all six looks; the two-line rule doesn't apply (`min-height: auto`).
+- Drawing 9.1 on Application Screens: all eight rows 75 pixels, the phone still 613 pixels tall.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test data was created (`[TEST]` rows: 0); the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- In the Mono Theme on a phone, two rows stay taller because their descriptions need three lines in its wider letters; they show in full, as option A intends.
+- The owner's phone check is still to come after release.
