@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.04 · Draft
+Version 2.05 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -115,6 +115,7 @@ Produced with AI Assistance (Claude Code)
 | 2.02 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: M-73, M-76 to M-78 describe the chrome and glossy buttons, the spun-metal tab, the chrome segment and the glowing bars (1.20.2) |
 | 2.03 | 2026-12-13 | Lionel Lam | New Q-11: the Experimental features rows are the same height (1.20.3) |
 | 2.04 | 2026-12-13 | Lionel Lam | M-73 describes the softer brushed background; new M-84: no breaks in the background, and History's shadows (1.20.4) |
+| 2.05 | 2026-12-13 | Lionel Lam | M-83: the plates have faint brush streaks like the background (1.20.5) |
 
 ---
 
@@ -512,7 +513,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-80 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The top band and the tab bar run the whole width of the window, the title lines up with the content, Log and Summary show two columns, cards and confirmations open in the middle, and the page never scrolls sideways |
 | M-81 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth, and the grain behind the plates stays still while the plates move |
 | M-82 | Switched off | Switch Brushed Metal Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with no metal left behind |
-| M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with a faint grain: the background's grain doesn't show through them, and names, amounts and fields read clearly. They look like drawing 9.9 |
+| M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with faint brush streaks like the background's, and no fine lines: the background doesn't show through them, and names, amounts and fields read clearly. They look like drawing 9.9 |
 | M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has a soft shadow below it only; its last expense has no dark patch beside it or above it |
 
 ### N. Phones

@@ -4055,3 +4055,23 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's background is softer with no breaks in its pattern, and that History's days have no shadow beside their last expense.
+
+---
+
+## 13 December 2026 — Version 1.20.5: Brushed Metal Theme, Plates Brushed Like the Background
+
+### What Was Done
+- The owner asked for the rows of expenses on Log and History, and the rows on Summary, to get the same treatment as the background (1.20.4), as their texture, the old fine horizontal lines, looked out of place beside the softer brushed background.
+- Options, drawn in `design/metal-brushed-plates-mockups.html` with the app's own stylesheets (Log, History and Summary, phone and computer widths, light and dark): **A. Soft brushing** (the plates get the background's brush streaks, a little fainter) and **B. Smooth** (no grain on the plates). **The owner chose A.**
+- `web/app/metal.css`: `--m-plate-grain`, used by every plate (Log's and Summary's cards, the Settings groups and lists, History's days, the cards' fields and the delete confirmation's expense), is now the background's stitched noise with another seed (23, so the plates' streaks don't line up with the background's) at opacity 0.3, the same in light and dark (the two dark copies were removed). On History each expense is its own strip of the day's plate, so the streaks restart at each expense, on the line between them.
+- Specification 1.20 (Section 4.19), Architecture 0.97 (decision 58), Test Plan 2.05 (M-83), Application Screens (drawing 9.9's plate uses the same streaks), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.5 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with three `[TEST]` expenses dated today, on a phone in dark: Log's Today and Today by category, History's day, and the edit card's fields (opened, then cancelled) all use the new streaks, in dark and in light (checked from their computed backgrounds), and look like the mockup.
+- With the theme off nothing changes: every rule in `metal.css` needs `[data-metal]` (checked by script), and no other app file changed.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the three `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- The owner's phone check is still to come after release.

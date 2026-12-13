@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.5 — 13 December 2026
+
+**Changed (experimental)**
+- **Brushed Metal Theme:** the plates (Today, Today by category, Summary's categories, each History day and the cards' fields) have soft brush streaks like the background, in place of fine lines.
+
+---
+
 ## 1.20.4 — 13 December 2026
 
 **Changed (experimental)**

@@ -12,10 +12,11 @@ html:root[data-metal] {
   --sk: #c3c7cc; --sk-hi: #d9dcdf;
   --m-accent: #2f6fb8; --m-tab-on: #245a98;
   --m-base: linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%);
-  /* Plates: solid satin metal, a shade lighter than the background, with a faint grain of their own (--m-plate-grain) */
+  /* Plates: solid satin metal, a shade lighter than the background, with faint brush streaks of their own (--m-plate-grain): the
+     background's streaks, a little fainter and from another part of the pattern (seed 23), the same in light and dark */
   --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
   --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
-  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px);
+  --m-plate-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.3'/%3E%3C/svg%3E") 0 0 / 600px 600px;
   --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22); --m-plate-drop-below: 0 9px 10px -6px rgba(0,0,0,.28);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.55); --m-ring: 0 0 0 1px rgba(0,0,0,.08); /* one-piece plates only, so rows don't each get a rim */
   /* The light: a spotlight from the top and darker edges, over the background and the top band */
@@ -53,7 +54,6 @@ html:root[data-metal] {
     --m-tab-on: #8dbbf0;
     --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
     --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-    --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
     --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
     --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
     --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
@@ -82,7 +82,6 @@ html:root[data-metal][data-theme="dark"] {
   --m-tab-on: #8dbbf0;
   --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
   --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
   --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
