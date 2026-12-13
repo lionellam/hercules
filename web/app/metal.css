@@ -54,7 +54,7 @@ html:root[data-metal] {
     --m-tab-on: #8dbbf0;
     --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
     --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+    --m-plate-edge: #5d6167; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.16); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
     --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
     --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
     --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
@@ -82,7 +82,7 @@ html:root[data-metal][data-theme="dark"] {
   --m-tab-on: #8dbbf0;
   --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
   --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+  --m-plate-edge: #5d6167; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.16); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
   --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);

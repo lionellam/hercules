@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.7 — 13 December 2026
+
+**Changed (experimental)**
+- **Brushed Metal Theme:** in dark, the edges round the plates and the cards' fields are quieter, no longer a near-white outline.
+
+---
+
 ## 1.20.6 — 13 December 2026
 
 **Fixed (experimental)**

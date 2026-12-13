@@ -4096,3 +4096,24 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that History's days have the same shadow as the cards on Log.
+
+---
+
+## 13 December 2026 — Version 1.20.7: Brushed Metal Theme, Quieter Plate Edges in Dark
+
+### What Was Done
+- The owner shared a phone screenshot of Log in the Brushed Metal Theme in dark and said the borders round the rows (the rounded plates) were too white, on the other screens as well, and asked for them to be more subtle.
+- Cause: in dark, every plate's edge (`--m-plate-edge`, `#7d838a`) and the line along its top (`--m-plate-hi`, white at 28%) read as a near-white outline against the graphite. The same two values draw Log's and Summary's cards, History's days, the Settings groups and lists, the cards' fields and the delete confirmation's expense.
+- Options, drawn in `design/metal-dark-edges-mockups.html` (Log, History and Settings in dark, phone and computer widths): **A. Softer** (edge `#5d6167`, top line 16%) and **B. Faint** (edge `#4c5055`, top line 10%). **The owner chose A.**
+- `web/app/metal.css`: both dark copies of the two values (Appearance Dark, and System with the device in dark mode) changed to A's. Light is unchanged.
+- Specification 1.22 (Section 4.19), Architecture 0.99 (decision 58), Test Plan 2.07 (M-74), the CHANGELOG and the mockup page (notes the choice). Drawing 9.9 is in light, so it is unchanged.
+- Version 1.20.7 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with three `[TEST]` expenses dated today, on a phone: Log and Settings in dark with the quieter edges; the plates' computed edge is `rgb(93, 97, 103)` and the top line white at 16% in Dark and in System with the browser in dark mode; Light still `rgb(163, 168, 175)` and white.
+- With the theme off nothing changes: only two variable values inside `html:root[data-metal]` rules changed, and no other app file changed.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the three `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- The owner's phone check is still to come after release.

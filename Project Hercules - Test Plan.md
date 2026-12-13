@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.06 · Draft
+Version 2.07 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -117,6 +117,7 @@ Produced with AI Assistance (Claude Code)
 | 2.04 | 2026-12-13 | Lionel Lam | M-73 describes the softer brushed background; new M-84: no breaks in the background, and History's shadows (1.20.4) |
 | 2.05 | 2026-12-13 | Lionel Lam | M-83: the plates have faint brush streaks like the background (1.20.5) |
 | 2.06 | 2026-12-13 | Lionel Lam | M-84: History's days have the same shadow as Log's cards (1.20.6) |
+| 2.07 | 2026-12-13 | Lionel Lam | M-74: in dark, the plates' edges are quiet (1.20.7) |
 
 ---
 
@@ -505,7 +506,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
 | M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with soft brush streaks, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
-| M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable. Light: light aluminium. It follows each change at once |
+| M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable; the plates have a quiet grey edge, not a white outline. Light: light aluminium. It follows each change at once |
 | M-75 | Only one theme | With it on, switch **Glass Theme** on; then switch Brushed Metal Theme on again; then try **Glossy Theme**, **Mono Theme** and **Redmond Theme** | Each switch turns the others off at once (their switches flip), and only the newest theme shows |
 | M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove with a soft glow: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
 | M-77 | Buttons, cards and confirmations | With it on, in **Light** and **Dark**: parse an expense; open an expense and tap **Delete**, then **Cancel**; change it and tap **Cancel**, then **Keep editing**; delete one and use **Undo**; open a category's card; tap **Sign out**, then **Cancel** | The buttons are pill-shaped: **Save expense** and **Save** glossy blue; **Delete expense** glossy red; **Cancel**, **Keep editing** and **Discard** chrome; **Delete** on the edit card and **Sign out** on Settings chrome with red lettering. All read clearly. The cards and confirmations are polished metal, their fields readable, and on a phone they slide up from the bottom. **Undo** works |
