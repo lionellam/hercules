@@ -4054,4 +4054,4 @@ Last updated: 13 December 2026
 - Clean-up: the three `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
 
 ### Assumptions and Notes
-- The owner's phone check is still to come after release.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's background is softer with no breaks in its pattern, and that History's days have no shadow beside their last expense.
