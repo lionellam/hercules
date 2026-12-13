@@ -46,4 +46,12 @@ export const THEMES: Theme[] = [
     description: "Show the app in a late-1990s desktop style.",
     attribute: "redmond",
   },
+  // Architecture decision 58: brushed metal with metal buttons (app/metal.css). Follows Appearance: aluminium in light,
+  // graphite in dark
+  {
+    id: "metal-theme",
+    name: "Brushed Metal Theme",
+    description: "Show the app in brushed metal, with metal buttons.",
+    attribute: "metal",
+  },
 ];

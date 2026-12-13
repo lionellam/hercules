@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.0 — 13 December 2026
+
+**New (experimental)**
+- **Brushed Metal Theme**, a new switch in Settings → Experimental features: the app in brushed metal, with metal buttons. Brushed aluminium in Light and graphite in Dark. Raised metal plates hold the lists and groups, and lines and headings look engraved. The main buttons are anodised blue and the others plain steel. Budget bars run in milled grooves with a steel pin for the pace, and "Budget not set" sits on a small brass plate. Cards and confirmations slide up as polished metal sheets. With Daily Budget Alerts on, the alert drops in as a raised metal plate. Only the look changes, and only one theme can be on at a time.
+
+---
+
 ## 1.19.9 — 12 December 2026
 
 **Fixed**

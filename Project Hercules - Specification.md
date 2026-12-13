@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.14 · Draft 
-Last Reviewed: 12 December 2026
+Version 1.15 · Draft 
+Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -124,6 +124,7 @@ Produced with AI Assistance (Claude Code)
 | 1.12 | 2026-12-12 | Lionel Lam | Section 4.15: in Safari on a Mac, choosing a day closes the date picker (1.19.8) |
 | 1.13 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme, a confirmation's button labels stay on one line (1.19.9) |
 | 1.14 | 2026-12-12 | Lionel Lam | Document integrity check: the Settings example reads "1 of 7 on", counting the Redmond Theme (Section 4.4); version header corrected, which had stayed at 1.11 |
+| 1.15 | 2026-12-13 | Lionel Lam | New Section 4.19: an experimental Brushed Metal Theme (brushed aluminium in light, graphite in dark, with metal buttons) (1.20.0). Section 4.7 lists it; the other themes' sections and Section 4.14 include it; the Settings example reads "1 of 8 on" (Section 4.4) |
 
 ---
 
@@ -254,7 +255,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget"). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 7 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 8 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
@@ -331,7 +332,8 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
   - **Redmond Theme** ("Show the app in a late-1990s desktop style."): when on, the app is shown as a late-1990s desktop program, with grey bevelled panels, title bars and block progress bars, in light or dark (Section 4.18). It takes effect straight away.
-  - **One theme at a time:** only one of the Glossy, Glass, Mono and Redmond themes can be on. Switching one on switches the others off.
+  - **Brushed Metal Theme** ("Show the app in brushed metal, with metal buttons."): when on, the app is shown in brushed metal, aluminium in light and graphite in dark, with metal buttons (Section 4.19). It takes effect straight away.
+  - **One theme at a time:** only one of the Glossy, Glass, Mono, Redmond and Brushed Metal themes can be on. Switching one on switches the others off.
 
 ### 4.8 App Icon and Sign-in Picture
 
@@ -468,7 +470,7 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 - **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the classic theme first.
 - **No movement:** the bar stripes are still, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
-- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12), the Mono Theme (Section 4.13) and the Redmond Theme (Section 4.18) off, and switching any of them on switches Glossy Theme off.
+- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12), the Mono Theme (Section 4.13), the Redmond Theme (Section 4.18) and the Brushed Metal Theme (Section 4.19) off, and switching any of them on switches Glossy Theme off.
 
 ### 4.12 Glass Theme (Experimental)
 
@@ -505,7 +507,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
-- **Only one theme at a time:** switching Glass Theme on switches the Glossy, Mono and Redmond themes off, and switching any of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
+- **Only one theme at a time:** switching Glass Theme on switches the Glossy, Mono, Redmond and Brushed Metal themes off, and switching any of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
 - **How see-through:** the cards are about 40% solid (42% in dark), the top band, tab bar and undo bar about a third, and the Log box about half, so the backdrop's colours show through them. The cards that slide up and confirmations stay more solid, about three quarters, so the forms in them stay easy to read.
 - **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
 - **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is still solid enough, and the blur strong enough, that text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
@@ -550,7 +552,7 @@ With **Mono Theme** turned on, the app is displayed in white on pure black, with
 - **Dark only:** with the switch on, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when the switch is turned off.
 - **Not on the sign-in screen:** as with the Glossy and Glass themes, the sign-in screen keeps the classic theme's look, in light or dark as Appearance sets, whatever theme is on, so it is the same for everyone.
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
-- **Only one theme at a time:** switching Mono Theme on switches the Glossy, Glass and Redmond themes off, and switching any of them on switches Mono Theme off.
+- **Only one theme at a time:** switching Mono Theme on switches the Glossy, Glass, Redmond and Brushed Metal themes off, and switching any of them on switches Mono Theme off.
 - **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
@@ -590,7 +592,7 @@ Tapping on the notification alert toast takes the user to the **Today by categor
 
 **How it works with the rest of the app**
 
-- **Themes:** each theme draws the alert as it draws its other floating surfaces: Glossy as a glossy white panel, Glass as frosted glass, Mono as a black card with a white outline (the row flashes dark grey with a white outline), Redmond as a pale yellow balloon tip with a tail, rising from just above the tab bar instead of dropping in at the top (Section 4.18). The bar is drawn as the theme draws Today by category's bars.
+- **Themes:** each theme draws the alert as it draws its other floating surfaces: Glossy as a glossy white panel, Glass as frosted glass, Mono as a black card with a white outline (the row flashes dark grey with a white outline), Redmond as a pale yellow balloon tip with a tail, rising from just above the tab bar instead of dropping in at the top (Section 4.18), Brushed Metal as a raised metal plate (Section 4.19). The bar is drawn as the theme draws Today by category's bars.
 - **Accessibility:** screen readers announce the alert. After tapping it, the focus moves to the category's row. With Reduce Motion on, the alert fades in and out instead of sliding, and the screen jumps to the row instead of scrolling smoothly.
 - **Takes effect straight away** when switched on or off. It can be on with any theme.
 - **Nothing kept:** nothing about the alerts is saved, on the device or in the account.
@@ -662,13 +664,55 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 - **Light and dark** follow the Appearance setting (System, Light or Dark): the grey scheme in light, the high-contrast black scheme in dark.
 - **Not on the sign-in screen:** as with the other themes, the sign-in screen keeps the classic theme's look, whatever theme is on, so it is the same for everyone.
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
-- **Only one theme at a time:** switching Redmond Theme on switches the Glossy, Glass and Mono themes off, and switching any of them on switches Redmond Theme off.
+- **Only one theme at a time:** switching Redmond Theme on switches the Glossy, Glass, Mono and Brushed Metal themes off, and switching any of them on switches Redmond Theme off.
 - **Daily Budget Alerts** (Section 4.14): the alert is a pale yellow balloon tip with a black edge and a tail, rising from just above the tab bar rather than dropping in at the top. It works as without the theme: tapping it goes to the category's row, which flashes in navy.
 - **Tablets and computers:** the app becomes a window on a teal desktop (black in dark), centred and as wide as without the theme, with its title bar across the top. The taskbar sits flush along the bottom of the screen, as wide as the app window and lined up under it, with desktop on either side, and the four tab buttons at a fixed width, centred. When a long page such as History scrolls, the window's title bar stays below a band of desktop at the top, as a window would, rather than scrolling to the top edge of the screen.
 - **No new movement:** the theme adds no animation of its own; the alert's slide is replaced by a short rise. With Reduce Motion on, the alert only fades, as without the theme.
 - **With the switch off,** the app looks exactly as it does without the feature.
 
 ---
+
+### 4.19 Brushed Metal Theme (Experimental)
+
+An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+
+With **Brushed Metal Theme** turned on, the app looks as if it is made of brushed metal: aluminium in light and graphite in dark, with metal buttons. Only the look changes; everything works the same as with it turned off.
+
+**What changes**
+
+| Part of the app | With Brushed Metal Theme on |
+|---|---|
+| Background | Brushed metal with a fine horizontal grain that stays still behind the app: light aluminium in light, dark graphite in dark |
+| Top of each screen | A polished metal band, flush with the top and sides of the screen as in the classic theme, with a darker edge and a soft shadow along its bottom. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it |
+| Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is pressed into the metal, in blue |
+| Content | Raised metal plates with rounded corners, the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal. A plate with nothing in it isn't drawn (Section 4.17) |
+| Main buttons | Anodised blue metal: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is plain steel |
+| Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are anodised red; **Delete** on the edit card and **Sign out** on Settings are plain steel with dark red lettering |
+| Other buttons | Plain steel: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons, the clear (×) buttons and the currency button beside the amount |
+| Selected segment | A slot milled into the metal, with the chosen option as a raised steel key: the month on Summary, the Appearance choice |
+| Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a raised plate, in rows parted by engraved lines |
+| Budget bars | A groove milled into the metal with an anodised fill: blue, amber over today's budget and red over budget, as without the theme. Summary's pace marker is a small steel pin standing in the groove |
+| "Budget not set" | A small brass plate |
+| Settings icons | Small steel tiles |
+| Switches | A groove in the metal, anodised blue when on, with a steel knob |
+| Cards that slide up and confirmations | Polished metal sheets with a darker edge, over a darkened screen: on a phone at the bottom of the screen, sliding up, and on tablets and computers in the middle, as in the classic theme. In a delete confirmation the expense sits on a small raised plate |
+| Undo bar | A steel bar above the tab bar, **Undo** in blue |
+| Pie chart | Its colours, with a light edge between the slices and a soft shadow, so it sits on its plate |
+
+**What stays the same**
+
+- All wording, sizes of text, icons and amounts, and the order of everything on each screen.
+- The note colours (amber, red) and the pie chart's colours.
+- The sign-in screen and the loading screen (Section 4.10).
+
+**How it works with the rest of the app**
+
+- **Light and dark** follow the Appearance setting (System, Light or Dark).
+- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
+- **Only one theme at a time:** switching Brushed Metal Theme on switches the Glossy, Glass, Mono and Redmond themes off, and switching any of them on switches Brushed Metal Theme off.
+- **The grain stays behind the content:** it is part of the background, the top band, the tab bar and the sheets, and nothing is laid over the scrolling content, so scrolling stays smooth.
+- **No movement:** the theme adds no movement; sheets and confirmations slide or fade as in the classic theme, so Reduce Motion needs no change.
+- **With the switch off,** the app looks exactly as it does without the feature.
 
 ## 5. Data Model (Draft)
 

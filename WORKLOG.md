@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 ```
 
 ---
@@ -3883,3 +3883,22 @@ Last updated: 12 December 2026
 
 - The owner rewrote the caption of drawing 9.4 by hand, then chose a plainer version of two phrases: "an alert" for "an alert toast", and "that category" for "the category row item". Only the caption changed; the guide's 14 pictures still match their drawings.
 - Documents only, so the app version stays at 1.19.9.
+
+---
+
+## 13 December 2026 — Version 1.20.0: the Brushed Metal Theme (Experimental)
+
+### What Was Done
+- The owner explored a brushed metal look in Claude Design: the Log screen in light, dark and a wide window, then Summary, History (with its edit card and **Delete this expense?**) and Settings. Their comments were applied: no notch on the review card, each History day one plate holding its date, and **Sign out** as the confirmations' steel Cancel with dark red lettering. The mockups were committed and pushed to `design/metal-theme-mockups.html` (`9ebddc1` to `61b2e78`). The owner then asked for it as an experimental theme, **Brushed Metal Theme** ("Show the app in brushed metal, with metal buttons."), following Appearance, and chose four points: build every screen, then review them all; the grain painted into backgrounds behind the content, not laid over it; anodised blue main buttons; and the usual documents only.
+- `web/app/metal.css`, whose rules apply only under `:root[data-metal]`, an entry in `web/lib/themes.ts` (id `metal-theme`, attribute `metal`) and its import in `web/app/layout.tsx`. No screen's code changed. Brushed aluminium in light and graphite in dark. The grain (fine lines and a stretched noise) is drawn in the backgrounds of a fixed layer behind the app, the top band, the tab bar and the sheets; the plates are see-through, so it shows through them without anything over the scrolling content. Plates built from rows (History's days, a card's fields) use one even tone, so the rows don't band. The fields' placeholders, such as Remarks' "Optional", use the theme's muted colour, so they read on graphite.
+- Specification 1.15 (new Section 4.19; Sections 4.4, 4.7, 4.11 to 4.14 and 4.18), Architecture 0.93 (decision 58; decision 53 updated; the experiments tidy-up item counts eight), Test Plan 1.99 (M-73 to M-82; M-48 to M-50, M-57 and U-09), Project Plan 0.19, Application Screens (the switch on drawing 9.1 and "2 of 8 on"), the user guide ("2 of 8 on"), the Expense Flow's version, `CLAUDE.md` (the theme's files) and the CHANGELOG. Drawing 9.1 grows to 794 pixels with the extra switch, and the drawings beside it stretch to match; nothing is cut off.
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with `[TEST]` expenses: every tab, Categories & budgets (with a category's card), Currency and Experimental features, on a phone-sized screen in light and dark; the review card after Parse; the edit card and **Delete this expense?**; the Undo bar (and Undo, which restored the expense); an opened category's chart; and the Daily Budget Alerts plate after saving a `[TEST]` expense, in both modes. In a 1,280 by 800 window, in both modes: the band and tab bar reach the window's edges with no sideways scrolling, and the edit card is centred. Switching Glass on turned this theme off.
+- **Switch-off look unchanged:** with the switch off, a fingerprint of every element's computed style (including `::before` and `::after`) on Log, History, Summary and Settings, in light and dark, on a 375-pixel screen, was identical with the new code (73 theme rules loaded, none matching) and with it set aside (`git stash`), eight of eight, each from a fresh page load. Every selector in `web/app/metal.css` starts with `html:root[data-metal]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning, and `npm run build` passed.
+- Clean-up: the `[TEST]` expenses (18) deleted on the local database (`[TEST]` rows: 0), the test browser signed out (`/api/auth/session` empty) with its switches and Appearance cleared, `npm run allow -- remove demo@example.com` run, and the local servers stopped.
+
+### Assumptions and Notes
+- The mockup page keeps the version it was built on (1.19.9); it's a record of the exploration.
+- Smooth scrolling on a phone (M-81) still needs the owner's check on an iPhone after release.
