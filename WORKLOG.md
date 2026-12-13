@@ -3978,3 +3978,4 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - How the plates look on a phone still needs the owner's check on an iPhone after release.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's plates and card fields are solid.
