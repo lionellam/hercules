@@ -3979,3 +3979,32 @@ Last updated: 13 December 2026
 ### Assumptions and Notes
 - How the plates look on a phone still needs the owner's check on an iPhone after release.
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's plates and card fields are solid.
+
+---
+
+## 13 December 2026 — Version 1.20.2: Brushed Metal Theme, Like the Reference Pictures
+
+### What Was Done
+- The owner shared seven reference pictures of the Brushed Metal Theme (phone screens of Log, the edit card, Settings and Summary, in light and dark) and asked for the theme to have some semblance to them.
+- I listed six ways the pictures differ from the theme (background, buttons, current tab and chosen segment, plates, bars, headings) and suggested one mockup page with a switch for each. `design/metal-reference-look-mockups.html` shows Log, Edit expense, Summary and Settings, **Now** beside **Like the pictures**, in light and dark, using the app's own stylesheets and markup. Fixed while building it: each field row on a card drew its own rim (the rim now goes on one-piece plates only), and the currency button's lettering stayed light on chrome. I recommended all six, with the embossed titles and the full-width **Sign out** as the two to look at closely. **The owner chose all six.**
+- `web/app/metal.css` only:
+  - **Background:** a spotlight from the top and darker edges (`--m-spot`, `--m-vign`) over the fixed background and the top band, which now uses the background's metal; graphite is a deeper charcoal (`--m-base`, `--m-bar`).
+  - **Buttons:** pills. Main buttons glossy blue, **Delete expense** and other confirmation buttons glossy red, the rest chrome with a streak of light (`--m-chrome`, `--m-streak`), with red lettering on **Delete**, **Retire** and **Sign out**. The round clear (×) buttons stay steel.
+  - **Current tab:** a raised spun-metal pill; the chosen segment a raised chrome pill in a pill-shaped slot.
+  - **Plates:** a bright rim and deeper shadow (`--m-rim`, `--m-ring` on one-piece plates only), rounder corners, and in graphite a darker solid plate.
+  - **Bars:** a slightly taller groove; fills glow in their own colour, with a highlight along the middle.
+  - **Titles:** each screen's title and Summary's total filled with a metal gradient (`--m-head`), embossed.
+  - The unused `--m-press` and `--m-red-text` were removed, and the file's header note updated.
+- Specification 1.17 (Section 4.19), Architecture 0.95 (decision 58), Test Plan 2.02 (M-73, M-76 to M-78; the section names the new mockups), Application Screens (drawing 9.9 and its caption), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.2: a patch, as a change to an experimental look, like the Glossy Theme's button and bar changes (1.16.6, 1.16.7).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with 9 `[TEST]` expenses (one category over its monthly budget), on a 390 by 844 screen. Dark: Log, Summary with a category opened (red bar and chart), History with the edit card and **Delete this expense?**, Settings, and Categories & budgets with a category's card (**Retire**, **Cancel**, **Save**). Light: Log with text typed (**Parse** glossy blue; the box cleared afterwards with nothing parsed) and Summary. All read clearly, and the card fields run together as one plate. Appearance on **System** with the device in dark mode gives the same graphite values as **Dark**. A 1,280 by 800 window: no sideways scrolling, and the wide current tab still reads as spun metal.
+- **Switch-off look unchanged:** with no theme on, a fingerprint of every element's computed style (with `::before` and `::after`) on Log, History, Summary and Settings, in light and dark, was taken twice with the new code (stable) and once with the released 1.20.1 `metal.css` put back (confirmed loaded); all eight were identical. The new file was then restored.
+- Drawing 9.9 on Application Screens shows the new look and is still 613 pixels tall.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the 9 `[TEST]` expenses deleted (`[TEST]` rows: 0; the demo account's 17 earlier expenses left alone), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was, `npm run allow -- remove demo@example.com` run, and the local servers stopped.
+
+### Assumptions and Notes
+- The reference pictures are idealised renders; the reflections are approximations in CSS gradients.
+- How it looks and scrolls on a phone still needs the owner's check on an iPhone after release.

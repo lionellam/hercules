@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.01 · Draft
+Version 2.02 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -112,6 +112,7 @@ Produced with AI Assistance (Claude Code)
 | 1.99 | 2026-12-13 | Lionel Lam | New M-73 to M-82: the experimental Brushed Metal Theme; M-48, M-49, M-50, M-57 and U-09 cover it (1.20.0) |
 | 2.00 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: points to drawing 9.9 on Application Screens |
 | 2.01 | 2026-12-13 | Lionel Lam | New M-83: the Brushed Metal Theme's solid plates and fields (1.20.1) |
+| 2.02 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: M-73, M-76 to M-78 describe the chrome and glossy buttons, the spun-metal tab, the chrome segment and the glowing bars (1.20.2) |
 
 ---
 
@@ -495,16 +496,16 @@ Drawing 9.8 on Application Screens shows the look in light.
 
 #### Brushed Metal Theme
 
-Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark, and `design/metal-solid-plates-mockups.html` the solid plates (option A, Satin).
+Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark, `design/metal-solid-plates-mockups.html` the solid plates (option A, Satin), and `design/metal-reference-look-mockups.html` the chrome look (all six parts).
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with a fine grain, a polished band across the top and a metal tab bar with the current tab pressed in, in blue, content on raised plates, and an anodised blue **Parse**. The Settings row counts it as on |
+| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with a fine grain, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
 | M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable. Light: light aluminium. It follows each change at once |
 | M-75 | Only one theme | With it on, switch **Glass Theme** on; then switch Brushed Metal Theme on again; then try **Glossy Theme**, **Mono Theme** and **Redmond Theme** | Each switch turns the others off at once (their switches flip), and only the newest theme shows |
-| M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
-| M-77 | Buttons, cards and confirmations | With it on, in **Light** and **Dark**: parse an expense; open an expense and tap **Delete**, then **Cancel**; change it and tap **Cancel**, then **Keep editing**; delete one and use **Undo**; open a category's card; tap **Sign out**, then **Cancel** | **Save expense** and **Save** are anodised blue; **Delete expense** anodised red; **Cancel**, **Keep editing** and **Discard** plain steel; **Delete** on the edit card and **Sign out** on Settings plain steel with red lettering. The cards and confirmations are polished metal, their fields readable, and on a phone they slide up from the bottom. **Undo** works |
-| M-78 | Settings pages | With it on, open Settings, Experimental features, Categories & budgets and Currency | Each Settings group is a plate with its heading inside, and the icons are small steel tiles. **Appearance** is a slot with the chosen option as a raised steel key, and works as before. The switches are anodised blue when on and switch as before; the chosen currency is marked |
+| M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove with a soft glow: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
+| M-77 | Buttons, cards and confirmations | With it on, in **Light** and **Dark**: parse an expense; open an expense and tap **Delete**, then **Cancel**; change it and tap **Cancel**, then **Keep editing**; delete one and use **Undo**; open a category's card; tap **Sign out**, then **Cancel** | The buttons are pill-shaped: **Save expense** and **Save** glossy blue; **Delete expense** glossy red; **Cancel**, **Keep editing** and **Discard** chrome; **Delete** on the edit card and **Sign out** on Settings chrome with red lettering. All read clearly. The cards and confirmations are polished metal, their fields readable, and on a phone they slide up from the bottom. **Undo** works |
+| M-78 | Settings pages | With it on, open Settings, Experimental features, Categories & budgets and Currency | Each Settings group is a plate with its heading inside, and the icons are small steel tiles. **Appearance** is a slot with the chosen option as a raised chrome pill, and choosing an option works. The switches are anodised blue when on and switch as before; the chosen currency is marked |
 | M-79 | Sign-in, reopening and the loading screen | With it on, reload the app, and close and reopen the home-screen app; then switch **Loading Screen** on and reopen; then sign out | The theme shows from the start; the classic theme never flashes first. The loading screen stays white. The sign-in screen has the classic look, and signing in again opens the app in this theme |
 | M-80 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The top band and the tab bar run the whole width of the window, the title lines up with the content, Log and Summary show two columns, cards and confirmations open in the middle, and the page never scrolls sideways |
 | M-81 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth, and the grain behind the plates stays still while the plates move |

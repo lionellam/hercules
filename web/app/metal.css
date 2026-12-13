@@ -1,5 +1,5 @@
 /* The experimental Brushed Metal Theme (Specification 4.19, Architecture decision 58): the app as brushed metal, aluminium in
-   light and graphite in dark as Appearance sets, with anodised blue main buttons and plain steel for the rest. Every rule here
+   light and graphite in dark as Appearance sets, with glossy blue pill buttons for the main actions and chrome pills for the rest. Every rule here
    applies only while data-metal is set on the page's root element, which happens only with the Brushed Metal Theme switch on,
    so with it off none of this file applies. It changes surfaces only: the classic layout stays. The brushed grain is painted
    into backgrounds (a fixed layer behind the app, the top band, the tab bar and the sheets), and the solid plates carry a
@@ -10,18 +10,26 @@ html:root[data-metal] {
   --bg: #d3d6da; --surface: #d3d6da; --text: #1c1e21; --muted: #4c5158; --line: rgba(0,0,0,.14); --soft: #c8ccd1; --track: #a4a9b0;
   --bar: #2f6fb8; --accent: #2f6fb8; --accent-text: #fff; --warn: #c9740f; --warn-text: #7f4400; --bad: #b3261e; --good: #1f6b34;
   --sk: #c3c7cc; --sk-hi: #d9dcdf;
-  --m-accent: #2f6fb8; --m-tab-on: #245a98; --m-red-text: #8e1610;
+  --m-accent: #2f6fb8; --m-tab-on: #245a98;
   --m-base: linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%);
   /* Plates: solid satin metal, a shade lighter than the background, with a faint grain of their own (--m-plate-grain) */
   --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
   --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
   --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px);
-  --m-plate-edge: #9aa0a7; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.85); --m-plate-drop: 0 1px 3px rgba(0,0,0,.2);
+  --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22);
+  --m-rim: inset 0 0 0 1px rgba(255,255,255,.55); --m-ring: 0 0 0 1px rgba(0,0,0,.08); /* one-piece plates only, so rows don't each get a rim */
+  /* The light: a spotlight from the top and darker edges, over the background and the top band */
+  --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%);
+  --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.16) 100%);
+  /* Chrome: the pill buttons and the chosen segment, with a streak of light across them */
+  --m-chrome: linear-gradient(180deg, #fbfbfc 0%, #d9dcdf 48%, #b7bbc0 52%, #e3e5e8 100%);
+  --m-streak: linear-gradient(90deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.7) 50%, rgba(255,255,255,0) 88%);
+  --m-chrome-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.35);
+  --m-head: linear-gradient(180deg, #4b5057 0%, #1c1e21 100%); --m-head-shadow: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 2px rgba(0,0,0,.2));
   --m-bar: linear-gradient(180deg, #f0f2f4 0%, #dcdfe3 100%); --m-bar-edge: #8b9097; --m-bar-hi: rgba(255,255,255,.8);
   --m-well: #f5f6f7; --m-well-edge: #8b9097; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.55);
   --m-steel: linear-gradient(180deg, #fbfbfc 0%, #e6e8eb 46%, #d0d4d8 54%, #e4e7ea 100%); --m-steel-edge: #8f959c; --m-steel-text: #2a2d31;
   --m-steel-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.25);
-  --m-press: linear-gradient(180deg, #b7bbc1 0%, #cfd2d6 100%);
   --m-slot: linear-gradient(180deg, #bcc0c6, #ccd0d4);
   --m-engrave: 0 1px 0 rgba(255,255,255,.75); --m-hair: 0 1px 0 rgba(255,255,255,.35);
   --m-groove: #a4a9b0; --m-groove-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.45);
@@ -40,16 +48,22 @@ html:root[data-metal] {
     --bg: #3b3e43; --surface: #3b3e43; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
     --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ff8a80; --good: #6fd08c;
     --sk: #2f3236; --sk-hi: #3a3d42;
-    --m-tab-on: #8dbbf0; --m-red-text: #ffa197;
-    --m-base: linear-gradient(180deg, #52565c 0%, #3c3f44 55%, #313337 100%);
-    --m-plate: linear-gradient(180deg, #5b5f65 0%, #4f5359 100%); --m-plate-flat: #55595f;
-    --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.08) 1px 2px, transparent 2px 3px);
-    --m-plate-edge: #1f2124; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.14); --m-plate-drop: 0 1px 3px rgba(0,0,0,.45);
-    --m-bar: linear-gradient(180deg, #5b6067 0%, #43474d 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
+    --m-tab-on: #8dbbf0;
+    --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
+    --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
+    --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
+    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+    --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
+    --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
+    --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
+    --m-chrome: linear-gradient(180deg, #e6e8eb 0%, #b4b8bd 48%, #969ba1 52%, #c4c8cc 100%);
+    --m-streak: linear-gradient(90deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 88%);
+    --m-chrome-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.6);
+    --m-head: linear-gradient(180deg, #ffffff 0%, #c3c8ce 100%); --m-head-shadow: drop-shadow(0 2px 2px rgba(0,0,0,.6));
+    --m-bar: linear-gradient(180deg, #34373b 0%, #2a2c30 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
     --m-well: #232528; --m-well-edge: #17181a; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08);
     --m-steel: linear-gradient(180deg, #7b8088 0%, #62676e 46%, #4d5157 54%, #5c6168 100%); --m-steel-edge: #1f2124; --m-steel-text: #eef0f2;
     --m-steel-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.45);
-    --m-press: linear-gradient(180deg, #2a2c30 0%, #3a3d42 100%);
     --m-slot: linear-gradient(180deg, #26282c, #2f3236);
     --m-engrave: 0 -1px 0 rgba(0,0,0,.6); --m-hair: 0 1px 0 rgba(255,255,255,.06);
     --m-groove: #1c1e21; --m-groove-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.08);
@@ -63,16 +77,22 @@ html:root[data-metal][data-theme="dark"] {
   --bg: #3b3e43; --surface: #3b3e43; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
   --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ff8a80; --good: #6fd08c;
   --sk: #2f3236; --sk-hi: #3a3d42;
-  --m-tab-on: #8dbbf0; --m-red-text: #ffa197;
-  --m-base: linear-gradient(180deg, #52565c 0%, #3c3f44 55%, #313337 100%);
-  --m-plate: linear-gradient(180deg, #5b5f65 0%, #4f5359 100%); --m-plate-flat: #55595f;
-  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.08) 1px 2px, transparent 2px 3px);
-  --m-plate-edge: #1f2124; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.14); --m-plate-drop: 0 1px 3px rgba(0,0,0,.45);
-  --m-bar: linear-gradient(180deg, #5b6067 0%, #43474d 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
+  --m-tab-on: #8dbbf0;
+  --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
+  --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
+  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
+  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+  --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
+  --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
+  --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
+  --m-chrome: linear-gradient(180deg, #e6e8eb 0%, #b4b8bd 48%, #969ba1 52%, #c4c8cc 100%);
+  --m-streak: linear-gradient(90deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 88%);
+  --m-chrome-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.6);
+  --m-head: linear-gradient(180deg, #ffffff 0%, #c3c8ce 100%); --m-head-shadow: drop-shadow(0 2px 2px rgba(0,0,0,.6));
+  --m-bar: linear-gradient(180deg, #34373b 0%, #2a2c30 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
   --m-well: #232528; --m-well-edge: #17181a; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08);
   --m-steel: linear-gradient(180deg, #7b8088 0%, #62676e 46%, #4d5157 54%, #5c6168 100%); --m-steel-edge: #1f2124; --m-steel-text: #eef0f2;
   --m-steel-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.45);
-  --m-press: linear-gradient(180deg, #2a2c30 0%, #3a3d42 100%);
   --m-slot: linear-gradient(180deg, #26282c, #2f3236);
   --m-engrave: 0 -1px 0 rgba(0,0,0,.6); --m-hair: 0 1px 0 rgba(255,255,255,.06);
   --m-groove: #1c1e21; --m-groove-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.08);
@@ -86,7 +106,7 @@ html:root[data-metal][data-theme="dark"] {
 html:root[data-metal] { background: #c9ccd0; }
 html:root[data-metal] body { background: transparent; overflow-x: clip; }
 html:root[data-metal] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--m-grain), var(--m-base); background-blend-mode: soft-light, soft-light, normal; }
+  background: var(--m-spot), var(--m-vign), var(--m-grain), var(--m-base); background-blend-mode: normal, normal, soft-light, soft-light, normal; }
 
 /* Engraved text: headings and words on the metal */
 html:root[data-metal] h1, html:root[data-metal] .sub, html:root[data-metal] .today-total, html:root[data-metal] .recent-h,
@@ -98,19 +118,26 @@ html:root[data-metal] .pie li, html:root[data-metal] .card-title, html:root[data
 html:root[data-metal] .experiment-text, html:root[data-metal] .currency-list button, html:root[data-metal] .back-link,
 html:root[data-metal] .not-included, html:root[data-metal] .confirm-sheet h2, html:root[data-metal] .confirm-body,
 html:root[data-metal] .no-results { text-shadow: var(--m-engrave); }
+/* Each screen's title and Summary's total: embossed, filled with a metal gradient lit from above */
+html:root[data-metal] h1, html:root[data-metal] .total .big { background: var(--m-head); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: var(--m-head-shadow); }
 
-/* The top of each screen: a polished band, flush with the top and sides; on wider screens it spans the whole window while its
-   contents line up with the centred column, as in the Glass Theme */
-html:root[data-metal] .pinned-top { background: var(--m-grain), var(--m-bar); background-blend-mode: soft-light, soft-light, normal;
-  border-bottom: 1px solid var(--m-bar-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.22);
+/* The top of each screen: a band of the background's metal, lit from the top, flush with the top and sides; on wider screens it
+   spans the whole window while its contents line up with the centred column, as in the Glass Theme */
+html:root[data-metal] .pinned-top { background: var(--m-spot), var(--m-grain), var(--m-base); background-size: 100% 100vh, auto, auto, 100% 100vh;
+  background-blend-mode: normal, soft-light, soft-light, normal;
+  border-bottom: 1px solid var(--m-bar-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.25);
   margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
 
-/* The tab bar: a polished bar along the bottom, spanning the whole window; the current tab pressed in */
+/* The tab bar: a polished bar along the bottom, spanning the whole window; the current tab a raised pill of spun metal */
 html:root[data-metal] .tabs { background: var(--m-grain), var(--m-bar); background-blend-mode: soft-light, soft-light, normal;
   border-top: 1px solid var(--m-bar-edge); box-shadow: inset 0 1px 0 var(--m-bar-hi); gap: 6px; padding-top: 6px;
   margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50% + 8px); padding-right: calc(50vw - 50% + 8px); }
 html:root[data-metal] .tabs button { padding-top: 5px; padding-bottom: 5px; border-radius: 9px; text-shadow: var(--m-engrave); }
-html:root[data-metal] .tabs button.on { color: var(--m-tab-on); background: var(--m-press); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 var(--m-bar-hi); }
+html:root[data-metal] .tabs button.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border: 1px solid #8a9097;
+  background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.05) 1px 2px),
+    conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.4); }
 
 /* Wells: the Log box, History's search and the amount on the cards */
 html:root[data-metal] .input-wrap,
@@ -119,14 +146,15 @@ html:root[data-metal] .amount-field { background: var(--m-well); border: 1px sol
 html:root[data-metal] .search-field:focus-within { box-shadow: var(--m-well-shadow), 0 0 0 2px var(--m-accent); }
 html:root[data-metal] .amount-field { align-items: center; padding: 6px 12px 6px 8px; }
 
-/* Buttons. The main ones are anodised in blue; with nothing to do, plain steel */
-html:root[data-metal] .btn { border-radius: 10px; }
-html:root[data-metal] .btn-primary { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid color-mix(in srgb, var(--m-accent) 55%, black);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--m-accent) 40%, white) 0%, color-mix(in srgb, var(--m-accent) 75%, white) 46%, var(--m-accent) 54%, color-mix(in srgb, var(--m-accent) 82%, black) 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35); }
+/* Buttons: pills. The main ones glossy blue; the rest, and the main one with nothing to do, chrome with a streak of light */
+html:root[data-metal] .btn, html:root[data-metal] .csv-button, html:root[data-metal] .settings-row.danger, html:root[data-metal] .month-switch button { border-radius: 999px; }
+html:root[data-metal] .btn-primary { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #143e70;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 15%, rgba(255,255,255,.28) 50%, rgba(255,255,255,0) 85%), linear-gradient(180deg, #7fb2ee 0%, #3d7fcc 48%, #2363ad 52%, #2f72c2 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.25), 0 2px 6px rgba(20,60,120,.45); }
 html:root[data-metal] .btn-red { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #7d1a14;
-  background: linear-gradient(180deg, #e7928b 0%, #cf5a52 46%, #b3261e 54%, #93201a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 2px rgba(0,0,0,.35); }
-/* Plain steel: the other buttons, the main button with nothing to do, and the round clear (×) buttons */
+  background: linear-gradient(90deg, rgba(255,255,255,0) 15%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 85%), linear-gradient(180deg, #ee9a92 0%, #d0574e 48%, #b3261e 52%, #c7372e 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 5px rgba(0,0,0,.35); }
+/* Chrome: the other buttons and the main button with nothing to do */
 html:root[data-metal] .btn-primary:disabled,
 html:root[data-metal] .btn-ghost,
 html:root[data-metal] .btn-danger,
@@ -134,17 +162,20 @@ html:root[data-metal] .btn-small,
 html:root[data-metal] .csv-button,
 html:root[data-metal] .month-switch button,
 html:root[data-metal] .currency-pick,
-html:root[data-metal] .text-clear span,
-html:root[data-metal] .search-clear span,
 html:root[data-metal] .settings-row.danger {
+  color: #2a2d31; text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--m-streak), var(--m-chrome); border: 1px solid #8a9097; box-shadow: var(--m-chrome-shadow);
+}
+/* Plain steel: the round clear (×) buttons */
+html:root[data-metal] .text-clear span,
+html:root[data-metal] .search-clear span {
   color: var(--m-steel-text); text-shadow: var(--m-engrave); background: var(--m-steel); border: 1px solid var(--m-steel-edge); box-shadow: var(--m-steel-shadow);
 }
-html:root[data-metal] .btn-primary:disabled { opacity: 1; color: color-mix(in srgb, var(--muted) 75%, transparent); filter: saturate(.6); }
+html:root[data-metal] .btn-primary:disabled { opacity: 1; color: #6b7077; }
 html:root[data-metal] .btn-danger,
-html:root[data-metal] .settings-row.danger .t { color: var(--m-red-text); }
+html:root[data-metal] .settings-row.danger .t { color: #b3261e; }
 html:root[data-metal] .month-switch button:disabled { opacity: .45; }
-html:root[data-metal] .currency-pick { border-radius: 8px; }
-html:root[data-metal] .amount-field .currency-pick span { color: var(--m-steel-text); text-shadow: var(--m-engrave); }
+html:root[data-metal] .currency-pick { border-radius: 999px; }
+html:root[data-metal] .amount-field .currency-pick span { color: #2a2d31; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 /* Sign out: the same steel button as the confirmations' Cancel, with red lettering */
 html:root[data-metal] .settings-row.danger { margin-top: 12px; padding: 0; height: 44px; border-radius: 10px; }
 html:root[data-metal] .settings-row.danger .t { font-size: 15px; font-weight: 600; }
@@ -154,7 +185,8 @@ html:root[data-metal] .columns > div,
 html:root[data-metal] .panel-group,
 html:root[data-metal] .currency-list,
 html:root[data-metal] .experiment-list {
-  display: block; background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal; border: 1px solid var(--m-plate-edge); border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop);
+  display: block; background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal; border: 1px solid var(--m-plate-edge); border-radius: 16px;
+  box-shadow: var(--m-plate-hi), var(--m-rim), var(--m-ring), var(--m-plate-drop);
   padding: 2px 14px 10px; margin-top: 14px;
 }
 /* A plate with nothing in it isn't drawn (Specification 4.17) */
@@ -188,15 +220,18 @@ html:root[data-metal] .h-row:has(+ .h-row > .day) .item,
 html:root[data-metal] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; box-shadow: none; }
 
 /* Segments: a slot milled into the metal, the chosen option a raised steel key (Summary's month, Appearance) */
-html:root[data-metal] .seg { background: var(--m-slot); border: 1px solid var(--m-well-edge); border-radius: 12px; box-shadow: inset 0 2px 3px rgba(0,0,0,.22), 0 1px 0 var(--m-bar-hi); }
+html:root[data-metal] .seg { background: var(--m-slot); border: 1px solid var(--m-well-edge); border-radius: 999px; box-shadow: inset 0 2px 3px rgba(0,0,0,.22), 0 1px 0 var(--m-bar-hi); }
 html:root[data-metal] .panel-group .seg { margin-top: 4px; }
-html:root[data-metal] .seg button { text-shadow: var(--m-engrave); }
-html:root[data-metal] .seg button.on { background: var(--m-steel); color: var(--m-steel-text); font-weight: 600; border: 1px solid var(--m-steel-edge); box-shadow: var(--m-steel-shadow); }
+html:root[data-metal] .seg button { text-shadow: var(--m-engrave); border-radius: 999px; }
+html:root[data-metal] .seg button.on { background: var(--m-streak), var(--m-chrome); color: #24272b; font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,.7); border: 1px solid #8a9097; box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgba(0,0,0,.35); }
 
-/* Budget bars: a milled groove with an anodised fill; the pace marker a small steel pin standing in the groove */
-html:root[data-metal] .track { height: 8px; border-radius: 4px; background: var(--m-groove); box-shadow: var(--m-groove-shadow); }
-html:root[data-metal] .fill { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
-  background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 48%, rgba(0,0,0,.1) 52%, rgba(255,255,255,.1) 100%); }
+/* Budget bars: a milled groove with a glowing anodised fill, bright along its middle; the pace marker a small steel pin in the groove */
+html:root[data-metal] .track { height: 9px; border-radius: 5px; background: var(--m-groove); box-shadow: var(--m-groove-shadow); }
+html:root[data-metal] .fill { border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 7px color-mix(in srgb, var(--bar) 70%, transparent);
+  background-image: linear-gradient(90deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.45) 55%, rgba(255,255,255,0) 85%),
+    linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.2) 40%, rgba(0,0,0,.12) 60%, rgba(255,255,255,.18) 100%); }
+html:root[data-metal] .fill.warn { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 8px color-mix(in srgb, var(--warn) 75%, transparent); }
+html:root[data-metal] .fill.over { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 8px color-mix(in srgb, var(--bad) 75%, transparent); }
 html:root[data-metal] .tick,
 html:root[data-metal] .cat.open .tick { top: -4px; width: 4px; height: 16px; border-radius: 2px; transform: translateX(-2px);
   background: var(--m-pin); border: 1px solid var(--m-pin-edge); box-shadow: 0 1px 2px rgba(0,0,0,.35); }

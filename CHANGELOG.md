@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.2 — 13 December 2026
+
+**Changed (experimental)**
+- **Brushed Metal Theme:** a richer metal look. The background is lit by a soft spotlight from the top, and graphite is a deeper charcoal. Buttons are pill-shaped chrome with a streak of light, and the main ones glossy blue. The current tab is a raised pill of spun metal, and the chosen month or Appearance option a raised chrome pill. Plates have a bright rim (darker plates in Dark), budget bars glow, and screen titles look embossed.
+
+---
+
 ## 1.20.1 — 13 December 2026
 
 **Changed (experimental)**

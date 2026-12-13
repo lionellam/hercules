@@ -289,25 +289,33 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.9' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.6'/%3E%3C/svg%3E") 0 0 / 700px 700px;
   --bm-bar: linear-gradient(180deg, #f0f2f4, #dcdfe3); --bm-edge: #8b9097; --bm-engrave: 0 1px 0 rgba(255,255,255,.75);
   --bm-steel: linear-gradient(180deg, #fbfbfc 0%, #e6e8eb 46%, #d0d4d8 54%, #e4e7ea 100%);
-  background: var(--bm-grain), linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%); background-blend-mode: soft-light, soft-light, normal; }
-.m.bm h5, .m.bm .sub, .m.bm .spent, .m.bm .h, .m.bm .cat-top, .m.bm .pace, .m.bm .tabs span { text-shadow: var(--bm-engrave); }
-/* The polished band at the top, and a well for the Log box */
-.m.bm .top { background: var(--bm-grain), var(--bm-bar); background-blend-mode: soft-light, soft-light, normal; border-bottom: 1px solid var(--bm-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.22); }
+  --bm-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%); --bm-base: linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%);
+  background: var(--bm-spot), radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.16) 100%), var(--bm-grain), var(--bm-base); background-blend-mode: normal, normal, soft-light, soft-light, normal; }
+/* The title: embossed, filled with a metal gradient lit from above */
+.m.bm .top h5 { background: linear-gradient(180deg, #4b5057 0%, #1c1e21 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.m.bm .sub, .m.bm .spent, .m.bm .h, .m.bm .cat-top, .m.bm .pace, .m.bm .tabs span { text-shadow: var(--bm-engrave); }
+/* The band at the top, in the background's metal lit from above, and a well for the Log box */
+.m.bm .top { background: var(--bm-spot), var(--bm-grain), var(--bm-base); background-size: 100% 613px, auto, auto, 100% 613px; background-blend-mode: normal, soft-light, soft-light, normal; border-bottom: 1px solid var(--bm-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.25); }
 .m.bm .input { background: #f5f6f7; border: 1px solid var(--bm-edge); border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.55); }
 .m.bm .mx { background: var(--bm-steel); color: #2a2d31; border: 1px solid #8f959c; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.25); }
-/* Parse, anodised blue */
-.m.bm .btn { border-radius: 10px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #1a3d65;
-  background: linear-gradient(180deg, #acc5e3 0%, #6393ca 46%, #2f6fb8 54%, #275b97 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35); }
+/* Parse, a glossy blue pill */
+.m.bm .btn { border-radius: 999px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #143e70;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 15%, rgba(255,255,255,.28) 50%, rgba(255,255,255,0) 85%), linear-gradient(180deg, #7fb2ee 0%, #3d7fcc 48%, #2363ad 52%, #2f72c2 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.25), 0 2px 6px rgba(20,60,120,.45); }
 /* A raised plate holding the list */
-.m.bm .bm-plate { background: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px), linear-gradient(180deg, #f7f8f9, #eceef0); background-blend-mode: soft-light, normal; border: 1px solid #9aa0a7; border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.2); padding: 0 11px 10px; margin-top: 12px; }
+.m.bm .bm-plate { background: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px), linear-gradient(180deg, #f7f8f9, #eceef0); background-blend-mode: soft-light, normal; border: 1px solid #a3a8af; border-radius: 16px; box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.55), 0 0 0 1px rgba(0,0,0,.08), 0 5px 14px rgba(0,0,0,.22); padding: 0 11px 10px; margin-top: 12px; }
 .m.bm .bm-plate .h { margin-top: 9px; }
-/* Budget bars: a milled groove with an anodised fill */
-.m.bm .track { height: 8px; border-radius: 4px; background: #a4a9b0; box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.45); }
-.m.bm .fill { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 48%, rgba(0,0,0,.1) 52%, rgba(255,255,255,.1) 100%); }
-/* The tab bar: polished metal, with the current tab pressed in */
+/* Budget bars: a milled groove with a glowing anodised fill, bright along its middle */
+.m.bm .track { height: 9px; border-radius: 5px; background: #a4a9b0; box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.45); }
+.m.bm .fill { border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 7px color-mix(in srgb, var(--m-bar) 70%, transparent);
+  background-image: linear-gradient(90deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.45) 55%, rgba(255,255,255,0) 85%), linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.2) 40%, rgba(0,0,0,.12) 60%, rgba(255,255,255,.18) 100%); }
+.m.bm .fill.warn { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 8px color-mix(in srgb, var(--m-warn) 75%, transparent); }
+.m.bm .fill.over { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 8px color-mix(in srgb, var(--m-bad) 75%, transparent); }
+/* The tab bar: polished metal, with the current tab a raised pill of spun metal */
 .m.bm .tabs { gap: 6px; padding: 6px 8px 10px; border-top: 1px solid var(--bm-edge); background: var(--bm-grain), var(--bm-bar); background-blend-mode: soft-light, soft-light, normal; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
 .m.bm .tabs span { padding: 4px 0; border-radius: 9px; }
-.m.bm .tabs span.on { color: #245a98; background: linear-gradient(180deg, #b7bbc1, #cfd2d6); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.8); }
+.m.bm .tabs span.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border: 1px solid #8a9097;
+  background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.05) 1px 2px), conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.4); }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -1321,7 +1329,7 @@ html.wv-lock { overflow: hidden; }
         </div>
         <div class="tabs" data-on="log"></div>
       </div></div>
-      <figcaption><span class="no">9.9</span><b>Experimental Feature - Brushed Metal Theme.</b> Gives the app a brushed metal look, with raised plates, anodised blue buttons and bars in milled grooves, in aluminium or graphite.</figcaption>
+      <figcaption><span class="no">9.9</span><b>Experimental Feature - Brushed Metal Theme.</b> Gives the app a brushed metal look, with raised plates, chrome and glossy blue buttons and glowing bars in milled grooves, in aluminium or graphite.</figcaption>
     </figure>
   </div>
 
