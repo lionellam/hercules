@@ -4008,3 +4008,4 @@ Last updated: 13 December 2026
 ### Assumptions and Notes
 - The reference pictures are idealised renders; the reflections are approximations in CSS gradients.
 - How it looks and scrolls on a phone still needs the owner's check on an iPhone after release.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone the Brushed Metal Theme's new look: the spotlit background, chrome and glossy buttons, the spun-metal tab, the rimmed plates, the glowing bars and the embossed titles.
