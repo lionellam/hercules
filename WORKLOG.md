@@ -3902,3 +3902,4 @@ Last updated: 13 December 2026
 ### Assumptions and Notes
 - The mockup page keeps the version it was built on (1.19.9); it's a record of the exploration.
 - Smooth scrolling on a phone (M-81) still needs the owner's check on an iPhone after release.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked the Brushed Metal Theme on their iPhone, including smooth scrolling (M-81).
