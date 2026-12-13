@@ -4075,3 +4075,24 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - The owner's phone check is still to come after release.
+
+---
+
+## 13 December 2026 — Version 1.20.6: Brushed Metal Theme, History's Days with the Plates' Shadow
+
+### What Was Done
+- The owner noticed that History's list lacked the shadow of the list on Log. Since 1.20.4 each History day only had a thin shadow below it (`--m-plate-drop-below`), as the full shadow cast by the day's last row crept up the sides of that row alone; the days looked flatter than Log's cards.
+- The fix, drawn in `design/metal-history-shadow-mockups.html` (History now and fixed, with Log for reference, phone and computer widths, light and dark): each row draws its own slice of the plates' shadow on a layer behind it, cut to the row's height, so the slices join into one even shadow round the day. Close-ups of the renders showed no seams where rows meet.
+- The owner asked whether this affects the other themes: Glass and Glossy build History the same way, with the shadow on the last row, but at 8% black it can't be seen (shown at normal and at four times the contrast); Mono and Redmond draw no shadow. **The owner chose to fix it in the Brushed Metal Theme only.**
+- `web/app/metal.css`: `.h-row` is `position: relative` with a `::before` layer (`z-index: -1`, no pointer events) carrying `--m-plate-drop`, 32 pixels taller above and below the row and clipped to it with `clip-path`, except at the top of the day's first row and the bottom of its last (both for a single-row day). The rows no longer cast the shadow themselves, and `--m-plate-drop-below` is removed.
+- Specification 1.21 (Section 4.19), Architecture 0.98 (decision 58), Test Plan 2.06 (M-84), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.6 (a patch: a fix to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with five `[TEST]` expenses over three days (three, one and one), on a phone: History in dark and light, every day with the same shadow as Log's cards, down both sides and below, with no patch beside any expense; each row's layer has the expected clip (first, middle, last, single). Tapping an expense still opens it (the edit card showed "[TEST] Sheng Siong"), then cancelled.
+- With the theme off nothing changes: every rule in `metal.css` needs `[data-metal]` (checked by script), and no other app file changed.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the five `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- The owner's phone check is still to come after release, together with 1.20.5's.

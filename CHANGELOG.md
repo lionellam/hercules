@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.6 — 13 December 2026
+
+**Fixed (experimental)**
+- **Brushed Metal Theme:** on History, each day has the same soft shadow all round as the cards on Log, in place of a thin shadow below it.
+
+---
+
 ## 1.20.5 — 13 December 2026
 
 **Changed (experimental)**

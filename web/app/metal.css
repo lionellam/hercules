@@ -17,7 +17,7 @@ html:root[data-metal] {
   --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
   --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
   --m-plate-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.3'/%3E%3C/svg%3E") 0 0 / 600px 600px;
-  --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22); --m-plate-drop-below: 0 9px 10px -6px rgba(0,0,0,.28);
+  --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.55); --m-ring: 0 0 0 1px rgba(0,0,0,.08); /* one-piece plates only, so rows don't each get a rim */
   /* The light: a spotlight from the top and darker edges, over the background and the top band */
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%);
@@ -54,7 +54,7 @@ html:root[data-metal] {
     --m-tab-on: #8dbbf0;
     --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
     --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
+    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
     --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
     --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
     --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
@@ -82,7 +82,7 @@ html:root[data-metal][data-theme="dark"] {
   --m-tab-on: #8dbbf0;
   --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
   --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
-  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
+  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
   --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
@@ -215,10 +215,18 @@ html:root[data-metal] .h-row { background: var(--m-plate-grain), var(--m-plate-f
 html:root[data-metal] .h-row:has(> .day) { border-top: 1px solid var(--m-plate-edge); border-radius: 12px 12px 0 0; margin-top: 14px; box-shadow: var(--m-plate-hi); }
 html:root[data-metal] .h-row:has(> .day) > .day { margin-top: 10px; }
 html:root[data-metal] .h-row:has(+ .h-row > .day),
-html:root[data-metal] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--m-plate-edge); border-radius: 0 0 12px 12px; padding-bottom: 2px; box-shadow: var(--m-plate-drop-below); }
-html:root[data-metal] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop-below); }
-/* The day's shadow is cast by its last row only, so it falls only below the plate (--m-plate-drop-below, pulled in at the sides):
-   the plates' wider shadow would creep up the sides of that row and show it on a dark patch of its own */
+html:root[data-metal] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--m-plate-edge); border-radius: 0 0 12px 12px; padding-bottom: 2px; }
+html:root[data-metal] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 12px; }
+/* The day's shadow, the same as the other plates' (--m-plate-drop): each row draws its own slice of it, on a layer behind the row that
+   is 32 pixels taller above and below (so the shadow along its sides is even, with no fading where rows meet), clipped to the row's
+   height, except at the top of the day's first row and the bottom of its last, where the shadow is let out. The slices join into one
+   shadow round the day; a shadow cast by the last row alone would creep up the sides of that row only */
+html:root[data-metal] .h-row { position: relative; }
+html:root[data-metal] .h-row::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -1px; right: -1px; top: -32px; bottom: -32px;
+  border-radius: 12px; box-shadow: var(--m-plate-drop); clip-path: inset(32px -40px 32px -40px); }
+html:root[data-metal] .h-row:has(> .day)::before { top: -1px; clip-path: inset(-40px -40px 32px -40px); }
+html:root[data-metal] .h-row:is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { bottom: -1px; clip-path: inset(32px -40px -40px -40px); }
+html:root[data-metal] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { clip-path: none; }
 html:root[data-metal] .h-row:has(+ .h-row > .day) .item,
 html:root[data-metal] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; box-shadow: none; }
 
