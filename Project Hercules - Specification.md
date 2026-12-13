@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.15 · Draft 
+Version 1.16 · Draft 
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -125,6 +125,7 @@ Produced with AI Assistance (Claude Code)
 | 1.13 | 2026-12-12 | Lionel Lam | Section 4.18: with the Redmond Theme, a confirmation's button labels stay on one line (1.19.9) |
 | 1.14 | 2026-12-12 | Lionel Lam | Document integrity check: the Settings example reads "1 of 7 on", counting the Redmond Theme (Section 4.4); version header corrected, which had stayed at 1.11 |
 | 1.15 | 2026-12-13 | Lionel Lam | New Section 4.19: an experimental Brushed Metal Theme (brushed aluminium in light, graphite in dark, with metal buttons) (1.20.0). Section 4.7 lists it; the other themes' sections and Section 4.14 include it; the Settings example reads "1 of 8 on" (Section 4.4) |
+| 1.16 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: the plates and the fields on the cards are solid metal, so the background no longer shows through them (Section 4.19) (1.20.1) |
 
 ---
 
@@ -685,12 +686,12 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | Background | Brushed metal with a fine horizontal grain that stays still behind the app: light aluminium in light, dark graphite in dark |
 | Top of each screen | A polished metal band, flush with the top and sides of the screen as in the classic theme, with a darker edge and a soft shadow along its bottom. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it |
 | Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is pressed into the metal, in blue |
-| Content | Raised metal plates with rounded corners, the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal. A plate with nothing in it isn't drawn (Section 4.17) |
+| Content | Raised metal plates with rounded corners, the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal. The plates are solid, smooth metal, a shade lighter than the background, with only a faint grain of their own, so the background doesn't show through them. A plate with nothing in it isn't drawn (Section 4.17) |
 | Main buttons | Anodised blue metal: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is plain steel |
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are anodised red; **Delete** on the edit card and **Sign out** on Settings are plain steel with dark red lettering |
 | Other buttons | Plain steel: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons, the clear (×) buttons and the currency button beside the amount |
 | Selected segment | A slot milled into the metal, with the chosen option as a raised steel key: the month on Summary, the Appearance choice |
-| Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a raised plate, in rows parted by engraved lines |
+| Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a solid raised plate, like the content's, in rows parted by engraved lines |
 | Budget bars | A groove milled into the metal with an anodised fill: blue, amber over today's budget and red over budget, as without the theme. Summary's pace marker is a small steel pin standing in the groove |
 | "Budget not set" | A small brass plate |
 | Settings icons | Small steel tiles |
@@ -710,7 +711,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Only one theme at a time:** switching Brushed Metal Theme on switches the Glossy, Glass, Mono and Redmond themes off, and switching any of them on switches Brushed Metal Theme off.
-- **The grain stays behind the content:** it is part of the background, the top band, the tab bar and the sheets, and nothing is laid over the scrolling content, so scrolling stays smooth.
+- **The grain stays behind the content:** it is part of the background, the top band, the tab bar and the sheets, and the plates have a faint grain of their own; nothing is laid over the scrolling content, so scrolling stays smooth.
 - **No movement:** the theme adds no movement; sheets and confirmations slide or fade as in the classic theme, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
 

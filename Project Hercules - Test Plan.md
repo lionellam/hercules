@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.00 · Draft
+Version 2.01 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -111,6 +111,7 @@ Produced with AI Assistance (Claude Code)
 | 1.98 | 2026-12-12 | Lionel Lam | Drawing numbers updated, as Application Screens now shows the experimental features in the order of their switches: Glossy 9.5, Glass 9.6, Mono 9.7 |
 | 1.99 | 2026-12-13 | Lionel Lam | New M-73 to M-82: the experimental Brushed Metal Theme; M-48, M-49, M-50, M-57 and U-09 cover it (1.20.0) |
 | 2.00 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: points to drawing 9.9 on Application Screens |
+| 2.01 | 2026-12-13 | Lionel Lam | New M-83: the Brushed Metal Theme's solid plates and fields (1.20.1) |
 
 ---
 
@@ -494,7 +495,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 
 #### Brushed Metal Theme
 
-Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark.
+Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark, and `design/metal-solid-plates-mockups.html` the solid plates (option A, Satin).
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -508,6 +509,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-80 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The top band and the tab bar run the whole width of the window, the title lines up with the content, Log and Summary show two columns, cards and confirmations open in the middle, and the page never scrolls sideways |
 | M-81 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth, and the grain behind the plates stays still while the plates move |
 | M-82 | Switched off | Switch Brushed Metal Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with no metal left behind |
+| M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with a faint grain: the background's grain doesn't show through them, and names, amounts and fields read clearly. They look like drawing 9.9 |
 
 ### N. Phones
 

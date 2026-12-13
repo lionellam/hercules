@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.1 — 13 December 2026
+
+**Changed (experimental)**
+- **Brushed Metal Theme:** the plates holding the lists (Today, Today by category, each History day, the Settings groups) and the fields on the review and edit cards are now solid metal, smooth with a faint grain, so the brushed background no longer shows through them.
+
+---
+
 ## 1.20.0 — 13 December 2026
 
 **New (experimental)**

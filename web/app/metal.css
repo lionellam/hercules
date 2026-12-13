@@ -2,8 +2,8 @@
    light and graphite in dark as Appearance sets, with anodised blue main buttons and plain steel for the rest. Every rule here
    applies only while data-metal is set on the page's root element, which happens only with the Brushed Metal Theme switch on,
    so with it off none of this file applies. It changes surfaces only: the classic layout stays. The brushed grain is painted
-   into backgrounds (a fixed layer behind the app, the top band, the tab bar and the sheets); nothing is laid over the
-   scrolling content, so scrolling stays smooth. */
+   into backgrounds (a fixed layer behind the app, the top band, the tab bar and the sheets), and the solid plates carry a
+   fainter grain of their own; nothing is laid over the scrolling content, so scrolling stays smooth. */
 
 /* Aluminium (light) */
 html:root[data-metal] {
@@ -12,8 +12,10 @@ html:root[data-metal] {
   --sk: #c3c7cc; --sk-hi: #d9dcdf;
   --m-accent: #2f6fb8; --m-tab-on: #245a98; --m-red-text: #8e1610;
   --m-base: linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%);
-  --m-plate: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.18) 100%);
-  --m-plate-flat: rgba(255,255,255,.34); /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
+  /* Plates: solid satin metal, a shade lighter than the background, with a faint grain of their own (--m-plate-grain) */
+  --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
+  --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
+  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px);
   --m-plate-edge: #9aa0a7; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.85); --m-plate-drop: 0 1px 3px rgba(0,0,0,.2);
   --m-bar: linear-gradient(180deg, #f0f2f4 0%, #dcdfe3 100%); --m-bar-edge: #8b9097; --m-bar-hi: rgba(255,255,255,.8);
   --m-well: #f5f6f7; --m-well-edge: #8b9097; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.55);
@@ -40,7 +42,8 @@ html:root[data-metal] {
     --sk: #2f3236; --sk-hi: #3a3d42;
     --m-tab-on: #8dbbf0; --m-red-text: #ffa197;
     --m-base: linear-gradient(180deg, #52565c 0%, #3c3f44 55%, #313337 100%);
-    --m-plate: linear-gradient(180deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%); --m-plate-flat: rgba(255,255,255,.06);
+    --m-plate: linear-gradient(180deg, #5b5f65 0%, #4f5359 100%); --m-plate-flat: #55595f;
+    --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.08) 1px 2px, transparent 2px 3px);
     --m-plate-edge: #1f2124; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.14); --m-plate-drop: 0 1px 3px rgba(0,0,0,.45);
     --m-bar: linear-gradient(180deg, #5b6067 0%, #43474d 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
     --m-well: #232528; --m-well-edge: #17181a; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08);
@@ -62,7 +65,8 @@ html:root[data-metal][data-theme="dark"] {
   --sk: #2f3236; --sk-hi: #3a3d42;
   --m-tab-on: #8dbbf0; --m-red-text: #ffa197;
   --m-base: linear-gradient(180deg, #52565c 0%, #3c3f44 55%, #313337 100%);
-  --m-plate: linear-gradient(180deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%); --m-plate-flat: rgba(255,255,255,.06);
+  --m-plate: linear-gradient(180deg, #5b5f65 0%, #4f5359 100%); --m-plate-flat: #55595f;
+  --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.08) 1px 2px, transparent 2px 3px);
   --m-plate-edge: #1f2124; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.14); --m-plate-drop: 0 1px 3px rgba(0,0,0,.45);
   --m-bar: linear-gradient(180deg, #5b6067 0%, #43474d 100%); --m-bar-edge: #1c1e21; --m-bar-hi: rgba(255,255,255,.18);
   --m-well: #232528; --m-well-edge: #17181a; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08);
@@ -150,7 +154,7 @@ html:root[data-metal] .columns > div,
 html:root[data-metal] .panel-group,
 html:root[data-metal] .currency-list,
 html:root[data-metal] .experiment-list {
-  display: block; background: var(--m-plate); border: 1px solid var(--m-plate-edge); border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop);
+  display: block; background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal; border: 1px solid var(--m-plate-edge); border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop);
   padding: 2px 14px 10px; margin-top: 14px;
 }
 /* A plate with nothing in it isn't drawn (Specification 4.17) */
@@ -174,7 +178,7 @@ html:root[data-metal] .currency-list li:last-child button,
 html:root[data-metal] .experiment-list li:last-child { border-bottom: none; box-shadow: none; }
 
 /* History: each day one plate, holding its date and its expenses, drawn from its rows (h-row) as in the Glass Theme */
-html:root[data-metal] .h-row { background: var(--m-plate-flat); border-left: 1px solid var(--m-plate-edge); border-right: 1px solid var(--m-plate-edge); padding: 0 14px; }
+html:root[data-metal] .h-row { background: var(--m-plate-grain), var(--m-plate-flat); background-blend-mode: soft-light, normal; border-left: 1px solid var(--m-plate-edge); border-right: 1px solid var(--m-plate-edge); padding: 0 14px; }
 html:root[data-metal] .h-row:has(> .day) { border-top: 1px solid var(--m-plate-edge); border-radius: 12px 12px 0 0; margin-top: 14px; box-shadow: var(--m-plate-hi); }
 html:root[data-metal] .h-row:has(> .day) > .day { margin-top: 10px; }
 html:root[data-metal] .h-row:has(+ .h-row > .day),
@@ -230,7 +234,7 @@ html:root[data-metal] .sheet .card { background: transparent; }
   html:root[data-metal] .sheet, html:root[data-metal] .confirm-sheet { border: 1px solid var(--m-bar-edge); border-radius: 18px; box-shadow: inset 0 1px 0 var(--m-bar-hi), 0 12px 32px rgba(0,0,0,.35); }
 }
 /* The details on a card: a raised plate, the first field of a run opens it and the last closes it, rows parted by engraved lines */
-html:root[data-metal] .field { background: var(--m-plate-flat); border-left: 1px solid var(--m-plate-edge); border-right: 1px solid var(--m-plate-edge);
+html:root[data-metal] .field { background: var(--m-plate-grain), var(--m-plate-flat); background-blend-mode: soft-light, normal; border-left: 1px solid var(--m-plate-edge); border-right: 1px solid var(--m-plate-edge);
   border-top: 1px solid var(--line); padding-left: 14px; padding-right: 14px; box-shadow: var(--m-plate-hi); }
 html:root[data-metal] :not(.field) + .field { border-top: 1px solid var(--m-plate-edge); border-radius: 12px 12px 0 0; }
 html:root[data-metal] .field:not(:has(+ .field)) { border-bottom: 1px solid var(--m-plate-edge); border-radius: 0 0 12px 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop); }
@@ -239,7 +243,7 @@ html:root[data-metal] .actions { margin-top: 16px; }
 /* Placeholders (such as Remarks' "Optional") in the theme's muted colour, so they read on graphite as well as aluminium */
 html:root[data-metal] .field input::placeholder, html:root[data-metal] .amount-field input::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
 /* In a delete confirmation, the expense on a small raised plate */
-html:root[data-metal] .confirm-ref { background: var(--m-plate); border: 1px solid var(--m-plate-edge); box-shadow: var(--m-plate-hi), var(--m-plate-drop); text-shadow: var(--m-engrave); }
+html:root[data-metal] .confirm-ref { background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal; border: 1px solid var(--m-plate-edge); box-shadow: var(--m-plate-hi), var(--m-plate-drop); text-shadow: var(--m-engrave); }
 
 /* The undo bar: a steel bar above the tab bar, Undo in blue. Daily Budget Alerts (Specification 4.14): a raised metal plate */
 html:root[data-metal] .undo-bar { color: var(--m-steel-text); text-shadow: var(--m-engrave); background: var(--m-steel); border: 1px solid var(--m-steel-edge);

@@ -3957,3 +3957,24 @@ Last updated: 13 December 2026
 - At the owner's request, the user guide's **Natural language inputs** section now comes before **Tracking daily budgets**, straight after **How to record an expense**, in both the contents list and the page: how to word an expense follows how to record one, and the daily budgets follow from the expenses recorded. The two sections moved whole, with no wording changed; neither refers to the other's position, and their links (`#writing`, `#today`) are unchanged.
 - Checked by rendering the guide: the contents list and the page's headings run About, Getting started, How to record an expense, Natural language inputs, Tracking daily budgets, Editing and deleting. The page has the same characters as before, only reordered. The guide's "Updated" date is already 13 December 2026.
 - Documents only, so the app version stays at 1.20.0.
+
+---
+
+## 13 December 2026 — Version 1.20.1: Brushed Metal Theme, Solid Plates
+
+### What Was Done
+- The owner noticed that with the Brushed Metal Theme on, the plates holding lists (Log's Today and Today by category, History's days, the Settings groups) and the fields on the review and edit cards were partly see-through, so the brushed background showed through them. They asked whether these could be more solid while keeping the brushed metal look.
+- Options, drawn in `design/metal-solid-plates-mockups.html` with the app's own stylesheets and markup (Log, Review before saving, History, Edit expense, in light and dark): **Now** (as released); **A. Satin**, solid, smooth metal a shade lighter than the background with only a faint grain; **B. Brushed**, solid metal with the background's full grain, a sheen and a machined edge. I recommended A: it reads best in both modes, and B's strong grain behind grey text was busy in graphite even at half strength. **The owner chose A.**
+- `web/app/metal.css` only: `--m-plate` and `--m-plate-flat` are now solid (aluminium `#f7f8f9`→`#eceef0` and `#f0f2f4`; graphite `#5b5f65`→`#4f5359` and `#55595f`, in both the Dark and the System-dark blocks), and a new `--m-plate-grain` (fine lines only, fainter than the background's) is painted into the four plate rules (the plates, History's `h-row`, the cards' `.field` and the delete confirmation's `.confirm-ref`). The file's header note mentions the plates' own grain.
+- Specification 1.16 (Section 4.19: Content, Text boxes, and the grain note), Architecture 0.94 (decision 58), Test Plan 2.01 (new M-83; the Brushed Metal section points to the new mockups), Application Screens (drawing 9.9's plate is solid), the CHANGELOG and the mockup page (notes the choice). The 9.9 caption still fits, and the user guide has no Brushed Metal picture.
+- Version 1.20.1 (a patch: a small change to an experimental look).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with 9 `[TEST]` expenses over five days: Log, History, the edit card and **Delete this expense?** in light; Log, History with the edit card, and Settings in dark, on a 390 by 844 screen; Log in a 1,280 by 800 window (no sideways scrolling). The plates and fields are solid and read clearly. With Appearance on **System** and the device in dark mode, the graphite plate values apply. The review card wasn't parsed (to avoid a Claude call); it uses the same `.field` rules as the edit card.
+- **Switch-off look unchanged:** with no theme on, a fingerprint of every element's computed style on Log, History and Settings, in light and dark, was taken twice with the new code (stable), then with the released `metal.css` put back (confirmed loaded: no `--m-plate-grain`); all six were identical. The new file was then restored.
+- Drawing 9.9 on Application Screens shows the solid plate and is still 613 pixels tall.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the 9 `[TEST]` expenses deleted (`[TEST]` rows: 0; the demo account's 17 earlier expenses left alone), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was, `npm run allow -- remove demo@example.com` run, and the local servers stopped.
+
+### Assumptions and Notes
+- How the plates look on a phone still needs the owner's check on an iPhone after release.
