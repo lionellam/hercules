@@ -404,8 +404,8 @@ html { scroll-behavior: smooth; }
       <li><a href="#about">What Hercules is, and what makes it different</a></li>
       <li><a href="#start">Getting started with Hercules</a></li>
       <li><a href="#log">How to record an expense</a></li>
-      <li><a href="#today">Tracking daily budgets</a></li>
       <li><a href="#writing">Natural language inputs</a></li>
+      <li><a href="#today">Tracking daily budgets</a></li>
       <li><a href="#fix">Editing and deleting expense records</a></li>
       <li><a href="#history">History</a></li>
       <li><a href="#summary">Summary</a></li>
@@ -491,6 +491,25 @@ html { scroll-behavior: smooth; }
       </figure>
     </div>
 
+    <h2 id="writing">Natural language inputs</h2>
+    <p>Type out your expense just the way you'd say it. Include the amount, and any supporting details, such as (but not necessarily limited to) the merchant/retailer where the purchase was made, reason for the purchase, and date of transaction, if applicable. </p>
+    <p>For example:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>You type</th><th>Amount</th><th>Category</th><th>Merchant</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>lunch at Ya Kun 4.50</td><td class="num">$4.50</td><td>Food &amp; Dining</td><td>Ya Kun</td><td>today</td></tr>
+        <tr><td>grab home 14.20 yesterday</td><td class="num">$14.20</td><td>Transport</td><td>Grab</td><td>yesterday</td></tr>
+        <tr><td>NTUC groceries $62.30 on 3 Nov</td><td class="num">$62.30</td><td>Groceries</td><td>NTUC</td><td>3 November</td></tr>
+        <tr><td>movie with the kids last Saturday 38</td><td class="num">$38.00</td><td>Entertainment</td><td>—</td><td>last Saturday</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plain">
+      <li><b>Dates:</b> no date means today. "Yesterday", "last Friday" and "3 Nov" all work.</li>
+      <li><b>Currency:</b> your default currency (Singapore dollars unless you change it in <b>Settings</b> → <b>Currency</b>) unless you name another, such as "450 baht" or "USD 120". A plain "$" means your default if it's a dollar currency (such as SGD or AUD), otherwise US dollars. To change the currency before saving, tap the code beside the amount, such as <b>SGD ▾</b>. Totals count only your default currency; others are shown beside them as "Not included", without converting.</li>
+      <li><b>Categories:</b> The language model chooses the best category from your own list of expense categories. If nothing fits, it uses <b>Other</b>. Refer to the <b>Categories & budgets</b> section for more details.</li>
+      <li><b>Remarks:</b> useful details that don't fit elsewhere, such as "dinner with mum and dad", or "from the bake sale", go into Remarks.</li>
+    </ul>
+
     <h2 id="today">Tracking daily budgets</h2>
     <p>The <b>Today by Category</b> section on the <b>Log</b> screen groups your day's spending by expense categories. If a category has a defined budget, its bar shows how much of <b>today's budget</b> you've consumed.</p>
     <p><b>Today's budget</b> is calculated by dividing the monthly budget remaining at the start of the day (for that expense category) against the number of days remaining in the month (including the current day).</p>
@@ -530,25 +549,6 @@ html { scroll-behavior: smooth; }
       </figure>
     </div>
     <div class="callout"><b>Why doesn't this match Summary's "about $X/day"?</b> They answer different questions. Today's budget is what you can spend <b>today</b>, and it stays the same all day. Summary's figure is what you can spend on <b>each day after today</b>, after counting what you've already spent today.</div>
-
-    <h2 id="writing">Natural language inputs</h2>
-    <p>Type out your expense just the way you'd say it. Include the amount, and any supporting details, such as (but not necessarily limited to) the merchant/retailer where the purchase was made, reason for the purchase, and date of transaction, if applicable. </p>
-    <p>For example:</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>You type</th><th>Amount</th><th>Category</th><th>Merchant</th><th>Date</th></tr></thead>
-      <tbody>
-        <tr><td>lunch at Ya Kun 4.50</td><td class="num">$4.50</td><td>Food &amp; Dining</td><td>Ya Kun</td><td>today</td></tr>
-        <tr><td>grab home 14.20 yesterday</td><td class="num">$14.20</td><td>Transport</td><td>Grab</td><td>yesterday</td></tr>
-        <tr><td>NTUC groceries $62.30 on 3 Nov</td><td class="num">$62.30</td><td>Groceries</td><td>NTUC</td><td>3 November</td></tr>
-        <tr><td>movie with the kids last Saturday 38</td><td class="num">$38.00</td><td>Entertainment</td><td>—</td><td>last Saturday</td></tr>
-      </tbody>
-    </table></div>
-    <ul class="plain">
-      <li><b>Dates:</b> no date means today. "Yesterday", "last Friday" and "3 Nov" all work.</li>
-      <li><b>Currency:</b> your default currency (Singapore dollars unless you change it in <b>Settings</b> → <b>Currency</b>) unless you name another, such as "450 baht" or "USD 120". A plain "$" means your default if it's a dollar currency (such as SGD or AUD), otherwise US dollars. To change the currency before saving, tap the code beside the amount, such as <b>SGD ▾</b>. Totals count only your default currency; others are shown beside them as "Not included", without converting.</li>
-      <li><b>Categories:</b> The language model chooses the best category from your own list of expense categories. If nothing fits, it uses <b>Other</b>. Refer to the <b>Categories & budgets</b> section for more details.</li>
-      <li><b>Remarks:</b> useful details that don't fit elsewhere, such as "dinner with mum and dad", or "from the bake sale", go into Remarks.</li>
-    </ul>
 
     <h2 id="fix">Editing and deleting expense records</h2>
     <p>Tap on any expense item in the <b>Log</b> or <b>History</b> screens to open it. Make the necessary changes in the <b>Edit expense</b> card, then tap the <b>Save</b> button. Updated expense items will show an <b>edited</b> tag.</p>

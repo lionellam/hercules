@@ -3949,3 +3949,11 @@ Last updated: 13 December 2026
 - The 14 user guide pictures were identical to their Application Screens drawings, and, with the check's new step, the guide's drawing styles matched Application Screens' with none missing or extra. The public pages broke no content rule; the guide's "Updated" date is 13 December 2026; the live home page, guide, screens and flow pages matched the repository.
 - The READMEs' links all lead to files that exist, and the worklog is dated.
 - Documents only, so the app version stays at 1.20.0.
+
+---
+
+## 13 December 2026 — User Guide: Natural Language Inputs Before Tracking Daily Budgets
+
+- At the owner's request, the user guide's **Natural language inputs** section now comes before **Tracking daily budgets**, straight after **How to record an expense**, in both the contents list and the page: how to word an expense follows how to record one, and the daily budgets follow from the expenses recorded. The two sections moved whole, with no wording changed; neither refers to the other's position, and their links (`#writing`, `#today`) are unchanged.
+- Checked by rendering the guide: the contents list and the page's headings run About, Getting started, How to record an expense, Natural language inputs, Tracking daily budgets, Editing and deleting. The page has the same characters as before, only reordered. The guide's "Updated" date is already 13 December 2026.
+- Documents only, so the app version stays at 1.20.0.
