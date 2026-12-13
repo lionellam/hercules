@@ -64,8 +64,9 @@ body.nocap .gallery > figure { grid-row: span 1; grid-template-rows: auto; }
 footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
 
 /* ---------- App mockups: the real app's tokens, inside a phone frame ---------- */
-/* Every phone is the same height, the tallest drawing's, so they look like one device on the page and in the white view;
-   the extra space goes to the screen's content, with the tab bar staying at the bottom. Raise it if a drawing grows taller */
+/* Every phone is the same height (613 pixels), so they look like one device on the page and in the white view;
+   the extra space goes to the screen's content, with the tab bar staying at the bottom. Don't raise it: trim a drawing that grows
+   taller, or cut off a list longer than the screen with .phone.cut */
 .phone { width: 300px; max-width: 100%; min-height: 613px; border-radius: 26px; border: 1px solid var(--frame); overflow: hidden; display: flex; flex-direction: column;
          box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 26px rgba(0,0,0,.07); }
 /* A list longer than the screen (9.1, Experimental features) is cut off at the same height, running under the tab bar as

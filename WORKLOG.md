@@ -3913,3 +3913,28 @@ Last updated: 13 December 2026
 - Checked by rendering the page: 9.9 sits beside 9.8, at the same 613-pixel height as the other drawings, with the grain, plate, anodised Parse, grooved bars and pressed-in Log tab. The user guide has no theme drawings, so it's unchanged.
 - The owner asked why some drawings were so tall. Drawing 9.1 (Experimental features) had grown with each experimental release, one switch at a time, to about 790 pixels against the page's 613, and 9.2 and 9.3 stretched to match because they share its row; 2.4 to 2.6 were 3 pixels taller because 2.5 was. At the owner's choice, 9.1 is now cut off at the common height, its list running under the tab bar as on a phone before you scroll (from partway through Mono Theme; each theme has its own drawing, 9.5 to 9.9), so it no longer grows as switches are added. 2.5 takes 4 pixels from the space above **Today by category**. All 40 drawings were measured at 613 pixels with the page 1,500, 1,400, 1,000 and 390 pixels wide.
 - Documents only, so the app version stays at 1.20.0.
+
+---
+
+## 13 December 2026 — Document Integrity Check After 1.20.0
+
+### What Was Checked
+- The 11 commits since the last check (`1caeee7`): the Application Screens caption and switch-order changes, the Brushed Metal mockups, version 1.20.0, its iPhone confirmation, and drawing 9.9 with 9.1 and 2.5 back to the common height.
+- Version headers matched their last Version History rows (Specification 1.15, Architecture 0.93, Test Plan 2.00, Charter 0.17, Project Plan 0.19). `web/package.json`, its lock file and the CHANGELOG all read 1.20.0, and the v1.20.0 tag, local and on GitHub, is on the last app commit (`ec2e96e`).
+- The documents describe the app as it is: every "one theme at a time" line in the Specification (4.7, 4.11 to 4.13, 4.18, 4.19) names all five themes, the Test Plan's theme checks and M-57 include Brushed Metal, Architecture decisions 53 and 58 and the tidy-up item ("eight") are current, the Project Plan lists five looks, both Settings drawings read "2 of 8 on", and the Expense Flow shows 1.20.0. The Charter has no list of themes.
+- The 14 user guide pictures were identical to their Application Screens drawings. The public pages broke no content rule, and the live home page, guide, screens and flow pages matched the repository. The READMEs were current and the worklog dated.
+
+### What Was Found and Fixed
+1. **The v1.20.0 tag was a plain tag**, made without `-a`, unlike v1.19.8 and v1.19.9. With the owner's go-ahead it was replaced by an annotated tag, "Version 1.20.0", on the same commit, and pushed over the old one; GitHub shows it as a tag object pointing to `ec2e96e`.
+2. **`CLAUDE.md` still said to raise the phone height** when a drawing grows taller, as did the comment above `.phone` on Application Screens and in the guide. Since drawing 9.1 was cut off today, they say to trim a drawing that grows taller, or cut off a list longer than the screen with the `cut` class, and not to raise the height.
+3. **The Brushed Metal mockup page** (`design/metal-theme-mockups.html`) still called the theme "not decided". It now opens with a line saying it was built as the experimental Brushed Metal Theme in 1.20.0 (Specification 4.19, Architecture decision 58, drawing 9.9), and keeps the rest as the record of the exploration.
+4. **The guide's copy of the drawing styles had drifted from Application Screens.** Its sign-in and empty-Log styles had older spacing, it kept the old letter logo's style, and it lacked the styles for the ship picture, the loading screen, the Daily Budget Alerts toast and the cut-off list. None of the guide's pictures uses them, so readers saw nothing wrong, but a copy of drawing 1.1, 2.1, 9.1, 9.3 or 9.4 would have looked different from Application Screens (the sign-in screen and the loading screen without the ship). The guide's styles now match Application Screens' (apart from its white view and the theme drawings), and the letter logo's style is removed.
+
+### Checks
+- The five drawings 1.1, 2.1, 9.1, 9.3 and 9.4, rendered with the guide's styles and with Application Screens', gave identical images.
+- The whole guide, rendered before and after the change, gave identical images in light and in dark, so its readers see no change.
+
+### Assumptions and Notes
+- **Lesson:** the check compared the guide's pictures' HTML with their drawings', which can't catch a missing or older style. Step 5 of the check in `CLAUDE.md` now also compares the guide's drawing styles with Application Screens', and the guide section says to copy a changed drawing style to the guide too.
+- **Lesson:** tag a release with `git tag -a vX.Y.Z -m "Version X.Y.Z"`, as the routine says; v1.20.0 was first made without `-a`.
+- Documents only, so the app version stays at 1.20.0.
