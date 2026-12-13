@@ -4074,7 +4074,7 @@ Last updated: 13 December 2026
 - Clean-up: the three `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
 
 ### Assumptions and Notes
-- The owner's phone check is still to come after release.
+- **Confirmed (13 December 2026):** after the deploy of 1.20.6, the owner checked on their phone that the plates on Log, History and Summary have soft brush streaks like the background.
 
 ---
 
@@ -4095,4 +4095,4 @@ Last updated: 13 December 2026
 - Clean-up: the five `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
 
 ### Assumptions and Notes
-- The owner's phone check is still to come after release, together with 1.20.5's.
+- **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that History's days have the same shadow as the cards on Log.
