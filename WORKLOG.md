@@ -3903,3 +3903,13 @@ Last updated: 13 December 2026
 - The mockup page keeps the version it was built on (1.19.9); it's a record of the exploration.
 - Smooth scrolling on a phone (M-81) still needs the owner's check on an iPhone after release.
 - **Confirmed (13 December 2026):** after the deploy, the owner checked the Brushed Metal Theme on their iPhone, including smooth scrolling (M-81).
+
+---
+
+## 13 December 2026 — Application Screens: Brushed Metal Theme Drawing
+
+- At the owner's request, Application Screens has a new drawing 9.9, **Experimental Feature - Brushed Metal Theme**: the Log screen as in the app's `metal.css`, in aluminium (light) whatever the page's theme, like 9.5 to 9.8. Caption: "Gives the app a brushed metal look, with raised plates, anodised blue buttons and bars in milled grooves, in aluminium or graphite."
+- Test Plan 2.00: the Brushed Metal Theme section now points to drawing 9.9, as the other themes' sections point to theirs.
+- Checked by rendering the page: 9.9 sits beside 9.8, at the same 613-pixel height as the other drawings, with the grain, plate, anodised Parse, grooved bars and pressed-in Log tab. The user guide has no theme drawings, so it's unchanged.
+- The owner asked why some drawings were so tall. Drawing 9.1 (Experimental features) had grown with each experimental release, one switch at a time, to about 790 pixels against the page's 613, and 9.2 and 9.3 stretched to match because they share its row; 2.4 to 2.6 were 3 pixels taller because 2.5 was. At the owner's choice, 9.1 is now cut off at the common height, its list running under the tab bar as on a phone before you scroll (from partway through Mono Theme; each theme has its own drawing, 9.5 to 9.9), so it no longer grows as switches are added. 2.5 takes 4 pixels from the space above **Today by category**. All 40 drawings were measured at 613 pixels with the page 1,500, 1,400, 1,000 and 390 pixels wide.
+- Documents only, so the app version stays at 1.20.0.

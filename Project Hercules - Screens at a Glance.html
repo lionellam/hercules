@@ -68,6 +68,11 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
    the extra space goes to the screen's content, with the tab bar staying at the bottom. Raise it if a drawing grows taller */
 .phone { width: 300px; max-width: 100%; min-height: 613px; border-radius: 26px; border: 1px solid var(--frame); overflow: hidden; display: flex; flex-direction: column;
          box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 26px rgba(0,0,0,.07); }
+/* A list longer than the screen (9.1, Experimental features) is cut off at the same height, running under the tab bar as
+   on a phone before you scroll, so it doesn't make its row of drawings taller as switches are added */
+.phone.cut { height: 613px; }
+.phone.cut .m { min-height: 0; }
+.phone.cut .body { flex: 1 1 0; min-height: 0; overflow: hidden; }
 .m { --m-bg: #fff; --m-text: #18181b; --m-muted: #71717a; --m-line: #e7e7e4; --m-soft: #f4f4f5; --m-track: #c8c8c8; --m-edge: #8e8e96; --m-bar: #18181b; --m-bad: #b91c1c; --m-good: #15803d; --m-hl: #fde68a; --m-off: #d4d4d8;
      --m-pie-1: #2a78d6; --m-pie-2: #eb6834; --m-pie-3: #1baf7a; --m-pie-4: #eda100; --m-pie-5: #e87ba4; --m-pie-rest: #a1a1aa; --m-g-border: #747775; --m-nudge-bg: #fef3c7; --m-nudge-text: #854d0e; --m-warn: #d97706; --m-warn-text: #b45309;
      background: var(--m-bg); color: var(--m-text); font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 13px; line-height: 1.35; color-scheme: light;
@@ -277,6 +282,31 @@ body .m.cd, body.mdark .m.cd { --m-bg: #c0c0c0; --m-text: #000; --m-muted: #3c3c
 .m.cd .tabs span { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 0; color: #000; font-size: 9.5px; box-shadow: var(--cd-raised); }
 .m.cd .tabs svg { width: 12px; height: 12px; margin: 0; }
 .m.cd .tabs span.on { font-weight: 700; box-shadow: var(--cd-sunken); background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+/* 9.9: the experimental Brushed Metal Theme, as in the app's metal.css, in aluminium (light) whatever the App theme */
+body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4c5158; --m-line: rgba(0,0,0,.14); --m-soft: #c8ccd1; --m-bar: #2f6fb8; --m-bad: #b3261e; --m-warn: #c9740f; --m-warn-text: #7f4400; color-scheme: light;
+  --bm-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.21) 0 1px, rgba(0,0,0,.11) 1px 2px, transparent 2px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.9' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.6'/%3E%3C/svg%3E") 0 0 / 700px 700px;
+  --bm-bar: linear-gradient(180deg, #f0f2f4, #dcdfe3); --bm-edge: #8b9097; --bm-engrave: 0 1px 0 rgba(255,255,255,.75);
+  --bm-steel: linear-gradient(180deg, #fbfbfc 0%, #e6e8eb 46%, #d0d4d8 54%, #e4e7ea 100%);
+  background: var(--bm-grain), linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%); background-blend-mode: soft-light, soft-light, normal; }
+.m.bm h5, .m.bm .sub, .m.bm .spent, .m.bm .h, .m.bm .cat-top, .m.bm .pace, .m.bm .tabs span { text-shadow: var(--bm-engrave); }
+/* The polished band at the top, and a well for the Log box */
+.m.bm .top { background: var(--bm-grain), var(--bm-bar); background-blend-mode: soft-light, soft-light, normal; border-bottom: 1px solid var(--bm-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.22); }
+.m.bm .input { background: #f5f6f7; border: 1px solid var(--bm-edge); border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.55); }
+.m.bm .mx { background: var(--bm-steel); color: #2a2d31; border: 1px solid #8f959c; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.25); }
+/* Parse, anodised blue */
+.m.bm .btn { border-radius: 10px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #1a3d65;
+  background: linear-gradient(180deg, #acc5e3 0%, #6393ca 46%, #2f6fb8 54%, #275b97 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35); }
+/* A raised plate holding the list */
+.m.bm .bm-plate { background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.18)); border: 1px solid #9aa0a7; border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.2); padding: 0 11px 10px; margin-top: 12px; }
+.m.bm .bm-plate .h { margin-top: 9px; }
+/* Budget bars: a milled groove with an anodised fill */
+.m.bm .track { height: 8px; border-radius: 4px; background: #a4a9b0; box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.45); }
+.m.bm .fill { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 48%, rgba(0,0,0,.1) 52%, rgba(255,255,255,.1) 100%); }
+/* The tab bar: polished metal, with the current tab pressed in */
+.m.bm .tabs { gap: 6px; padding: 6px 8px 10px; border-top: 1px solid var(--bm-edge); background: var(--bm-grain), var(--bm-bar); background-blend-mode: soft-light, soft-light, normal; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.m.bm .tabs span { padding: 4px 0; border-radius: 9px; }
+.m.bm .tabs span.on { color: #245a98; background: linear-gradient(180deg, #b7bbc1, #cfd2d6); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.8); }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
@@ -564,7 +594,7 @@ html.wv-lock { overflow: hidden; }
           <div class="item"><div><div class="nm">Ya Kun</div><div class="c">Food &amp; Dining</div></div><div class="a">4.50</div></div>
           <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
           <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
-          <div class="h">TODAY BY CATEGORY</div>
+          <div class="h" style="margin-top:14px">TODAY BY CATEGORY</div>
           <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
           <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
         </div>
@@ -1116,7 +1146,7 @@ html.wv-lock { overflow: hidden; }
   <p class="intro">New ideas being tried out.</p>
   <div class="gallery">
     <figure id="s9-1">
-      <div class="phone"><div class="m">
+      <div class="phone cut"><div class="m">
         <div class="top">
           <div class="back">‹ Settings</div>
           <h5>Experimental features</h5>
@@ -1271,6 +1301,26 @@ html.wv-lock { overflow: hidden; }
         <div class="tabs" data-on="log"></div>
       </div></div>
       <figcaption><span class="no">9.8</span><b>Experimental Feature - Redmond Theme.</b> Gives the app the look of a late-1990s desktop program, with grey bevelled buttons, a blue title bar and block progress bars, in light or high-contrast dark.</figcaption>
+    </figure>
+    <figure id="s9-9">
+      <div class="phone"><div class="m bm">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Kopi at Ya Kun $2.20</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$156.60</b></div>
+        </div>
+        <div class="body">
+          <div class="bm-plate">
+            <div class="h">TODAY BY CATEGORY</div>
+            <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><strong>120.00</strong></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+            <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+      <figcaption><span class="no">9.9</span><b>Experimental Feature - Brushed Metal Theme.</b> Gives the app a brushed metal look, with raised plates, anodised blue buttons and bars in milled grooves, in aluminium or graphite.</figcaption>
     </figure>
   </div>
 

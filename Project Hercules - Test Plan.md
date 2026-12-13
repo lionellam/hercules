@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 1.99 · Draft
+Version 2.00 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -110,6 +110,7 @@ Produced with AI Assistance (Claude Code)
 | 1.97 | 2026-12-12 | Lionel Lam | Document integrity check: M-48, M-49, M-50 and M-57 cover the Redmond Theme, and M-39 no longer assumes three themes; version header corrected, which had stayed at 1.94 |
 | 1.98 | 2026-12-12 | Lionel Lam | Drawing numbers updated, as Application Screens now shows the experimental features in the order of their switches: Glossy 9.5, Glass 9.6, Mono 9.7 |
 | 1.99 | 2026-12-13 | Lionel Lam | New M-73 to M-82: the experimental Brushed Metal Theme; M-48, M-49, M-50, M-57 and U-09 cover it (1.20.0) |
+| 2.00 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: points to drawing 9.9 on Application Screens |
 
 ---
 
@@ -493,7 +494,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 
 #### Brushed Metal Theme
 
-The mockups in `design/metal-theme-mockups.html` show the look in light.
+Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
