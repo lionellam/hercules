@@ -16,7 +16,7 @@ html:root[data-metal] {
   --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
   --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
   --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px);
-  --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22);
+  --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22); --m-plate-drop-below: 0 9px 10px -6px rgba(0,0,0,.28);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.55); --m-ring: 0 0 0 1px rgba(0,0,0,.08); /* one-piece plates only, so rows don't each get a rim */
   /* The light: a spotlight from the top and darker edges, over the background and the top band */
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%);
@@ -37,10 +37,12 @@ html:root[data-metal] {
   --m-brass: linear-gradient(180deg, #f4e2a6 0%, #e2c072 50%, #d4ad55 51%, #e6c97f 100%); --m-brass-edge: #a07c32; --m-brass-text: #4f3600;
   --m-brass-engrave: 0 1px 0 rgba(255,255,255,.45);
   --m-open: rgba(0,0,0,.06); --m-scrim: rgba(20,22,26,.42); --m-pie-edge: #eef0f2;
-  /* The grain: fine horizontal lines and a stretched noise, blended softly into the metal under them */
+  /* The grain: soft brush streaks, a stretched noise blended softly into the metal under them. The noise is stitched so each
+     600-pixel tile joins the next with no seam; the first layer is empty (it held fine lines until 1.20.4) so that the
+     background-blend-mode lists that use the grain keep their places */
   --m-grain:
-    repeating-linear-gradient(180deg, rgba(255,255,255,.21) 0 1px, rgba(0,0,0,.11) 1px 2px, transparent 2px 3px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.9' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.6'/%3E%3C/svg%3E") 0 0 / 700px 700px;
+    linear-gradient(transparent, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.38'/%3E%3C/svg%3E") 0 0 / 600px 600px;
 }
 /* Graphite (dark), as the Appearance setting chooses */
 @media (prefers-color-scheme: dark) {
@@ -52,7 +54,7 @@ html:root[data-metal] {
     --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
     --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
     --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
-    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+    --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
     --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
     --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
     --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
@@ -81,7 +83,7 @@ html:root[data-metal][data-theme="dark"] {
   --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
   --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
   --m-plate-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 3px);
-  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
+  --m-plate-edge: #7d838a; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.28); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55); --m-plate-drop-below: 0 10px 12px -6px rgba(0,0,0,.6);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
   --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
   --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
@@ -214,8 +216,10 @@ html:root[data-metal] .h-row { background: var(--m-plate-grain), var(--m-plate-f
 html:root[data-metal] .h-row:has(> .day) { border-top: 1px solid var(--m-plate-edge); border-radius: 12px 12px 0 0; margin-top: 14px; box-shadow: var(--m-plate-hi); }
 html:root[data-metal] .h-row:has(> .day) > .day { margin-top: 10px; }
 html:root[data-metal] .h-row:has(+ .h-row > .day),
-html:root[data-metal] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--m-plate-edge); border-radius: 0 0 12px 12px; padding-bottom: 2px; box-shadow: var(--m-plate-drop); }
-html:root[data-metal] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop); }
+html:root[data-metal] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--m-plate-edge); border-radius: 0 0 12px 12px; padding-bottom: 2px; box-shadow: var(--m-plate-drop-below); }
+html:root[data-metal] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 12px; box-shadow: var(--m-plate-hi), var(--m-plate-drop-below); }
+/* The day's shadow is cast by its last row only, so it falls only below the plate (--m-plate-drop-below, pulled in at the sides):
+   the plates' wider shadow would creep up the sides of that row and show it on a dark patch of its own */
 html:root[data-metal] .h-row:has(+ .h-row > .day) .item,
 html:root[data-metal] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; box-shadow: none; }
 

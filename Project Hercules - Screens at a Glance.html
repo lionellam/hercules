@@ -285,8 +285,8 @@ body .m.cd, body.mdark .m.cd { --m-bg: #c0c0c0; --m-text: #000; --m-muted: #3c3c
 .m.cd .tabs span.on { font-weight: 700; box-shadow: var(--cd-sunken); background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
 /* 9.9: the experimental Brushed Metal Theme, as in the app's metal.css, in aluminium (light) whatever the App theme */
 body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4c5158; --m-line: rgba(0,0,0,.14); --m-soft: #c8ccd1; --m-bar: #2f6fb8; --m-bad: #b3261e; --m-warn: #c9740f; --m-warn-text: #7f4400; color-scheme: light;
-  --bm-grain: repeating-linear-gradient(180deg, rgba(255,255,255,.21) 0 1px, rgba(0,0,0,.11) 1px 2px, transparent 2px 3px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.9' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.6'/%3E%3C/svg%3E") 0 0 / 700px 700px;
+  --bm-grain: linear-gradient(transparent, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.38'/%3E%3C/svg%3E") 0 0 / 600px 600px;
   --bm-bar: linear-gradient(180deg, #f0f2f4, #dcdfe3); --bm-edge: #8b9097; --bm-engrave: 0 1px 0 rgba(255,255,255,.75);
   --bm-steel: linear-gradient(180deg, #fbfbfc 0%, #e6e8eb 46%, #d0d4d8 54%, #e4e7ea 100%);
   --bm-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%); --bm-base: linear-gradient(180deg, #e3e5e8 0%, #cdd0d4 55%, #c3c6cb 100%);

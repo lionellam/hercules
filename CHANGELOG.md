@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.4 — 13 December 2026
+
+**Changed (experimental)**
+- **Brushed Metal Theme:** the background's brushed finish is softer and fainter, with no breaks in its pattern.
+
+**Fixed (experimental)**
+- **Brushed Metal Theme:** on History, the shadow under each day no longer shows beside the day's last expense.
+
+---
+
 ## 1.20.3 — 13 December 2026
 
 **Improved**

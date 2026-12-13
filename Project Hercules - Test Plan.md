@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.03 · Draft
+Version 2.04 · Draft
 Last Reviewed: 13 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -114,6 +114,7 @@ Produced with AI Assistance (Claude Code)
 | 2.01 | 2026-12-13 | Lionel Lam | New M-83: the Brushed Metal Theme's solid plates and fields (1.20.1) |
 | 2.02 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: M-73, M-76 to M-78 describe the chrome and glossy buttons, the spun-metal tab, the chrome segment and the glowing bars (1.20.2) |
 | 2.03 | 2026-12-13 | Lionel Lam | New Q-11: the Experimental features rows are the same height (1.20.3) |
+| 2.04 | 2026-12-13 | Lionel Lam | M-73 describes the softer brushed background; new M-84: no breaks in the background, and History's shadows (1.20.4) |
 
 ---
 
@@ -501,7 +502,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with a fine grain, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
+| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with soft brush streaks, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
 | M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable. Light: light aluminium. It follows each change at once |
 | M-75 | Only one theme | With it on, switch **Glass Theme** on; then switch Brushed Metal Theme on again; then try **Glossy Theme**, **Mono Theme** and **Redmond Theme** | Each switch turns the others off at once (their switches flip), and only the newest theme shows |
 | M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove with a soft glow: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
@@ -512,6 +513,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-81 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth, and the grain behind the plates stays still while the plates move |
 | M-82 | Switched off | Switch Brushed Metal Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with no metal left behind |
 | M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with a faint grain: the background's grain doesn't show through them, and names, amounts and fields read clearly. They look like drawing 9.9 |
+| M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has a soft shadow below it only; its last expense has no dark patch beside it or above it |
 
 ### N. Phones
 

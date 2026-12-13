@@ -4033,3 +4033,25 @@ Last updated: 13 December 2026
 ### Assumptions and Notes
 - In the Mono Theme on a phone, two rows stay taller because their descriptions need three lines in its wider letters; they show in full, as option A intends.
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that every row on the Experimental features page is the same height.
+
+---
+
+## 13 December 2026 — Version 1.20.4: Brushed Metal Theme, a Softer Background and History's Shadow
+
+### What Was Done
+- The owner shared two screenshots of the Brushed Metal Theme in dark on a wide window (Log and History) and asked for a subtler way to draw the brushed background, as they could see breaks in its pattern, and pointed out a shadow behind the last row of each History day that looked buggy.
+- Causes found: the brushed streaks were a 700-pixel square of noise repeated over the screen, and its edges didn't join up, so straight breaks showed where the squares met; fine 1-pixel lines on top gave a ridged look. On History, each day's plate is built from its rows and only the last row casts the plate's shadow, which, blurred by 16 pixels, crept up the sides of that row.
+- Options, drawn in `design/metal-subtle-background-mockups.html` with the app's own stylesheets (Log and History, phone and computer widths, light and dark): **A. Soft brushing** (the streaks only, fainter, with the noise stitched so it joins up with no seam) and **B. Fine satin** (the fine lines only, much fainter). The History fix went with either. **The owner chose A.**
+- `web/app/metal.css`: `--m-grain` is now an empty layer (kept so the `background-blend-mode` lists that use it keep their places) and a 600-pixel noise with `stitchTiles='stitch'`, a lower `baseFrequency` and opacity 0.38 (was 0.6). A new `--m-plate-drop-below` (light `0 9px 10px -6px rgba(0,0,0,.28)`, dark `0 10px 12px -6px rgba(0,0,0,.6)`) is the shadow of the last row of each History day, pulled in at the sides so it falls only below the plate. The plates' own fine grain is unchanged.
+- Specification 1.19 (Section 4.19), Architecture 0.96 (decision 58), Test Plan 2.04 (M-73 updated, new M-84), Application Screens (drawing 9.9 uses the same new grain), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.4 (a patch: a tweak and a fix to an experimental theme).
+
+### Checks
+- In the mockup renders, at full size: the background in a computer window shows the breaks in the old pattern and none with A; the History day's last row has no dark patch beside it with the fix.
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with three `[TEST]` expenses dated today: Log in a 1,280 window in dark (the new grain is in use; no sideways scrolling); History on a phone in dark and light, the day's last row with the new shadow (`0 10px 12px -6px` in dark) and no patch beside it.
+- With the theme off nothing changes: every rule in `metal.css` needs `[data-metal]` (checked by script), and no other app file changed.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the three `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- The owner's phone check is still to come after release.
