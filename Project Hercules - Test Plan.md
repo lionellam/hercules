@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.13 · Draft
+Version 2.14 · Draft
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -124,6 +124,7 @@ Produced with AI Assistance (Claude Code)
 | 2.11 | 2026-12-14 | Lionel Lam | M-53 and M-85: in the Glass Theme, Appearance's track is raised (1.20.11) |
 | 2.12 | 2026-12-14 | Lionel Lam | M-85: the chosen segment is easy to see in light (1.20.12) |
 | 2.13 | 2026-12-14 | Lionel Lam | New D-10 to D-12: the Escape key on cards and confirmations (1.21.0) |
+| 2.14 | 2026-12-14 | Lionel Lam | New M-87: the current tab's rings look smooth in a wide window (1.21.1) |
 
 ---
 
@@ -528,6 +529,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with faint brush streaks like the background's, and no fine lines: the background doesn't show through them, and names, amounts and fields read clearly. The fields on the cards sit flat, with no shadow under the last one (Remarks). They look like drawing 9.9 |
 | M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has the same soft shadow all round as the cards on Log, even down both sides, with no dark patch beside any one expense |
 | M-86 | Tabs stay in place | With **Brushed Metal Theme** on, in **Light** and **Dark**, on a phone and in a wide window: tap **Log**, then **Settings**, several times, then **History** and **Summary** | Only the raised pill moves to the tab tapped; the tabs' icons and names stay exactly where they are |
+| M-87 | Current tab's rings in a wide window | With **Brushed Metal Theme** on, in a **wide window** and on a phone: look closely at the current tab, then tap each of the other tabs | The raised pill shows fine, even rings around its centre, with no wavy or broken pattern across it, at every width |
 
 ### N. Phones
 

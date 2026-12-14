@@ -4248,3 +4248,20 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner confirmed on their iPhone that Escape closes cards and confirmations as tapping outside does.
+
+---
+
+## 14 December 2026 — Version 1.21.1: Smooth Rings on the Brushed Metal Current Tab
+
+### What Was Done
+- The owner saw a pixellated, wavy pattern on the current tab in Brushed Metal in a wide window. Cause: the spun-metal rings were hard 1-pixel lines 2 pixels apart, drawn as an ellipse that stretches with the tab; in a wide window the tab is about five times wider than tall, so from top to bottom the rings were closer than the screen can draw and broke into a moiré.
+- Mockup `design/metal-tab-rings-mockups.html` (screenshots rather than drawings, as the problem is how the screen draws fine rings; zoomed comparison `design/metal-tab-rings-zoom.png`): Now, A (the same rings kept round) and B (round rings with soft edges, 3 pixels apart). The owner chose B.
+- `web/app/metal.css`: the current tab's ring layer is now `repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.12) 0, rgba(0,0,0,.06) 1.5px, rgba(255,255,255,.12) 3px)`; the conic sheen underneath is unchanged. Light and dark share it.
+- Specification 1.29 (Section 4.19's Tab bar row), Architecture 1.06 (decision 58), Test Plan 2.14 (new M-87) and the CHANGELOG.
+- Version 1.21.1.
+
+### Checks
+- The mockup rendered at 2x: Now shows the wavy pattern on a 980-pixel tab bar; B shows even rings at phone width and wide.
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with Brushed Metal on: in a 1280-pixel window (current tab 242 × 51 pixels) and at phone width, in Dark and Light, the current tab's computed background starts with the round ring layer; the other tabs have no background.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test data was made; the test browser signed out, its switches cleared and Appearance set back to Dark; `npm run allow -- remove demo@example.com` run; the local servers stopped.

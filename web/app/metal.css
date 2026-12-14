@@ -138,7 +138,8 @@ html:root[data-metal] .tabs { background: var(--m-grain), var(--m-bar); backgrou
    changes (1.20.10: the border was the current tab's alone, which made it 2 pixels wider and moved the others) */
 html:root[data-metal] .tabs button { padding-top: 5px; padding-bottom: 5px; border-radius: 9px; border: 1px solid transparent; text-shadow: var(--m-engrave); }
 html:root[data-metal] .tabs button.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border-color: #8a9097;
-  background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.05) 1px 2px),
+  /* Round, soft-edged rings 3 pixels apart (1.21.1): an ellipse of hard 1-pixel rings stretched with a wide tab and broke into a wavy pattern */
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.12) 0, rgba(0,0,0,.06) 1.5px, rgba(255,255,255,.12) 3px),
     conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.4); }
 

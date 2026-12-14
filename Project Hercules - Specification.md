@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.28 · Draft 
+Version 1.29 · Draft 
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -138,6 +138,7 @@ Produced with AI Assistance (Claude Code)
 | 1.26 | 2026-12-14 | Lionel Lam | Glass Theme: the segments' track is raised from its card instead of pressed in (Section 4.12) (1.20.11) |
 | 1.27 | 2026-12-14 | Lionel Lam | Glass Theme: in light, the segments' track is a faint grey-blue and the chosen option solid white, so it is easier to see (Section 4.12) (1.20.12) |
 | 1.28 | 2026-12-14 | Lionel Lam | The Escape key does what tapping outside does on every card and confirmation (Section 4.2) (1.21.0) |
+| 1.29 | 2026-12-14 | Lionel Lam | Brushed Metal Theme: the current tab's rings stay round and smooth in a wide window (Section 4.19) (1.21.1) |
 
 ---
 
@@ -705,7 +706,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 |---|---|
 | Background | Brushed metal with soft, faint horizontal brush streaks that join up with no breaks, staying still behind the app, lit by a soft spotlight from the top that fades to darker edges: light aluminium in light, dark charcoal graphite in dark |
 | Top of each screen | A band of the same brushed metal as the background, lit from the top, flush with the top and sides of the screen as in the classic theme, with a darker edge and a soft shadow along its bottom. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it |
-| Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is a raised pill of spun metal, with fine rings around its centre. The four tabs share the bar equally and stay in place when the current tab changes |
+| Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is a raised pill of spun metal, with fine, soft-edged round rings around its centre, which stay smooth however wide the tab is. The four tabs share the bar equally and stay in place when the current tab changes |
 | Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in light a shade lighter than the background, in dark a darker metal close to the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
 | Main buttons | Glossy blue pills: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is a chrome pill |
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are glossy red pills; **Delete** on the edit card and **Sign out** on Settings are chrome pills with red lettering |

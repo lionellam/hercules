@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Brushed Metal: the chosen tab's rings in a wide window</title>
+<style>
+body{margin:0;padding:24px;background:#1b1d20;color:#cfd3d8;font:14px -apple-system,system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 4px}p{margin:0 0 18px;color:#9aa0a7;max-width:900px}
+h2{font-size:14px;margin:22px 0 6px;color:#e6e8ea}
+.bar{display:flex;gap:0;padding:8px 8px 10px;background:linear-gradient(#3a3e44,#2c2f34);border-top:1px solid #555a60}
+.bar.wide{width:980px}.bar.phone{width:390px}
+.t{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;border:1px solid transparent;border-radius:9px;color:#b9bec4;font-size:12px}
+.t i{font-style:normal;font-size:22px;line-height:22px}
+.on{color:#24272b;text-shadow:0 1px 0 rgba(255,255,255,.7);border-radius:999px;border-color:#8a9097;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.4)}
+.cone{background-image:conic-gradient(from 20deg at 50% 50%,#dfe2e5,#fbfbfc 10%,#c3c7cc 24%,#f4f5f6 38%,#c9cdd1 50%,#fbfbfc 62%,#bfc3c8 76%,#eef0f2 88%,#dfe2e5)}
+/* Now (1.20.x): rings 1px on, 1px off, as an ellipse that stretches with the tab */
+[data-x=now] .on{background:repeating-radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,.05) 1px 2px),
+ conic-gradient(from 20deg at 50% 50%,#dfe2e5,#fbfbfc 10%,#c3c7cc 24%,#f4f5f6 38%,#c9cdd1 50%,#fbfbfc 62%,#bfc3c8 76%,#eef0f2 88%,#dfe2e5)}
+/* A: the same rings, kept round (circle), so they stay 2px apart in every direction */
+[data-x=a] .on{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,.05) 1px 2px),
+ conic-gradient(from 20deg at 50% 50%,#dfe2e5,#fbfbfc 10%,#c3c7cc 24%,#f4f5f6 38%,#c9cdd1 50%,#fbfbfc 62%,#bfc3c8 76%,#eef0f2 88%,#dfe2e5)}
+/* B: round rings with soft edges, 3px apart, so no ring is thinner than the screen can draw */
+[data-x=b] .on{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.12) 0,rgba(0,0,0,.06) 1.5px,rgba(255,255,255,.12) 3px),
+ conic-gradient(from 20deg at 50% 50%,#dfe2e5,#fbfbfc 10%,#c3c7cc 24%,#f4f5f6 38%,#c9cdd1 50%,#fbfbfc 62%,#bfc3c8 76%,#eef0f2 88%,#dfe2e5)}
+</style></head><body>
+<h1>Brushed Metal: the chosen tab's spun rings</h1>
+<p>These are screenshots of the real effect, not drawings: the problem is how the screen draws very fine rings, which a drawing can't show. Each option is shown on a phone-width tab bar and a wide-window tab bar (980 pixels).</p>
+<script>
+const opts=[["now","Now: rings stretch into an ellipse; on a wide tab they're squeezed and break up"],["a","A: the same rings, kept round, so they stay evenly spaced"],["b","B (recommended): round rings with soft edges, slightly wider apart"]];
+for(const [k,t] of opts){document.write(`<div data-x="${k}"><h2>${t}</h2>`);for(const w of ["phone","wide"])document.write(`<div class="bar ${w}"><div class="t on"><i>+</i>Log</div><div class="t"><i>≡</i>History</div><div class="t"><i>◔</i>Summary</div><div class="t"><i>⚙</i>Settings</div></div><div style="height:10px"></div>`);document.write(`</div>`)}
+</script></body></html>

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.21.1 — 14 December 2026
+
+**Fixed**
+- **Brushed Metal Theme:** in a wide window, the current tab's spun-metal rings no longer break into a wavy pattern. The rings are now round, with soft edges, and stay smooth at every width.
+
+---
+
 ## 1.21.0 — 14 December 2026
 
 **New**
