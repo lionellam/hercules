@@ -4140,4 +4140,4 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - The owner was told 1.21.0 when approving; it is 1.20.8, as the routine makes tweaks and fixes patches.
-
+- **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's buttons, text boxes, current tab, History days and blue **CSV** stand out in light and dark, and that the Brushed Metal Theme's card fields have no shadow under Remarks.
