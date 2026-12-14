@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.29 · Draft 
+Version 1.30 · Draft 
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -139,6 +139,7 @@ Produced with AI Assistance (Claude Code)
 | 1.27 | 2026-12-14 | Lionel Lam | Glass Theme: in light, the segments' track is a faint grey-blue and the chosen option solid white, so it is easier to see (Section 4.12) (1.20.12) |
 | 1.28 | 2026-12-14 | Lionel Lam | The Escape key does what tapping outside does on every card and confirmation (Section 4.2) (1.21.0) |
 | 1.29 | 2026-12-14 | Lionel Lam | Brushed Metal Theme: the current tab's rings stay round and smooth in a wide window (Section 4.19) (1.21.1) |
+| 1.30 | 2026-12-14 | Lionel Lam | Document integrity check: Escape added to the ways a sheet closes (Section 4.2) and to the review card's tapping outside (Section 4.15) |
 
 ---
 
@@ -238,7 +239,7 @@ Tapping elsewhere closes the bubble. Tapping the link closes it and slides up th
 
 Confirmations are shown in the app's own confirmation sheet, which appears at the bottom of the open screen (a centred dialog on wider screens), rather than the phone's or browser's built-in prompt. The main action is on top and the way back underneath; tapping outside the sheet counts as the way back. Routine actions (saving, restoring, adding a category, changing a budget) don't ask.
 
-**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review sheet, the edit sheets (expenses and categories) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
+**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, pressing Escape, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review sheet, the edit sheets (expenses and categories) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
 
 | Action | Confirmation | Afterwards |
 |---|---|---|
@@ -632,7 +633,7 @@ A pencil beside Category, Merchant and Remarks shows they can be changed, and a 
 
 Below the fields are two full-width buttons, **Save expense** and **Discard**, one above the other with the same gap between them as in a confirmation such as "Delete this expense?" (8 pixels, since 1.18.3), so the two stay clearly apart in the themes that draw Discard as a button.
 
-Tapping outside the sheet does the same as Discard: the sheet closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The sheet slides up into view and back down when it closes (Section 4.2).
+Tapping outside the sheet, or pressing Escape, does the same as Discard: the sheet closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The sheet slides up into view and back down when it closes (Section 4.2).
 
 The sheet for editing a saved expense has the same pencil and calendar icons, and keeps its **Save** button and its Delete, Cancel and Save row. The currency code beside the amount is a small button that opens a list of the 20 currencies in Section 4.6, to change the currency of this expense only; the same applies when editing a saved expense.
 

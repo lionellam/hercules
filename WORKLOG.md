@@ -4268,3 +4268,16 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their iPhone that the Brushed Metal current tab's rings look right.
+
+---
+
+## 14 December 2026 — Document Integrity Check After 1.21.1
+
+- Since the last check (`3df6302`), 28 commits: versions 1.20.1 to 1.21.1 and their worklog lines. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.29, Architecture 1.06, Test Plan 2.14, Charter 0.17, Project Plan 0.19), with no duplicate or skipped rows. `web/package.json`, its lock file and the CHANGELOG read 1.21.1; v1.20.1 to v1.21.1 are annotated tags, local and on GitHub, each on its release commit. The 14 user guide pictures were identical to their Application Screens drawings, and the guide's drawing styles matched (apart from the white view and theme drawings). The public pages broke no content rule; the live home page, guide, screens and flow pages matched the repository. README links all lead to files that exist, and the worklog is dated. The Charter and Project Plan needed nothing: Escape and the theme fixes are below their level of detail.
+- Found and fixed, with the owner's approval:
+  1. The Expense Flow still showed version 1.20.0 (missed from 1.20.1 on): now 1.21.1, in its top line and its header comment.
+  2. The Expense Flow's step 10 named only Discard and tapping outside: it now adds pressing Escape (1.21.0).
+  3. Specification 1.30: Section 4.2's Movement lists pressing Escape among the ways a sheet closes, and Section 4.15 says tapping outside, or pressing Escape, does the same as Discard.
+  4. Application Screens drawing 9.9 (Brushed Metal) took the app's current tab styles: the round, soft-edged rings of 1.21.1 and the see-through border on every tab of 1.20.10. The guide has no copy of this drawing.
+- Documents only, so the app version stays at 1.21.1.

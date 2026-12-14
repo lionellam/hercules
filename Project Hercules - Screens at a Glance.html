@@ -312,9 +312,9 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 .m.bm .fill.over { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 8px color-mix(in srgb, var(--m-bad) 75%, transparent); }
 /* The tab bar: polished metal, with the current tab a raised pill of spun metal */
 .m.bm .tabs { gap: 6px; padding: 6px 8px 10px; border-top: 1px solid var(--bm-edge); background: var(--bm-grain), var(--bm-bar); background-blend-mode: soft-light, soft-light, normal; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
-.m.bm .tabs span { padding: 4px 0; border-radius: 9px; }
-.m.bm .tabs span.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border: 1px solid #8a9097;
-  background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.05) 1px 2px), conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
+.m.bm .tabs span { padding: 4px 0; border-radius: 9px; border: 1px solid transparent; }
+.m.bm .tabs span.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border-color: #8a9097;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.12) 0, rgba(0,0,0,.06) 1.5px, rgba(255,255,255,.12) 3px), conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.4); }
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
