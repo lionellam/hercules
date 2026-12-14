@@ -4158,3 +4158,6 @@ Last updated: 13 December 2026
 - With the theme off nothing changes: the changed rules and variables are all inside `html:root[data-glass]`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: the `[TEST]` expense deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's segment track (Appearance, Summary's months) looks pressed in, with no outline, in light and dark.
