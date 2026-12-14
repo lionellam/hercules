@@ -4117,3 +4117,27 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (13 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's plates in dark have quiet grey edges, not a near-white outline.
+
+---
+
+## 14 December 2026 — Version 1.20.8: Glass Theme Contrast; Brushed Metal Card Fields
+
+### What Was Done
+- The owner sent consolidated feedback with phone screenshots: in the Glass Theme's light look, the current tab, History's days, **CSV** and the other buttons and text boxes lacked contrast (dark to stay coherent with light); in the Brushed Metal Theme, light and dark, only the last field on the review and edit cards (Remarks) cast a shadow.
+- Cause (Glass): the edges of buttons, text boxes and the tab bar were `--g-edge`, white at 70%, which vanishes against the pale glass; the current tab had no outer shadow; on History only a day's last row cast a faint shadow (8%). Cause (Brushed Metal): the fields are drawn as rows, and the last one carried the plates' drop shadow.
+- Mockups in `design/glass-contrast-mockups.html` (Glass: Settings, History, Summary, Log, the review and edit cards and the delete confirmation; Brushed Metal: the review and edit cards; light and dark, Now beside Proposed, each change on its own switch). The owner asked whether the grey outline on Appearance was the same as the tab bar's (yes), and **chose all five**.
+- `web/app/glass.css`: new variables `--g-ctl-edge` (light `rgba(30,40,70,.16)`, dark white at 18%), `--g-ctl-drop`, `--g-thumb-drop` and `--g-day-drop`, in light and both dark copies. Buttons (ghost, danger, small, month arrows), the currency button and the Settings icons take the new edge and the small shadow; the tab bar, segment track, Log box, search, the cards' fields and the delete confirmation's expense take the new edge; the current tab takes the segment thumb's shadow; **CSV** is the blue main button; History's days get a shadow all round, drawn in slices by each row's `::before` as in `metal.css` (1.20.6), in place of the last row's shadow.
+- `web/app/metal.css`: the last field keeps its top line but no drop shadow.
+- Specification 1.23 (Sections 4.12 and 4.19), Architecture 1.00 (decisions 50 and 58), Test Plan 2.08 (new M-85; M-83), drawing 9.6 on Application Screens (the Log box and tab bar outline, the raised current tab), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.8 (a patch: tweaks and a fix to experimental themes).
+
+### Checks
+- Glass and Glossy, Mono and Redmond checked for the fields' shadow: only the Brushed Metal Theme had it.
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with four `[TEST]` expenses over three days, on a phone: Glass in light, Log, History (each day with a shadow all round), the edit card (tapping an expense still opens it) and Summary (**CSV** blue); computed values in Dark and in System with the browser in dark mode (edge white at 18%, the current tab's and buttons' shadows, the days' shadow). Brushed Metal: the edit card's four fields have only the top line in light and dark.
+- With the themes off nothing changes: every changed rule is inside `html:root[data-glass]` or `html:root[data-metal]`, checked by script.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the four `[TEST]` expenses deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- The owner was told 1.21.0 when approving; it is 1.20.8, as the routine makes tweaks and fixes patches.
+

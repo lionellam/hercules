@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.8 — 14 December 2026
+
+**Changed (experimental)**
+- **Glass Theme:** buttons, text boxes and the tab bar have an outline that's easy to see, and buttons a small shadow, most noticeably in light. The current tab is raised like the chosen Appearance option, each History day has a soft shadow all round, and **CSV** is blue like **Parse** and **Save**.
+
+**Fixed (experimental)**
+- **Brushed Metal Theme:** on the review and edit cards, the fields sit flat, with no shadow under Remarks alone.
+
+---
+
 ## 1.20.7 — 13 December 2026
 
 **Changed (experimental)**

@@ -17,6 +17,10 @@ html:root[data-glass] {
   --g-input: rgba(255,255,255,.5);
   --g-edge: rgba(255,255,255,.7); --g-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
   --g-drop: 0 8px 24px rgba(30,40,70,.13); --g-thumb: rgba(255,255,255,.8); --g-scrim: rgba(10,14,30,.18);
+  /* The edge of buttons, text boxes and the tab bar, and the small shadow under buttons (1.20.8): grey-blue, as white vanished on
+     the pale glass; History's days' shadow, a touch stronger than the other cards' */
+  --g-ctl-edge: rgba(30,40,70,.16); --g-ctl-drop: 0 1px 3px rgba(30,40,70,.12); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.12);
+  --g-day-drop: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08);
   --g-blur: blur(22px) saturate(180%);
 }
 /* Dark, as the Appearance setting chooses */
@@ -32,6 +36,8 @@ html:root[data-glass] {
     --g-input: rgba(44,46,58,.55);
     --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
     --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+    --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+    --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
   }
 }
 html:root[data-glass][data-theme="dark"] {
@@ -45,6 +51,8 @@ html:root[data-glass][data-theme="dark"] {
   --g-input: rgba(44,46,58,.55);
   --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
   --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+  --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+  --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
 }
 /* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
@@ -83,7 +91,8 @@ html:root[data-glass] body { overflow-x: clip; }
 html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);
   width: min(calc(100% - 28px), 452px); border-radius: 999px; padding: 6px; z-index: 6; }
 html:root[data-glass] .tabs button { padding: 6px 0; border-radius: 999px; }
-html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi); }
+html:root[data-glass] .tabs { border-color: var(--g-ctl-edge); }
+html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi), var(--g-thumb-drop); }
 html:root[data-glass] .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
 html:root[data-glass] .undo-bar { bottom: calc(env(safe-area-inset-bottom) + 86px); border-radius: 999px; color: var(--text); padding-left: 18px; }
 html:root[data-glass] .undo-bar button { color: var(--g-tint); }
@@ -114,11 +123,18 @@ html:root[data-glass] .currency-list, html:root[data-glass] .experiment-list { p
 html:root[data-glass] .settings-version { padding-top: 20px; }
 
 /* History: each day a card, drawn from its rows (h-row). (:has can't be nested, so the day's end is tested two ways) */
-html:root[data-glass] .h-row { background: var(--g-card); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding: 0 14px; }
+html:root[data-glass] .h-row { position: relative; background: var(--g-card); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding: 0 14px; }
+/* The day's shadow all round (1.20.8): each row draws its slice of it behind itself, 32 pixels taller above and below and clipped to
+   the row, except above the day's first row and below its last, so the slices join into one shadow (as metal.css, 1.20.6) */
+html:root[data-glass] .h-row::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -1px; right: -1px; top: -32px; bottom: -32px;
+  border-radius: 22px; box-shadow: var(--g-day-drop); clip-path: inset(32px -40px 32px -40px); }
+html:root[data-glass] .h-row:has(> .day)::before { top: -1px; clip-path: inset(-40px -40px 32px -40px); }
+html:root[data-glass] .h-row:is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { bottom: -1px; clip-path: inset(32px -40px -40px -40px); }
+html:root[data-glass] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { clip-path: none; }
 html:root[data-glass] .h-row:has(> .day) { border-top: 1px solid var(--g-edge); border-radius: 22px 22px 0 0; margin-top: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
 html:root[data-glass] .h-row:has(> .day) > .day { margin-top: 10px; }
 html:root[data-glass] .h-row:has(+ .h-row > .day),
-html:root[data-glass] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 22px 22px; padding-bottom: 4px; box-shadow: 0 4px 14px rgba(30,40,70,.08); }
+html:root[data-glass] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 22px 22px; padding-bottom: 4px; box-shadow: inset 0 -1px 1px rgba(255,255,255,.25); }
 html:root[data-glass] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 22px; }
 html:root[data-glass] .h-row:has(+ .h-row > .day) .item,
 html:root[data-glass] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; }
@@ -131,22 +147,24 @@ html:root[data-glass] .btn-red { border-radius: 999px; color: #fff; border: 1px 
 html:root[data-glass] .btn-ghost,
 html:root[data-glass] .btn-danger,
 html:root[data-glass] .btn-small,
-html:root[data-glass] .csv-button,
 html:root[data-glass] .month-switch button {
-  background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; box-shadow: var(--g-hi);
+  background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop);
 }
+/* CSV: the blue of the main buttons (1.20.8) */
+html:root[data-glass] .csv-button { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
 html:root[data-glass] .btn-ghost { color: var(--text); }
 html:root[data-glass] .btn-danger { color: var(--g-red); }
 html:root[data-glass] .month-switch button { border-radius: 50%; }
 
 /* Segments: a glass track with a lit thumb */
-html:root[data-glass] .seg { border-radius: 999px; background: var(--g-control); border: 1px solid var(--g-edge); box-shadow: var(--g-hi); }
+html:root[data-glass] .seg { border-radius: 999px; background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi); }
 html:root[data-glass] .seg button { border-radius: 999px; }
-html:root[data-glass] .seg button.on { background: var(--g-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), 0 2px 8px rgba(0,0,0,.12); }
+html:root[data-glass] .seg button.on { background: var(--g-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), var(--g-thumb-drop); }
 
 /* Text boxes: glass, the Log box more solid so typing stays readable */
-html:root[data-glass] .input-wrap { background: var(--g-input); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi); }
-html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .input-wrap { background: var(--g-input); border: 1px solid var(--g-ctl-edge); border-radius: 22px; box-shadow: var(--g-hi); }
+html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
 html:root[data-glass] .search-field:focus-within { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
 
 /* Budget bars: a glass track and a softly glowing fill */
@@ -157,13 +175,13 @@ html:root[data-glass] .cat.open { background: var(--g-control); }
 html:root[data-glass] .cat.open .track { background: var(--soft); }
 
 /* Settings icons, switches and the currency pick */
-html:root[data-glass] .settings-icon { background: var(--g-control); border: 1px solid var(--g-edge); box-shadow: var(--g-hi); }
+html:root[data-glass] .settings-icon { background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-ctl-drop); }
 html:root[data-glass] .switch { width: 50px; height: 30px; border-radius: 999px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
 html:root[data-glass] .switch.on { background: var(--g-tint); }
 html:root[data-glass] .switch::after,
 html:root[data-glass] .switch.on::after { top: 2px; left: 2px; width: 26px; height: 26px; background: rgba(255,255,255,.96); box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 #fff; }
 html:root[data-glass] .switch.on::after { transform: translateX(20px); }
-html:root[data-glass] .currency-pick { background: var(--g-control); border: 1px solid var(--g-edge); border-radius: 999px; }
+html:root[data-glass] .currency-pick { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop); }
 
 /* Cards that slide up, and confirmations: floating sheets inset from the edges. On a phone, confirmations sit at the bottom and
    slide up, as in the normal look; on tablets and computers they're in the middle, as in the normal look (1.13.5) */
@@ -174,11 +192,11 @@ html:root[data-glass] .sheet .card { background: transparent; }
 html:root[data-glass] .confirm-sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
   border-radius: 30px; padding: 22px 20px 18px; }
 @media (min-width: 768px) { html:root[data-glass] .confirm-sheet { width: calc(100% - 36px); margin-bottom: 0; } }
-html:root[data-glass] .confirm-ref { background: var(--g-control); border-color: var(--g-edge); border-radius: 16px; }
+html:root[data-glass] .confirm-ref { background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 16px; }
 /* The details on a card in a glass box: the first field of a run opens it, the last closes it */
-html:root[data-glass] .field { background: var(--g-control); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding-left: 14px; padding-right: 14px; }
-html:root[data-glass] :not(.field) + .field { border-top: 1px solid var(--g-edge); border-radius: 18px 18px 0 0; }
-html:root[data-glass] .field:not(:has(+ .field)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 18px 18px; }
+html:root[data-glass] .field { background: var(--g-control); border-left: 1px solid var(--g-ctl-edge); border-right: 1px solid var(--g-ctl-edge); padding-left: 14px; padding-right: 14px; }
+html:root[data-glass] :not(.field) + .field { border-top: 1px solid var(--g-ctl-edge); border-radius: 18px 18px 0 0; }
+html:root[data-glass] .field:not(:has(+ .field)) { border-bottom: 1px solid var(--g-ctl-edge); border-radius: 0 0 18px 18px; }
 html:root[data-glass] :not(.field) + .field:not(:has(+ .field)) { border-radius: 18px; }
 
 /* The yellow "Budget not set" pill, see-through */

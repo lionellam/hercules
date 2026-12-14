@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.22 · Draft 
-Last Reviewed: 13 December 2026
+Version 1.23 · Draft 
+Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -132,6 +132,7 @@ Produced with AI Assistance (Claude Code)
 | 1.20 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: the plates have soft brush streaks like the background, in place of fine lines (Section 4.19) (1.20.5) |
 | 1.21 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: History's days have the same soft shadow all round as the other plates (Section 4.19) (1.20.6) |
 | 1.22 | 2026-12-13 | Lionel Lam | Brushed Metal Theme: in dark, the plates' edges are quieter (Section 4.19) (1.20.7) |
+| 1.23 | 2026-12-14 | Lionel Lam | Glass Theme: clearer edges on buttons and text boxes, with a small shadow on buttons; the current tab is raised like the Appearance choice; History's days have a soft shadow all round; **CSV** is blue (Section 4.12). Brushed Metal Theme: the card's details cast no shadow (Section 4.19) (1.20.8) |
 
 ---
 
@@ -491,13 +492,13 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 |---|---|
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
-| Tab bar | A floating glass capsule above the bottom of the screen; the current tab is lit, in blue. The content scrolls underneath it |
-| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11). A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
-| Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like |
+| Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline; the current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); on History, each day is a card, with the same soft shadow all round as the cards on Log and Settings, a touch stronger so the days stand apart. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
+| Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
-| Other buttons | Glass capsules: **Cancel**, **Keep editing**, **CSV**, the round month arrows on History |
-| Selected segment | A lit glass thumb on a glass track: the month on Summary, the Appearance choice |
-| Text boxes | Glass: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), and the fields on the cards |
+| Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |
+| Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track with a fine outline: the month on Summary, the Appearance choice |
+| Text boxes | Glass, with the same fine outline as the buttons: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), the fields on the cards, and the expense in a delete confirmation |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |
 | Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the classic theme; on tablets and computers, a glass dialog in the middle, as in the classic theme. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
@@ -697,7 +698,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are glossy red pills; **Delete** on the edit card and **Sign out** on Settings are chrome pills with red lettering |
 | Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons are small round steel buttons |
 | Selected segment | A slot milled into the metal, with the chosen option as a raised chrome pill: the month on Summary, the Appearance choice |
-| Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a solid raised plate, like the content's, in rows parted by engraved lines |
+| Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a solid raised plate, like the content's, in rows parted by engraved lines, flat on the card with no shadow under them |
 | Budget bars | A groove milled into the metal with a glowing anodised fill, bright along its middle: blue, amber over today's budget and red over budget, as without the theme. Summary's pace marker is a small steel pin standing in the groove |
 | "Budget not set" | A small brass plate |
 | Settings icons | Small steel tiles |

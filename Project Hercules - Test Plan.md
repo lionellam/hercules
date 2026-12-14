@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.07 · Draft
-Last Reviewed: 13 December 2026
+Version 2.08 · Draft
+Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -118,6 +118,7 @@ Produced with AI Assistance (Claude Code)
 | 2.05 | 2026-12-13 | Lionel Lam | M-83: the plates have faint brush streaks like the background (1.20.5) |
 | 2.06 | 2026-12-13 | Lionel Lam | M-84: History's days have the same shadow as Log's cards (1.20.6) |
 | 2.07 | 2026-12-13 | Lionel Lam | M-74: in dark, the plates' edges are quiet (1.20.7) |
+| 2.08 | 2026-12-14 | Lionel Lam | New M-85: the Glass Theme's buttons, text boxes, current tab, History days and **CSV** stand out; M-83: the cards' fields cast no shadow (1.20.8) |
 
 ---
 
@@ -459,6 +460,7 @@ Drawing 9.6 on Application Screens shows the look.
 | M-31 | Bars, buttons and cards | With it on: look at Today by category and Summary's bars; parse an expense; open an expense and tap **Delete**; tap **Sign out** in Settings; delete an expense and use **Undo** | The bars are blue, amber over today's budget and red over budget, and how full each one is is easy to see; Summary shows its pace marker. Cards and sheets look like frosted glass; **Save expense** is solid blue and **Delete expense** solid red. On a phone, confirmations slide up from the bottom; on a computer they open in the middle. **Undo** works |
 | M-51 | Glass Theme: how see-through | With **Glass Theme** on, in **Light** and then **Dark**: look at Log with an expense logged today; scroll History on a full month; parse an expense; open an expense and tap **Delete** | The backdrop's colours show through the Log box, the cards, the top band and the tab bar, and names, amounts and typed text still read clearly; what scrolls behind the top band and tab bar is only a soft blur. The review sheet and the delete confirmation are more solid than the cards, so their fields read easily |
 | M-53 | Appearance's outline in the themes | Open Settings with **Mono Theme** on, then **Glass Theme** in **Light** and **Dark**, on a phone and in a wide window; tap each Appearance option in turn | Appearance's outline is complete on all four sides, including the bottom edge under each option, whichever option is chosen. Every Settings box still has no line under its last row |
+| M-85 | Glass Theme: edges and shadows | With **Glass Theme** on, in **Light** and then **Dark**: look at the tab bar and Settings; open History on a month with a day of several expenses; open Summary; parse an expense; open an expense and tap **Delete** | The current tab looks raised like the chosen Appearance option, and the outlines of the tab bar and Appearance are easy to see. Each History day has a soft shadow all round, like the cards on Log and Settings. **CSV** is blue, like **Parse** and **Save**. **Cancel**, **Discard**, **Delete**, the currency button, the month arrows, History's search, the Log box and the fields on the cards each have an outline that is easy to see. Light and dark look like the same theme |
 | M-32 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glass look shows from the start; the classic theme never flashes first |
 | M-33 | Readability and Reduce Transparency **[Phone]** | With it on, read each screen in bright light; then turn on the phone's Reduce Transparency setting | Text is readable over everything that passes behind the glass. Where the browser reports Reduce Transparency, the glass becomes solid |
 | M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |
@@ -515,7 +517,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-80 | Wider screens | With it on, use a wide window in **Light** and **Dark** | The top band and the tab bar run the whole width of the window, the title lines up with the content, Log and Summary show two columns, cards and confirmations open in the middle, and the page never scrolls sideways |
 | M-81 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth, and the grain behind the plates stays still while the plates move |
 | M-82 | Switched off | Switch Brushed Metal Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with no metal left behind |
-| M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with faint brush streaks like the background's, and no fine lines: the background doesn't show through them, and names, amounts and fields read clearly. They look like drawing 9.9 |
+| M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with faint brush streaks like the background's, and no fine lines: the background doesn't show through them, and names, amounts and fields read clearly. The fields on the cards sit flat, with no shadow under the last one (Remarks). They look like drawing 9.9 |
 | M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has the same soft shadow all round as the cards on Log, even down both sides, with no dark patch beside any one expense |
 
 ### N. Phones
