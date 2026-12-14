@@ -4201,3 +4201,21 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's segment track (Appearance, Summary's months) is raised from its card, in light and dark, with the tab bar unchanged.
+
+---
+
+## 14 December 2026 — Version 1.20.12: Glass Theme, Chosen Segment Easier to See in Light
+
+### What Was Done
+- The owner shared a screenshot of Appearance in the Glass Theme's light look and asked for more contrast on the chosen option, which was hard to tell from the others; in dark it was much clearer.
+- Cause: in light the chosen option (white at 80%) sat on a track of white at 50%; in dark it is lighter than a darker track.
+- Options, drawn in `design/glass-segment-chosen-mockups.html` (Appearance and Summary's months in light; dark unchanged): **A. Blue text**, **B. Greyer track** (grey-blue), **B2** (the neutral grey of the budget bars' tracks, added at the owner's request after they asked why grey-blue: the theme's shadows and outlines lean cool) and **C. Blue chip**. **The owner chose B.**
+- `web/app/glass.css`: in light, `--g-seg-bg` is `rgba(120,130,160,.14)`; the chosen segment has its own `--g-seg-thumb` (solid white) and `--g-seg-thumb-drop` (a little deeper), with the dark copies keeping the earlier values. The tab bar's current tab keeps `--g-thumb` and `--g-thumb-drop`, unchanged.
+- Specification 1.27 (Section 4.12), Architecture 1.04 (decision 50), Test Plan 2.12 (M-85), the CHANGELOG and the mockup page (notes the choice).
+- Version 1.20.12 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), on a phone: in light the track is `rgba(120,130,160,.14)` and the chosen option solid white with the deeper shadow, clearly picked out; in Dark and in System with the browser in dark mode, the values are those of 1.20.11; the tab bar's current tab is white at 80% in light and 18% in dark, as before.
+- With the theme off nothing changes: the changed rules and variables are all inside `html:root[data-glass]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test expenses were made (0 `[TEST]` rows); the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.12 — 14 December 2026
+
+**Changed (experimental)**
+- **Glass Theme:** in light, the chosen option in Appearance and Summary's months is easier to see: solid white on a faint grey-blue track.
+
+---
+
 ## 1.20.11 — 14 December 2026
 
 **Changed (experimental)**
