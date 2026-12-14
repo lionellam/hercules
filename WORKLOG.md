@@ -4265,3 +4265,6 @@ Last updated: 13 December 2026
 - On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with Brushed Metal on: in a 1280-pixel window (current tab 242 × 51 pixels) and at phone width, in Dark and Light, the current tab's computed background starts with the round ring layer; the other tabs have no background.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: no test data was made; the test browser signed out, its switches cleared and Appearance set back to Dark; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (14 December 2026):** after the deploy, the owner checked on their iPhone that the Brushed Metal current tab's rings look right.
