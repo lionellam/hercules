@@ -83,8 +83,9 @@ html:root[data-glossy] :where(.btn-primary, .btn-red, .btn-ghost, .btn-danger, .
 }
 html:root[data-glossy] .month-switch button { border-radius: 50%; }
 html:root[data-glossy] .month-switch button::before { left: 16%; right: 16%; }
-/* Main buttons and the chosen segment: blue */
+/* Main buttons, CSV (1.22.0) and the chosen segment: blue */
 html:root[data-glossy] .btn-primary,
+html:root[data-glossy] .csv-button,
 html:root[data-glossy] .seg button.on {
   background: var(--btn-blue); border-color: var(--blue-edge) var(--blue-edge) var(--blue-base); color: #152c57; text-shadow: 0 1px 0 rgba(255,255,255,.35);
   box-shadow: 0 3px 6px rgba(40,100,180,.28), 0 1px 1px rgba(0,0,0,.15);
@@ -99,14 +100,12 @@ html:root[data-glossy] .btn-red {
 html:root[data-glossy] .btn-ghost,
 html:root[data-glossy] .btn-danger,
 html:root[data-glossy] .btn-small,
-html:root[data-glossy] .csv-button,
 html:root[data-glossy] .month-switch button {
   background: var(--btn-grey); border-color: #b9b9bd #b9b9bd #9d9da3; text-shadow: 0 1px 0 rgba(255,255,255,.6);
   box-shadow: 0 3px 5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.1);
 }
 html:root[data-glossy] .btn-ghost,
 html:root[data-glossy] .btn-small,
-html:root[data-glossy] .csv-button,
 html:root[data-glossy] .month-switch button { color: #3a3a3f; }
 
 /* Segments: a grey inset track, the chosen one a blue button (above) */

@@ -4281,3 +4281,25 @@ Last updated: 13 December 2026
   3. Specification 1.30: Section 4.2's Movement lists pressing Escape among the ways a sheet closes, and Section 4.15 says tapping outside, or pressing Escape, does the same as Discard.
   4. Application Screens drawing 9.9 (Brushed Metal) took the app's current tab styles: the round, soft-edged rings of 1.21.1 and the see-through border on every tab of 1.20.10. The guide has no copy of this drawing.
 - Documents only, so the app version stays at 1.21.1.
+
+---
+
+## 14 December 2026 — Version 1.22.0: Over Pace in Amber; Glossy CSV in Blue
+
+### What Was Done
+- The owner's feedback (a PDF, `feedback-conslidated-2.pdf`): on Summary, a category that's over pace should show its bar and chart in amber, the amber of Log's "Daily budget exceeded", with an amber "!" mark and only the bold "… over pace" in amber; the amount left and per-day estimate stay grey and not bold. And in the Glossy Theme, CSV should be blue like Parse and Save. The owner confirmed over pace applies in every theme.
+- Mockup `design/summary-over-pace-mockups.html`: the classic theme (collapsed and opened), the Glass Theme as in the owner's screenshot, and Glossy's CSV, each now and proposed, in light and dark. Approved as drawn.
+- `web/components/pace.tsx`: a new `isOverPace` (more than 5% of the budget ahead of expected, and not over the budget) decides the bar, the note and the chart together. `PaceNote` shows over pace as `.pace.warn` with the warning icon; `BurnUp` draws the line, shading and dot in `var(--warn)`. `web/components/screens/summary.tsx`: the bar takes `fill warn`. `web/app/globals.css`: the icon and bold words in `--warn-text`; the icon stays beside the first line when the note wraps (added after testing in Glass on a 375-pixel phone, where it wraps). Every theme already draws `.fill.warn` and `--warn-text` for Log, so no theme stylesheet changed for over pace.
+- `web/app/glossy.css`: `.csv-button` moved from the grey "other buttons" to the blue main buttons.
+- Specification 1.31 (Sections 4.1, 4.11 and 4.15), Architecture 1.07 (decisions 28 and 49), Test Plan 2.15 (I-02, new J-07, M-23, new M-88), the CHANGELOG and the Expense Flow's version.
+- Application Screens: drawings 5.1, 5.2 and 5.3 show Food & Dining's over pace in amber (bar, mark, words and, in 5.1 and 5.2, the chart), with new `.m .pace.warn` drawing styles; 5.3's caption mentions amber. The user guide's copies (5.1 and 5.3) and drawing styles match; its pace table shows "$X over pace" in amber and says the note, bar and chart turn amber; "Updated" is 14 December 2026.
+- Version 1.22.0 (a minor version: Summary's over-pace warning is new behaviour).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), at phone width, with seven `[TEST]` expenses making Food & Dining over pace ($74.19), Transport on pace, Groceries under pace and Shopping over budget:
+  - Classic Light and Dark: Food & Dining's bar is `fill warn` in `--warn`, its icon and bold words in `--warn-text`, the rest grey; its chart's line, shading and dot are `--warn`. Transport and Groceries are unchanged; Shopping stays red, chart included.
+  - Glass (light and dark), Glossy, Mono, Redmond (light and dark) and Brushed Metal (light and dark): each shows over pace in that look's own `--warn` and `--warn-text`, the same as its Log bars. Glossy's CSV is the blue gel, with navy text.
+  - No errors in the browser console.
+- The 14 user guide pictures are identical to their Application Screens drawings, and the drawing styles match.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the seven `[TEST]` expenses deleted (0 left), the test browser signed out, its switches cleared and Appearance set back to Dark; `npm run allow -- remove demo@example.com` run; the local servers stopped.

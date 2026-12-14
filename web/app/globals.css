@@ -273,6 +273,10 @@ textarea::placeholder { color: var(--muted); }
 .pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; line-height: 1.35; }
 .pace b { color: var(--text); font-weight: 600; }
 .pace.bad, .pace.bad b { color: var(--bad); }
+/* Over pace: the mark and the bold words in amber, as Log's "Daily budget exceeded"; the amount left stays grey (1.22.0) */
+.pace.warn svg, .pace.warn b { color: var(--warn-text); }
+/* When the note wraps, the mark stays beside its first line */
+.pace.warn svg { align-self: flex-start; margin-top: 2px; }
 .pace svg { flex-shrink: 0; }
 .chart { position: relative; margin-top: 12px; }
 /* The chart runs to the edges of the open category, past its padding */

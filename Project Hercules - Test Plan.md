@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.14 · Draft
+Version 2.15 · Draft
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -125,6 +125,7 @@ Produced with AI Assistance (Claude Code)
 | 2.12 | 2026-12-14 | Lionel Lam | M-85: the chosen segment is easy to see in light (1.20.12) |
 | 2.13 | 2026-12-14 | Lionel Lam | New D-10 to D-12: the Escape key on cards and confirmations (1.21.0) |
 | 2.14 | 2026-12-14 | Lionel Lam | New M-87: the current tab's rings look smooth in a wide window (1.21.1) |
+| 2.15 | 2026-12-14 | Lionel Lam | I-02: over pace is amber; new J-07: the over-pace chart is amber; M-23: Glossy's **CSV** is blue; new M-88: over pace in every theme (1.22.0) |
 
 ---
 
@@ -342,7 +343,7 @@ Worked example for a **$300 budget on day 7 of a 30-day month**: expected $70.00
 | ID | Test | Spent | Expected note |
 |---|---|---|---|
 | I-01 | On pace | $60.00 | **On pace** · $240.00 left, about $10.43/day |
-| I-02 | Over pace | $90.00 | **$20.00 over pace** · $210.00 left, about $9.13/day (not red) |
+| I-02 | Over pace | $90.00 | **$20.00 over pace** · $210.00 left, about $9.13/day. The bar, a warning icon and "$20.00 over pace" are amber, like Log's "Daily budget exceeded" (not red); "$210.00 left, about $9.13/day" is grey and not bold |
 | I-03 | Under pace | $50.00 | **$20.00 under pace** · $250.00 left, about $10.87/day |
 | I-04 | Budget used | $300.00 | **Budget used** · $0.00 left |
 | I-05 | Over budget | $320.00 | **Over budget by $20.00**, in red with a warning icon |
@@ -362,6 +363,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-04 | Pointing at a day | Touch or drag across the chart (or use the arrow keys on a computer) | A box shows that day's date, amount spent so far, the expected amount, and whether it was on, over or under pace |
 | J-05 | Daily figures | Open **Daily figures** under the chart | A table of each day with spending: amount, running total and expected amount, matching the chart |
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |
+| J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
 
 ### K. Categories and Budgets
 
@@ -450,7 +452,7 @@ Drawing 9.5 on Application Screens shows the look.
 | M-20 | Light only | With it on, set Appearance to **Dark**, then **System** on a device in dark mode; then switch Glossy Theme off | With it on, the app stays light, including the phone's status bar. Switched off, the app turns dark, as chosen |
 | M-21 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glossy look shows from the start; the classic theme never flashes first |
 | M-22 | Bars | With it on, on a phone and in a wide window: look at Today by category on Log (one row within today's budget, one over it, one over the month's), and at Summary this month with a full bar, a short bar and one over budget | The bars are glossy: blue, amber over today's budget, red over budget, and how full each one is is easy to see, even a short one. The shine covers the whole bar, with no dull patch at either end. The notes below keep their strong amber and red, and Summary's pace marker shows clearly |
-| M-23 | Buttons | With it on, use the buttons: **Parse** and the review card's **Save expense** and **Discard**; Summary's months and **CSV**; History's month arrows; Settings' Appearance and the Experimental features switches; **Add category** and a retired category's **Restore**; **Delete** on an expense and **Sign out** in Settings, with their confirmations. Try one while it's greyed out | Main buttons, the chosen month and Appearance choice, and switches that are on are glossy blue; **Delete expense** and **Sign out** in their confirmations glossy red; the rest glossy grey. Every label reads clearly, a greyed-out button looks paler than the rest, and every button works as with no theme |
+| M-23 | Buttons | With it on, use the buttons: **Parse** and the review card's **Save expense** and **Discard**; Summary's months and **CSV**; History's month arrows; Settings' Appearance and the Experimental features switches; **Add category** and a retired category's **Restore**; **Delete** on an expense and **Sign out** in Settings, with their confirmations. Try one while it's greyed out | Main buttons, **CSV**, the chosen month and Appearance choice, and switches that are on are glossy blue; **Delete expense** and **Sign out** in their confirmations glossy red; the rest glossy grey. Every label reads clearly, a greyed-out button looks paler than the rest, and every button works as with no theme |
 | M-24 | Cards, fields and undo | With it on: open the review card, an expense's edit card and a category's card; search on History; delete an expense | The cards, text boxes and undo bar have the glossy look of drawing 9.5, and everything in them reads clearly. **Undo** works |
 | M-46 | Glossy pinstripes on a long screen | With **Glossy Theme** on, on an iPad and an iPhone, open History on a month with many expenses and scroll slowly from top to bottom; then do the same on Settings and Summary | The fine grey-and-white pinstripes show evenly beside and between the panels all the way down, with no bands where they are missing |
 | M-25 | Switched off | Switch Glossy Theme off, then visit each tab, Settings and Categories & budgets, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, with nothing glossy left behind |
@@ -530,6 +532,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has the same soft shadow all round as the cards on Log, even down both sides, with no dark patch beside any one expense |
 | M-86 | Tabs stay in place | With **Brushed Metal Theme** on, in **Light** and **Dark**, on a phone and in a wide window: tap **Log**, then **Settings**, several times, then **History** and **Summary** | Only the raised pill moves to the tab tapped; the tabs' icons and names stay exactly where they are |
 | M-87 | Current tab's rings in a wide window | With **Brushed Metal Theme** on, in a **wide window** and on a phone: look closely at the current tab, then tap each of the other tabs | The raised pill shows fine, even rings around its centre, with no wavy or broken pattern across it, at every width |
+| M-88 | Over pace in every look | With a category over pace this month (I-02), open Summary and the category's chart in the classic theme in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme**, **Mono Theme**, **Redmond Theme** and **Brushed Metal Theme** on (each in light and dark where it has both) | In every look its bar, warning icon, "… over pace" and chart are amber, the amber that look uses for Log's "Daily budget exceeded", and clearly different from the red of over budget; the rest of the note reads clearly in grey |
 
 ### N. Phones
 

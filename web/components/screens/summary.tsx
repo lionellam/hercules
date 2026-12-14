@@ -5,7 +5,7 @@ import { expensesUrl, fmt, summaryUrl, useCached, type ApiCache } from "@/lib/cl
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
 import { cents, paceRows, type PaceRow } from "@/lib/pace";
 import type { Category, Expense, SummaryRow } from "@/lib/types";
-import { BurnUp, PaceNote } from "../pace";
+import { BurnUp, isOverPace, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
 import { SkeletonBar, SkeletonCategories, SlowNote } from "../loading";
@@ -178,7 +178,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                 {budget != null && (
                   <div className="meter">
                     <div className="track">
-                      <div className={cents(r.total) > cents(budget) ? "fill over" : "fill"} style={{ width: `${Math.min(r.total / budget, 1) * 100}%` }} />
+                      <div className={cents(r.total) > cents(budget) ? "fill over" : pace && isOverPace(r.total, budget, day, days) ? "fill warn" : "fill"} style={{ width: `${Math.min(r.total / budget, 1) * 100}%` }} />
                     </div>
                     {pace && <div className="tick" style={{ left: `${Math.min(day / days, 1) * 100}%` }} />}
                   </div>

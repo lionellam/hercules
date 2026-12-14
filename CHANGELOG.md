@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.0 — 14 December 2026
+
+**New**
+- **Over pace in amber:** on Summary, a category that's over pace shows its bar, a warning mark and the words "… over pace" in amber, the same amber as Log's "Daily budget exceeded". Its chart is amber too. The amount left stays grey. Over budget is still red. This works in every theme.
+
+**Changed**
+- **Glossy Theme:** Summary's **CSV** button is blue, like **Parse** and **Save**.
+
+---
+
 ## 1.21.1 — 14 December 2026
 
 **Fixed**

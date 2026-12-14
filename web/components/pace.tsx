@@ -17,6 +17,12 @@ function AlertIcon() {
   );
 }
 
+// More than 5% of the budget ahead of the amount expected by today, but not over the budget: amber on Summary's bar, note and
+// chart, as Log's "Daily budget exceeded" (Specification 4.1, 1.22.0)
+export function isOverPace(total: number, budget: number, day: number, days: number) {
+  return cents(total) < cents(budget) && total - expectedBy(budget, day, days) > 0.05 * budget;
+}
+
 // "On pace" allows 5% of the budget either side of the amount expected by today
 export function PaceNote({ total, budget, day, days }: { total: number; budget: number; day: number; days: number }) {
   const money = useMoney();
@@ -33,10 +39,21 @@ export function PaceNote({ total, budget, day, days }: { total: number; budget: 
   if (cents(total) === cents(budget)) return <p className="pace"><span><b>Budget used</b> · {money(0)} left</span></p>;
   const diff = total - expectedBy(budget, day, days);
   if (Math.abs(diff) <= 0.05 * budget) return <p className="pace"><span><b>On pace</b> · {leftText}</span></p>;
+  // Over pace: an amber mark and amber bold words; the amount left stays grey
+  if (diff > 0) {
+    return (
+      <p className="pace warn">
+        <AlertIcon />
+        <span>
+          <b>{money(diff)} over pace</b> · {leftText}
+        </span>
+      </p>
+    );
+  }
   return (
     <p className="pace">
       <span>
-        <b>{money(Math.abs(diff))} {diff > 0 ? "over" : "under"} pace</b> · {leftText}
+        <b>{money(-diff)} under pace</b> · {leftText}
       </span>
     </p>
   );
@@ -55,7 +72,7 @@ export function BurnUp({ row, budget, month, day, days }: { row: PaceRow; budget
   const top = Math.max(budget, row.total) * 1.12;
   const x = (d: number) => m.l + (d / days) * pw;
   const y = (v: number) => m.t + ph - (v / top) * ph;
-  const ink = over ? "var(--bad)" : "var(--bar)";
+  const ink = over ? "var(--bad)" : isOverPace(row.total, budget, day, days) ? "var(--warn)" : "var(--bar)";
   let step = `M${x(0)} ${y(0)}`;
   for (let d = 1; d <= day; d++) step += ` L${x(d)} ${y(cum[d - 1])} L${x(d)} ${y(cum[d])}`;
   const whole = (n: number) => fmt(n).replace(/\.00$/, "");

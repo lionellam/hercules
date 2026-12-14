@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.30 · Draft 
+Version 1.31 · Draft 
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -140,6 +140,7 @@ Produced with AI Assistance (Claude Code)
 | 1.28 | 2026-12-14 | Lionel Lam | The Escape key does what tapping outside does on every card and confirmation (Section 4.2) (1.21.0) |
 | 1.29 | 2026-12-14 | Lionel Lam | Brushed Metal Theme: the current tab's rings stay round and smooth in a wide window (Section 4.19) (1.21.1) |
 | 1.30 | 2026-12-14 | Lionel Lam | Document integrity check: Escape added to the ways a sheet closes (Section 4.2) and to the review card's tapping outside (Section 4.15) |
+| 1.31 | 2026-12-14 | Lionel Lam | Over pace on Summary is amber, as Log's "Daily budget exceeded": the bar, a warning mark, the words "$X over pace" and the burn-up chart (Sections 4.1 and 4.15). Glossy Theme: **CSV** is blue, like **Parse** and **Save** (Section 4.11) (1.22.0) |
 
 ---
 
@@ -201,14 +202,14 @@ The note under the bar uses the **first** rule that matches:
 | 1 | Spent is more than the budget | "Over budget by $X" in red with a warning icon, where X = spent − budget |
 | 2 | Spent equals the budget | "Budget used · $0.00 left" |
 | 3 | Spent is within 5% of the **full monthly budget** either side of expected | "On pace" |
-| 4 | Spent is above that band | "$X over pace", where X = spent − expected |
+| 4 | Spent is above that band | "$X over pace" in amber with a warning icon, where X = spent − expected |
 | 5 | Spent is below that band | "$X under pace", where X = expected − spent |
 
 For rules 3–5, the note continues with "$Y left, about $Z/day", where Y = budget − spent and Z = Y ÷ the days remaining after today. On the last day of the month it reads "$Y left today" instead.
 
 Notes:
 - Order matters: a one-off payment of the whole budget (such as rent on day 1) shows "Budget used" rather than "over pace".
-- Red is used only for over budget. Spending early is not overspending, so "over pace" stays in the normal colour.
+- Red is used only for over budget. Spending early is not overspending, so "over pace" is a caution in amber, the amber of Log's "Daily budget exceeded": the bar, the warning icon and the words "$X over pace". The rest of the note ("$Y left, about $Z/day") stays grey and not bold.
 - There is no "too early to tell" period: early in the month, a single expense can show as over pace.
 - Amounts are compared in whole cents. Only expenses in the default currency count, as elsewhere in Summary (Section 4.6); nothing is converted.
 
@@ -216,7 +217,7 @@ Notes:
 
 | Category | Budget | Expected by today | On-pace band | Spent | Note |
 |---|---|---|---|---|---|
-| Food & Dining | $500 | $500 × 7 ÷ 30 = $116.67 | $91.67 – $141.67 (±$25) | $210.00 | $93.33 over pace · $290.00 left, about $12.61/day |
+| Food & Dining | $500 | $500 × 7 ÷ 30 = $116.67 | $91.67 – $141.67 (±$25) | $210.00 | $93.33 over pace (amber) · $290.00 left, about $12.61/day |
 | Transport | $150 | $35.00 | $27.50 – $42.50 (±$7.50) | $30.00 | On pace · $120.00 left, about $5.22/day |
 | Groceries | $400 | $93.33 | $73.33 – $113.33 (±$20) | $45.00 | $48.33 under pace · $355.00 left, about $15.43/day |
 | Entertainment | $100 | $23.33 | — | $128.00 | Over budget by $28.00 (red) |
@@ -229,7 +230,7 @@ Notes:
 
 Tapping elsewhere closes the bubble. Tapping the link closes it and slides up the category's Edit category card over Summary, the same card as on Categories & budgets, with no box selected, so the keyboard stays closed. Saving a budget closes the card and the row then shows its bar, "x of budget", marker and pace note. Cancel, and the card's other actions, work as on Categories & budgets (Section 4.2). A retired category with spending this month shows its name, number of expenses and amount only: no bar and no "Budget not set" line, as it can't be given a budget until it's restored.
 
-**Burn-up chart layout.** The chart spans the full width of the open category, with no y-axis labels and only small side margins, so the plot uses most of the screen. It shows the running total (solid, red once over budget), the budget spread evenly over the month (dashed), the budget line with a "Budget X" label, today's line with a "Today" label, and today's amount beside today's dot. Labels move to stay clear of each other:
+**Burn-up chart layout.** The chart spans the full width of the open category, with no y-axis labels and only small side margins, so the plot uses most of the screen. It shows the running total (solid; amber while over pace and red once over budget, with its shading and today's dot), the budget spread evenly over the month (dashed), the budget line with a "Budget X" label, today's line with a "Today" label, and today's amount beside today's dot. Labels move to stay clear of each other:
 - **Today's amount** sits above and to the right of the dot, and moves to the dot's left when it would run past the right edge.
 - **"Budget X"** sits at the right end of the budget line, and moves to the left end late in the month once spending reaches 80% of the budget, where the line and dot would otherwise reach it.
 - **"Today"** is centred on today's line, and aligned to the chart's left edge on the first day and its right edge on the last two days of the month.
@@ -470,9 +471,9 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 | Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
 | Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
-| Main buttons | Sky-blue "gel" pills with dark navy text: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. Every gel button glows lighter towards its bottom, has a rounded shine across its top, a fine edge that is darker along the bottom, and a soft shadow |
+| Main buttons | Sky-blue "gel" pills with dark navy text: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like, and Summary's **CSV**. Every gel button glows lighter towards its bottom, has a rounded shine across its top, a fine edge that is darker along the bottom, and a soft shadow |
 | Delete and sign out buttons | Soft red gel pills with dark red text (**Delete expense**, **Sign out** in its confirmation) |
-| Other buttons | Light grey gel pills with dark grey text: **Cancel**, **Keep editing**, **CSV**, **Restore**, the month arrows on History; **Delete** and **Retire** on the cards keep their red text |
+| Other buttons | Light grey gel pills with dark grey text: **Cancel**, **Keep editing**, **Restore**, the month arrows on History; **Delete** and **Retire** on the cards keep their red text |
 | Selected segment | A sky-blue gel pill with navy text, like the main buttons: the month on Summary, the Appearance choice |
 | Budget bars | Rounded gel bars with still diagonal stripes, a fine darker edge and a shine along their whole length, to their rounded ends, in the same soft gel colours as the buttons: blue; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Text boxes | White, inset, with a thin grey border: the Log box, History's search (rounded), and the fields on the cards |
@@ -484,7 +485,7 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 **What stays the same**
 
 - All wording, layout, sizes of text, icons and amounts.
-- The note colours (amber, red, the yellow "Budget not set" pill) and the pie chart's colours. The burn-up chart's running total is blue.
+- The note colours (amber, red, the yellow "Budget not set" pill) and the pie chart's colours. The burn-up chart's running total is blue (amber while over pace, red over budget).
 - The sign-in screen and the loading screen (Section 4.10), which come before the theme applies.
 
 **How it works with the rest of the app**
@@ -639,7 +640,7 @@ The sheet for editing a saved expense has the same pencil and calendar icons, an
 
 ### 4.16 History and Summary
 
-**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over/under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table. Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
+**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table. Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
 
 **Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field sits below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
 
