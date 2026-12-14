@@ -4245,3 +4245,6 @@ Last updated: 13 December 2026
 - The review card after Parse wasn't tried, as parsing calls the live AI service; it uses the same close path as tapping outside (`requestDiscard`), switched the same way.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: the `[TEST]` expense deleted (0 left), no setting changed, the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (14 December 2026):** after the deploy, the owner confirmed on their iPhone that Escape closes cards and confirmations as tapping outside does.
