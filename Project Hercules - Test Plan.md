@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.09 · Draft
+Version 2.10 · Draft
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -120,6 +120,7 @@ Produced with AI Assistance (Claude Code)
 | 2.07 | 2026-12-13 | Lionel Lam | M-74: in dark, the plates' edges are quiet (1.20.7) |
 | 2.08 | 2026-12-14 | Lionel Lam | New M-85: the Glass Theme's buttons, text boxes, current tab, History days and **CSV** stand out; M-83: the cards' fields cast no shadow (1.20.8) |
 | 2.09 | 2026-12-14 | Lionel Lam | M-53 and M-85: in the Glass Theme, Appearance's track looks pressed in (1.20.9) |
+| 2.10 | 2026-12-14 | Lionel Lam | New M-86: the Brushed Metal Theme's tabs don't move when switching tabs (1.20.10) |
 
 ---
 
@@ -520,6 +521,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | M-82 | Switched off | Switch Brushed Metal Theme off, then visit each tab, Settings, Categories & budgets and Currency, in **Light** and **Dark** | Every screen is back in the classic theme, as on Application Screens, following Appearance again, with no metal left behind |
 | M-83 | Solid plates and fields | With it on, in **Light** and **Dark**: look at Log with expenses logged today; scroll History on a full month; parse an expense; open an expense | The plates (Today, Today by category, each History day) and the fields on the review and edit cards are solid metal, smooth with faint brush streaks like the background's, and no fine lines: the background doesn't show through them, and names, amounts and fields read clearly. The fields on the cards sit flat, with no shadow under the last one (Remarks). They look like drawing 9.9 |
 | M-84 | Background and History's shadows | With it on, in **Light** and **Dark**: look at Log in a wide window and on a phone, and scroll; then look at History on a month with a day of several expenses | The background's brush streaks are soft and run across the screen with no straight breaks or steps in the pattern. On History, each day's plate has the same soft shadow all round as the cards on Log, even down both sides, with no dark patch beside any one expense |
+| M-86 | Tabs stay in place | With **Brushed Metal Theme** on, in **Light** and **Dark**, on a phone and in a wide window: tap **Log**, then **Settings**, several times, then **History** and **Summary** | Only the raised pill moves to the tab tapped; the tabs' icons and names stay exactly where they are |
 
 ### N. Phones
 

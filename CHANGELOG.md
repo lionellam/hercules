@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.10 — 14 December 2026
+
+**Fixed (experimental)**
+- **Brushed Metal Theme:** the tabs at the bottom no longer shift sideways when you switch tabs.
+
+---
+
 ## 1.20.9 — 14 December 2026
 
 **Changed (experimental)**

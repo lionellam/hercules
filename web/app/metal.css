@@ -134,8 +134,10 @@ html:root[data-metal] .pinned-top { background: var(--m-spot), var(--m-grain), v
 html:root[data-metal] .tabs { background: var(--m-grain), var(--m-bar); background-blend-mode: soft-light, soft-light, normal;
   border-top: 1px solid var(--m-bar-edge); box-shadow: inset 0 1px 0 var(--m-bar-hi); gap: 6px; padding-top: 6px;
   margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50% + 8px); padding-right: calc(50vw - 50% + 8px); }
-html:root[data-metal] .tabs button { padding-top: 5px; padding-bottom: 5px; border-radius: 9px; text-shadow: var(--m-engrave); }
-html:root[data-metal] .tabs button.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border: 1px solid #8a9097;
+/* Every tab has the current tab's 1-pixel border, see-through, so the tabs share the bar equally and don't move when the current tab
+   changes (1.20.10: the border was the current tab's alone, which made it 2 pixels wider and moved the others) */
+html:root[data-metal] .tabs button { padding-top: 5px; padding-bottom: 5px; border-radius: 9px; border: 1px solid transparent; text-shadow: var(--m-engrave); }
+html:root[data-metal] .tabs button.on { color: #24272b; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-radius: 999px; border-color: #8a9097;
   background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,.05) 1px 2px),
     conic-gradient(from 20deg at 50% 50%, #dfe2e5, #fbfbfc 10%, #c3c7cc 24%, #f4f5f6 38%, #c9cdd1 50%, #fbfbfc 62%, #bfc3c8 76%, #eef0f2 88%, #dfe2e5);
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.4); }

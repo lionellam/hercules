@@ -4161,3 +4161,20 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's segment track (Appearance, Summary's months) looks pressed in, with no outline, in light and dark.
+
+---
+
+## 14 December 2026 — Version 1.20.10: Brushed Metal Theme, Tabs Stay in Place
+
+### What Was Done
+- The owner reported that in the Brushed Metal Theme, light and dark, switching between Log and Settings moved History and Summary slightly left and right, on a phone and in a wide window.
+- Cause: the tabs share the bar with `flex: 1`, which counts a tab's border on top of its share. Only the current tab had a border (1 pixel, for its raised pill), so it was 2 pixels wider than the others and moved them. Measured in a mockup frame: History started at 104.5 pixels with Log chosen and 102.5 with Settings chosen.
+- `web/app/metal.css`: every tab has a see-through 1-pixel border, and the current tab colours it. The look is unchanged, so no mockup was drawn.
+- Specification 1.25 (Section 4.19), Architecture 1.02 (decision 58), Test Plan 2.10 (new M-86) and the CHANGELOG.
+- Version 1.20.10 (a patch: a fix to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with the Brushed Metal Theme on: tapping Log, Settings, Log, History, Summary and Settings in turn, the four tabs' positions and widths were the same every time, in light and dark, on a phone (8, 99.25, 190.5 and 281.75 pixels, each 85.25 wide) and in a 1280-pixel window (148, 395.5, 643 and 890.5, each 241.5 wide).
+- With the theme off nothing changes: both changed rules are inside `html:root[data-metal]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test expenses were made (0 `[TEST]` rows); the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
