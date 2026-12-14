@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.9 — 14 December 2026
+
+**Changed (experimental)**
+- **Glass Theme:** the track behind Appearance's options and Summary's months looks pressed into its card, with no outline, in light and dark.
+
+---
+
 ## 1.20.8 — 14 December 2026
 
 **Changed (experimental)**

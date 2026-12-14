@@ -4141,3 +4141,20 @@ Last updated: 13 December 2026
 ### Assumptions and Notes
 - The owner was told 1.21.0 when approving; it is 1.20.8, as the routine makes tweaks and fixes patches.
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's buttons, text boxes, current tab, History days and blue **CSV** stand out in light and dark, and that the Brushed Metal Theme's card fields have no shadow under Remarks.
+
+---
+
+## 14 December 2026 — Version 1.20.9: Glass Theme, Segment Track Pressed In
+
+### What Was Done
+- The owner shared a screenshot of Appearance in the Glass Theme and asked for the grey line round the segments (added in 1.20.8) to be more subtle, like an embossed effect, noting it in dark as well.
+- Options, drawn in `design/glass-segment-outline-mockups.html` (Appearance on Settings and the months on Summary, light and dark, Now beside each option): **A. Pressed in** (no line; a soft shadow inside the top edge and a thin highlight along the bottom) and **B. Fainter line** (the line at half strength with the same inner shadow). **The owner chose A.**
+- `web/app/glass.css`: a new variable, `--g-seg-in`, in light and both dark copies; `.seg` takes it as its shadow, and its border is see-through, so its size is unchanged. The chosen option keeps its raised thumb; the tab bar keeps its outline.
+- Specification 1.24 (Section 4.12), Architecture 1.01 (decision 50), Test Plan 2.09 (M-53, M-85), the CHANGELOG and the mockup page (notes the choice). Drawing 9.6 shows no segments, so it is unchanged.
+- Version 1.20.9 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), with one `[TEST]` expense, on a phone: Settings in light and dark, the track pressed in with no line (border see-through, the `--g-seg-in` shadow in Light, Dark and System with the browser in dark mode), still 42 pixels tall; choosing **Dark** and then **System** still works.
+- With the theme off nothing changes: the changed rules and variables are all inside `html:root[data-glass]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the `[TEST]` expense deleted (0 left), the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
