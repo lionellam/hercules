@@ -4181,3 +4181,20 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's tabs stay in place when switching tabs.
+
+---
+
+## 14 December 2026 — Version 1.20.11: Glass Theme, Segment Track Raised
+
+### What Was Done
+- The owner asked for a redesign of the Glass Theme's segment tracks (Appearance, Summary's months), pressed in since 1.20.9: what if they bevelled outwards? They also asked that the tab bar at the bottom stay as it is.
+- Options, drawn in `design/glass-segment-raised-mockups.html` (Appearance on Settings and the months on Summary, light and dark, beside the pressed-in track): **A. Raised track** (a bright edge, a highlight inside the top edge, a faint shade inside the bottom and a soft shadow below, the chosen option raised on it) and **B.** the same track with the chosen option pressed in. **The owner chose A.**
+- `web/app/glass.css`: `--g-seg-in` replaced by `--g-seg-edge`, `--g-seg-bg` and `--g-seg-lift`, in light and both dark copies; `.seg` takes them. The tab bar's rules are unchanged.
+- Specification 1.26 (Section 4.12), Architecture 1.03 (decision 50), Test Plan 2.11 (M-53, M-85), the CHANGELOG and the mockup page (notes the choice). Drawing 9.6 shows no segments, so it is unchanged.
+- Version 1.20.11 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), on a phone: Settings with the track raised in Light, Dark and System with the browser in dark mode (edge white at 75% in light and 12% in dark), still 42 pixels tall; choosing **Light** and **System** still works; the tab bar's outline and current tab's shadow are the same as in 1.20.10.
+- With the theme off nothing changes: the changed rules and variables are all inside `html:root[data-glass]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test expenses were made (0 `[TEST]` rows); the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.20.11 — 14 December 2026
+
+**Changed (experimental)**
+- **Glass Theme:** the track behind Appearance's options and Summary's months is raised from its card like a glass bar, in place of pressed in. The tab bar is unchanged.
+
+---
+
 ## 1.20.10 — 14 December 2026
 
 **Fixed (experimental)**

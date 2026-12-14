@@ -21,8 +21,10 @@ html:root[data-glass] {
      the pale glass; History's days' shadow, a touch stronger than the other cards' */
   --g-ctl-edge: rgba(30,40,70,.16); --g-ctl-drop: 0 1px 3px rgba(30,40,70,.12); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.12);
   --g-day-drop: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08);
-  /* The segment track, pressed into its card (1.20.9): a soft shadow inside its top edge and a thin highlight along its bottom, no line */
-  --g-seg-in: inset 0 1px 3px rgba(30,40,70,.14), inset 0 -1px 0 rgba(255,255,255,.7), 0 1px 0 rgba(255,255,255,.55);
+  /* The segment track, raised from its card (1.20.11): a bright edge, a highlight along its top inside edge, a faint shade along its
+     bottom and a soft shadow below */
+  --g-seg-edge: rgba(255,255,255,.75); --g-seg-bg: rgba(255,255,255,.5);
+  --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(30,40,70,.08), 0 1px 2px rgba(30,40,70,.1), 0 3px 10px rgba(30,40,70,.08);
   --g-blur: blur(22px) saturate(180%);
 }
 /* Dark, as the Appearance setting chooses */
@@ -40,7 +42,8 @@ html:root[data-glass] {
     --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
     --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
     --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
-    --g-seg-in: inset 0 1px 3px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.07), 0 1px 0 rgba(255,255,255,.06);
+    --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08);
+    --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
   }
 }
 html:root[data-glass][data-theme="dark"] {
@@ -56,7 +59,8 @@ html:root[data-glass][data-theme="dark"] {
   --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
   --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
   --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
-  --g-seg-in: inset 0 1px 3px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.07), 0 1px 0 rgba(255,255,255,.06);
+  --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08);
+  --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
 }
 /* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
@@ -161,8 +165,8 @@ html:root[data-glass] .btn-ghost { color: var(--text); }
 html:root[data-glass] .btn-danger { color: var(--g-red); }
 html:root[data-glass] .month-switch button { border-radius: 50%; }
 
-/* Segments: a glass track pressed into the card, with a lit, raised thumb. The border stays, see-through, so the size is unchanged */
-html:root[data-glass] .seg { border-radius: 999px; background: var(--g-control); border: 1px solid transparent; box-shadow: var(--g-seg-in); }
+/* Segments: a glass track raised from the card, with a lit, raised thumb on it */
+html:root[data-glass] .seg { border-radius: 999px; background: var(--g-seg-bg); border: 1px solid var(--g-seg-edge); box-shadow: var(--g-seg-lift); }
 html:root[data-glass] .seg button { border-radius: 999px; }
 html:root[data-glass] .seg button.on { background: var(--g-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), var(--g-thumb-drop); }
 
