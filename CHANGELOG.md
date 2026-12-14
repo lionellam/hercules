@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.21.0 — 14 December 2026
+
+**New**
+- **Escape key:** on a computer, or a tablet with a keyboard, Escape does what tapping outside does on every card and confirmation. A card closes, or asks first if you changed something; a confirmation takes you back to where you were.
+
+---
+
 ## 1.20.12 — 14 December 2026
 
 **Changed (experimental)**

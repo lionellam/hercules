@@ -51,6 +51,26 @@ export function useLeave() {
   return [leaving, leave] as const;
 }
 
+// Escape does what tapping outside does, on the card or confirmation on top (Specification 4.2, 1.21.0). Each card turns it off
+// while its confirmation shows or while it slides away (`enabled`), so one press acts on one layer only. A press that something
+// else has already handled (an open picker, History's search) is left alone
+export function useEscape(handler: () => void, enabled = true) {
+  const latest = useRef(handler);
+  useEffect(() => {
+    latest.current = handler;
+  });
+  useEffect(() => {
+    if (!enabled) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.isComposing || e.defaultPrevented) return;
+      e.preventDefault();
+      latest.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [enabled]);
+}
+
 // The app's own confirmation, used instead of the browser's prompt (which some browsers switch off).
 // Confirming runs onConfirm, then the sheet slides away and onCancel removes it
 export function ConfirmSheet({ title, body, detail, confirmLabel, cancelLabel = "Cancel", danger = true, onConfirm, onCancel }: {
@@ -66,6 +86,8 @@ export function ConfirmSheet({ title, body, detail, confirmLabel, cancelLabel = 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [leaving, leave] = useLeave();
+  // Escape is Cancel (or Keep editing), as tapping outside is; not while it's busy
+  useEscape(() => leave(onCancel), !busy && !leaving);
   async function confirm() {
     setBusy(true);
     setError("");

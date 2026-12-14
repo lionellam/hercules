@@ -4222,3 +4222,26 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that in the Glass Theme's light look the chosen option in Appearance and Summary's months is easy to see.
+
+---
+
+## 14 December 2026 — Version 1.21.0: Escape Closes Cards and Confirmations
+
+### What Was Done
+- The owner asked for Escape (on a computer, or an iPad with a keyboard) to close the edit card when nothing was changed, to show the "Discard changes?" confirmation when something was, and to go back to the edit card from that confirmation. Before this, Escape did nothing on cards (it only cleared History's search).
+- Recommendation: Escape does what tapping outside already does, on whichever card or confirmation is on top; the owner chose to apply it to every card and confirmation (the review card, an expense's edit card, a category's card, and every confirmation, including Sign out and Switch currency). Nothing changes on screen, so no mockup was drawn.
+- `web/components/confirm.tsx`: a new hook, `useEscape(handler, enabled)`, listens for Escape on the window while `enabled` and calls the same function as tapping outside. `ConfirmSheet` uses it (off while busy or sliding away); `EditSheet` (`expense-sheet.tsx`), the review sheet (`screens/log.tsx`) and the category sheet (`screens/categories.tsx`) use it, each off while one of its confirmations shows or while it slides away, so one press acts on one layer. Presses during composition or already handled elsewhere are ignored.
+- Specification 1.28 (Section 4.2), Architecture 1.05 (new decision 59), Test Plan 2.13 (new D-10 to D-12) and the CHANGELOG. The user guide is left for the owner, who changes it by hand.
+- Version 1.21.0 (a minor version: a new feature).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), in a 1280-pixel window, with real Escape key presses and one `[TEST]` expense:
+  - Edit card, unchanged: Escape closed it.
+  - Edit card with a remark typed: Escape showed "Discard changes?"; Escape went back to the card with the remark still in it; Escape asked again; **Discard changes** closed it, and the saved remarks were still empty.
+  - "Delete this expense?": Escape closed it and left the edit card open, the expense still there; the next Escape closed the card.
+  - "Sign out?": Escape closed it, still signed in.
+  - Groceries' category card: Escape closed it unchanged; with the budget changed, Escape asked "Discard changes?" and Escape went back; discarded, the saved budget was still 300.
+  - No errors in the browser console.
+- The review card after Parse wasn't tried, as parsing calls the live AI service; it uses the same close path as tapping outside (`requestDiscard`), switched the same way.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: the `[TEST]` expense deleted (0 left), no setting changed, the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.

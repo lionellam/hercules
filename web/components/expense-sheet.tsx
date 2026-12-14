@@ -5,7 +5,7 @@ import { useContext, useState } from "react";
 import { api, fmt } from "@/lib/client";
 import { dayMonth } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
-import { ConfirmSheet, UndoContext, useLeave } from "./confirm";
+import { ConfirmSheet, UndoContext, useEscape, useLeave } from "./confirm";
 import { useHomeCurrency } from "./currency";
 import ReviewCard, { type Fields } from "./review-card";
 
@@ -59,6 +59,8 @@ export function EditSheet({ expense, categories, online, onClose, onChanged }: {
   const [dirty, setDirty] = useState(false);
   const [asking, setAsking] = useState<"delete" | "discard" | null>(null);
   const requestClose = () => (dirty ? setAsking("discard") : close());
+  // Escape does what tapping outside does; while a confirmation shows, Escape is the confirmation's
+  useEscape(requestClose, !asking && !leaving);
 
   async function remove() {
     await api(`/api/expenses/${expense.id}`, { method: "DELETE" });

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.27 · Draft 
+Version 1.28 · Draft 
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -137,6 +137,7 @@ Produced with AI Assistance (Claude Code)
 | 1.25 | 2026-12-14 | Lionel Lam | Brushed Metal Theme: the tabs stay in place when the current tab changes (Section 4.19) (1.20.10) |
 | 1.26 | 2026-12-14 | Lionel Lam | Glass Theme: the segments' track is raised from its card instead of pressed in (Section 4.12) (1.20.11) |
 | 1.27 | 2026-12-14 | Lionel Lam | Glass Theme: in light, the segments' track is a faint grey-blue and the chosen option solid white, so it is easier to see (Section 4.12) (1.20.12) |
+| 1.28 | 2026-12-14 | Lionel Lam | The Escape key does what tapping outside does on every card and confirmation (Section 4.2) (1.21.0) |
 
 ---
 
@@ -248,6 +249,14 @@ Confirmations are shown in the app's own confirmation sheet, which appears at th
 | Sign out (Settings) | "Sign out?", explaining that signing in with Google is needed again on this device and that expenses stay safe in the account; red "Sign out" button | Signed out, back at the sign-in screen. The page reloads fully, so nothing loaded for that person stays in the browser's memory |
 
 A sheet with no changes closes straight away, and Discard on an unchanged review card works straight away, since the typed text is still there to parse again. Only the most recent Undo is offered; a new one replaces it.
+
+**The Escape key** (on a computer, or a tablet with a keyboard) does what tapping outside does, on whichever card or confirmation is on top:
+
+- **On a card** (the review card, an expense's edit card, a category's card): it closes the card if nothing was changed, and asks first, with the confirmation in the table above, if something was.
+- **On a confirmation:** it is the way back (**Cancel**, **Keep editing** or **Keep reviewing**), returning to the card underneath, or to the screen for a confirmation on its own (**Sign out?**, **Switch to *code*?**).
+- **One layer at a time:** each press acts only on what is on top. While a confirmation is working (after its main button is tapped), Escape waits, as tapping outside does. When a list or date picker is open on a card, Escape closes the picker first.
+
+On a phone without a keyboard nothing changes.
 
 ### 4.3 Searching History
 

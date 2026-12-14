@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.12 · Draft
+Version 2.13 · Draft
 Last Reviewed: 14 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -123,6 +123,7 @@ Produced with AI Assistance (Claude Code)
 | 2.10 | 2026-12-14 | Lionel Lam | New M-86: the Brushed Metal Theme's tabs don't move when switching tabs (1.20.10) |
 | 2.11 | 2026-12-14 | Lionel Lam | M-53 and M-85: in the Glass Theme, Appearance's track is raised (1.20.11) |
 | 2.12 | 2026-12-14 | Lionel Lam | M-85: the chosen segment is easy to see in light (1.20.12) |
+| 2.13 | 2026-12-14 | Lionel Lam | New D-10 to D-12: the Escape key on cards and confirmations (1.21.0) |
 
 ---
 
@@ -269,6 +270,9 @@ After Parse, the review card opens in a sheet over the Log screen. Its save butt
 | D-07 | Deleted expense is hidden everywhere | After D-06, check Today, History, Summary and the totals | The expense appears nowhere, and totals no longer include it |
 | D-08 | Deleted expense is kept in the database **[Developer]** | After D-06, look at the expense in the database | It's still there, with a `deleted_at` time set |
 | D-09 | Move an expense to another date | Edit a `[TEST]` expense's date to last month → Save | It moves to last month in History and leaves this month's Summary |
+| D-10 | Escape on the edit card | In a **wide window** with a keyboard: open a `[TEST]` expense and press **Escape**; open it again, change the remarks and press **Escape**; press **Escape** again; then press **Escape** once more and tap **Discard changes** | Unchanged, the card closes. Changed, "Discard changes?" appears; Escape there goes back to the card with the change still in it; Escape on the card asks again, and Discard changes closes it with nothing saved |
+| D-11 | Escape on a confirmation | In a **wide window**: open a `[TEST]` expense, tap **Delete**, then press **Escape**; then press **Escape** again. In Settings, tap **Sign out**, then press **Escape** | Escape on "Delete this expense?" closes it and leaves the edit card open, with nothing deleted; the next Escape closes the card. Escape on "Sign out?" closes it, still signed in |
+| D-12 | Escape on the other cards | In a **wide window**: parse `[TEST] lunch 5.50` and press **Escape**; parse again, change the merchant and press **Escape**, then **Escape**; open a category in Categories & budgets and press **Escape**; open it again, change the budget and press **Escape** | The review card closes with the text still in the Log box; changed, "Discard your edits?" appears and Escape returns to the review card. The category's card closes; changed, "Discard changes?" appears. Nothing is saved |
 
 ### E. Unsaved Changes
 

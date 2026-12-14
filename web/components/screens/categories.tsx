@@ -3,7 +3,7 @@
 import { useContext, useState } from "react";
 import { api, fmt, useCached, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
-import { ConfirmSheet, UndoContext, useLeave } from "../confirm";
+import { ConfirmSheet, UndoContext, useEscape, useLeave } from "../confirm";
 import { useHomeCurrency } from "../currency";
 import { useMoney } from "../currency";
 import { EditOrClear, useFocusedField } from "../review-card";
@@ -26,6 +26,8 @@ export function CategorySheet({ category, retired, online, onClose, onChanged }:
   const [leaving, leave] = useLeave();
   const close = () => leave(onClose);
   const requestClose = () => (busy ? undefined : dirty ? setAsking("discard") : close());
+  // Escape does what tapping outside does; while a confirmation shows, Escape is the confirmation's
+  useEscape(requestClose, !asking && !leaving);
 
   async function run(action: () => Promise<unknown>) {
     setBusy(true);

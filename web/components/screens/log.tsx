@@ -5,7 +5,7 @@ import { api, expensesUrl, fmt, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday } from "@/lib/dates";
 import { cents, todayRows, type TodayRow } from "@/lib/pace";
 import type { Category, Expense } from "@/lib/types";
-import { ConfirmSheet, useLeave } from "../confirm";
+import { ConfirmSheet, useEscape, useLeave } from "../confirm";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
 import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
@@ -237,6 +237,8 @@ export default function LogScreen({
 
   // Discard and tapping outside the review sheet do the same, asking first if a detail was changed
   const requestDiscard = () => (reviewDirty ? setAskDiscard(true) : closeReview());
+  // Escape does the same, while the review sheet is open and no confirmation shows
+  useEscape(requestDiscard, !!parsed && !askDiscard && !reviewLeaving);
 
   const today = new Date().toLocaleDateString("en-SG", { weekday: "long", day: "numeric", month: "long" });
 
