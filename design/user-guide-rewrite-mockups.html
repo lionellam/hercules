@@ -45,9 +45,9 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px; display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 56px; }
 /* Wide screens: Contents runs down the left beside the heading and the guide. Narrow screens stack heading, Contents, guide */
-.wrap > header.hero { grid-column: 2; grid-row: 1; margin-bottom: 0; }
-.wrap > nav.toc { grid-column: 1; grid-row: 1 / span 2; }
-.wrap > main { grid-column: 2; grid-row: 2; }
+.wrap > :is(.ver-new,.ver-old) > header.hero { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+.wrap > :is(.ver-new,.ver-old) > nav.toc { grid-column: 1; grid-row: 1 / span 2; }
+.wrap > :is(.ver-new,.ver-old) > main { grid-column: 2; grid-row: 2; }
 nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14.5px; }
 nav.toc p { font-family: var(--font-display); font-weight: 700; margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -337,10 +337,10 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
 
 @media (max-width: 960px) {
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .wrap > header.hero, .wrap > nav.toc, .wrap > main { grid-column: 1; grid-row: auto; }
+  .wrap > :is(.ver-new,.ver-old) > header.hero, .wrap > :is(.ver-new,.ver-old) > nav.toc, .wrap > :is(.ver-new,.ver-old) > main { grid-column: 1; grid-row: auto; }
   /* The rule moves from under the heading to under Contents, so it separates Contents from the guide */
-  .wrap > header.hero { border-bottom: none; padding-bottom: 0; }
-  .wrap > main { border-top: 1px solid var(--rule); }
+  .wrap > :is(.ver-new,.ver-old) > header.hero { border-bottom: none; padding-bottom: 0; }
+  .wrap > :is(.ver-new,.ver-old) > main { border-top: 1px solid var(--rule); }
   nav.toc { position: static; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); padding: 14px 16px; margin: 28px 0; }
   nav.toc ol { grid-template-columns: 1fr 1fr; column-gap: 16px; }
   nav.toc li.part { grid-column: 1 / -1; }
@@ -372,6 +372,7 @@ html { scroll-behavior: smooth; }
 <style>
 .mock-note{max-width:1100px;margin:16px auto 0;padding:10px 14px;border:1px dashed #c08a00;border-radius:10px;background:rgba(192,138,0,.12);font:14px/1.5 "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .mock-note .pill{display:inline-flex;border:1px solid currentColor;border-radius:999px;overflow:hidden}.mock-note .pill button{cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;padding:3px 12px}.mock-note .pill button[aria-pressed="true"]{background:#c08a00;color:#fff}
+.ver-new,.ver-old{display:contents}
 body.show-old .ver-new, body:not(.show-old) .ver-old{display:none}
 </style>
 </head>
@@ -396,10 +397,10 @@ body.show-old .ver-new, body:not(.show-old) .ver-old{display:none}
     <symbol id="i-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.430 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.160 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
   </defs>
 </svg>
-<div class="wrap">
-  <div class="mock-note"><span><b>Mockup:</b> the user guide rewritten from <i>Hercules User Guide</i> (PDF). The pictures and their captions are the current guide's, in the matching places.</span>
+<div class="mock-note"><span><b>Mockup:</b> the user guide rewritten from <i>Hercules User Guide</i> (PDF). The pictures and their captions are the current guide's, in the matching places.</span>
 <span class="pill" role="group" aria-label="Guide text"><button type="button" data-ver="new" aria-pressed="true">Rewritten guide</button><button type="button" data-ver="old" aria-pressed="false">Current guide</button></span></div>
-<div class="ver-new">
+<div class="wrap">
+  <div class="ver-new">
 <header class="hero" id="overview">
     <div class="topbar"><a class="home-link" href="./">← Hercules home</a><div class="theme-switch" role="group" aria-label="Light or dark page"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div></div>
     <p class="eyebrow">HERCULES · USER GUIDE</p>
