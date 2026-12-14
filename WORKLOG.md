@@ -4178,3 +4178,6 @@ Last updated: 13 December 2026
 - With the theme off nothing changes: both changed rules are inside `html:root[data-metal]`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: no test expenses were made (0 `[TEST]` rows); the test browser signed out (`/api/auth/session` empty), its switches cleared and Appearance set back to Dark as it was; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (14 December 2026):** after the deploy, the owner checked on their phone that the Brushed Metal Theme's tabs stay in place when switching tabs.
