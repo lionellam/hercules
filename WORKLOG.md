@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 13 December 2026
+Last updated: 15 December 2026
 ```
 
 ---
@@ -4306,3 +4306,13 @@ Last updated: 13 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (14 December 2026):** after the deploy, the owner checked that over pace on Summary shows in amber (bar, mark, words and chart) and that the Glossy Theme's CSV is blue.
+
+---
+
+## 15 December 2026 — Application Screens: New Gallery Captions
+
+- The owner supplied new wording for the page (a PDF, `Hercules Screen Gallery Captions.pdf`): an introduction, a caption for each of the 40 drawings (1.1 to 9.9) and section titles.
+- Mockup `design/screens-gallery-captions-mockups.html`: the page with the new wording, and a switch to compare it with the current captions (committed as `fb160e4`). Each caption's first sentence became its bold title (the PDF's short headings, such as "Ready to log", were not used, to avoid saying the title twice); **Log** (2.1) and **CSV** (5.1) are bold as names of things in the drawing. Approved as drawn.
+- `Project Hercules - Screens at a Glance.html`: the introduction under the page title, all 40 captions, and the titles of sections 3, 4, 5 and 7 (with their buttons at the top), in the page's sentence case: "Editing and deleting expenses", "Expense history", "Spending summary", "Categories and budgets". The section introductions are unchanged, as the PDF has none. Not used: the PDF's "Suggested Product Positioning" and "Suggested Gallery Narrative".
+- The drawings are unchanged, so the user guide's 14 pictures still match; the guide's own captions are separate and unchanged.
+- Documents only, so the app version stays at 1.22.0.
