@@ -4303,3 +4303,6 @@ Last updated: 13 December 2026
 - The 14 user guide pictures are identical to their Application Screens drawings, and the drawing styles match.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: the seven `[TEST]` expenses deleted (0 left), the test browser signed out, its switches cleared and Appearance set back to Dark; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (14 December 2026):** after the deploy, the owner checked that over pace on Summary shows in amber (bar, mark, words and chart) and that the Glossy Theme's CSV is blue.
