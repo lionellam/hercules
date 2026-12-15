@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.17 · Draft
+Version 2.18 · Draft
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -128,6 +128,7 @@ Produced with AI Assistance (Claude Code)
 | 2.15 | 2026-12-14 | Lionel Lam | I-02: over pace is amber; new J-07: the over-pace chart is amber; M-23: Glossy's **CSV** is blue; new M-88: over pace in every theme (1.22.0) |
 | 2.16 | 2026-12-15 | Lionel Lam | M-85: in light, the chosen option looks centred on its track (1.22.1) |
 | 2.17 | 2026-12-15 | Lionel Lam | M-85: every card has the same shadow as History's days, in light and dark (1.22.2) |
+| 2.18 | 2026-12-15 | Lionel Lam | R-01: the CSV button is solid, in Parse's colours, and outlined in the Mono Theme (1.22.3) |
 
 ---
 
@@ -586,7 +587,7 @@ These need a look at the local database; ask Claude to run them.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| R-01 | Button placement and look | Open Summary, in light and then dark appearance | A **CSV** button sits beside the month's total. It has no fill and a clearly visible grey outline in both appearances, and looks lighter than the dark Parse and Save buttons |
+| R-01 | Button placement and look | With every theme off in Experimental features, open Summary, in light and then dark appearance. Then switch on **Mono Theme** and open Summary again; switch it off afterwards | A **CSV** button sits beside the month's total. It is solid, in the same colours as **Parse** on Log but smaller: black with white text in light, near-white with dark text in dark. In the Mono Theme it has a white outline and no fill |
 | R-02 | This month | On this month, tap **CSV**; open the file in a spreadsheet | The file `hercules-expenses-YYYY-MM.csv` downloads (a phone shows its save or share options). A message names the file. It has a header row and one row per expense logged this month, oldest first, and the Amount column adds up to Summary's total |
 | R-03 | Last month | Switch to last month, tap **CSV** | The file is named for last month and contains the whole month; its total matches last month's Summary |
 | R-04 | Columns | Look at the header row and a few rows | Date, Category, Merchant, Amount, Currency, Remarks, What you typed, Edited (Yes/No), Logged at (Singapore time); amounts have two decimal places |

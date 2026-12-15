@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.33 · Draft 
+Version 1.34 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -143,6 +143,7 @@ Produced with AI Assistance (Claude Code)
 | 1.31 | 2026-12-14 | Lionel Lam | Over pace on Summary is amber, as Log's "Daily budget exceeded": the bar, a warning mark, the words "$X over pace" and the burn-up chart (Sections 4.1 and 4.15). Glossy Theme: **CSV** is blue, like **Parse** and **Save** (Section 4.11) (1.22.0) |
 | 1.32 | 2026-12-15 | Lionel Lam | Glass Theme: in light, the chosen option's shadow stays close under it, so it looks centred on its track (Section 4.12) (1.22.1) |
 | 1.33 | 2026-12-15 | Lionel Lam | Glass Theme: every card has the same soft shadow all round as History's days, in light and dark (Section 4.12) (1.22.2) |
+| 1.34 | 2026-12-15 | Lionel Lam | Summary's CSV button is solid, in the main buttons' colours, in the classic light and dark look (Section 4.5) (1.22.3) |
 
 ---
 
@@ -289,7 +290,7 @@ Opening the Settings tab always shows the Settings list, even if Categories & bu
 
 ### 4.5 Downloading Expenses (CSV)
 
-Summary has a **CSV** button beside the month's total. It has no fill and a mid-grey outline, so its edge stands out from the page by at least 3:1 in both light and dark appearance, while staying quieter than the dark main buttons (Parse, Save expense). It downloads the expenses for the month selected at the top of Summary as a CSV file, which opens in Excel, Numbers or Google Sheets:
+Summary has a **CSV** button beside the month's total. It is solid, in the same colours as the main buttons (Parse, Save expense): black with white text in light appearance, near-white with dark text in dark. It is smaller than they are, so it sits beside the total without competing with it. Each experimental theme gives it its own look. It downloads the expenses for the month selected at the top of Summary as a CSV file, which opens in Excel, Numbers or Google Sheets:
 
 - **This month:** everything logged for the month so far (month to date). This is the same set of expenses Summary adds up, so the file's total matches Summary's, including any expense already dated later in the month.
 - **Last month:** the whole month.

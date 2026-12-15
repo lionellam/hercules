@@ -4400,3 +4400,15 @@ Last updated: 15 December 2026
   5. Caption 5.1 read "to a CSV" in the guide and "to CSV" on Application Screens: now "to CSV" in both.
   6. The guide mixed curly and straight apostrophes and quotes: straight in its text, as on Application Screens. Curly quotes inside the drawings stay, as the app shows them. A code comment on Application Screens said "one-line caption": now "short caption".
 - Documents only, so the app version stays at 1.22.2.
+
+---
+
+## 15 December 2026 — Version 1.22.3: Summary's CSV Button, Solid Like Parse
+
+- The owner found Summary's **CSV** button out of step with the rest of the app in the classic light and dark look, and asked whether it could share **Parse**'s design.
+- The grey outline was the owner's choice in 1.3.3, over a solid button that competed with the total; the owner was reminded of this. Since then the Glossy and Glass themes have given CSV the same blue as Parse, so a solid button brings the classic look in line with them.
+- Options were drawn in `design/csv-solid-mockups.html`, in light and dark beside Parse and the outline: A, Parse's colours at CSV's current size (36px high); B, Parse's colours and its full size (44px). A was recommended, as B is almost as tall as the total. The owner chose **A**.
+- `globals.css`: the button takes the main buttons' colours. `mono.css` now sets its own background and text colour, which it used to take from the classic button, so it stays outlined. The outline's colour, `--edge`, was used nowhere else and was removed.
+- Specification 1.34 (Section 4.5), Architecture 1.10 (decision 35), Test Plan 2.18 (R-01), the CHANGELOG, the Expense Flow's version, and the Summary drawings on Application Screens (5.1 to 5.4) and in the guide.
+- Tests: `tsc`, `eslint` (the one known warning) and the build passed; the first build stopped on a duplicate file iCloud had made in `.next` ("LOG 2"), and passed once `.next` was deleted. On the demo account, at phone size: the button is black with white text in light and near-white with dark text in dark, 36px high; with each of the five themes' styles applied in turn, light and dark, each kept its own button; the CSV download still answers with the month's file. The guide's 14 pictures match Application Screens.
+- Clean-up: no test data was created; the test browser was signed out, the demo account removed from the local allow-list, and the local servers stopped.

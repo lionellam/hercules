@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.3 — 15 December 2026
+
+**Changed**
+- Summary's **CSV** button is now solid, in the same colours as **Parse** and **Save**, in the classic light and dark look. The experimental themes keep their own CSV buttons.
+
+---
+
 ## 1.22.2 — 15 December 2026
 
 **Changed (experimental)**

@@ -8,7 +8,7 @@
 html:root[data-glossy] {
   color-scheme: light;
   --bg: #ffffff; --surface: #ffffff; --text: #18181b; --muted: #6b6b73;
-  --line: #e2e2e2; --accent: #1660c9; --accent-text: #ffffff; --soft: #f1f1f1; --edge: #8e8e96; --switch-off: #d4d4d8; --sk: #ececee; --sk-hi: #f7f7f8;
+  --line: #e2e2e2; --accent: #1660c9; --accent-text: #ffffff; --soft: #f1f1f1; --switch-off: #d4d4d8; --sk: #ececee; --sk-hi: #f7f7f8;
   --bar: #1660c9; --good: #15803d; --bad: #b91c1c; --hl: #fde68a;
   --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309;
   --pie-1: #2a78d6; --pie-2: #eb6834; --pie-3: #1baf7a; --pie-4: #eda100; --pie-5: #e87ba4; --pie-6: #008300; --pie-rest: #a1a1aa;
