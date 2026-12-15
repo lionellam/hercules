@@ -4536,3 +4536,8 @@ Last updated: 16 December 2026
 - On the demo account, in the test browser: editing an expense past today's budget filled the bar, turned it amber and showed the alert; Summary showed over pace in amber (bar, note and chart), on pace, under pace and budget used; each of the five themes switched on alone, and Brushed Metal was still on after a reload. No errors in the browser's console. Not tested: Parse with the real model, as its code is unchanged.
 - Slip: the first comparison of the feature list said "identical" because its command hadn't run and two empty files were compared. Run again properly, the lists are identical. Lesson: check that a comparison has something in it.
 - Clean-up: the five test expenses deleted, the demo account removed from the allow-list, and the test browser signed out with its switches cleared. 45 older `[TEST]` rows from 13 and 14 December are still in the local database, in the demo account and already deleted in the app; they were left alone.
+
+### Assumptions and Notes
+
+- The first run that publishes the public pages failed on GitHub's temporary "No artifacts named github-pages" error; a re-run succeeded, and all four live pages matched the repository.
+- **Confirmed (16 December 2026):** after the deploy, the owner checked on their phone that Settings shows 1.22.4, that Log and Summary look the same as before, and that saving an expense still fills its bar under Today by category.
