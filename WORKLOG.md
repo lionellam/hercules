@@ -4486,3 +4486,21 @@ Last updated: 15 December 2026
   5. Small slips: "Demonstrate" in the objectives, the features point to the Specification rather than a future backlog, and Section 8 uses Section 7's full name.
 - Not checked, as they live in the owner's accounts: that the US$5 spend limit and the Vercel Hobby plan are still in place.
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Specification: Full Check Against the Code
+
+- The owner asked for a full check, the first since 11 December. Every section except the version history was read in full against the app's code: the pace rules, today's budget, alerts, currency rules, CSV, confirmations, Escape, the data model and the five themes' styles. The worked examples add up and every section referred to exists. The app wasn't run.
+- Nine points fixed, with the owner's approval (Specification 1.36):
+  1. 4.12: the Glass Theme's cards have no grab handle (the Test Plan already said so).
+  2. 4.6: tapping a currency asks first, rather than saving straight away, and the page's note is quoted as it reads.
+  3. 5.3: Intelligent Merchant Selection uses this month's and last month's merchants (since 1.5.6).
+  4. 5.4: the limit is 100 parses in any 24 hours, saved or not.
+  5. 4.19: only the clear buttons in the Log box and History's search are steel.
+  6. New Section 5.5 lists the input limits, which were only in the code (and the 500 characters in the Test Plan).
+  7. Small behaviours added: Escape clears History's search (4.3), the build code beside the version (4.4), and the CSV's protection for text starting with a tab or a line return (4.5).
+  8. "Confirmation screen" is now "review card", as in the Charter and Project Plan.
+  9. 4.10: the loading screen's half second counts from when the app's script starts, as in the Architecture. Stray divider lines and blank lines tidied.
+- Noticed in the app, not changed: the retire message says "from Categories", though the page is now Categories & budgets; and "Delete this expense?" shows the amount without its currency.
+- Documents only, so the app version stays at 1.22.3.

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.35 · Draft 
+Version 1.36 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -145,6 +145,7 @@ Produced with AI Assistance (Claude Code)
 | 1.33 | 2026-12-15 | Lionel Lam | Glass Theme: every card has the same soft shadow all round as History's days, in light and dark (Section 4.12) (1.22.2) |
 | 1.34 | 2026-12-15 | Lionel Lam | Summary's CSV button is solid, in the main buttons' colours, in the classic light and dark look (Section 4.5) (1.22.3) |
 | 1.35 | 2026-12-15 | Lionel Lam | The Purpose's section range runs to 4.19, covering the Redmond and Brushed Metal themes |
+| 1.36 | 2026-12-15 | Lionel Lam | Full check against the code: no grab handle in the Glass Theme (4.12); choosing a currency asks first (4.6); merchants from this month and last month (5.3); the parse limit covers any 24 hours (5.4); steel clear buttons in the Brushed Metal Theme (4.19); input limits (new Section 5.5); small additions to Sections 4.3 to 4.5 and 4.10; "review card" in place of "confirmation screen" |
 
 ---
 
@@ -158,7 +159,7 @@ It is the reference for what the app should do. The Architecture describes how i
 
 ## 2. Design Principles
 
-**Human-in-the-loop.** No parsed data is saved without the user seeing and having the opportunity to edit it first. The confirmation screen is not optional in this phase.
+**Human-in-the-loop.** No parsed data is saved without the user seeing and having the opportunity to edit it first. The review card is not optional.
 
 **Cognitive scope discipline (CPMAI-aligned).** The language model (Claude Haiku 5.5) is used *only* for the cognitive task of interpreting free text into structured fields. It is not used for storage, validation, retrieval, editing, or any task that deterministic application code already handles well. This keeps the AI surface area small, auditable, and technically grounded.
 
@@ -186,7 +187,7 @@ It is the reference for what the app should do. The Architecture describes how i
 2. **Application fetches active categories** — before calling the language model, the application queries the Category table for the user's active categories and injects the list into the prompt. This is an application-side step; no AI is involved.
 3. **Language model parses input** — the AI step. Produces structured fields (amount, category, merchant, date, etc.) from the raw text, returned via structured outputs so the response is always valid JSON in the expected shape. The currency is returned only when the text names one; otherwise the application uses the default currency from Settings (Section 4.6). For category, the language model is instructed to return exactly one name from the injected category list, or "Other" if nothing fits. No free-text category invention. With the experimental **Intelligent Merchant Selection** switched on, the application also injects the merchant names from this month's and last month's expenses, and the model returns a listed name when the text clearly refers to it (Section 4.7).
 4. **Application resolves `category_id`** — the returned category name is matched via exact lookup against the Category table. If the name doesn't match, the application falls back to the category named "Other", which always sorts last and can't be renamed (Section 5.2). No fuzzy matching required.
-5. **Confirmation screen is presented** — parsed fields shown as editable form elements (not a static summary). The review card is described in Section 4.15.
+5. **Review card is presented** — parsed fields shown as editable form elements (not a static summary), as described in Section 4.15.
 6. **User reviews and optionally edits fields directly** — this is the human-in-the-loop step. No re-prompting of the model occurs; corrections are direct field edits.
 7. **User confirms/saves** — the system checks the fields, then writes the structured record, the original raw text, and a flag indicating whether any edit occurred. The date must be a real calendar date in the years 2000 to 2099 (so not, for example, 31 February); otherwise the save is refused with a message to check the fields.
 8. **Record is available for viewing** — in History and Summary (Section 4.16), and in the "Today" list on the Log screen for expenses dated today. A saved record can be reopened from History or from the Today list in the same editable card to be edited or deleted (soft delete, after a confirmation, with Undo; see Section 4.2). Below the Today list, the Log screen shows today's spending by category, each budgeted category measured against its budget for today (Section 4.9). Empty screens, loading placeholders and the screens' fixed tops are described in Section 4.17. A month's expenses can be downloaded as a CSV file from Summary (Section 4.5).
@@ -273,7 +274,7 @@ History has a search field below its month control, in the section fixed at the 
 - **What matches:** each word typed must appear, in any order and regardless of capitals, in the expense's merchant, original typed text, category, remarks or amount (for example "14.20").
 - **Results line:** above the list, the number of matching expenses and their total ("3 results", "$52.80").
 - **No matches:** "No search results", with a line naming the month and the search text.
-- **Clearing:** an "×" button at the right of the field appears once there is text, and clears it. Changing the month and leaving History also clear the search.
+- **Clearing:** an "×" button at the right of the field appears once there is text, and clears it; on a keyboard, Escape in the field does the same. Changing the month and leaving History also clear the search.
 
 The month's expenses are already loaded on the device, so searching needs no server request.
 
@@ -285,7 +286,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
 - **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 8 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
-- **At the bottom of the screen,** just above the tab bar: the app's version number and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
+- **At the bottom of the screen,** just above the tab bar: the app's version number, with a short code for the build in brackets, and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
 Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency or Experimental features was open when you left it.
 
@@ -301,7 +302,7 @@ Summary has a **CSV** button beside the month's total. It is solid, in the same 
 - **Name:** `hercules-expenses-YYYY-MM.csv` for the month it covers, for example `hercules-expenses-2026-11.csv`.
 - **Rows:** one per expense, oldest first (by date, then by when it was logged). Deleted expenses are not included. A header row names the columns.
 - **Columns:** Date (`YYYY-MM-DD`), Category, Merchant, Amount (two decimal places, no currency symbol), Currency, Remarks, What you typed, Edited (`Yes` or `No`), Logged at (`YYYY-MM-DD HH:MM`, Singapore time).
-- **Format:** UTF-8 with a byte-order mark so Excel shows symbols correctly, comma-separated, with text quoted where needed. Any text that starts with `=`, `+`, `-` or `@` is prefixed with an apostrophe so a spreadsheet can't treat it as a formula.
+- **Format:** UTF-8 with a byte-order mark so Excel shows symbols correctly, comma-separated, with text quoted where needed. Any text that starts with `=`, `+`, `-`, `@`, a tab or a line return is prefixed with an apostrophe so a spreadsheet can't treat it as a formula.
 
 The file is produced by the server and sent as a download. After tapping the button, a short message names the file being downloaded.
 
@@ -322,7 +323,7 @@ Each person chooses a **default currency** in Settings → **Currency**. It star
 | Oceania | AUD Australian dollar, NZD New Zealand dollar |
 | Europe and Americas | USD US dollar, EUR Euro, GBP British pound, CHF Swiss franc, CAD Canadian dollar |
 
-The Currency page lists them with a ✓ beside the default; tapping one saves it straight away. A note explains that the default is used when what you type doesn't name a currency, and that changing it doesn't change past expenses.
+The Currency page lists them with a ✓ beside the default. Tapping another one asks first, then saves it (see "Switching the default" below). A note at the top reads: "Used when what you type doesn't name a currency. Totals and budgets count only this currency."
 
 **When parsing,** the currency is decided in this order:
 
@@ -338,9 +339,7 @@ The language model is asked to report a currency only when the text names one; t
 
 **Totals count only the default currency.** Spent today, Today by category, the Summary total, the category bars, pace notes and the burn-up chart, the pie chart and the History search total add up only expenses in the default currency, so every figure is a real sum in one currency. Nothing is converted. Where the period has spending in other currencies, a line under the total lists it, largest first, for example "Not included: USD 120.00 · THB 450.00": under Spent today on Log, under the day line in Summary's fixed section, and under the result count in a History search. A small circled **?** at the end of the line opens a short explanation just below it: "Your default currency is SGD. Expenses in other currencies are not included.", with the person's default currency. Tapping the **?** again, or anywhere else, closes it; it doesn't close on its own. Totals show "$" when the default is a dollar currency (SGD, HKD, TWD, AUD, NZD, USD or CAD), and otherwise its code, for example "MYR 20.00". The CSV file is unchanged and lists every expense with its currency.
 
-**Switching the default** asks first, with a confirmation sheet: "Switch to MYR?" explains that totals, budgets and pace will count only MYR, that expenses in other currencies, including SGD ones, aren't converted and will show as not included, and that budgets keep their amounts. Switching changes no saved expense or budget, so switching back restores the earlier totals exactly. The Currency page's note reads: "Used when what you type doesn't name a currency. Totals and budgets count only this currency."
-
----
+**Switching the default** asks first, with a confirmation sheet: "Switch to MYR?" explains that totals, budgets and pace will count only MYR, that expenses in other currencies, including SGD ones, aren't converted and will show as not included, and that budgets keep their amounts. Switching changes no saved expense or budget, so switching back restores the earlier totals exactly.
 
 ### 4.7 Experimental Features
 
@@ -441,7 +440,7 @@ With **Loading Screen** turned on, launching Hercules will display the app's loa
 **When it goes**
 
 - Once the sign-in has been checked and the Log screen's data (this month's expenses and the categories) has arrived for the first time. It then fades out over about 0.3 seconds, showing the Log screen with Today, **Spent today** and **Today by category** already filled in.
-- It stays for at least half a second from when the page appears, so a quick load doesn't flash it on and off.
+- It stays for at least half a second from when the app's script starts, so a quick load doesn't flash it on and off.
 - With the device's Reduce Motion setting on, it disappears without fading.
 
 **When loading is slow or fails**
@@ -466,7 +465,6 @@ The app never stays stuck on the loading screen.
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
 
 With **Glossy Theme** turned on, the app is displayed in a glossy style inspired by early-2000s desktop software design. Only the look changes; everything works the same as with it turned off.
-
 
 **What changes**
 
@@ -520,7 +518,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 | Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track raised from its card like a glass bar, with a bright edge, a highlight along its top, a faint shade along its bottom and a soft shadow below; in light the track is a faint grey-blue and the chosen option solid white, so it stands out as clearly as in dark, with its shadow kept close under it so it looks centred on the track: the month on Summary, the Appearance choice |
 | Text boxes | Glass, with the same fine outline as the buttons: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), the fields on the cards, and the expense in a delete confirmation |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
-| Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |
+| Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners |
 | Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the classic theme; on tablets and computers, a glass dialog in the middle, as in the classic theme. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
 | Switches | Capsules, blue when on, with a glassy knob |
 | Undo bar | A glass pill above the tab bar, **Undo** in blue |
@@ -592,7 +590,6 @@ An experimental feature (Section 4.7); this is turned off by default, and when i
 With **Daily Budget Alerts** turned on, a notification alert toast drops in at the top of the screen straight after you save or edit an expense that brings the total daily spend for that expense category close to, or past the daily budget. In principle, this feature is designed to "nudge" users towards better awareness of one's spending habits.
 
 Tapping on the notification alert toast takes the user to the **Today by category** (Section 4.9) section on the **Log** screen.
-
 
 **When an alert shows**
 
@@ -698,8 +695,6 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 - **No new movement:** the theme adds no animation of its own; the alert's slide is replaced by a short rise. With Reduce Motion on, the alert only fades, as without the theme.
 - **With the switch off,** the app looks exactly as it does without the feature.
 
----
-
 ### 4.19 Brushed Metal Theme (Experimental)
 
 An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
@@ -716,7 +711,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in light a shade lighter than the background, in dark a darker metal close to the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
 | Main buttons | Glossy blue pills: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is a chrome pill |
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are glossy red pills; **Delete** on the edit card and **Sign out** on Settings are chrome pills with red lettering |
-| Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons are small round steel buttons |
+| Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons in the Log box and History's search are small round steel buttons; those on the cards stay grey |
 | Selected segment | A slot milled into the metal, with the chosen option as a raised chrome pill: the month on Summary, the Appearance choice |
 | Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a solid raised plate, like the content's, in rows parted by engraved lines, flat on the card with no shadow under them |
 | Budget bars | A groove milled into the metal with a glowing anodised fill, bright along its middle: blue, amber over today's budget and red over budget, as without the theme. Summary's pace marker is a small steel pin standing in the groove |
@@ -741,6 +736,8 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 - **The grain stays behind the content:** it is part of the background, the top band, the tab bar and the sheets, and the plates have a faint grain of their own; nothing is laid over the scrolling content, so scrolling stays smooth.
 - **No movement:** the theme adds no movement; sheets and confirmations slide or fade as in the classic theme, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
+
+---
 
 ## 5. Data Model (Draft)
 
@@ -812,7 +809,7 @@ Either way, it counts towards the limit of 50 active categories. At the limit, i
 
 ### 5.3 `Merchant` — no dedicated table (for now)
 
-Merchant is handled as autocomplete-over-free-text, not a constrained/enum list. Suggestions are derived from the user's own prior entries (e.g. distinct prior `merchant` values for that `user_id`), rather than stored as a separate managed list. *Not yet built in the web app: the merchant field is currently plain free text with no suggestions.* The experimental Intelligent Merchant Selection (Section 4.7) uses the same idea at parse time: the distinct merchants on the current month's expenses are given to the language model, so a shortened or differently written name comes back in the spelling already used.
+Merchant is handled as autocomplete-over-free-text, not a constrained/enum list. Suggestions are derived from the user's own prior entries (e.g. distinct prior `merchant` values for that `user_id`), rather than stored as a separate managed list. *Not yet built in the web app: the merchant field is currently plain free text with no suggestions.* The experimental Intelligent Merchant Selection (Section 4.7) uses the same idea at parse time: the distinct merchants on this month's and last month's expenses are given to the language model, so a shortened or differently written name comes back in the spelling already used.
 
 *Flagged as a possible future refinement:* a dedicated `Merchant` table would become worthwhile if richer metadata is ever needed (e.g. a default category per merchant, merchant aliases/name normalization) — not required for this phase.
 
@@ -833,9 +830,22 @@ Merchant is handled as autocomplete-over-free-text, not a constrained/enum list.
 - **Google sign-in only.** Users sign in with their Google account; there are no app-specific passwords.
 - **Allow-list.** Only invited email addresses may sign in. Anyone else who signs in with Google is refused. In the first version, the allow-list is an `allowed_emails` database table, managed with `npm run allow`; an administration screen is deferred.
 - **First sign-in.** When an allow-listed user signs in for the first time, a `User` record is created and seeded with the starter category list.
-- **Usage limits.** Each user may parse up to 100 expenses per day, as a safeguard on model costs.
+- **Usage limits.** Each user may parse up to 100 times in any 24 hours, as a safeguard on model costs. Every parse counts, whether or not the expense is saved.
 
 **Design intent:** user data is private and non-shared. Each account operates as an independent silo within the same deployment.
+
+### 5.5 Input Limits
+
+| Input | Limit |
+|---|---|
+| Typed text (Log box) | At most 500 characters; the box stops there |
+| Amount | Above zero, at most 10,000,000 |
+| Merchant | At most 200 characters |
+| Remarks | At most 1,000 characters |
+| Category name | At most 50 characters |
+| Monthly budget | Above zero, at most 10,000,000, or left blank |
+
+The date's limits are in Section 4, step 7, and the limit of 50 active categories in Section 5.2.
 
 ---
 
@@ -864,7 +874,7 @@ This table exists to make the CPMAI-aligned scoping decision auditable at a glan
 Carried forward, not yet resolved:
 
 - **Multi-item entries** — how should input like *"coffee $4 and lunch $12"* be handled? Single record, or split into two?
-- **Low-confidence parsing** — should the confirmation screen indicate when the model was uncertain about a specific field (e.g. no date mentioned, so it defaulted to today)? Deferred to a later phase, or in scope now?
+- **Low-confidence parsing** — should the review card indicate when the model was uncertain about a specific field (e.g. no date mentioned, so it defaulted to today)? Deferred to a later phase, or in scope now?
 - ~~**`raw_input` storage shape**~~ — *Resolved: a single table. The original text is stored in the expense row alongside the structured fields, as drafted.*
 - ~~**Category "Other" handling**~~ — *Resolved in v0.3: `is_other` flag added to `Category`; `other_sub_label` field added to `Expense` for specificity. `remarks` remains a general-purpose notes field.*
 - ~~**User/profile model**~~ — *Resolved: the proof of concept used hardcoded profiles (a profile picker, no sign-in). The web app replaced them with Google sign-in, restricted to an allow-list, with a `User` record per person (Section 5).*
