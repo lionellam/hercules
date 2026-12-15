@@ -4422,3 +4422,19 @@ Last updated: 15 December 2026
 - In order: version headers matched their last Version History rows (Specification 1.34, Architecture 1.10, Test Plan 2.18, Charter 0.17, Project Plan 0.19). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.3; all 98 releases have a tag, local and on GitHub, and v1.22.3 is an annotated tag on its release commit. Outside the history entries, no document still describes the classic CSV button as outlined. The 14 user guide pictures and their drawing styles matched Application Screens. The public pages broke no content rule; the four live pages matched the repository. The links in the documents and READMEs lead to files that exist, and the worklog is dated. The Charter and Project Plan needed nothing.
 - Found and fixed, with the owner's approval: Application Screens and the guide still defined the old CSV outline's grey (`--m-edge`), which nothing used after 1.22.3. Removed from both; nothing looks different.
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Architecture Review
+
+- The owner asked for a check of the Architecture document. All 59 decisions were read, and the files, functions and settings they name were checked against the code, with many of the specifics (layout widths, icon sizes, the parse limit, security headers). Every dated update matches the CHANGELOG; links and cross-references work; the version history has no gaps; the price given for Claude Haiku 5.5 is right.
+- Found and fixed, with the owner's approval (Architecture 1.11):
+  1. Wording that later updates had replaced still read as current: now struck through, with a pointer to what replaced it, in decisions 35 (CSV outlined), 40 (only this month's merchants), 54 (each alert once a day) and 58 (anodised and plain steel buttons).
+  2. Decision 39 stopped at the fourth experimental feature: it now names all eight.
+  3. Decision 54 named alert styles for three themes: the Redmond and Brushed Metal themes have their own too.
+  4. Decision 31's list of shared code left out files added since November: now included.
+  5. Missing full stops in decisions 54 and 58, and the 1.21.1 and 1.22.0 notes in decisions 28, 49 and 58 put in the usual "Updated" form.
+  6. A sentence at the top of the Decision Record says the numbers follow the order decisions were made, as they are grouped by topic.
+  7. Found while checking the fixes: the `||` in decision 42's command counted as table borders, so GitHub cut the row off partway. Now escaped, and the row shows in full.
+- Not checked, as they live in the owner's accounts: the Vercel plan, the US$5 spend limit, Neon's region and the live database address (`sslmode`, Known Gaps).
+- Documents only, so the app version stays at 1.22.3.
