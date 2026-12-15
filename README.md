@@ -2,7 +2,9 @@
 
 A private expense tracker for family and close friends. You type an expense the way you'd say it ("lunch at Ya Kun 4.50"), Claude picks out the amount, category, merchant and date, and you check and save it. Hercules then totals your spending by day, month and category, and tracks it against any monthly budgets you set.
 
-**User guide:** [How Hercules Works](https://lionellam.github.io/hercules/userguide.html) · **Application screens:** [every screen, drawn](https://lionellam.github.io/hercules/screens.html) · **Expense flow:** [logging an expense, step by step](https://lionellam.github.io/hercules/flow.html) · all linked from the [home page](https://lionellam.github.io/hercules/)
+It also records expenses in other currencies, shows whether your spending is on pace for the month, and exports a month to CSV. Experimental features, including five visual themes, can be switched on in Settings.
+
+**User guide:** [Hercules User Guide](https://lionellam.github.io/hercules/userguide.html) · **Application screens:** [every screen, drawn](https://lionellam.github.io/hercules/screens.html) · **Expense flow:** [logging an expense, step by step](https://lionellam.github.io/hercules/flow.html) · all linked from the [home page](https://lionellam.github.io/hercules/)
 
 The app is invite-only: sign-in is with Google, for invited email addresses only.
 
@@ -13,10 +15,12 @@ The app is invite-only: sign-in is with Google, for invited email addresses only
 | [`web/`](web/) | The web app (Next.js on Vercel, Neon Postgres, Claude Haiku 5.5). See [`web/README.md`](web/README.md) for running it locally and deploying |
 | [`poc/`](poc/) | The original command-line proof of concept (Python, local model, SQLite), kept for experiments |
 | [`design/`](design/) | Design mockups made while planning changes |
-| [How Hercules Works](Project%20Hercules%20-%20How%20Hercules%20Works.html) | Source of the user guide, with its pictures drawn as mockups in the page itself, published to GitHub Pages as `userguide.html` by [`.github/workflows/guide-pages.yml`](.github/workflows/guide-pages.yml) |
-| [Application Screens](Project%20Hercules%20-%20Screens%20at%20a%20Glance.html) | Every screen drawn as a mockup with a one-line caption, for showing people what Hercules looks like; published beside the guide as `screens.html` |
+| [Hercules User Guide](Project%20Hercules%20-%20How%20Hercules%20Works.html) | Source of the user guide, with its pictures drawn as mockups in the page itself, published to GitHub Pages as `userguide.html` by [`.github/workflows/guide-pages.yml`](.github/workflows/guide-pages.yml) |
+| [Application Screens](Project%20Hercules%20-%20Screens%20at%20a%20Glance.html) | Every screen drawn as a mockup with a short caption, for showing people what Hercules looks like; published beside the guide as `screens.html` |
 | [Expense Flow](Project%20Hercules%20-%20Expense%20Flow.html) | A swimlane diagram of logging an expense: who does each step, every request to the database and to Claude, and where the flow can stop; published as `flow.html` |
 | [Home Page](Project%20Hercules%20-%20Home%20Page.html) | The GitHub Pages home page, linking to the user guide, Application Screens, Expense flow and this repository |
+| [`Hercules.command`](Hercules.command) | Starts the command-line proof of concept on a Mac with a double-click, once it's set up as [`poc/README.md`](poc/README.md) describes |
+| Early diagrams: [wireframes](Project%20Hercules%20-%20Application%20Wireframes.svg), [entity relationships](Project%20Hercules%20-%20Entity%20Relationship%20Diagram.svg), [logging an expense](Project%20Hercules%20-%20Log%20an%20Expense%20Flow.drawio.png) ([draw.io source](Project%20Hercules%20-%20Log%20an%20Expense%20Flow.drawio)) | From July 2026, kept as a record; they don't show the app as it is now. For that, see Application Screens, Expense Flow and the Specification |
 
 ## Project documents
 

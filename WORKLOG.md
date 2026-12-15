@@ -4374,3 +4374,14 @@ Last updated: 15 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (15 December 2026):** after the deploy, the owner checked on their phone that in the Glass Theme every card (Log, Summary, Settings, Categories & budgets, Currency and Experimental features) has the same shadow as History's days, in light and dark, with Log's box and History's search unchanged.
+
+---
+
+## 15 December 2026 — README Check
+
+- The owner asked whether the README needed an audit. Its links, the model name, the versioning steps and the proof of concept's description were checked and are correct; five points were out of date or missing, and the owner approved all five.
+- `README.md`: the user guide is called "Hercules User Guide", its name since today's rewrite (the file name is unchanged); Application Screens have "a short caption", no longer one line; the introduction mentions other currencies, spending pace, CSV export and the experimental features with their five themes; the July 2026 diagrams (wireframes, entity relationships, logging an expense) are listed as a record, not the app as it is now; `Hercules.command` is listed.
+- `web/README.md` (the guide's name) and `CLAUDE.md` ("a short caption") match.
+- `Hercules.command`: it opened a folder that no longer exists, by its full path on the owner's Mac. It now finds the `poc` folder beside itself, so it works wherever the repository is.
+- Checks: every file link in the README resolves; the script's syntax is valid, and run from another folder it reaches `poc/`, its `venv` and `cli.py`. The command-line app itself wasn't started.
+- Documents and the proof of concept's launcher only, so the app version stays at 1.22.2.
