@@ -18,7 +18,7 @@ html:root[data-glass] {
   --g-edge: rgba(255,255,255,.7); --g-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
   --g-drop: 0 8px 24px rgba(30,40,70,.13); --g-thumb: rgba(255,255,255,.8); --g-scrim: rgba(10,14,30,.18);
   /* The edge of buttons, text boxes and the tab bar, and the small shadow under buttons (1.20.8): grey-blue, as white vanished on
-     the pale glass; History's days' shadow, a touch stronger than the other cards' */
+     the pale glass; the cards' shadow, History's days' since 1.20.8 and every card's since 1.22.2 */
   --g-ctl-edge: rgba(30,40,70,.16); --g-ctl-drop: 0 1px 3px rgba(30,40,70,.12); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.12);
   --g-day-drop: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08);
   /* The segment track, raised from its card (1.20.11): a bright edge, a highlight along its top inside edge, a faint shade along its
@@ -111,12 +111,12 @@ html:root[data-glass] .undo-bar button { color: var(--g-tint); }
 html:root[data-glass] .budget-alert { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
   background: var(--g-strong); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), var(--g-drop); }
 
-/* Content cards: see-through, no blur */
+/* Content cards: see-through, no blur; History's day shadow, with its light and dark values (1.22.2) */
 html:root[data-glass] .columns > div,
 html:root[data-glass] .panel-group,
 html:root[data-glass] .currency-list,
 html:root[data-glass] .experiment-list {
-  display: block; background: var(--g-card); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), 0 4px 14px rgba(30,40,70,.08);
+  display: block; background: var(--g-card); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), var(--g-day-drop);
   padding: 2px 14px 10px; margin-top: 12px;
 }
 /* A column with nothing in it isn't drawn: Summary's categories column is empty in a month with no expenses (1.15.2) */

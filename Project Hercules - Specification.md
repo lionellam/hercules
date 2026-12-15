@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.32 · Draft 
+Version 1.33 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -142,6 +142,7 @@ Produced with AI Assistance (Claude Code)
 | 1.30 | 2026-12-14 | Lionel Lam | Document integrity check: Escape added to the ways a sheet closes (Section 4.2) and to the review card's tapping outside (Section 4.15) |
 | 1.31 | 2026-12-14 | Lionel Lam | Over pace on Summary is amber, as Log's "Daily budget exceeded": the bar, a warning mark, the words "$X over pace" and the burn-up chart (Sections 4.1 and 4.15). Glossy Theme: **CSV** is blue, like **Parse** and **Save** (Section 4.11) (1.22.0) |
 | 1.32 | 2026-12-15 | Lionel Lam | Glass Theme: in light, the chosen option's shadow stays close under it, so it looks centred on its track (Section 4.12) (1.22.1) |
+| 1.33 | 2026-12-15 | Lionel Lam | Glass Theme: every card has the same soft shadow all round as History's days, in light and dark (Section 4.12) (1.22.2) |
 
 ---
 
@@ -510,7 +511,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline; the current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
-| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); on History, each day is a card, with the same soft shadow all round as the cards on Log and Settings, a touch stronger so the days stand apart. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); each card has a soft shadow all round, in light and dark: Log's Today and Today by category, Summary's cards, the groups on Settings and Categories & budgets, and the Currency and Experimental features lists; on History, each day is a card with the same shadow. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |

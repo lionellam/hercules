@@ -4353,3 +4353,21 @@ Last updated: 15 December 2026
 
 ### Assumptions and Notes
 - **Confirmed (15 December 2026):** after the deploy, the owner checked on their phone that in the Glass Theme's light look the chosen option in Appearance and Summary's months looks centred on its track, with dark and the tab bar unchanged.
+
+---
+
+## 15 December 2026 — Version 1.22.2: Glass Theme, Every Card Has History's Shadow
+
+### What Was Done
+- The owner shared phone screenshots of Log in the Glass Theme, dark and light: the cards' shadow seemed to be missing, unlike History's days, which got a shadow at their request in 1.20.8. They asked for an audit of both looks.
+- Audit of `web/app/glass.css`: History's days use `--g-day-drop` (1.20.8), with light and dark values. The content cards (Log's Today and Today by category, Summary's cards, the Settings and Categories & budgets groups, the Currency and Experimental features lists) still had the first shadow from 1.13.0, `0 4px 14px` grey-blue at 8%, the same in light and dark: faint in light and invisible in dark. Buttons, the currency button and the Settings icons have their own small shadow, and the floating surfaces (tab bar, sheets, confirmations, budget alerts) their own large one, in both looks. Log's box and History's search have an outline but no shadow.
+- Proposed: the cards take History's shadow, and (optional) Log's box and History's search take the buttons' small shadow. Mockup `design/glass-card-shadow-mockups.html` (Log, Summary, Settings and History, light and dark, Now beside Proposed, each change on its own switch). **The owner chose the cards only.**
+- `web/app/glass.css`: the content cards' shadow is `var(--g-hi), var(--g-day-drop)`. Text boxes unchanged.
+- Specification 1.33 (Section 4.12), Architecture 1.09 (decision 50), Test Plan 2.17 (M-85), the CHANGELOG and the mockup page (notes the choice). The drawings on Application Screens and in the guide don't show the Glass Theme's cards, so they are unchanged.
+- Version 1.22.2 (a patch: a fix to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), at 390 × 844 with the Glass Theme on and one `[TEST]` expense added for today, so Log shows its cards: in light, **Today** and **Today by category** have History's shadow (grey-blue 14% at `0 4px 16px` and 8% at `0 1px 3px`); in dark, the same cards, Summary's two cards, the four Settings groups and the Categories & budgets group have dark's (black 35% and 25%), the same as a History day's. Settings shows version 1.22.2. The Currency and Experimental features lists share the same rule.
+- With the theme off nothing changes: the changed rule is inside `html:root[data-glass]`.
+- `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed. The first `npx tsc --noEmit` failed on duplicate files named like `routes.d 2.ts` in the build cache `web/.next` (the iCloud copies recorded before; none outside `.next` in the code). The cache was deleted; `tsc` then needs the route types the build writes, so it was run again after `npm run build` and passed.
+- Clean-up: the `[TEST]` expense deleted in the app, and then removed from the local database, as the app's Delete only hides it (`[TEST]` rows: 0); the test browser's Appearance and experimental switches cleared and it signed out (`/api/auth/session` empty), as it was before; `npm run allow -- remove demo@example.com` run; the local servers stopped. Noted, not changed: two "… 2" copies of PostgreSQL's internal cache files in the local database folder (`web/.pglite`), from the same iCloud syncing; they aren't the tests'.

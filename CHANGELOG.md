@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.2 — 15 December 2026
+
+**Changed (experimental)**
+- **Glass Theme:** every card has the same soft shadow all round as History's days, in light and dark: Log's Today and Today by category, Summary's cards, Settings, Categories & budgets, and the Currency and Experimental features lists. In dark the cards had no shadow before.
+
+---
+
 ## 1.22.1 — 15 December 2026
 
 **Changed (experimental)**
