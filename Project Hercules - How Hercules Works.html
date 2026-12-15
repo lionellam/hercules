@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How Hercules Smart Expense Tracker Works</title>
+<title>Hercules User Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +159,7 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .mx { position: absolute; top: 9px; right: 9px; width: 17px; height: 17px; border-radius: 50%; background: var(--m-muted); color: var(--m-bg); display: grid; place-items: center; font-size: 11px; font-weight: 700; line-height: 1; }
 .m .btn { display: inline-grid; place-items: center; height: 32px; padding: 0 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; background: var(--m-bar); color: var(--m-bg); }
 .m .btn.ghost { background: none; color: var(--m-muted); }
-.m .btn.red { background: none; color: var(--m-bad); box-shadow: inset 0 0 0 1.2px var(--m-bad); }
+.m .btn.red { background: none; color: var(--m-bad); }
 .m .btn.small { height: 26px; padding: 0 10px; font-size: 11px; background: var(--m-soft); color: var(--m-text); }
 .m .btn.dim { opacity: .35; }
 .m .spent { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; color: var(--m-muted); font-size: 12px; }
@@ -395,60 +395,81 @@ html { scroll-behavior: smooth; }
   <header class="hero" id="overview">
     <div class="topbar"><a class="home-link" href="./">← Hercules home</a><div class="theme-switch" role="group" aria-label="Light or dark page"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div></div>
     <p class="eyebrow">HERCULES · USER GUIDE</p>
-    <h1>How Hercules Smart Expense Tracker Works</h1>
-    <p class="lede">Hercules is an intelligent expense tracker web application that is powered by AI, which is used to interpret how you might log your expense in natural language, and saves your expenses with only a few convenient taps.</p>
+    <h1>Hercules User Guide</h1>
+    <p class="lede"><b>A simpler way to track your expenses.</b> Hercules makes expense tracking easier. Instead of filling in forms for every purchase, simply describe what you spent in your own words. Hercules uses AI to interpret your entry, organises the details and lets you review everything before saving.</p>
+    <p class="lede">From recording everyday expenses to monitoring monthly budgets, Hercules helps you keep track of where your money goes.</p>
     <div class="meta">
-      <span><b>Works on:</b> phone, tablet and computer</span>
-      <span><b>Updated:</b> 14 December 2026</span>
+      <span><b>Works on:</b> phones, tablets and computers</span>
+      <span><b>Updated:</b> 15 December 2026</span>
     </div>
   </header>
 
   <nav class="toc" aria-label="Contents">
     <p>Contents</p>
     <ol>
-      <li><a href="#about">What Hercules is, and what makes it different</a></li>
-      <li><a href="#start">Getting started with Hercules</a></li>
-      <li><a href="#log">How to record an expense</a></li>
-      <li><a href="#writing">Natural language inputs</a></li>
+      <li><a href="#about">What is Hercules?</a></li>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#log">Recording an expense</a></li>
+      <li><a href="#writing">Logging your expenses in natural language</a></li>
       <li><a href="#today">Tracking daily budgets</a></li>
-      <li><a href="#fix">Editing and deleting expense records</a></li>
-      <li><a href="#history">History</a></li>
-      <li><a href="#summary">Summary</a></li>
-      <li><a href="#pace">Spending pace</a></li>
-      <li><a href="#settings">Settings</a></li>
-      <li><a href="#categories">Categories &amp; budgets</a></li>
+      <li><a href="#fix">Editing and deleting expenses</a></li>
+      <li><a href="#history">Viewing expense history</a></li>
+      <li><a href="#summary">Understanding your spending summary</a></li>
+      <li><a href="#pace">Understanding spending pace</a></li>
+      <li><a href="#settings">Settings and preferences</a></li>
+      <li><a href="#categories">Managing categories and budgets</a></li>
     </ol>
   </nav>
 
   <main>
 
-    <h2 id="about">What Hercules is, and what makes it different</h2>
-    <p><b>Logging your expenses should be a seamless affair.</b> Instead of painstakingly populating a set of fields for every purchase, you type it the way you'd say it, such as "had coffee at Starbucks for $4.90", and Hercules takes care of the rest. Hercules then keeps your spending organised by day, month and category, and tracks it against any monthly budgets you set.</p>
-
-    <h3>Unique selling points</h3>
+    <h2 id="about">What is Hercules?</h2>
+    <p>Hercules is an AI-powered expense tracker designed to make recording expenses as effortless as possible. Instead of navigating a series of forms, simply type something like: <b>"Had coffee at Starbucks for $4.90."</b></p>
+    <p>Hercules interprets your description and identifies the relevant details, including the amount, category, merchant and transaction date. You can review and make corrections before saving the expense.</p>
+    <p>Once recorded, your expenses are organised by date and category, making it easier to understand your spending habits and keep track of your budgets.</p>
+    <h3>Why Hercules?</h3>
     <div class="principles">
-      <div class="principle"><h4>Logging your expenses should be easy</h4><p>Most expense tracker apps make you go through the trouble of filling in a form to record your expenses. That friction is why expense logs fall behind. Hercules turns one line of everyday text into a complete record.</p></div>
-      <div class="principle"><h4>Negligible cost</h4><p>Many budgeting apps charge a recurring fee. By contrast, Hercules runs on the hosting service of your choice (which can be set up for a very low cost), and the AI it uses costs only a few cents a month.</p></div>
-      <div class="principle"><h4>Actionable budgets</h4><p>Rather than only telling you at the end of the month that you overspent, Summary shows mid-month whether each budget is on pace, and roughly what you can spend a day for the rest of the month.</p></div>
+      <div class="principle"><h4>Expense tracking without the paperwork</h4><p>Traditional expense trackers often require you to complete several fields for every transaction. Hercules replaces much of that manual effort with a simple, conversational input.</p></div>
+      <div class="principle"><h4>Affordable to operate</h4><p>Hercules is designed to run on relatively inexpensive hosting infrastructure, with AI processing costs kept low. Actual costs depend on your hosting arrangement and usage.</p></div>
+      <div class="principle"><h4>Budgets that help you stay on track</h4><p>Hercules goes beyond showing how much you have spent. Its budget indicators help you understand whether your spending is keeping pace with your monthly budget and how much you can reasonably spend over the remaining days of the month.</p></div>
     </div>
 
-    <h2 id="start">Getting started with Hercules</h2>
+    <h2 id="start">Getting started</h2>
+    <p>Getting started with Hercules takes just a few steps.</p>
     <ol class="steps">
-      <li><span><b>Launch the Hercules web app</b>, and tap <b>Sign in with Google</b>.</span></li>
-      <li><span><b>Optionally, add Hercules to your home screen</b> so it opens like an app.<br>iPhone (Safari): tap the Share button, then <b>Add to Home Screen</b>.<br>Android (Chrome): tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</span></li>
-      <li><span><b>Choose a light or dark theme</b> if you like. The app also follows your phone's setting; to change that, go to <b>Settings</b> → Appearance.</span></li>
+      <li><span><b>Open the Hercules web application.</b></span></li>
+      <li><span>Tap <b>Sign in with Google</b> and sign in using an authorised account.</span></li>
+      <li><span>If you prefer an app-like experience, <b>add Hercules to your device's home screen</b>.</span></li>
     </ol>
+    <p>To install Hercules on your home screen:</p>
+    <ul class="plain">
+      <li><b>iPhone (Safari):</b> Tap the Share button, then tap <b>Add to Home Screen</b>.</li>
+      <li><b>Android (Chrome):</b> Open the three-dot menu and tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+    </ul>
+    <h3>Choosing your appearance</h3>
+    <p>Hercules can follow your device's appearance setting or use a theme of your choice. Go to <b>Settings</b> → <b>Appearance</b> and select <b>System</b>, <b>Light</b> or <b>Dark</b>. Your preference is remembered on that device.</p>
 
-    <h2 id="log">How to record an expense</h2>
+    <h2 id="log">Recording an expense</h2>
+    <p>Recording an expense is straightforward.</p>
     <ol class="steps">
-      <li><span><b>Type out your expense</b> in the <b>Log your expense</b> text box, in your own words.</span></li>
-      <li class="ai"><span><b>Tap Parse,</b> or press Enter (<b>Go</b> on a phone keyboard).<span class="tag-ai">AI</span> Haiku*, the language model that reads your text, picks out the amount, category, merchant and date.</span></li>
-      <li><span><b>Check the review card.</b> It opens over the Log screen. Every field can be changed: tap the amount, pick a different category, fix the date, or add a remark.</span></li>
-      <li><span><b>Tap Save expense.</b> The expense appears straight away under <b>Today</b>, and in History and Summary app screens.</span></li>
+      <li><span>Go to the <b>Log</b> screen.</span></li>
+      <li><span>Enter your expense in the text box using your own words.</span></li>
+      <li><span>Tap <b>Parse</b>, or press Enter on your keyboard.</span></li>
+      <li class="ai"><span>Hercules interprets your entry and presents the results in a review card.<span class="tag-ai">AI</span></span></li>
+      <li><span>Check the details and make corrections if required.</span></li>
+      <li><span>Tap <b>Save expense</b> to record the transaction.</span></li>
     </ol>
-    <p>*Note: You may choose your own language model to perform the natural language parsing. However, do note that the parsing performance may vary.</p>
-
-
+    <p>The AI model interprets your description and extracts the relevant information from your text entry. You remain in control: nothing is saved until you have had the chance to review the details beforehand.</p>
+    <h3>Reviewing before saving</h3>
+    <p>The review card displays the information extracted from your entry:</p>
+    <ul class="plain">
+      <li>Amount and currency</li>
+      <li>Expense category</li>
+      <li>Merchant</li>
+      <li>Transaction date</li>
+      <li>Remarks</li>
+    </ul>
+    <p>You can update any of these fields before saving. Once saved, the expense immediately becomes available on the <b>Log</b>, <b>History</b> and <b>Summary</b> screens.</p>
     <div class="figure-row pair">
       <figure>
         <div class="phone" data-screen="2.2"><div class="m">
@@ -468,7 +489,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="log"></div>
       </div></div>
-        <figcaption><b>Log.</b> Type out your expense in natural language, and tap the <b>Parse</b> button.</figcaption>
+        <figcaption><b>Describe it naturally.</b> Enter an expense in your own words. There’s no need to complete a form or follow a special format.</figcaption>
       </figure>
       <figure>
         <div class="phone" data-screen="2.4"><div class="m">
@@ -492,43 +513,47 @@ html { scroll-behavior: smooth; }
           <div class="m-cancel">Discard</div>
         </div>
       </div></div>
-        <figcaption><b>Human in the loop.</b> Preview your expense and make corrections in the <b>Review before saving</b> sheet if required, before saving it.</figcaption>
+        <figcaption><b>Review before saving.</b> Check the interpreted details and make any necessary changes before confirming the expense.</figcaption>
       </figure>
     </div>
+    <div class="callout"><b>A note on AI models:</b> Hercules supports natural-language expense parsing through its configured language model. You may be able to use a different supported model, although parsing quality and accuracy may vary.</div>
 
-    <h2 id="writing">Natural language inputs</h2>
-    <p>Type out your expense just the way you'd say it. Include the amount, and any supporting details, such as (but not necessarily limited to) the merchant/retailer where the purchase was made, reason for the purchase, and date of transaction, if applicable. </p>
-    <p>For example:</p>
+    <h2 id="writing">Logging your expenses in natural language</h2>
+    <p>There is no special syntax to learn. Simply describe your expense as you would normally say it to someone.</p>
+    <p>For the best results, you are encouraged to include the amount and, where relevant, the merchant, purpose of the transaction, and also the transaction date.</p>
+    <h3>Some examples</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>You type</th><th>Amount</th><th>Category</th><th>Merchant</th><th>Date</th></tr></thead>
+      <thead><tr><th>Your entry</th><th>Amount</th><th>Category</th><th>Merchant</th></tr></thead>
       <tbody>
-        <tr><td>lunch at Ya Kun 4.50</td><td class="num">$4.50</td><td>Food &amp; Dining</td><td>Ya Kun</td><td>today</td></tr>
-        <tr><td>grab home 14.20 yesterday</td><td class="num">$14.20</td><td>Transport</td><td>Grab</td><td>yesterday</td></tr>
-        <tr><td>NTUC groceries $62.30 on 3 Nov</td><td class="num">$62.30</td><td>Groceries</td><td>NTUC</td><td>3 November</td></tr>
-        <tr><td>movie with the kids last Saturday 38</td><td class="num">$38.00</td><td>Entertainment</td><td>—</td><td>last Saturday</td></tr>
+        <tr><td>Lunch at Ya Kun 4.50</td><td class="num">$4.50</td><td>Food &amp; Dining</td><td>Ya Kun</td></tr>
+        <tr><td>Grab home 14.20 yesterday</td><td class="num">$14.20</td><td>Transport</td><td>Grab</td></tr>
+        <tr><td>NTUC groceries $62.30 on 3 Nov</td><td class="num">$62.30</td><td>Groceries</td><td>NTUC</td></tr>
+        <tr><td>Movie with the kids last Saturday 38</td><td class="num">$38.00</td><td>Entertainment</td><td>—</td></tr>
       </tbody>
     </table></div>
+    <h3>A few things to know</h3>
     <ul class="plain">
-      <li><b>Dates:</b> no date means today. "Yesterday", "last Friday" and "3 Nov" all work.</li>
-      <li><b>Currency:</b> your default currency (Singapore dollars unless you change it in <b>Settings</b> → <b>Currency</b>) unless you name another, such as "450 baht" or "USD 120". A plain "$" means your default if it's a dollar currency (such as SGD or AUD), otherwise US dollars. To change the currency before saving, tap the code beside the amount, such as <b>SGD ▾</b>. Totals count only your default currency; others are shown beside them as "Not included", without converting.</li>
-      <li><b>Categories:</b> The language model chooses the best category from your own list of expense categories. If nothing fits, it uses <b>Other</b>. Refer to the <b>Categories & budgets</b> section for more details.</li>
-      <li><b>Remarks:</b> useful details that don't fit elsewhere, such as "dinner with mum and dad", or "from the bake sale", go into Remarks.</li>
+      <li><b>Dates:</b> If you don't specify a date, Hercules uses today’s date. You can also use other natural date expressions such as "yesterday", "last Friday" and "3 November".</li>
+      <li><b>Currencies:</b> Hercules uses your default currency unless you specify another currency in your entry, for example "450 baht", "USD 120" or "€30". A plain dollar sign, as in "$25.50", uses your default currency when that currency is dollar-denominated. Otherwise, it defaults to US dollars. You can also change the currency directly in the review card by selecting the currency code in the drop-down menu next to the amount. Expenses recorded in currencies other than your default currency are saved but excluded from your default-currency totals and budgets. Hercules does not automatically convert currencies.</li>
+      <li><b>Categories:</b> Hercules suggests a category based on your existing list of expense categories (configurable under <b>Settings</b> → <b>Categories &amp; budgets</b>). If none of your categories is suitable, it goes with <b>Other</b>. You can review or change the suggested category before saving.</li>
+      <li><b>Remarks:</b> Use Remarks for additional information that does not fit into the other fields, for example "Dinner with Mum and Dad", "From the school bake sale" or "Shared meal with friends".</li>
     </ul>
 
     <h2 id="today">Tracking daily budgets</h2>
-    <p>The <b>Today by Category</b> section on the <b>Log</b> screen groups your day's spending by expense categories. If a category has a defined budget, its bar shows how much of <b>today's budget</b> you've consumed.</p>
-    <p><b>Today's budget</b> is calculated by dividing the monthly budget remaining at the start of the day (for that expense category) against the number of days remaining in the month (including the current day).</p>
-    <p>If you spend less today, you'll have a little more to your daily budget each day after. Conversely, if you spend more, then you'll have a little less.</p>
-    <p>The line under each bar tells you how you're doing:</p>
+    <p>The <b>Log</b> screen includes a <b>Today by Category</b> section that gives you a snapshot of your daily spending. For each category with a monthly budget, Hercules displays a progress bar showing how much of that day's budget has been used.</p>
+    <h3>How is the daily budget calculated?</h3>
+    <p>Your daily budget is based on the remaining monthly budget for that category, divided by the number of days remaining in the month, including today. For example, if you have $300 remaining in a category budget and 10 days left in the month, your daily allowance is $30.</p>
+    <p>The calculation adjusts as your spending changes. Spending less today leaves more available for subsequent days. Spending more today reduces what is available for the remaining days.</p>
+    <h3>Understanding the budget indicators</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>Note</th><th>What it means</th></tr></thead>
+      <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><b>Daily budget</b> · $X left</td><td>You can still spend $X today.</td></tr>
-        <tr><td><b>Daily budget used</b> · $0.00 left</td><td>You've spent all of today's budget.</td></tr>
-        <tr><td><span class="amber">! Daily budget exceeded</span></td><td>You've spent more than today's budget, but you're still within the month's budget.</td></tr>
-        <tr><td><b>Monthly budget used</b> · $0.00 left</td><td>You've spent exactly the whole month's budget for this category.</td></tr>
-        <tr><td><span class="red">! Monthly budget exceeded</span></td><td>You've spent more than the whole month's budget for this category.</td></tr>
-        <tr><td>Budget not set for this category</td><td>This category has no budget, so there's no bar. Tap the line to set one.</td></tr>
+        <tr><td><b>Daily budget</b> · $X left</td><td>You still have $X available to spend today.</td></tr>
+        <tr><td><b>Daily budget used</b> · $0.00 left</td><td>You have used today's entire allowance.</td></tr>
+        <tr><td><span class="amber">! Daily budget exceeded</span></td><td>Today's allowance has been exceeded, but the monthly budget has not.</td></tr>
+        <tr><td><b>Monthly budget used</b> · $0.00 left</td><td>The entire monthly budget has been used.</td></tr>
+        <tr><td><span class="red">! Monthly budget exceeded</span></td><td>Spending has exceeded the monthly budget.</td></tr>
+        <tr><td>Budget not set for this category</td><td>No budget has been configured for this category. This can be configured under <b>Settings</b> → <b>Categories &amp; budgets.</b></td></tr>
       </tbody>
     </table></div>
     <div class="figure-row">
@@ -550,13 +575,20 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="log"></div>
       </div></div>
-        <figcaption><b>Today by category.</b> Each bar shows how much of today's budget you've used in that category. The line under it tells you how you're doing.</figcaption>
+        <figcaption><b>A clearer picture of daily spending.</b> See how much you’ve spent in each category and how that compares with its daily allowance.</figcaption>
       </figure>
     </div>
-    <div class="callout"><b>Why doesn't this match Summary's "about $X/day"?</b> They answer different questions. Today's budget is what you can spend <b>today</b>, and it stays the same all day. Summary's figure is what you can spend on <b>each day after today</b>, after counting what you've already spent today.</div>
+    <div class="callout"><p><b>Daily budget versus the “about $X/day” (on Summary screen)</b></p><p>The daily budget on the <b>Log</b> screen is calculated differently from <b>the “about $X/day”</b> on the <b>Summary</b> screen.</p><p><b>Daily budget:</b> how much can I spend today, and stay within the monthly budget?</p><p>The daily budget is calculated at the beginning of each day by taking the budget remaining prior to the day and dividing that amount by the number of days remaining in the month including the current day. For example, if today is November 9, and I have used up $80 of a $300 budget as of the previous day, this leaves me with $220 to spend for the remainder of the month, including November 9. The daily budget is calculated by dividing $220 by <b>22 days</b>, giving $10 as the daily budget. Any spending for that expense category within this amount is said to be within the daily budget for this category.</p><p><b>The “about $X/day”:</b> how much can I spend on each remaining day this month, after today, without exceeding the monthly budget?</p><p>This figure is calculated by taking the budget remaining and dividing it by the number of days remaining in the month, starting from the following day. For example, if today is November 9, and I have $210 remaining (after having used up $10 for that day) to spend for this expense category until the end of the month, this figure is calculated by dividing the balance of $210 by the number of days remaining in the month after today, which is 21 days. This gives a figure of $10/day for the remaining 21 days of November.</p><p>To give another example, if today is November 9, and I have $188 remaining (after having spent $32 that day, exceeding the $10 daily budget by $22) to spend for this expense category until the end of the month, this figure is calculated by dividing the balance of $188 by the number of days remaining in the month after today, which is 21 days. This gives a figure of about $8.95/day for the remaining 21 days of November.</p></div>
 
-    <h2 id="fix">Editing and deleting expense records</h2>
-    <p>Tap on any expense item in the <b>Log</b> or <b>History</b> screens to open it. Make the necessary changes in the <b>Edit expense</b> card, then tap the <b>Save</b> button. Updated expense items will show an <b>edited</b> tag.</p>
+    <h2 id="fix">Editing and deleting expenses</h2>
+    <p>Expense records can be updated or removed from either the <b>Log</b> or <b>History</b> screen.</p>
+    <h3>Editing an expense</h3>
+    <ol class="steps">
+      <li><span>Select the expense you want to change. The <b>Edit expense</b> card opens.</span></li>
+      <li><span>Update any of the available fields.</span></li>
+      <li><span>Tap <b>Save</b> to apply your changes.</span></li>
+    </ol>
+    <p>Updated expenses are marked with an <b>edited</b> indicator so you can distinguish them from records that have not been modified.</p>
     <div class="figure-row pair"><figure><div class="phone" data-screen="4.1"><div class="m">
         <div class="top">
           <h5>History</h5>
@@ -574,7 +606,7 @@ html { scroll-behavior: smooth; }
           <div class="item"><div><div class="nm">Polyclinic</div><div class="c">Health &amp; Medical</div></div><div class="a">45.00</div></div>
         </div>
         <div class="tabs" data-on="history"></div>
-      </div></div><figcaption><b>Tap an expense item</b> in the <b>Log</b> or <b>History</b> screens to open it in the <b>Edit expense</b> card. Expenses you've changed show an <b>edited</b> tag.</figcaption></figure><figure><div class="phone" data-screen="3.1"><div class="m">
+      </div></div><figcaption><b>Tap any expense to edit it.</b> Expenses you’ve changed show an <b>edited</b> tag.</figcaption></figure><figure><div class="phone" data-screen="3.1"><div class="m">
         <div class="fade">
           <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div></div>
         </div>
@@ -589,8 +621,17 @@ html { scroll-behavior: smooth; }
           <div class="field"><span>Remarks</span><span>Dinner with Mum<svg class="ico"><use href="#i-pen"/></svg></span></div>
           <div class="acts"><span class="btn red">Delete</span><span class="r"><span class="btn ghost">Cancel</span><span class="btn">Save</span></span></div>
         </div>
-      </div></div><figcaption><b>Edit expense.</b> Change any field, then tap on the <b>Save</b> button. Tap on the <b>Delete</b> button to delete the expense item.</figcaption></figure></div>
-    <p>To delete an existing expense record, tap on an expense item, and in the <b>Edit expense</b> card that slides in from the bottom, tap on the <b>Delete</b> button. The <b>Delete this expense?</b> confirmation dialog will appear. To delete, tap on the <b>Delete expense</b> button. After deleting, a <b>notification toast</b> will appear at the bottom of the screen for about five seconds. Tapping on <b>Undo</b> reverses the deletion.</p>
+      </div></div><figcaption><b>Keep your records accurate.</b> Open any expense to update its details, add remarks or remove the record.</figcaption></figure></div>
+    <h3>Deleting an expense</h3>
+    <ol class="steps">
+      <li><span>Open the expense you want to remove.</span></li>
+      <li><span>Tap <b>Delete</b>.</span></li>
+      <li><span>Review the confirmation message.</span></li>
+      <li><span>Tap <b>Delete expense</b> to proceed.</span></li>
+    </ol>
+    <p>The expense is removed from <b>History</b> and <b>Summary</b>.</p>
+    <h3>Undoing a deletion</h3>
+    <p>Accidentally deleted an expense? Hercules displays a notification with an <b>Undo</b> option for approximately five seconds after deletion. Tap on <b>Undo</b> within that period to restore the expense.</p>
     <div class="figure-row pair">
       <figure>
         <div class="phone" data-screen="3.3"><div class="m">
@@ -611,7 +652,7 @@ html { scroll-behavior: smooth; }
           <div class="m-cancel">Cancel</div>
         </div>
       </div></div>
-        <figcaption><b>Delete confirmation</b>, before removing the expense record.</figcaption>
+        <figcaption><b>Delete with confidence.</b> A confirmation step helps prevent accidental removal of expense records.</figcaption>
       </figure>
       <figure>
         <div class="phone" data-screen="3.4"><div class="m">
@@ -628,13 +669,17 @@ html { scroll-behavior: smooth; }
         <div class="m-undo"><span>Expense deleted</span><b>Undo</b></div>
         <div class="tabs" data-on="history"></div>
       </div></div>
-        <figcaption><b>A notification toast</b> appears for about five seconds, offering the option to undo the delete, in case you tapped the <b>Delete expense</b> button by mistake.</figcaption>
+        <figcaption><b>Changed your mind? Undo it.</b> Restore a deleted expense with a single tap while the undo notification is available.</figcaption>
       </figure>
     </div>
 
-    <h2 id="history">History</h2>
-    <p>The History screen lists every expense recorded by month, and grouped by day. Use the arrows beside the month to go back to earlier months. Tap any expense to edit or delete it.</p>
-    <p><b>Searching.</b> Type in the search box to search for expenses recorded for the month.</p>
+    <h2 id="history">Viewing expense history</h2>
+    <p>The <b>History</b> screen provides a chronological record of your expenses, organised by month and grouped by day.</p>
+    <h3>Browsing previous months</h3>
+    <p>Use the arrows either side of the month name, below the <b>History</b> heading, to switch between months. Tap on any expense item to view, edit or delete it.</p>
+    <h3>Searching for expenses</h3>
+    <p>Use the search box to find expenses within the currently selected month. For example, entering "Grab" displays matching transactions.</p>
+    <p>Hercules also calculates the combined amount of the matching expenses, making it easier to see how much you have spent on a particular merchant or item. Search results highlight the matching records and display their combined total.</p>
     <div class="figure-row pair">
       <figure>
         <div class="phone" data-screen="4.1"><div class="m">
@@ -655,7 +700,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="history"></div>
       </div></div>
-        <figcaption><b>History.</b> Expenses are grouped by day.</figcaption>
+        <figcaption><b>Your spending history, organised.</b> Browse expenses by month and day, with each transaction showing its category and amount.</figcaption>
       </figure>
       <figure>
         <div class="phone" data-screen="4.2"><div class="m">
@@ -675,20 +720,23 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="history"></div>
       </div></div>
-        <figcaption><b>Searching.</b> In this example, entering the search term "grab" filters expense items for the month matching this term, highlights the matches, and even sums up these matching expenses.</figcaption>
+        <figcaption><b>Find expenses quickly.</b> Search within the selected month and see the combined value of matching transactions.</figcaption>
       </figure>
     </div>
 
-    <h2 id="summary">Summary</h2>
-    <p>The <b>Summary</b> page shows the amount that you have spent for the current month-to-date, as well as that of the previous month.</p>
+    <h2 id="summary">Understanding your spending summary</h2>
+    <p>The <b>Summary</b> screen gives you an overview of your monthly spending. You can switch between the current month and the previous month to compare your expenditure.</p>
+    <h3>What does Summary show?</h3>
     <ul class="plain">
-      <li><b>The total</b> amount spent so far in the current month.</li>
-      <li><b>Category</b> indicates the amount spent by expense category.</li>
-      <li><b>Share of spend</b>, a pie chart showing the distribution of your spending for the month.</li>
-      <li><b>Spending pace</b>, shown only for the current month, and only for expense categories with a defined budget. More information in the next section.</li>
-      <li><b>No budget yet?</b> A category without a budget shows <b>Budget not set for this category</b>. Tap it, then <b>Set a budget for…</b>, to set one without leaving the <b>Summary</b> screen.<br>Note: The budget for each expense category can also be configured at <b>Settings → Categories &amp; budgets</b>.</li>
-      <li><b>Export your expenses</b>, by tapping on the <b>CSV</b> button. This will export that month's expenses as a CSV file.</li>
+      <li><b>Total spending:</b> the total amount spent during the selected month.</li>
+      <li><b>Spending by category:</b> see how much you have spent in each expense category, alongside its corresponding budget where one has been configured.</li>
+      <li><b>Share of spend:</b> a pie chart showing how your expenditure is distributed across categories. This helps you identify which categories account for the largest proportion of your spending.</li>
+      <li><b>Spending pace:</b> for the current month, budgeted categories also display spending-pace indicators. These help you understand whether your spending is ahead of or behind the expected budget rate.</li>
     </ul>
+    <h3>Monthly budget management</h3>
+    <p>You can configure a category's budget (for expense categories with no defined budget) directly from the <b>Summary</b> screen by selecting a category without a budget and tapping on the tooltip link <b>Set a budget for…</b>. Alternatively, category budgets can be managed under <b>Settings</b> → <b>Categories &amp; budgets</b>.</p>
+    <h3>Exporting your expenses</h3>
+    <p>Tap the <b>CSV</b> button to download the expenses for the selected month. The exported file can be opened in spreadsheet applications for further analysis or record-keeping.</p>
     <div class="figure-row pair">
       <figure>
         <div class="phone" data-screen="5.1"><div class="m">
@@ -722,7 +770,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="summary"></div>
       </div></div>
-        <figcaption><b>Summary for the current month.</b> Tapping on the <b>CSV</b> button downloads the month's expenses to-date. In this example, Food &amp; Dining is open to show its burn-up chart.</figcaption>
+        <figcaption><b>Your monthly spending at a glance.</b> See total expenditure, category budgets and remaining daily allowances. Select a category to explore its spending pace, or export the month’s expenses to a <b>CSV</b>.</figcaption>
       </figure>
       <figure>
         <div class="phone" data-screen="5.3"><div class="m">
@@ -741,36 +789,47 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="summary"></div>
       </div></div>
-        <figcaption><b>Share of spend</b> is a representation of your expenses by categories, in a pie chart, broken down by percentage of total spend.</figcaption>
+        <figcaption><b>Know where you stand.</b> Spending indicators show whether each category is on pace, ahead of its expected spending rate or over its monthly budget.</figcaption>
       </figure>
     </div>
 
-    <h2 id="pace">Spending pace</h2>
-    <p>The Spending pace answers one question: <b>am I spending ahead of, or below my budgeted rate?</b> It assumes you spread each budget evenly over the course of the month. For example, with a $500 food budget in a 30-day month, that's about $16.67 a day, so by day 7 you'd expect to have spent about $116.67.</p>
-    <p>The small upright marker on each budgeted bar shows that expected amount for that day. If your bar has extended past the marker, you're ahead of your spending pace. The note under the bar tells you which of these applies:</p>
+    <h2 id="pace">Understanding spending pace</h2>
+    <p>Spending pace helps answer an important question: <b>am I spending faster or slower than my monthly budget allows?</b></p>
+    <p>Hercules calculates an expected spending amount for each day of the month by distributing the monthly budget evenly across the month. For example, with a monthly budget of $500 in a 30-day month, the expected spending rate is approximately $16.67 per day. By the seventh day, the expected cumulative spending would be approximately $116.67. Hercules compares your actual spending against this expected amount.</p>
+    <h3>Understanding the indicators</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>Note</th><th>What it means</th></tr></thead>
+      <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><b>On pace</b></td><td>You're close to the expected amount, within 5% of the budget either way.</td></tr>
-        <tr><td><span class="amber">$X over pace</span></td><td>You've spent $X more than expected by today. The note, the bar and the chart turn amber: you may want to slow down, but you're still within budget.</td></tr>
-        <tr><td><b>$X under pace</b></td><td>You've spent $X less than expected. There's room to spare.</td></tr>
-        <tr><td><b>Budget used</b></td><td>You've spent exactly the budget, for example rent paid in full.</td></tr>
-        <tr><td><span class="red">Over budget by $X</span></td><td>You've gone past the whole month's budget. This is the only note shown in red.</td></tr>
+        <tr><td><b>On pace</b></td><td>Your spending is close to the expected rate, within the configured tolerance.</td></tr>
+        <tr><td><span class="amber">$X over pace</span></td><td>You have spent $X more than the expected amount by today.</td></tr>
+        <tr><td><b>$X under pace</b></td><td>You have spent $X less than the expected amount.</td></tr>
+        <tr><td><b>Budget used</b></td><td>You have used the entire monthly budget.</td></tr>
+        <tr><td><span class="red">Over budget by $X</span></td><td>Your spending has exceeded the monthly budget.</td></tr>
       </tbody>
     </table></div>
-    <p>After the note you'll see what's left, and roughly how much a day you can spend for the rest of the month, for example "$290.00 left, about $12.61/day".</p>
-    <div class="callout"><b>A big payment early in the month isn't overspending.</b> For example, if you pay all of your rent on the 1st day of the month, it shows "Budget used", and not "over pace". Early in the month, a single large purchase may result in that category being flagged as "over pace"; this is normal and expected behavior.</div>
-    <p><b>The burn-up chart.</b> Tap a budgeted category to open its chart. The solid line is your running total, stepping up on each day you spent. The dashed line is the budget spread evenly across the month, and the upright line is today. If the solid line is above the dashed one, you're over pace. Touch or drag across the chart to see any day's figures, or open <b>Daily figures</b> underneath for the same numbers in a table.</p>
-
-    <h2 id="settings">Settings</h2>
-    <p>The <b>Settings</b> tab, with the gear icon, holds the things you set once and rarely change:</p>
+    <p>When you are over pace but still within your monthly budget, Hercules uses an amber indicator as a prompt to review your spending. A red indicator is reserved for spending that has exceeded the entire monthly budget.</p>
+    <div class="callout"><p><b>Spending pace indicators</b> help you see whether your spending is broadly keeping up with your monthly budget. Hercules calculates how much you would be expected to have spent by today, assuming your budget is spread evenly across the days of the month. It then allows a tolerance of 5% of the full monthly budget above or below that expected amount. If your actual spending falls within this range, the indicator shows <b>On pace</b>. If it is above the range, it shows <b>Over pace</b> in amber; if it is below, it shows <b>Under pace</b>. Spending beyond the monthly budget is shown separately in red as <b>Over budget</b>, while spending that exactly uses the budget is shown as <b>Budget used</b>.</p><p>These indicators are a guide to spending progress, not a prediction of future spending. They apply only to categories with a monthly budget and count expenses in your default currency.</p></div>
+    <h3>Understanding the remaining allowance</h3>
+    <p>Where applicable, the spending-pace indicator also shows how much of the monthly budget remains, and approximately how much you can spend per day for the rest of the month. For example: "$290.00 left, about $12.61/day". This provides a practical reference for managing your remaining budget.</p>
+    <h3>Viewing the burn-up chart</h3>
+    <p>Select a budgeted category on <b>Summary</b> to open its burn-up chart. The chart contains three reference elements:</p>
     <ul class="plain">
-      <li><b>Categories &amp; budgets:</b> add, rename and retire categories, and set monthly budgets. See the next section.</li>
-      <li><b>Currency:</b> your default currency, used whenever what you type doesn't name one. Choose from 20 common currencies; tap one and it's saved. Totals and budgets count only your default currency, so they're never a mix. Expenses in other currencies are still listed, with their code (like "USD 12.50"), and shown under the total as "Not included"; tap the <b>?</b> beside it for a reminder why. Nothing is converted. Switching asks first; switching back restores your totals exactly. Changing it doesn't change past expenses.</li>
-      <li><b>Appearance:</b> <b>System</b> follows your phone's light or dark setting; <b>Light</b> or <b>Dark</b> keeps the app that way. Your choice is remembered on that device.</li>
-      <li><b>Experimental features:</b> allows you to experiment with features that are still being tested. These features offer a way to improve your experience with the app, while these features are still being worked on.</li>
-      <li><b>Account:</b> the email address you're signed in with, and <b>Sign out</b>, which asks you to confirm first.</li>
-      <li><b>Version:</b> at the bottom, the app's version number and when it was last updated. Handy to mention if you report a problem.</li>
+      <li><b>Solid line:</b> your cumulative actual spending throughout the month.</li>
+      <li><b>Dashed line:</b> the expected cumulative spending based on an evenly distributed monthly budget.</li>
+      <li><b>Vertical marker:</b> indicates the current day.</li>
+    </ul>
+    <p>If the solid line is above the dashed line, your spending is ahead of the expected pace. You can touch or drag across the chart to inspect the figures for individual days. Alternatively, expand <b>Daily figures</b> to view the same information in a table.</p>
+    <div class="callout"><b>An important distinction.</b> Spending ahead of pace does not necessarily mean you have overspent. For example, paying your entire monthly rent at the beginning of the month may cause the category to show "Budget used" rather than "over pace". Similarly, a large purchase early in the month can temporarily put a category ahead of pace. The indicator is intended to provide an early view of spending trends, not a definitive judgement about whether a purchase was appropriate.</div>
+
+    <h2 id="settings">Settings and preferences</h2>
+    <p>The <b>Settings</b> screen contains the configuration options for your Hercules experience.</p>
+    <ul class="plain">
+      <li><b>Categories &amp; budgets:</b> manage your expense categories, including adding, renaming, retiring and restoring categories. You can also configure a monthly budget for each category. See the next section for more information.</li>
+      <li><b>Currency:</b> choose your default currency from the 20 supported currencies. Your default currency is used whenever an expense entry does not specify another currency. Budget calculations and spending totals use your default currency only. Expenses recorded in other currencies remain visible but are excluded from those totals. No currency conversion takes place. Changing your default currency does not alter previously recorded expenses. Hercules asks for confirmation before switching, and switching back restores the corresponding totals.</li>
+      <li><b>Appearance:</b> choose how Hercules looks on your device. <b>System</b> follows your device's light or dark appearance setting; <b>Light</b> always uses the light appearance; <b>Dark</b> always uses the dark appearance. Your preference is remembered on that device.</li>
+      <li><b>Experimental features:</b> try functionality that is still being developed and evaluated. You can enable or disable available experimental features from this screen. As these features are experimental, their behaviour and availability may change as Hercules evolves.</li>
+      <li><b>Account:</b> view the email address associated with your signed-in account. You can also sign out from this section. Hercules asks you to confirm before completing the sign-out process.</li>
+      <li><b>Application version:</b> the bottom of the <b>Settings</b> screen displays the application version and its last-updated timestamp. If you encounter a problem and need to report it, include this information to help with troubleshooting.</li>
     </ul>
     <div class="figure-row pair">
       <figure>
@@ -791,7 +850,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
-        <figcaption><b>Settings.</b> Categories &amp; budgets, Currency and Experimental features each open their own screen; tap "‹ Settings" to return to the <b>Settings</b> screen.</figcaption>
+        <figcaption><b>Make Hercules your own.</b> Manage your categories and budgets, choose your default currency and appearance, and configure experimental features.</figcaption>
       </figure>
       <figure>
         <div class="phone" data-screen="6.2"><div class="m">
@@ -811,20 +870,30 @@ html { scroll-behavior: smooth; }
           <div class="m-cancel">Cancel</div>
         </div>
       </div></div>
-        <figcaption><b>Sign out confirmation.</b> Tap <b>Cancel</b>, or anywhere outside, to stay signed in.</figcaption>
+        <figcaption><b>Sign out confirmation.</b> Confirm before signing out.</figcaption>
       </figure>
     </div>
 
-    <h2 id="categories">Categories &amp; budgets</h2>
-    <p>Everyone starts with 14 categories, from Food &amp; Dining to Travel, including <b>Other</b>. Go to <b>Settings</b> → <b>Categories &amp; budgets</b> to:</p>
-    <ul class="plain">
-      <li><b>Add a category:</b> tap <b>Add category</b>, give it a name, and optionally a monthly budget.</li>
-      <li><b>Rename it or change its budget:</b> tap the category. A new name shows on all its past expenses too.</li>
-      <li><b>Set a monthly budget</b> in your default currency (Singapore dollars unless you change it), or leave it blank. Budgets turn on the "x of budget" bars and spending pace on Summary.</li>
-      <li><b>Retire a category</b> you no longer use: open it and tap <b>Retire</b>. It stops being offered for new expenses, but past expenses keep it. After retiring, an Undo bar appears for a few seconds.</li>
-      <li><b>Bring one back:</b> retired categories are listed under <b>Retired</b> at the bottom. Tap <b>Restore</b>. Adding a category with the same name as a retired one also restores it.</li>
-    </ul>
-    <p><b>Other</b> is the catch-all and can't be renamed or retired. You can have up to 50 categories in use.</p>
+    <h2 id="categories">Managing categories and budgets</h2>
+    <p>Hercules starts with 14 predefined expense categories, covering common areas of expenditure such as Food &amp; Dining, Transport, Groceries and Travel. You can customise these categories to better reflect how you organise your expenses. Go to <b>Settings</b> → <b>Categories &amp; budgets</b> to manage them.</p>
+    <h3>Adding a category</h3>
+    <ol class="steps">
+      <li><span>Tap <b>Add category</b>.</span></li>
+      <li><span>Enter the category name.</span></li>
+      <li><span>Optionally, specify a monthly budget.</span></li>
+      <li><span>Save your changes.</span></li>
+    </ol>
+    <p>The new category becomes available when recording expenses.</p>
+    <h3>Renaming a category</h3>
+    <p>Select the category you want to rename and update its name. The new name is reflected in its historical expense records as well.</p>
+    <h3>Setting or changing a budget</h3>
+    <p>Select a category and enter its monthly budget in your default currency. You can leave the budget blank if you do not wish to track spending against a monthly limit. Categories with configured budgets display additional spending information on the <b>Log</b> and <b>Summary</b> screens.</p>
+    <h3>Retiring a category</h3>
+    <p>If you no longer use a category, you can retire it rather than delete it. Open the category and tap <b>Retire</b>. Retired categories are no longer offered or suggested for new expenses, but existing expenses retain their original category association. An <b>Undo</b> notification appears briefly after retirement if you change your mind.</p>
+    <h3>Restoring a retired category</h3>
+    <p>Retired categories are listed separately under the <b>Retired</b> section. Expand that section and tap <b>Restore</b> to make a category available again. You can also restore a retired category by adding a new category with the same name.</p>
+    <h3>Special category: Other</h3>
+    <p><b>Other</b> is the catch-all category for expenses that do not fit your existing categories. It cannot be renamed or retired. You can have up to 50 active categories in total.</p>
     <div class="figure-row">
       <figure>
         <div class="phone" data-screen="7.1"><div class="m">
@@ -847,7 +916,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
-        <figcaption><b>Categories &amp; budgets.</b> Give a category a budget to track your spending more effectively. Tap a category to rename it, change its budget or retire it. Retired categories are moved to the <b>Retired</b> section at the bottom of the list of categories.</figcaption>
+        <figcaption><b>Organise spending your way.</b> Manage your expense categories and assign monthly budgets to the ones you want to track.</figcaption>
       </figure>
     </div>
 
