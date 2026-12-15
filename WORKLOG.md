@@ -4472,3 +4472,17 @@ Last updated: 15 December 2026
   - **Specification 1.35:** the Purpose said its features were in Sections 4.1–4.17; they run to 4.19.
 - Noted: the documents searched hold no results for two success criteria (under 30 seconds to log a day's expenses; under 10% needing manual correction). The second could be measured from `was_edited`, if the owner wants.
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Project Plan: Accuracy Review
+
+- The owner asked for a check of the Project Plan. Its features, limits and dates were compared with the code, Specification, Charter, Go-Live Checklist and CHANGELOG: all match, including the eight experimental features and the 100 parses a day.
+- Five wording points fixed, with the owner's approval (Project Plan 0.21):
+  1. The Vision Box said no one else can see a person's expenses. That holds between users, but whoever runs the app can reach the database, and expense text goes to Anthropic for parsing. It now says other invited users can't see them.
+  2. "Confirmation Screen" is now "Review Card", as in the Charter.
+  3. Phase 3 lists spending pace among the early deliveries, as the Charter does.
+  4. The risks include the security review of 20 November 2026, as the Charter does.
+  5. Small slips: "Demonstrate" in the objectives, the features point to the Specification rather than a future backlog, and Section 8 uses Section 7's full name.
+- Not checked, as they live in the owner's accounts: that the US$5 spend limit and the Vercel Hobby plan are still in place.
+- Documents only, so the app version stays at 1.22.3.

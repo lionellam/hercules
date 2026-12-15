@@ -1,7 +1,7 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.20 · Draft 
+Version 0.21 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -30,6 +30,7 @@ Produced with AI Assistance (Claude Code)
 | 0.18 | 2026-12-12 | Lionel Lam | Document integrity check: the Experimental features line names the Redmond Theme too |
 | 0.19 | 2026-12-13 | Lionel Lam | The Experimental features line names the Brushed Metal Theme too (1.20.0) |
 | 0.20 | 2026-12-15 | Lionel Lam | Problem statement wording tidied, as in the Charter |
+| 0.21 | 2026-12-15 | Lionel Lam | Accuracy review: the privacy line says other invited users can't see your expenses; the review card is named as in the Charter; Phase 3 lists spending pace; the risks include the November security review; the features point to the Specification; small wording fixes |
 
 ---
 
@@ -51,7 +52,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - Provide private, per-account data for a small group of invited users
 - Keep running costs minimal (model usage under US$5 per month; hosting on free tiers)
 - Achieve reliable parsing (target: less than 10% of entries require manual correction)
-- To demonstrate the viability of the CPMAI framework in conceiving of and developing cognitive projects.
+- Demonstrate the viability of the CPMAI framework in conceiving of and developing cognitive projects
 
 ## 4. Product Vision
 
@@ -62,7 +63,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 **Vision Box**
 
 - Log an expense the way you'd tell a friend — *"spent $12 on lunch"* — no forms, no dropdowns, no friction.
-- Your expenses are private to your account — no one else, not even other invited users, can see them.
+- Your expenses are private to your account — other invited users can't see them.
 - No subscriptions, no ads.
 - Installs on your phone's home screen and opens like an app.
 - Confirm before it's saved — you're always in control of what gets recorded.
@@ -71,12 +72,12 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 
 > Feature priorities are grounded in the target personas — see [Appendix A: Personas](#appendix-a-personas).
 
-A high-level look at the functional pieces of the system. These will be broken down further into individual backlog items as the project progresses. 
+A high-level look at the functional pieces of the system. The [Specification](Project%20Hercules%20-%20Specification.md) describes how each one behaves.
 
 - **Authentication** — Google sign-in, restricted to an allow-list of invited users
 - **Natural Language Input** — free-form text entry for logging an expense
 - **NL Parsing Engine** — cloud language model (Claude Haiku 5.5 via the Anthropic API) that parses input into structured fields and suggests the best-matching expense category from the user's active category list; when the text names no currency, the user's default currency is used
-- **Confirmation Screen** — editable review step before data is committed to the database
+- **Review Card** — editable review step, opened over the Log screen, before data is committed to the database
 - **Expense Storage** — structured, queryable storage of logged expenses, scoped per user; edits and soft deletes supported, with a confirmation before deleting and Undo afterwards
 - **History & Summary** — month-by-month list of expenses with a search for the month shown, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
 - **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget, and the experimental Daily Budget Alerts show an alert when a category nears or goes over it
@@ -95,7 +96,7 @@ Python CLI with natural language parsing working end-to-end via a local model (P
 - **Phase 2 — Web App v1 (complete — live since 1 November 2026; released as version 1.0.0 on 9 November)**
 Google sign-in with allow-list; Log screen with inline confirmation card (*since 1.3.0, a sheet over the Log screen*); History (month-by-month, with edit and soft delete); Summary (current and previous month). Installable as a PWA. One-off import of existing CLI data.
 - **Phase 3 — Budgets & Queries**
-Budget definitions by category (a simple monthly budget per category was delivered early, in November 2026), and the ability to query/report on spending via natural language or simple views. Searching History by month was delivered early, in November 2026. Daily budgets on the Log screen and the experimental Daily Budget Alerts followed, in November and December 2026.
+Budget definitions by category (a simple monthly budget per category was delivered early, in November 2026), and the ability to query/report on spending via natural language or simple views. Spending pace on Summary and searching History by month were also delivered early, in November 2026. Daily budgets on the Log screen and the experimental Daily Budget Alerts followed, in November and December 2026.
 - **Phase 4 — Polish**
 Allow-list administration and other refinements based on use. Category management (including retiring and restoring) and the monthly CSV export were delivered early, in November 2026.
 
@@ -107,6 +108,7 @@ Allow-list administration and other refinements based on use. Category managemen
 - Dependency on third-party services: Anthropic (model), Vercel (hosting), Neon (database), Google (sign-in)
 - Model usage costs — mitigated by a US$5 monthly spend limit on the Anthropic account and a limit of 100 parses per user per day
 - Users need a Google account to sign in
+- Security of user data and API keys — addressed by a security review on 20 November 2026, which found access checks, database queries and secret handling sound; security headers and a framework update followed in 1.5.1 (Architecture decision 41). Two low-priority hardening items are set aside
 - The allow-list is managed manually (an `allowed_emails` database table, using `npm run allow`) until an administration screen is built
 - Vercel's free Hobby plan is intended for personal, non-commercial use — terms confirmed on 2 November 2026 as suitable for a private family app
 
@@ -115,7 +117,7 @@ Allow-list administration and other refinements based on use. Category managemen
 This plan is a living document. It should be revisited:
 
 - At the end of each phase, to confirm scope for the next
-- Whenever a significant open question (see Risks & Dependencies) is resolved
+- Whenever a significant open question (see Section 7, Risks, Dependencies and Open Questions) is resolved
 - As new users are invited and priorities evolve
 
 ---
