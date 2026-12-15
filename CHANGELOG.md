@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.4 — 16 December 2026
+
+**Behind the scenes**
+- The calculations behind your figures (spending pace, today's budget, Daily Budget Alerts, dates, currencies and the CSV file) now have automated tests, run before each release.
+- The code for experimental features is tidier, so features are safer to add, change or remove. Nothing looks or works differently.
+
+---
+
 ## 1.22.3 — 15 December 2026
 
 **Changed**

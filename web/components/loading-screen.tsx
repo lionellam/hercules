@@ -1,6 +1,6 @@
 "use client";
 
-// The experimental loading screen (Specification 4.10, Architecture decision 47): the ship picture and "Hercules"
+// Experiment: loading-screen. The experimental loading screen (Specification 4.10, Architecture decision 47): the ship picture and "Hercules"
 // over the app while it starts, until the Log screen's first data has arrived.
 //
 // It is drawn on the server with the rest of the page, but stays hidden unless the script in the page head

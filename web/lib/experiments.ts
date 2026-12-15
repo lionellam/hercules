@@ -2,20 +2,19 @@
 // hidden until switched on, on each device, from Settings → Experimental features.
 //
 // To add one: give it an entry here, then check it where it appears with useExperiment("its-id")
-// (components/experiments.tsx). When it's ready for everyone, or dropped, remove its entry and the check
-// in the same release. Saved switches for features no longer listed are ignored.
+// (components/experiments.tsx). Mark every place it touches with the comment "Experiment: its-id", so one search finds them
+// all. When it's ready for everyone, or dropped, remove its entry and the check in the same release: the type check points
+// out any check left behind. Saved switches for features no longer listed are ignored.
 
-import { THEMES } from "./themes";
+import { THEMES, type ThemeId } from "./themes";
 
-export type Experiment = {
+type Feature = {
   id: string; // stays the same for as long as the feature is listed; it's the key its switch is saved under
   name: string;
   description: string; // short: one line wide, at most two on a phone
-  // Features that can't be on at the same time as this one: switching this on switches them off (Architecture decision 50)
-  excludes?: string[];
 };
 
-export const EXPERIMENTS: Experiment[] = [
+const FEATURES = [
   // Architecture decision 40: Parse matches merchant names to those already used this month or last month
   {
     id: "known-merchants",
@@ -36,6 +35,20 @@ export const EXPERIMENTS: Experiment[] = [
     name: "Daily Budget Alerts",
     description: "Show an alert when a category nears or goes over today's budget.",
   },
+] as const satisfies readonly Feature[];
+
+// Only the ids of listed features and themes, so a mistyped one, or a check left behind after a feature is removed, fails the
+// type check instead of being silently off
+export type ExperimentId = (typeof FEATURES)[number]["id"] | ThemeId;
+
+export type Experiment = Feature & {
+  id: ExperimentId;
+  // Features that can't be on at the same time as this one: switching this on switches them off (Architecture decision 50)
+  excludes?: readonly ExperimentId[];
+};
+
+export const EXPERIMENTS: readonly Experiment[] = [
+  ...FEATURES,
   // The experimental themes (Architecture decisions 49 to 51), from their one list (decision 53): each turns all the others off
   ...THEMES.map((t) => ({
     id: t.id,

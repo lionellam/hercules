@@ -22,7 +22,7 @@ function subscribe(onChange: () => void) {
 }
 
 const savedChoice = (): Choice => (document.documentElement.dataset.theme as "light" | "dark" | undefined) ?? "system";
-// The status-bar colour: an experimental theme with a fixed look sets its own (Glossy white, Mono black); otherwise the
+// Experiment: themes. The status-bar colour: an experimental theme with a fixed look sets its own (Glossy white, Mono black); otherwise the
 // light or dark colour, as Appearance or the device says (Architecture decision 53)
 const shownColor = (): string => {
   const root = document.documentElement;
@@ -54,7 +54,7 @@ export function ThemeColorSync() {
   return null;
 }
 
-// Keeps the themes' attributes on the page's root element in step with their experimental switches, so switching applies at
+// Experiment: themes. Keeps the themes' attributes on the page's root element in step with their experimental switches, so switching applies at
 // once. The page-head script sets them before the first paint; this takes over once the app is running. As there, only one
 // theme is applied: if more than one was somehow saved, the later one in lib/themes.ts (Architecture decision 53).
 // Rendered once by the app shell

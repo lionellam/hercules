@@ -164,7 +164,7 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
       {categories.length === 0 ? (
         <p className="sub empty">Loading…</p>
       ) : (
-        // panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49)
+        // Experiment: themes. panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49)
         <div className="panel-group">
           {categories.map((c) => (
             <button className="item" key={c.id} onClick={() => setEditing(c)}>

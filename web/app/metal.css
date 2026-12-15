@@ -1,4 +1,4 @@
-/* The experimental Brushed Metal Theme (Specification 4.19, Architecture decision 58): the app as brushed metal, aluminium in
+/* Experiment: metal-theme. The experimental Brushed Metal Theme (Specification 4.19, Architecture decision 58): the app as brushed metal, aluminium in
    light and graphite in dark as Appearance sets, with glossy blue pill buttons for the main actions and chrome pills for the rest. Every rule here
    applies only while data-metal is set on the page's root element, which happens only with the Brushed Metal Theme switch on,
    so with it off none of this file applies. It changes surfaces only: the classic layout stays. The brushed grain is painted
@@ -295,7 +295,7 @@ html:root[data-metal] .field input::placeholder, html:root[data-metal] .amount-f
 /* In a delete confirmation, the expense on a small raised plate */
 html:root[data-metal] .confirm-ref { background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal; border: 1px solid var(--m-plate-edge); box-shadow: var(--m-plate-hi), var(--m-plate-drop); text-shadow: var(--m-engrave); }
 
-/* The undo bar: a steel bar above the tab bar, Undo in blue. Daily Budget Alerts (Specification 4.14): a raised metal plate */
+/* The undo bar: a steel bar above the tab bar, Undo in blue. Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14): a raised metal plate */
 html:root[data-metal] .undo-bar { color: var(--m-steel-text); text-shadow: var(--m-engrave); background: var(--m-steel); border: 1px solid var(--m-steel-edge);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 14px rgba(0,0,0,.3); }
 html:root[data-metal] .undo-bar button { color: var(--m-tab-on); }

@@ -3,9 +3,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { expensesUrl, fmt, summaryUrl, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
-import { cents, paceRows, type PaceRow } from "@/lib/pace";
+import { cents, isOverPace, paceRows, type PaceRow } from "@/lib/pace";
 import type { Category, Expense, SummaryRow } from "@/lib/types";
-import { BurnUp, isOverPace, PaceNote } from "../pace";
+import { BurnUp, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
 import { SkeletonBar, SkeletonCategories, SlowNote } from "../loading";

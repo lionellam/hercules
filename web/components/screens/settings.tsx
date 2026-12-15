@@ -89,7 +89,7 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <h1>Settings</h1>
       </div>
 
-      {/* Each group in a panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49) */}
+      {/* Experiment: themes. Each group in a panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49) */}
       <div className="panel-group">
       <p className="settings-h">Spending</p>
       <button

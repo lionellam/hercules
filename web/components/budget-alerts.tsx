@@ -1,6 +1,6 @@
 "use client";
 
-// Daily Budget Alerts (Specification 4.14, Architecture decision 54), an experimental feature: after a change made in the app,
+// Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14, Architecture decision 54), an experimental feature: after a change made in the app,
 // a toast at the top of the screen when a category reaches 75% of today's budget, goes over it, or goes over its monthly budget.
 // It carries the category's bar from Today by category; tapping it goes to that row on the Log screen, which flashes briefly.
 // Since 1.17.1 it shows after every save into a category that's nearing or over, not once a day.
@@ -12,7 +12,7 @@ import { daysInMonth, localToday } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
 import { useHomeCurrency, useMoney } from "./currency";
 import { useExperiment } from "./experiments";
-import { emptyRow, TodayBar, WarnMark } from "./screens/log";
+import { emptyRow, reduceMotion, TodayBar, WarnMark } from "./today-bar";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
 const SHOW_FOR = 5000;
@@ -20,8 +20,6 @@ const SHOW_FOR = 5000;
 const FILL_AFTER = 400;
 // 1.17.0 kept the alerts shown today on the device under this key; no longer used, so it's removed when the feature runs
 const OLD_SHOWN_KEY = "hercules-budget-alerts";
-
-const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Scrolls the Log screen to a category's row under Today by category, just below the top band, and flashes it
 function goToRow(name: string) {

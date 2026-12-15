@@ -23,6 +23,7 @@ To use the real parser locally, add an Anthropic API key to `.env.local`.
 
 | Command | Purpose |
 |---|---|
+| `npm test` | Test the calculations (pace, today's budget, alerts, dates, currencies, CSV text). Needs no database, key or `.env.local`; the tests are in `tests/` (Architecture decision 60) |
 | `npm run db:migrate` | Apply `db/schema.sql` to `DATABASE_URL` (safe to re-run) |
 | `npm run allow -- add <email>` | Invite someone |
 | `npm run allow -- remove <email>` | Revoke access (their data is kept) |
@@ -38,9 +39,10 @@ Scripts read `.env.local`. To run one against production, pass the URL for that 
 
 Versions follow semantic versioning (Architecture decision 34): **major** for a fundamental change, **minor** for a new feature, **patch** for a fix or small tweak; document-only changes don't change the version.
 
-1. In the same commit as the change, bump the version: `npm version <major|minor|patch> --no-git-tag-version` (updates `package.json` and `package-lock.json`).
-2. Add a short entry to `../CHANGELOG.md`.
-3. After pushing, tag the release and push the tag: `git tag -a vX.Y.Z -m "Version X.Y.Z"` then `git push origin vX.Y.Z`.
+1. Run `npm test`, `npx tsc --noEmit`, `npx eslint .` and `npm run build`.
+2. In the same commit as the change, bump the version: `npm version <major|minor|patch> --no-git-tag-version` (updates `package.json` and `package-lock.json`).
+3. Add a short entry to `../CHANGELOG.md`.
+4. After pushing, tag the release and push the tag: `git tag -a vX.Y.Z -m "Version X.Y.Z"` then `git push origin vX.Y.Z`.
 
 Settings shows the version with the commit and build time, so you can check which version is live.
 
@@ -50,9 +52,9 @@ Settings → Experimental features lists features that are deployed but hidden u
 
 1. Add an entry to `EXPERIMENTS` in `lib/experiments.ts`: an `id` (kept the same while the feature is listed), a `name` and a one-line `description`. If it can't be on at the same time as another feature, list that feature's id in `excludes`; switching this one on then switches the other off.
    - A theme is not added here: add an entry to `THEMES` in `lib/themes.ts` (its switch's id, name and description, the attribute its stylesheet applies under, and a status-bar colour if its look is fixed), a stylesheet whose rules apply only under that attribute, and its import in `app/layout.tsx` (Architecture decision 53). Its switch, the page-head script, `ThemeSync` and the status-bar colour all follow the list, and each theme turns the others off.
-2. Where the feature appears, check it with `useExperiment("its-id")` from `components/experiments.tsx`, and show the feature only when it's on. If the server needs to know, send a flag in the request only when the switch is on (as Intelligent Merchant Selection does with `knownMerchants` in the parse request, Architecture decision 40). A feature that must take effect before the app has started, as Loading Screen does, is instead read by the script in the page head (`app/layout.tsx`), using the same id.
+2. Where the feature appears, check it with `useExperiment("its-id")` from `components/experiments.tsx`, and show the feature only when it's on. Only ids on the list are accepted, so a wrong one fails the type check. Mark each place the feature touches with the comment `Experiment: its-id`, so one search finds them all. If the server needs to know, send a flag in the request only when the switch is on (as Intelligent Merchant Selection does with `knownMerchants` in the parse request, Architecture decision 40). A feature that must take effect before the app has started, as Loading Screen does, is instead read by the script in the page head (`app/layout.tsx`), using the same id.
 3. Ship it as a normal release; it can then be switched on and off without another deploy. A feature needing a database change still needs that change first.
-4. When the feature is kept for everyone, or dropped, remove its entry and its checks in the same release. Saved switches for features no longer listed are ignored.
+4. When the feature is kept for everyone, or dropped, remove its entry and its checks in the same release: search for `Experiment: its-id`, and the type check points out any check left behind. Saved switches for features no longer listed are ignored.
 
 ## Deploying
 

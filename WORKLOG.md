@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 15 December 2026
+Last updated: 16 December 2026
 ```
 
 ---
@@ -4513,3 +4513,26 @@ Last updated: 15 December 2026
 - In order: version headers matched their last Version History rows (Specification 1.36, Architecture 1.12, Test Plan 2.19, Charter 0.18, Project Plan 0.21). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.3; all 98 releases have a tag, local and on GitHub. Every experimental feature is in the Specification, Architecture, Test Plan and Project Plan. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. The links work, every Specification section and Architecture decision mentioned exists, and the worklog is dated.
 - Found and fixed, with the owner's approval: Architecture decision 7 and the Project Plan's risk about model costs said "100 parses per user per day", which could be read as resetting at midnight. Both now say "in any 24 hours", as the Specification does and the app works (Architecture 1.13, Project Plan 0.22).
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 16 December 2026 — Version 1.22.4: Tests for the Calculations, and the Experiments Tidy-up
+
+### What Was Done
+
+- The owner asked whether the code needs refactoring. Having read most of it, the answer was no: it is small, sensibly split, and the database queries are in one place. Two things were worth doing, and the owner chose both. Left alone: the similar closing code on the three cards, and the dark colours written twice in four stylesheets, as changing either would risk looks and behaviour already confirmed. Nothing looks or works differently, so no mockup was drawn.
+- **Tests for the calculations** (Architecture decision 60): `npm test` in `web/` runs 31 tests of spending pace, today's budget, Daily Budget Alerts, dates, currencies and the CSV's text, using the Specification's worked examples where it has them. They use Node's own test runner, so no package was added. They are now part of the checks before every release; they don't run on Vercel.
+- To make the pace rules testable, they moved out of Summary's note into one function, `paceOf` in `web/lib/pace.ts`, which now decides the note and the amber together.
+- **Experiments tidy-up** (decision 39, on the to-do list since 20 November): only listed feature ids are accepted, so a wrong one fails the type check; every place a feature touches has the comment `Experiment: <id>`; and today's budget bar, used by both Log and Daily Budget Alerts, moved from the Log screen's file to `web/components/today-bar.tsx`.
+- Documents: Architecture 1.14, Test Plan 2.20, `CLAUDE.md` and `web/README.md`.
+
+### Checks
+
+- All 31 tests pass. To check that they catch mistakes, ten rules were broken on purpose, one at a time: the tests failed every time.
+- The old and new pace rules gave the same answer for all 313,992 combinations of amount, budget and day tried.
+- **Switch-off path unchanged:** leaving out comments, the compiled parser and every stylesheet are identical to 1.22.3, so what's sent to the language model is too. The page-head script and the list of features are identical, and the code moved out of the Log screen is unchanged.
+- A mistyped feature id was tried, and failed the type check.
+- Type check and build passed; ESLint showed only the one known warning.
+- On the demo account, in the test browser: editing an expense past today's budget filled the bar, turned it amber and showed the alert; Summary showed over pace in amber (bar, note and chart), on pace, under pace and budget used; each of the five themes switched on alone, and Brushed Metal was still on after a reload. No errors in the browser's console. Not tested: Parse with the real model, as its code is unchanged.
+- Slip: the first comparison of the feature list said "identical" because its command hadn't run and two empty files were compared. Run again properly, the lists are identical. Lesson: check that a comparison has something in it.
+- Clean-up: the five test expenses deleted, the demo account removed from the allow-list, and the test browser signed out with its switches cleared. 45 older `[TEST]` rows from 13 and 14 December are still in the local database, in the demo account and already deleted in the app; they were left alone.

@@ -7,7 +7,7 @@ import { stopwatch } from "@/lib/timing";
 const body = z.object({
   text: z.string().trim().min(1).max(500),
   today: realDate,
-  // Sent by the device when Intelligent Merchant Selection is switched on there (Architecture decision 40)
+  // Experiment: known-merchants. Sent by the device when Intelligent Merchant Selection is switched on there (Architecture decision 40)
   knownMerchants: z.boolean().optional(),
 });
 
@@ -31,6 +31,7 @@ export async function POST(req: Request) {
 
   const categories = await getCategories(user.id);
   timer.lap("categories");
+  // Experiment: known-merchants
   let knownMerchants: string[] | undefined;
   if (input.data.knownMerchants) {
     knownMerchants = await monthMerchants(user.id, input.data.today.slice(0, 7));

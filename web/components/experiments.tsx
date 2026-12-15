@@ -2,7 +2,7 @@
 
 // Experimental features page and switches (Specification 4.7). Switches are saved on this device only.
 import { useSyncExternalStore } from "react";
-import { EXPERIMENTS } from "@/lib/experiments";
+import { EXPERIMENTS, type ExperimentId } from "@/lib/experiments";
 
 const STORAGE_KEY = "hercules-experiments";
 const CHANGE_EVENT = "experimentschange";
@@ -34,7 +34,7 @@ function parse(text: string): Record<string, boolean> {
   }
 }
 
-function setSwitch(id: string, on: boolean) {
+function setSwitch(id: ExperimentId, on: boolean) {
   const next = parse(savedText());
   if (on) {
     next[id] = true;
@@ -60,8 +60,8 @@ export function useExperiments(): Record<string, boolean> {
   return useSwitches();
 }
 
-// For a feature's own code: whether it's switched on on this device
-export function useExperiment(id: string) {
+// For a feature's own code: whether it's switched on on this device. Only listed ids are accepted (lib/experiments.ts)
+export function useExperiment(id: ExperimentId) {
   return useSwitches()[id] === true;
 }
 

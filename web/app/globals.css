@@ -147,7 +147,7 @@ textarea::placeholder { color: var(--muted); }
 .no-results span { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; }
 .item mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
 .empty { margin-top: 24px; }
-/* Groups rows for the experimental Glossy Theme's panels (Architecture decision 49); with the theme off it adds no box at all */
+/* Experiment: themes. Groups rows for the experimental Glossy Theme's panels (Architecture decision 49); with the theme off it adds no box at all */
 .panel-group { display: contents; }
 /* Settings (Specification 4.4) */
 .settings-h { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 24px 0 6px; }
@@ -222,10 +222,11 @@ textarea::placeholder { color: var(--muted); }
 .fill.over { background: var(--bad); }
 .fill.warn { background: var(--warn); }
 /* After a save: the fill grows from the old length to the new, and a bar crossing into "Daily budget exceeded" turns amber
-   once full, its note fading in then (components/screens/log.tsx, TodayBar; Architecture decision 56). GROW_MS matches .6s */
+   once full, its note fading in then (components/today-bar.tsx, TodayBar; Architecture decision 56). GROW_MS matches .6s */
 .fill.grow { transition: width .6s cubic-bezier(.22,.8,.3,1), background-color .2s ease; }
 .day-note.after-fill { animation: note-after-fill .2s ease-out .6s both; }
 @keyframes note-after-fill { from { opacity: 0; } }
+/* Experiment: budget-alerts */
 .budget-alert-ring circle.grow { transition: stroke-dasharray .6s cubic-bezier(.22,.8,.3,1); }
 @media (prefers-reduced-motion: reduce) { .fill.grow, .budget-alert-ring circle.grow { transition: none; } .day-note.after-fill { animation: none; } }
 /* Log's Today by category notes (Specification 4.9) */
@@ -348,7 +349,7 @@ textarea::placeholder { color: var(--muted); }
 .undo-bar span { padding: 8px 0; }
 .undo-bar button { background: none; border: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px 10px; cursor: pointer; }
 
-/* Daily Budget Alerts, experimental (Specification 4.14): a toast at the top of the screen, and the flash on the row it goes to.
+/* Experiment: budget-alerts. Daily Budget Alerts, experimental (Specification 4.14): a toast at the top of the screen, and the flash on the row it goes to.
    Used only while its switch is on */
 .budget-alert-region { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px;
                        z-index: 16; pointer-events: none; }
@@ -391,7 +392,7 @@ textarea::placeholder { color: var(--muted); }
 .offline { background: var(--soft); color: var(--muted); font-size: 13px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 16px; }
 .loading { color: var(--muted); font-size: 14px; padding: 40px 20px; text-align: center; }
 
-/* Experimental loading screen (Specification 4.10): white in both themes, shown only when the head script sets
+/* Experiment: loading-screen. Experimental loading screen (Specification 4.10): white in both themes, shown only when the head script sets
    data-splash. "Still loading..." fades in at 3 seconds, and it gives way by itself at 10 */
 .splash { display: none; }
 :root[data-splash] .splash { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;

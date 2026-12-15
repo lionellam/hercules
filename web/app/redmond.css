@@ -1,4 +1,4 @@
-/* The experimental Redmond Theme (Specification 4.18, Architecture decision 57): the app drawn as a late-1990s desktop
+/* Experiment: redmond-theme. The experimental Redmond Theme (Specification 4.18, Architecture decision 57): the app drawn as a late-1990s desktop
    program. Grey bevelled panels, a navy title bar made from each screen's heading, group boxes, sunken white fields, block
    progress bars, checkboxes and radio buttons, a taskbar for the tab bar, dialog windows for the sheets, and a yellow balloon
    tip for the budget alert. Light follows the Standard grey scheme; Dark follows High Contrast Black, as Appearance sets.
@@ -233,7 +233,7 @@ html:root[data-redmond] .confirm-actions { flex-direction: row; flex-wrap: wrap;
 html:root[data-redmond] .confirm-actions .btn { width: auto; flex: 1; max-width: 170px; padding: 0 10px; white-space: nowrap; }
 html:root[data-redmond] .undo-bar { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--d-window), 2px 2px 0 rgba(0,0,0,.3); }
 
-/* Daily Budget Alerts (Specification 4.14): a balloon tip rising from the taskbar, pale yellow with a black edge and a tail */
+/* Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14): a balloon tip rising from the taskbar, pale yellow with a black edge and a tail */
 html:root[data-redmond] .budget-alert-region { top: auto; bottom: calc(env(safe-area-inset-bottom) + 64px); }
 html:root[data-redmond] .budget-alert { position: relative; background: var(--d-tip); color: var(--d-tip-text); border: 1px solid var(--d-tip-edge); border-radius: 10px;
   box-shadow: 2px 2px 0 rgba(0,0,0,.3); animation-name: redmond-alert-in; }

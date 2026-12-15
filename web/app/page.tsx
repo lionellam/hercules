@@ -7,7 +7,7 @@ import { LoadingScreen } from "@/components/loading-screen";
 export default function Page() {
   return (
     <>
-      {/* Hidden unless the experimental Loading Screen is switched on on this device (Specification 4.10) */}
+      {/* Experiment: loading-screen. Hidden unless the experimental Loading Screen is switched on on this device (Specification 4.10) */}
       <LoadingScreen />
       <Suspense fallback={<div className="loading">Loading…</div>}>
         <SignedInApp />

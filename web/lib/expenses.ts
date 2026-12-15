@@ -111,7 +111,7 @@ async function ownsCategory(userId: string, categoryId: number) {
   return rows.length > 0;
 }
 
-// Intelligent Merchant Selection (Architecture decision 40): merchants on this month's and last month's expenses (`month`
+// Experiment: known-merchants. Intelligent Merchant Selection (Architecture decision 40): merchants on this month's and last month's expenses (`month`
 // and the calendar month before it), counting names that differ only in capitals or spaces as one and keeping the
 // spelling used most; at most the 50 used most across both months
 export const MAX_KNOWN_MERCHANTS = 50;

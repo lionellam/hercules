@@ -6,6 +6,20 @@ export type PaceRow = SummaryRow & { id: number; daily: number[] };
 export const expectedBy = (budget: number, day: number, days: number) => (budget * day) / days;
 export const cents = (n: number) => Math.round(n * 100);
 
+// Which of the five pace rules a budgeted category matches, the first that applies (Specification 4.1): over the budget,
+// exactly at it, within 5% of the budget either side of the amount expected by today, ahead of that, or behind it
+export type Pace = "over-budget" | "used" | "on" | "over" | "under";
+export function paceOf(total: number, budget: number, day: number, days: number): Pace {
+  if (cents(total) > cents(budget)) return "over-budget";
+  if (cents(total) === cents(budget)) return "used";
+  const diff = total - expectedBy(budget, day, days);
+  if (Math.abs(diff) <= 0.05 * budget) return "on";
+  return diff > 0 ? "over" : "under";
+}
+
+// Over pace: amber on Summary's bar, note and chart, as Log's "Daily budget exceeded" (1.22.0)
+export const isOverPace = (total: number, budget: number, day: number, days: number) => paceOf(total, budget, day, days) === "over";
+
 // Current month rows built from the expense list, so totals, bars and pace always agree.
 // daily[d] holds each day's spend in cents. Only categories with spending are listed, to keep Summary short.
 export function paceRows(expenses: Expense[], categories: Category[], days: number): PaceRow[] {

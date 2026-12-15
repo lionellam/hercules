@@ -1,4 +1,4 @@
-// Daily Budget Alerts (Specification 4.14, Architecture decision 54): which alert, if any, a change to this month's
+// Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14, Architecture decision 54): which alert, if any, a change to this month's
 // expenses calls for. Measured as Today by category measures it (lib/pace.ts, todayRows), so the two always agree.
 import { cents, todayRows, type TodayRow } from "./pace";
 import type { Category, Expense } from "./types";

@@ -1,4 +1,4 @@
-// The experimental themes, listed once (Architecture decision 53). Each theme's look is its own stylesheet, imported in
+// Experiment: themes. The experimental themes, listed once (Architecture decision 53). Each theme's look is its own stylesheet, imported in
 // app/layout.tsx, whose rules apply only while the theme's attribute is set on the page's root element. Everything else
 // reads this list: the switches (lib/experiments.ts), the page-head script that sets the attribute before the first paint
 // (app/layout.tsx), ThemeSync, which keeps it in step with the switch, and the status-bar colour (components/theme.tsx).
@@ -14,7 +14,7 @@ export type Theme = {
   statusBar?: string; // for a theme with a fixed look whatever Appearance says: the phone's status-bar colour
 };
 
-export const THEMES: Theme[] = [
+const LIST = [
   // Architecture decision 49: a glossy early-2000s look (app/glossy.css). Light only
   {
     id: "glossy-theme",
@@ -54,4 +54,8 @@ export const THEMES: Theme[] = [
     description: "Show the app in brushed metal, with metal buttons.",
     attribute: "metal",
   },
-];
+] as const satisfies readonly Theme[];
+
+// Only the ids listed above, so a wrong one fails the type check (Architecture decision 39)
+export type ThemeId = (typeof LIST)[number]["id"];
+export const THEMES: readonly (Theme & { id: ThemeId })[] = LIST;

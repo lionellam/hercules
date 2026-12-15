@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.19 · Draft
-Last Reviewed: 15 December 2026
+Version 2.20 · Draft
+Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -130,6 +130,7 @@ Produced with AI Assistance (Claude Code)
 | 2.17 | 2026-12-15 | Lionel Lam | M-85: every card has the same shadow as History's days, in light and dark (1.22.2) |
 | 2.18 | 2026-12-15 | Lionel Lam | R-01: the CSV button is solid, in Parse's colours, and outlined in the Mono Theme (1.22.3) |
 | 2.19 | 2026-12-15 | Lionel Lam | Section 6: a Steps column added, as the expected results of S-05 to S-14 were missing from the page on GitHub; S-01 to S-04 split into steps and expected results |
+| 2.20 | 2026-12-16 | Lionel Lam | Section 1: points to the automated tests of the calculations (Architecture decision 60) |
 
 ---
 
@@ -138,6 +139,8 @@ Produced with AI Assistance (Claude Code)
 A complete, human-readable set of test steps for the Hercules web app. Each test case says what to do and what you should see, so anyone can run it by hand on a phone or computer and record the result. The command-line proof of concept has its own plan in `poc/TEST_PLAN.md`.
 
 Run the whole plan before a large release, and the relevant sections after a smaller change. Section 6 is a short check to run on the live app after every deploy.
+
+The calculations behind the figures (pace, today's budget, alerts, dates, currencies and the CSV's text) also have automated tests, which Claude runs before every release with `npm test` in `web/` (Architecture decision 60). They don't replace the test cases here, which check what the app shows.
 
 ## 2. Where to Test
 

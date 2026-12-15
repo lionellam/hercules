@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { fmt } from "@/lib/client";
 import { shortDay } from "@/lib/dates";
-import { cents, expectedBy, type PaceRow } from "@/lib/pace";
+import { cents, expectedBy, isOverPace, paceOf, type PaceRow } from "@/lib/pace";
 import { useMoney } from "./currency";
 
 function AlertIcon() {
@@ -17,18 +17,13 @@ function AlertIcon() {
   );
 }
 
-// More than 5% of the budget ahead of the amount expected by today, but not over the budget: amber on Summary's bar, note and
-// chart, as Log's "Daily budget exceeded" (Specification 4.1, 1.22.0)
-export function isOverPace(total: number, budget: number, day: number, days: number) {
-  return cents(total) < cents(budget) && total - expectedBy(budget, day, days) > 0.05 * budget;
-}
-
-// "On pace" allows 5% of the budget either side of the amount expected by today
+// The words for each pace rule (lib/pace.ts, paceOf)
 export function PaceNote({ total, budget, day, days }: { total: number; budget: number; day: number; days: number }) {
   const money = useMoney();
   const left = budget - total;
   const leftText = day < days ? `${money(left)} left, about ${money(left / (days - day))}/day` : `${money(left)} left today`;
-  if (cents(total) > cents(budget)) {
+  const pace = paceOf(total, budget, day, days);
+  if (pace === "over-budget") {
     return (
       <p className="pace bad">
         <AlertIcon />
@@ -36,11 +31,11 @@ export function PaceNote({ total, budget, day, days }: { total: number; budget: 
       </p>
     );
   }
-  if (cents(total) === cents(budget)) return <p className="pace"><span><b>Budget used</b> · {money(0)} left</span></p>;
+  if (pace === "used") return <p className="pace"><span><b>Budget used</b> · {money(0)} left</span></p>;
   const diff = total - expectedBy(budget, day, days);
-  if (Math.abs(diff) <= 0.05 * budget) return <p className="pace"><span><b>On pace</b> · {leftText}</span></p>;
+  if (pace === "on") return <p className="pace"><span><b>On pace</b> · {leftText}</span></p>;
   // Over pace: an amber mark and amber bold words; the amount left stays grey
-  if (diff > 0) {
+  if (pace === "over") {
     return (
       <p className="pace warn">
         <AlertIcon />

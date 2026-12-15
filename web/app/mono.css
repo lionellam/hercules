@@ -1,4 +1,4 @@
-/* The experimental Mono Theme (Specification 4.13, Architecture decision 51): high-contrast white on pure black, a monospaced
+/* Experiment: mono-theme. The experimental Mono Theme (Specification 4.13, Architecture decision 51): high-contrast white on pure black, a monospaced
    font, thin outlined boxes, and colour kept for meaning. Dark only. Every rule here applies only while data-mono is set on the
    page's root element, which happens only with the Mono Theme switch on, so with it off none of this file applies.
    As with the other themes, the sign-in page keeps its usual look (1.16.0). Mockups: design/mono-theme-mockups.html */
@@ -126,7 +126,7 @@ html:root[data-mono] .confirm-sheet { background: var(--bg); border-top: 1px sol
 }
 html:root[data-mono] .confirm-ref { border-color: var(--m-box); border-radius: 8px; }
 html:root[data-mono] .undo-bar { border-radius: 8px; box-shadow: none; }
-/* Daily Budget Alerts (Specification 4.14): a black toast with a white outline; the row it goes to flashes dark grey with a white outline */
+/* Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14): a black toast with a white outline; the row it goes to flashes dark grey with a white outline */
 html:root[data-mono] .budget-alert { background: var(--bg); border-color: var(--text); border-radius: 8px; box-shadow: none; }
 html:root[data-mono] .budget-alert-flash { --flash-tint: #1a1a1a; --flash-edge: #ffffff; }
 

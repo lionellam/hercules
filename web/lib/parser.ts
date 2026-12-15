@@ -22,7 +22,7 @@ export type ParseResult = {
 
 const MODEL = process.env.HERCULES_MODEL ?? "claude-haiku-5-5";
 
-// Intelligent Merchant Selection (Architecture decision 40): only added when there are merchants to match
+// Experiment: known-merchants. Intelligent Merchant Selection (Architecture decision 40): only added when there are merchants to match
 function merchantRule(knownMerchants: string[]) {
   if (!knownMerchants.length) return "";
   return `
@@ -124,7 +124,7 @@ function standInParse(raw: string, categories: string[], today: string, defaultC
   };
   const amount = raw.match(/\$?\s?(\d+(?:\.\d{1,2})?)/);
   const merchant = raw.match(/\bat\s+([A-Z][\w'&]*(?:\s+[A-Z][\w'&]*)*)/);
-  // A rough stand-in for Intelligent Merchant Selection: a known merchant any of whose words is typed
+  // Experiment: known-merchants. A rough stand-in for Intelligent Merchant Selection: a known merchant any of whose words is typed
   const words = raw.toLowerCase().split(/[^a-z0-9&']+/).filter((w) => w.length > 2);
   const known = knownMerchants.find((m) => m.toLowerCase().split(/[^a-z0-9&']+/).some((w) => w.length > 2 && words.includes(w)));
   const category =

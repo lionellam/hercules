@@ -1,4 +1,4 @@
-/* The experimental Glass Theme (Specification 4.12, Architecture decision 50): frosted-glass surfaces floating over a
+/* Experiment: glass-theme. The experimental Glass Theme (Specification 4.12, Architecture decision 50): frosted-glass surfaces floating over a
    soft, colourful backdrop, in light or dark as Appearance sets. Every rule here applies only while data-glass is set on
    the page's root element, which happens only with the Glass Theme switch on, so with it off none of this file applies.
    The blur is used only on surfaces that float over content; the scrolling content's cards are see-through without it,
@@ -107,7 +107,7 @@ html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--
 html:root[data-glass] .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
 html:root[data-glass] .undo-bar { bottom: calc(env(safe-area-inset-bottom) + 86px); border-radius: 999px; color: var(--text); padding-left: 18px; }
 html:root[data-glass] .undo-bar button { color: var(--g-tint); }
-/* Daily Budget Alerts (Specification 4.14): a frosted card, like the other floating surfaces */
+/* Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14): a frosted card, like the other floating surfaces */
 html:root[data-glass] .budget-alert { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
   background: var(--g-strong); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), var(--g-drop); }
 
