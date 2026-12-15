@@ -4363,7 +4363,7 @@ Last updated: 15 December 2026
 - Audit of `web/app/glass.css`: History's days use `--g-day-drop` (1.20.8), with light and dark values. The content cards (Log's Today and Today by category, Summary's cards, the Settings and Categories & budgets groups, the Currency and Experimental features lists) still had the first shadow from 1.13.0, `0 4px 14px` grey-blue at 8%, the same in light and dark: faint in light and invisible in dark. Buttons, the currency button and the Settings icons have their own small shadow, and the floating surfaces (tab bar, sheets, confirmations, budget alerts) their own large one, in both looks. Log's box and History's search have an outline but no shadow.
 - Proposed: the cards take History's shadow, and (optional) Log's box and History's search take the buttons' small shadow. Mockup `design/glass-card-shadow-mockups.html` (Log, Summary, Settings and History, light and dark, Now beside Proposed, each change on its own switch). **The owner chose the cards only.**
 - `web/app/glass.css`: the content cards' shadow is `var(--g-hi), var(--g-day-drop)`. Text boxes unchanged.
-- Specification 1.33 (Section 4.12), Architecture 1.09 (decision 50), Test Plan 2.17 (M-85), the CHANGELOG and the mockup page (notes the choice). The drawings on Application Screens and in the guide don't show the Glass Theme's cards, so they are unchanged.
+- Specification 1.33 (Section 4.12), Architecture 1.09 (decision 50), Test Plan 2.17 (M-85), the CHANGELOG and the mockup page (notes the choice). The drawings on Application Screens and in the guide don't show the Glass Theme's cards, so they are unchanged. *(Wrong, corrected the same day in the integrity check below: Application Screens' drawing 9.6 does show a card.)*
 - Version 1.22.2 (a patch: a fix to an experimental theme).
 
 ### Checks
@@ -4385,3 +4385,18 @@ Last updated: 15 December 2026
 - `Hercules.command`: it opened a folder that no longer exists, by its full path on the owner's Mac. It now finds the `poc` folder beside itself, so it works wherever the repository is.
 - Checks: every file link in the README resolves; the script's syntax is valid, and run from another folder it reaches `poc/`, its `venv` and `cli.py`. The command-line app itself wasn't started.
 - Documents and the proof of concept's launcher only, so the app version stays at 1.22.2.
+
+---
+
+## 15 December 2026 — Document Integrity Check After 1.22.2
+
+- Since the last check (`311a6d1`), 13 commits: versions 1.22.0 to 1.22.2, Application Screens' new captions, the user guide's rewrite, the Glass Theme mockups and the README check. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.33, Architecture 1.09, Test Plan 2.17, Charter 0.17, Project Plan 0.19). `web/package.json`, its lock file and the CHANGELOG read 1.22.2; all 97 releases in the CHANGELOG have a tag, local and on GitHub, and v1.21.1 to v1.22.2 are annotated tags on their release commits. The 14 user guide pictures were identical to their Application Screens drawings. The public pages broke no content rule; the live home page, guide, screens and flow pages matched the repository. The links in the documents and READMEs lead to files that exist, and the worklog is dated. The rewritten user guide was read in full against the app. The Charter and Project Plan needed nothing.
+- Found and fixed, with the owner's approval:
+  1. Application Screens drawing 9.6 (Glass) still had the cards' old faint shadow: it now has 1.22.2's.
+  2. The 1.22.2 worklog entry said no drawing shows the Glass Theme's cards, which hadn't been checked and was wrong: corrected in place, with a note. Lesson: look at the theme's own drawing before writing that the drawings are unchanged.
+  3. The Expense Flow still showed version 1.22.0: now 1.22.2, in its top line and its header comment. The last check found the same slip, so `CLAUDE.md`'s version step now includes it.
+  4. Caption 5.4 said "Look back at previous months", but Summary offers only the current month and the one before: now "Look back at the previous month", with "last month's spending".
+  5. Caption 5.1 read "to a CSV" in the guide and "to CSV" on Application Screens: now "to CSV" in both.
+  6. The guide mixed curly and straight apostrophes and quotes: straight in its text, as on Application Screens. Curly quotes inside the drawings stay, as the app shows them. A code comment on Application Screens said "one-line caption": now "short caption".
+- Documents only, so the app version stays at 1.22.2.
