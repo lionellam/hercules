@@ -4350,3 +4350,6 @@ Last updated: 15 December 2026
 - With the theme off nothing changes: the changed variable is inside `html:root[data-glass]`.
 - `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
 - Clean-up: no test expenses were made; the test browser's Appearance and experimental switches cleared, as they were before, and it signed out (`/api/auth/session` empty), as it was before; `npm run allow -- remove demo@example.com` run; the local servers stopped.
+
+### Assumptions and Notes
+- **Confirmed (15 December 2026):** after the deploy, the owner checked on their phone that in the Glass Theme's light look the chosen option in Appearance and Summary's months looks centred on its track, with dark and the tab bar unchanged.
