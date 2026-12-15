@@ -1,8 +1,10 @@
+# Project Hercules — Project Charter
+
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.17 · Draft
-Last Reviewed: 11 December 2026
+Version 0.18 · Draft
+Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -27,6 +29,7 @@ Produced with AI Assistance (Claude Code)
 | 0.15 | 2026-11-20 | Lionel Lam | Integrity check: the security question is marked addressed (Architecture decision 41); merchant names are also sent to the model when Intelligent Merchant Selection is on |
 | 0.16 | 2026-11-22 | Lionel Lam | Constraints: Intelligent Merchant Selection sends this month's and last month's merchant names (1.5.6) |
 | 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Phase 3 notes daily budgets on the Log screen and the experimental Daily Budget Alerts, delivered early; the data model points to Specification Section 5 for the full schema |
+| 0.18 | 2026-12-15 | Lionel Lam | Accuracy review: title added; the dashboard non-goal notes the daily budget bars and Daily Budget Alerts, delivered early; the core flow covers any device and the review card; the data model is no longer marked proposed; small wording fixes |
 
 ---
 
@@ -43,15 +46,15 @@ The objectives of this project are to address a personal need to manage and trac
 
 ## 2. Problem Statement
 
-Friction of maintaining an up-to-date expense and budget log can be due to the fiddly and cumbersome nature of some expense tracker apps. This project aims to reduce this friction by employing a Natural Language Interface. For personal and home use – this project aims to deliver a working solution without the expense of recurring subscriptions that is pervasive of the competing alternatives (i.e. YNAB, etc.) available on the market. Running costs are kept minimal (model usage capped at US$5 per month; hosting on free tiers).
+Friction of maintaining an up-to-date expense and budget log can be due to the fiddly and cumbersome nature of some expense tracker apps. This project aims to reduce this friction by employing a Natural Language Interface. For personal and home use – this project aims to deliver a working solution without the expense of recurring subscriptions common among the alternatives on the market (e.g. YNAB). Running costs are kept minimal (model usage capped at US$5 per month; hosting on free tiers).
 
 ## 3. Goals / Non-Goals
 
 **Goals**
 
 - Natural language expense entry, parsed into structured data
-- Confirmation screen to review/edit before saving (i.e. human-in-the-loop)
-- Budget/expenses tracking by category (i.e. food, rent, shopping etc.)
+- Review card to check and edit before saving (human-in-the-loop)
+- Budget/expenses tracking by category (e.g. food, rent, shopping)
 - Invite-only access via Google sign-in, restricted to an allow-list of family members and close friends
 - Private data per account — no shared visibility between users
 - Installable on the phone's home screen as a Progressive Web App (PWA)
@@ -62,7 +65,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - Converting between currencies (each person chooses a default currency, delivered November 2026; totals count only that currency, and spending in others is shown separately, not added in)
 - Bank/account sync or import
 - Receipt photo / OCR capture
-- Dashboard for expenses and budget visualization beyond the monthly summary
+- Dashboard for expenses and budget visualization beyond the monthly summary (daily budget bars on the Log screen and the experimental Daily Budget Alerts were delivered early, November–December 2026)
 - Native mobile app / app store distribution
 - Self-hosting / on-premises deployment (possible future option)
 - Offline expense logging
@@ -71,9 +74,9 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 ## 4. Core User Flow
 
 1. User signs in with Google (allow-listed accounts only)
-2. User enters a natural language expense (text only) on their phone
+2. User enters a natural language expense (text only) on their phone, tablet or computer
 3. Language model (Claude Haiku 5.5) parses the input into structured fields
-4. App displays a confirmation screen with editable fields
+4. App displays a review card with editable fields, over the Log screen
 5. User reviews, corrects if needed, and saves
 6. Data is saved to a cloud-hosted database, scoped to the user's account
 
@@ -88,7 +91,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - **Hosting:** Vercel (free Vercel address for now)
 - **Proof of concept:** the Python CLI (Phi-4 via Ollama, SQLite) remains as a separate, local, experimental tool
 
-## 6. Data Model (High-Level, Proposed)
+## 6. Data Model (High-Level)
 
 - **User —** Google account, email, allow-listed, default currency
 - **Expense —** amount, currency, category, date, merchant, remarks, and the original text as typed

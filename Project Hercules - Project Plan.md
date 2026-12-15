@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.19 · Draft 
-Last Reviewed: 13 December 2026
+Version 0.20 · Draft 
+Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -29,6 +29,7 @@ Produced with AI Assistance (Claude Code)
 | 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Budget Tracking includes the experimental Daily Budget Alerts; new Experimental features line naming all six switches; Phase 3 notes daily budgets and Daily Budget Alerts, delivered early; the privacy risk includes the merchant names sent by Intelligent Merchant Selection, as in the Charter |
 | 0.18 | 2026-12-12 | Lionel Lam | Document integrity check: the Experimental features line names the Redmond Theme too |
 | 0.19 | 2026-12-13 | Lionel Lam | The Experimental features line names the Brushed Metal Theme too (1.20.0) |
+| 0.20 | 2026-12-15 | Lionel Lam | Problem statement wording tidied, as in the Charter |
 
 ---
 
@@ -40,7 +41,7 @@ The Phase 1 proof of concept — a Python CLI using a locally-hosted model (Phi-
 
 ## 2. Problem Statement
 
-Friction of maintaining an up-to-date expense and budget log can be due to the fiddly and cumbersome nature of some expense tracker apps. This project aims to reduce this friction by employing a natural language interface. For personal and home use, this project aims to deliver a working solution without the expense of recurring subscriptions that is pervasive of the competing alternatives (i.e. YNAB, etc.) available on the market.
+Friction of maintaining an up-to-date expense and budget log can be due to the fiddly and cumbersome nature of some expense tracker apps. This project aims to reduce this friction by employing a natural language interface. For personal and home use, this project aims to deliver a working solution without the expense of recurring subscriptions common among the alternatives on the market (e.g. YNAB).
 
 ## 3. Project Objectives
 

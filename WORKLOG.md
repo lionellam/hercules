@@ -4460,3 +4460,15 @@ Last updated: 15 December 2026
   4. Decision 40: "the known gap below" is described above it, so it now says "above".
 - Not checked, as before: what lives in the owner's accounts (the Vercel plan, the spend limit, Neon's region and the live database address).
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Project Charter: Accuracy Review
+
+- The owner asked for a check of the Project Charter. Its facts were compared with the Specification, Architecture, Project Plan, CHANGELOG and code: no wrong facts. Dates, early deliveries, the data model, the starter categories, the currency rules, the privacy note and the security review all match.
+- Fixed, with the owner's approval:
+  - **Project Charter 0.18:** a title, as the other documents have; the dashboard non-goal notes the daily budget bars and Daily Budget Alerts, delivered early; the core flow says phone, tablet or computer, and the review card (also in the Goals) rather than a confirmation screen; the data model is no longer marked "Proposed"; "i.e." corrected and the problem statement's last awkward phrase reworded.
+  - **Project Plan 0.20:** the same sentence in its problem statement.
+  - **Specification 1.35:** the Purpose said its features were in Sections 4.1–4.17; they run to 4.19.
+- Noted: the documents searched hold no results for two success criteria (under 30 seconds to log a day's expenses; under 10% needing manual correction). The second could be measured from `was_edited`, if the owner wants.
+- Documents only, so the app version stays at 1.22.3.

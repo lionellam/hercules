@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.34 · Draft 
+Version 1.35 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -144,12 +144,13 @@ Produced with AI Assistance (Claude Code)
 | 1.32 | 2026-12-15 | Lionel Lam | Glass Theme: in light, the chosen option's shadow stays close under it, so it looks centred on its track (Section 4.12) (1.22.1) |
 | 1.33 | 2026-12-15 | Lionel Lam | Glass Theme: every card has the same soft shadow all round as History's days, in light and dark (Section 4.12) (1.22.2) |
 | 1.34 | 2026-12-15 | Lionel Lam | Summary's CSV button is solid, in the main buttons' colours, in the classic light and dark look (Section 4.5) (1.22.3) |
+| 1.35 | 2026-12-15 | Lionel Lam | The Purpose's section range runs to 4.19, covering the Redmond and Brushed Metal themes |
 
 ---
 
 ## 1. Purpose
 
-Define, at an implementation-ready level of detail, how the Hercules web app behaves: logging an expense in natural language, from text input through to a saved, structured record (Section 4), and the screens and features around it — History, Summary, Settings, categories and budgets, currencies, the CSV download and the experimental features (Sections 4.1–4.17) — together with the data model, the boundary of AI involvement, and the open questions still to be resolved.
+Define, at an implementation-ready level of detail, how the Hercules web app behaves: logging an expense in natural language, from text input through to a saved, structured record (Section 4), and the screens and features around it — History, Summary, Settings, categories and budgets, currencies, the CSV download and the experimental features (Sections 4.1–4.19) — together with the data model, the boundary of AI involvement, and the open questions still to be resolved.
 
 It is the reference for what the app should do. The Architecture describes how it is built, and the Test Plan how to check it. Exact values such as sizes and timings are recorded here, so changes can be made deliberately.
 
