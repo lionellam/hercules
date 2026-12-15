@@ -4413,3 +4413,12 @@ Last updated: 15 December 2026
 - Tests: `tsc`, `eslint` (the one known warning) and the build passed; the first build stopped on a duplicate file iCloud had made in `.next` ("LOG 2"), and passed once `.next` was deleted. On the demo account, at phone size: the button is black with white text in light and near-white with dark text in dark, 36px high; with each of the five themes' styles applied in turn, light and dark, each kept its own button; the CSV download still answers with the month's file. The guide's 14 pictures match Application Screens.
 - Clean-up: no test data was created; the test browser was signed out, the demo account removed from the local allow-list, and the local servers stopped.
 - **Confirmed (15 December 2026):** after the deploy, the owner checked on their phone that Settings shows 1.22.3, that Summary's CSV button is solid in classic light and dark and smaller than Parse, that tapping it still gives the month's file, and that it stays outlined in the Mono Theme.
+
+---
+
+## 15 December 2026 — Document Integrity Check After 1.22.3
+
+- Since the last check (`790e622`), two commits: version 1.22.3 and its worklog confirmation. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.34, Architecture 1.10, Test Plan 2.18, Charter 0.17, Project Plan 0.19). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.3; all 98 releases have a tag, local and on GitHub, and v1.22.3 is an annotated tag on its release commit. Outside the history entries, no document still describes the classic CSV button as outlined. The 14 user guide pictures and their drawing styles matched Application Screens. The public pages broke no content rule; the four live pages matched the repository. The links in the documents and READMEs lead to files that exist, and the worklog is dated. The Charter and Project Plan needed nothing.
+- Found and fixed, with the owner's approval: Application Screens and the guide still defined the old CSV outline's grey (`--m-edge`), which nothing used after 1.22.3. Removed from both; nothing looks different.
+- Documents only, so the app version stays at 1.22.3.
