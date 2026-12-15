@@ -4438,3 +4438,12 @@ Last updated: 15 December 2026
   7. Found while checking the fixes: the `||` in decision 42's command counted as table borders, so GitHub cut the row off partway. Now escaped, and the row shows in full.
 - Not checked, as they live in the owner's accounts: the Vercel plan, the US$5 spend limit, Neon's region and the live database address (`sslmode`, Known Gaps).
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Test Plan: Section 6's Missing Column
+
+- Found during the Architecture review: Section 6's table (After Every Deploy) had three columns, but S-05 to S-14 had four cells, and GitHub drops the extra one, so their expected results didn't show on the page.
+- Test Plan 2.19: the table has a Steps column, with the same headings as the other sections, and S-01 to S-04, which had their steps in the name or the expected result, are split to match. What is checked hasn't changed.
+- Checked with GitHub's own formatter: every row of the table shows all four cells. Every other table in the Specification, Architecture, Test Plan, Charter and Project Plan already had matching columns.
+- Documents only, so the app version stays at 1.22.3.

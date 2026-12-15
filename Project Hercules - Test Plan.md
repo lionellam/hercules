@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.18 · Draft
+Version 2.19 · Draft
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -129,6 +129,7 @@ Produced with AI Assistance (Claude Code)
 | 2.16 | 2026-12-15 | Lionel Lam | M-85: in light, the chosen option looks centred on its track (1.22.1) |
 | 2.17 | 2026-12-15 | Lionel Lam | M-85: every card has the same shadow as History's days, in light and dark (1.22.2) |
 | 2.18 | 2026-12-15 | Lionel Lam | R-01: the CSV button is solid, in Parse's colours, and outlined in the Mono Theme (1.22.3) |
+| 2.19 | 2026-12-15 | Lionel Lam | Section 6: a Steps column added, as the expected results of S-05 to S-14 were missing from the page on GitHub; S-01 to S-04 split into steps and expected results |
 
 ---
 
@@ -647,12 +648,12 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 
 A quick check on the live app after each deploy. Use your own account, and remove anything you add.
 
-| ID | Check | Expected result |
-|---|---|---|
-| S-01 | Sign in with Google | The Log screen opens |
-| S-02 | Each tab opens | Log, History, Summary and Settings all load with your data, and Settings → Categories & budgets lists your categories |
-| S-03 | Log and remove a test expense | Parse `[TEST] coffee 1.00` → **Save expense** → it appears under Today → open it → Delete → confirm. The expense disappears and the totals return to what they were |
-| S-04 | Summary figures | This month's total and pace notes look right for your spending |
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| S-01 | Sign in | Open the live app and sign in with Google | The Log screen opens |
+| S-02 | Each tab opens | Open **Log**, **History**, **Summary** and **Settings**, then Settings → **Categories & budgets** | Each screen loads with your data, and Categories & budgets lists your categories |
+| S-03 | Log and remove a test expense | On Log, parse `[TEST] coffee 1.00` → **Save expense**. Open it under Today → **Delete** → confirm | After saving, the expense appears under Today. After deleting, it disappears and the totals return to what they were |
+| S-04 | Summary figures | Open **Summary** on this month | The total and pace notes look right for your spending |
 | S-05 | Signed-out data check | In a private browser window, open `/api/expenses?month=` with this month (for example `2026-11`) on the live address | `{"error":"Not signed in"}` |
 | S-06 | User guide, application screens, expense flow and source code | Open https://lionellam.github.io/hercules/, then each of its four cards. On the user guide, Application Screens and Expense flow pages, tap **← Hercules home** at the top | The home page loads with its four cards two by two (one column on a phone); they open the user guide (`userguide.html`), Application Screens (`screens.html`), Expense flow (`flow.html`) and the repository on GitHub. From each of those three pages, **← Hercules home** returns to the home page |
 | S-07 | Version | Settings → look at the bottom, above the tab bar | After a release, the version matches the newest entry in `CHANGELOG.md`, the short code matches the latest commit, and "Last updated" is the time of this deploy |
