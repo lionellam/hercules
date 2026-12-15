@@ -1,7 +1,7 @@
 # Project Hercules — Architecture
 
 ```
-Version 1.12 · Draft
+Version 1.13 · Draft
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -122,6 +122,7 @@ Produced with AI Assistance (Claude Code)
 | 1.10 | 2026-12-15 | Lionel Lam | Decision 35: the CSV button is solid, like Parse, in the classic look (1.22.3) |
 | 1.11 | 2026-12-15 | Lionel Lam | Accuracy review: replaced wording struck through in decisions 35, 40, 54 and 58; decision 39 names all eight experimental features; decision 31's list of shared code brought up to date; a note on how decisions are numbered; decision 42's command shows in full; small fixes to decisions 28, 49, 54 and 58 |
 | 1.12 | 2026-12-15 | Lionel Lam | Second accuracy review: decision 47's half second counts from when the app's script starts; decision 51 notes the five themes; small wording fixes to decisions 40 and 56 |
+| 1.13 | 2026-12-15 | Lionel Lam | Integrity check: decision 7's parse limit is worded as in the Specification (any 24 hours) |
 
 ---
 
@@ -185,7 +186,7 @@ Decisions are numbered in the order they were made and grouped here by topic, so
 | 4 | **Expense text may be sent to a cloud model provider**, using a provider whose API data is not used for training | Enables a hosted app without running inference at home. Accepted trade-off against the earlier local-only privacy stance. *Updated 20 November 2026 (1.5.0):* with the experimental Intelligent Merchant Selection switched on, the merchant names from the current month's expenses are sent with each entry too (decision 40). *Updated 22 November 2026 (1.5.6):* this month's and last month's merchant names |
 | 5 | **Anthropic, Claude Haiku 5.5** (`claude-haiku-5-5`), with structured outputs | Fast and inexpensive (US$0.10 / US$0.50 per million input/output tokens); simple extraction is well within its abilities; structured outputs guarantee valid JSON, removing parse failures seen with the local model. Swapping models later is a configuration change. Gemini's free tier was considered (26 Oct 2026) but not chosen: its terms allow free-tier inputs to be used to improve Google's products, conflicting with decision 4, while Haiku's expected cost is only around US$0.10/month |
 | 6 | **Cloud model only** for the web app | A cloud-hosted app cannot reach Ollama on a home machine. The parser code is kept tidy enough to add another backend later |
-| 7 | **Cost guards:** US$5/month spend limit on the Anthropic account; 100 parses per user per day in the app | Normal use costs cents per month; the limits protect against bugs or misuse |
+| 7 | **Cost guards:** US$5/month spend limit on the Anthropic account; 100 parses per user in any 24 hours in the app | Normal use costs cents per month; the limits protect against bugs or misuse |
 
 ### 3.3 Hosting and data
 

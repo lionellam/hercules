@@ -4504,3 +4504,12 @@ Last updated: 15 December 2026
   9. 4.10: the loading screen's half second counts from when the app's script starts, as in the Architecture. Stray divider lines and blank lines tidied.
 - Noticed in the app, not changed: the retire message says "from Categories", though the page is now Categories & budgets; and "Delete this expense?" shows the amount without its currency.
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Document Integrity Check After the Day's Reviews
+
+- Since the last check, only documents had changed: the reviews of the Architecture (twice), Test Plan, Charter, Project Plan and Specification. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.36, Architecture 1.12, Test Plan 2.19, Charter 0.18, Project Plan 0.21). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.3; all 98 releases have a tag, local and on GitHub. Every experimental feature is in the Specification, Architecture, Test Plan and Project Plan. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. The links work, every Specification section and Architecture decision mentioned exists, and the worklog is dated.
+- Found and fixed, with the owner's approval: Architecture decision 7 and the Project Plan's risk about model costs said "100 parses per user per day", which could be read as resetting at midnight. Both now say "in any 24 hours", as the Specification does and the app works (Architecture 1.13, Project Plan 0.22).
+- Documents only, so the app version stays at 1.22.3.

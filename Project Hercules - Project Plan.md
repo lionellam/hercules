@@ -1,7 +1,7 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.21 · Draft 
+Version 0.22 · Draft 
 Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -31,6 +31,7 @@ Produced with AI Assistance (Claude Code)
 | 0.19 | 2026-12-13 | Lionel Lam | The Experimental features line names the Brushed Metal Theme too (1.20.0) |
 | 0.20 | 2026-12-15 | Lionel Lam | Problem statement wording tidied, as in the Charter |
 | 0.21 | 2026-12-15 | Lionel Lam | Accuracy review: the privacy line says other invited users can't see your expenses; the review card is named as in the Charter; Phase 3 lists spending pace; the risks include the November security review; the features point to the Specification; small wording fixes |
+| 0.22 | 2026-12-15 | Lionel Lam | Integrity check: the parse limit is worded as in the Specification (any 24 hours) |
 
 ---
 
@@ -106,7 +107,7 @@ Allow-list administration and other refinements based on use. Category managemen
 - Parsing reliability is dependent on the chosen language model's performance on free-form, informal text
 - Expense text is sent to a cloud model provider (Anthropic) for parsing, and, with the experimental Intelligent Merchant Selection on, this month's and last month's merchant names — accepted, on the basis that API data is not used for training
 - Dependency on third-party services: Anthropic (model), Vercel (hosting), Neon (database), Google (sign-in)
-- Model usage costs — mitigated by a US$5 monthly spend limit on the Anthropic account and a limit of 100 parses per user per day
+- Model usage costs — mitigated by a US$5 monthly spend limit on the Anthropic account and a limit of 100 parses per user in any 24 hours
 - Users need a Google account to sign in
 - Security of user data and API keys — addressed by a security review on 20 November 2026, which found access checks, database queries and secret handling sound; security headers and a framework update followed in 1.5.1 (Architecture decision 41). Two low-priority hardening items are set aside
 - The allow-list is managed manually (an `allowed_emails` database table, using `npm run allow`) until an administration screen is built
