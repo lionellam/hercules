@@ -24,8 +24,9 @@ html:root[data-glass] {
   /* The segment track, raised from its card (1.20.11): a bright edge, a highlight along its top inside edge, a faint shade along its
      bottom and a soft shadow below */
   --g-seg-edge: rgba(255,255,255,.75); --g-seg-bg: rgba(120,130,160,.14);
-  /* The chosen segment (1.20.12): solid white with a deeper shadow, on a faint grey-blue track, so it stands out in light */
-  --g-seg-thumb: #fff; --g-seg-thumb-drop: 0 1px 2px rgba(30,40,70,.12), 0 3px 10px rgba(30,40,70,.14);
+  /* The chosen segment (1.20.12): solid white with a deeper shadow, on a faint grey-blue track, so it stands out in light.
+     Its shadow stays close under it (1.22.1): a longer one darkened the gap below, so it looked lower than centre on the track */
+  --g-seg-thumb: #fff; --g-seg-thumb-drop: 0 1px 2px rgba(30,40,70,.12), 0 1px 4px rgba(30,40,70,.1);
   --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(30,40,70,.08), 0 1px 2px rgba(30,40,70,.1), 0 3px 10px rgba(30,40,70,.08);
   --g-blur: blur(22px) saturate(180%);
 }

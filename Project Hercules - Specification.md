@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.31 · Draft 
-Last Reviewed: 14 December 2026
+Version 1.32 · Draft 
+Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -141,6 +141,7 @@ Produced with AI Assistance (Claude Code)
 | 1.29 | 2026-12-14 | Lionel Lam | Brushed Metal Theme: the current tab's rings stay round and smooth in a wide window (Section 4.19) (1.21.1) |
 | 1.30 | 2026-12-14 | Lionel Lam | Document integrity check: Escape added to the ways a sheet closes (Section 4.2) and to the review card's tapping outside (Section 4.15) |
 | 1.31 | 2026-12-14 | Lionel Lam | Over pace on Summary is amber, as Log's "Daily budget exceeded": the bar, a warning mark, the words "$X over pace" and the burn-up chart (Sections 4.1 and 4.15). Glossy Theme: **CSV** is blue, like **Parse** and **Save** (Section 4.11) (1.22.0) |
+| 1.32 | 2026-12-15 | Lionel Lam | Glass Theme: in light, the chosen option's shadow stays close under it, so it looks centred on its track (Section 4.12) (1.22.1) |
 
 ---
 
@@ -513,7 +514,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |
-| Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track raised from its card like a glass bar, with a bright edge, a highlight along its top, a faint shade along its bottom and a soft shadow below; in light the track is a faint grey-blue and the chosen option solid white, so it stands out as clearly as in dark: the month on Summary, the Appearance choice |
+| Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track raised from its card like a glass bar, with a bright edge, a highlight along its top, a faint shade along its bottom and a soft shadow below; in light the track is a faint grey-blue and the chosen option solid white, so it stands out as clearly as in dark, with its shadow kept close under it so it looks centred on the track: the month on Summary, the Appearance choice |
 | Text boxes | Glass, with the same fine outline as the buttons: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), the fields on the cards, and the expense in a delete confirmation |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners and a grab handle |

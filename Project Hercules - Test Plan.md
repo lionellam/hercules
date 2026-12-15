@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.15 · Draft
-Last Reviewed: 14 December 2026
+Version 2.16 · Draft
+Last Reviewed: 15 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -126,6 +126,7 @@ Produced with AI Assistance (Claude Code)
 | 2.13 | 2026-12-14 | Lionel Lam | New D-10 to D-12: the Escape key on cards and confirmations (1.21.0) |
 | 2.14 | 2026-12-14 | Lionel Lam | New M-87: the current tab's rings look smooth in a wide window (1.21.1) |
 | 2.15 | 2026-12-14 | Lionel Lam | I-02: over pace is amber; new J-07: the over-pace chart is amber; M-23: Glossy's **CSV** is blue; new M-88: over pace in every theme (1.22.0) |
+| 2.16 | 2026-12-15 | Lionel Lam | M-85: in light, the chosen option looks centred on its track (1.22.1) |
 
 ---
 
@@ -471,7 +472,7 @@ Drawing 9.6 on Application Screens shows the look.
 | M-31 | Bars, buttons and cards | With it on: look at Today by category and Summary's bars; parse an expense; open an expense and tap **Delete**; tap **Sign out** in Settings; delete an expense and use **Undo** | The bars are blue, amber over today's budget and red over budget, and how full each one is is easy to see; Summary shows its pace marker. Cards and sheets look like frosted glass; **Save expense** is solid blue and **Delete expense** solid red. On a phone, confirmations slide up from the bottom; on a computer they open in the middle. **Undo** works |
 | M-51 | Glass Theme: how see-through | With **Glass Theme** on, in **Light** and then **Dark**: look at Log with an expense logged today; scroll History on a full month; parse an expense; open an expense and tap **Delete** | The backdrop's colours show through the Log box, the cards, the top band and the tab bar, and names, amounts and typed text still read clearly; what scrolls behind the top band and tab bar is only a soft blur. The review sheet and the delete confirmation are more solid than the cards, so their fields read easily |
 | M-53 | Appearance's outline in the themes | Open Settings with **Mono Theme** on, then **Glass Theme** in **Light** and **Dark**, on a phone and in a wide window; tap each Appearance option in turn | Mono Theme: Appearance's outline is complete on all four sides, including the bottom edge under each option, whichever option is chosen. Glass Theme: Appearance's track looks raised from its card, its edge complete on all four sides, whichever option is chosen. Every Settings box still has no line under its last row |
-| M-85 | Glass Theme: edges and shadows | With **Glass Theme** on, in **Light** and then **Dark**: look at the tab bar and Settings; open History on a month with a day of several expenses; open Summary; parse an expense; open an expense and tap **Delete** | The current tab looks raised like the chosen Appearance option, and the tab bar's outline is easy to see. Appearance's track, and the months' on Summary, look raised from their card like a glass bar, with the chosen option raised on it; in light as in dark, the chosen option is easy to tell from the others at a glance. Each History day has a soft shadow all round, like the cards on Log and Settings. **CSV** is blue, like **Parse** and **Save**. **Cancel**, **Discard**, **Delete**, the currency button, the month arrows, History's search, the Log box and the fields on the cards each have an outline that is easy to see. Light and dark look like the same theme |
+| M-85 | Glass Theme: edges and shadows | With **Glass Theme** on, in **Light** and then **Dark**: look at the tab bar and Settings; open History on a month with a day of several expenses; open Summary; parse an expense; open an expense and tap **Delete** | The current tab looks raised like the chosen Appearance option, and the tab bar's outline is easy to see. Appearance's track, and the months' on Summary, look raised from their card like a glass bar, with the chosen option raised on it; in light as in dark, the chosen option is easy to tell from the others at a glance, and looks centred on its track, with as much space above it as below. Each History day has a soft shadow all round, like the cards on Log and Settings. **CSV** is blue, like **Parse** and **Save**. **Cancel**, **Discard**, **Delete**, the currency button, the month arrows, History's search, the Log box and the fields on the cards each have an outline that is easy to see. Light and dark look like the same theme |
 | M-32 | Reopening | With it on, reload the app, and close and reopen the home-screen app | The glass look shows from the start; the classic theme never flashes first |
 | M-33 | Readability and Reduce Transparency **[Phone]** | With it on, read each screen in bright light; then turn on the phone's Reduce Transparency setting | Text is readable over everything that passes behind the glass. Where the browser reports Reduce Transparency, the glass becomes solid |
 | M-34 | Smooth scrolling **[Phone]** | With it on, scroll a long History month quickly on a phone | Scrolling stays smooth |

@@ -4332,3 +4332,21 @@ Last updated: 15 December 2026
 - `Project Hercules - Screens at a Glance.html`: the 6.2 caption changed to the owner's version, "**Sign out confirmation.** Confirm before signing out."; the Delete and Retire border removed.
 - Checks: every word of the owner's accepted Word text appears in the guide, apart from the wording replaced by the decisions above; the 14 guide pictures are identical to their Application Screens drawings (`data-screen`); the guide's `.phone` and `.m` styles match Application Screens', apart from its white view and theme drawings; all phones are 613px tall; the contents links all resolve; the wide layout puts the contents on the left (1400px wide); no console errors; no owner name or competitor apps.
 - Documents only, so the app version stays at 1.22.0.
+
+---
+
+## 15 December 2026 — Version 1.22.1: Glass Theme, Chosen Segment Centred in Light
+
+### What Was Done
+- The owner shared a screenshot of Appearance in the Glass Theme's light look: the chosen option (**Light**) seemed to have more space below it than above, and asked whether the shading caused it. They had raised it before, but it hadn't been recorded.
+- Cause: the option is centred (4 pixels above and below, counting the track's edge, measured in the app), but its shadow (`0 1px 2px`, `0 3px 10px`, from 1.20.12) darkened the gap below it, while the gap above blended into the track's white top edge. In dark the shadow is lost against the background, so dark looked right.
+- Options discussed: **A. A shorter, softer shadow**, **B. An even glow** all round, and **C. Lift the option by 1 pixel**. **The owner chose A** and asked for a mockup first: `design/glass-segment-shadow-mockups.html` (Now and A, Appearance and Summary's months, with a close-up three times larger and a Light / Dark switch). Approved as drawn.
+- `web/app/glass.css`: in light, `--g-seg-thumb-drop` is `0 1px 2px rgba(30,40,70,.12), 0 1px 4px rgba(30,40,70,.1)`. Dark keeps its value, and the tab bar's current tab keeps its own shadow.
+- Specification 1.32 (Section 4.12), Architecture 1.08 (decision 50), Test Plan 2.16 (M-85), the CHANGELOG and the mockup page (notes the choice). The drawings on Application Screens and in the guide don't show the Glass Theme's segments, so they are unchanged.
+- Version 1.22.1 (a patch: a tweak to an experimental theme).
+
+### Checks
+- On the local app, signed in as the demo account (confirmed with `/api/auth/session`), at 390 × 844 with the Glass Theme on and Appearance on **Light**: Appearance's chosen option sits 4 pixels from the track's top and bottom and carries the new shadow, and looks centred; the same on Summary's months (**December**); the tab bar's current tab keeps its shadow (`0 2px 8px`); with the page in dark, the chosen option keeps dark's shadow (`0 2px 8px`, black at 40%). Settings shows version 1.22.1.
+- With the theme off nothing changes: the changed variable is inside `html:root[data-glass]`.
+- `npx tsc --noEmit` passed, `npx eslint .` passed with the one known warning (in `web/lib/client.ts`), and `npm run build` passed.
+- Clean-up: no test expenses were made; the test browser's Appearance and experimental switches cleared, as they were before, and it signed out (`/api/auth/session` empty), as it was before; `npm run allow -- remove demo@example.com` run; the local servers stopped.
