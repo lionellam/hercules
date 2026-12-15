@@ -4447,3 +4447,16 @@ Last updated: 15 December 2026
 - Test Plan 2.19: the table has a Steps column, with the same headings as the other sections, and S-01 to S-04, which had their steps in the name or the expected result, are split to match. What is checked hasn't changed.
 - Checked with GitHub's own formatter: every row of the table shows all four cells. Every other table in the Specification, Architecture, Test Plan, Charter and Project Plan already had matching columns.
 - Documents only, so the app version stays at 1.22.3.
+
+---
+
+## 15 December 2026 — Architecture: Second Review
+
+- The owner asked for another check of the Architecture document. All 59 decisions were put through GitHub's own formatter and show in full, and the decisions on currency, merchants, budgets, alerts, bar animation, the themes and the Escape key were compared with the code. No decision was wrong, and the first review's edits hold.
+- Four small wording slips found and fixed, with the owner's approval (Architecture 1.12):
+  1. Decision 47: the loading screen's half second counts from when the app's script starts, not from page start.
+  2. Decision 51 still described three themes, with Mono applied first if more than one was saved: a dated note says there are five, and that Brushed Metal comes before Mono.
+  3. Decision 56: the 1.18.1 and 1.18.2 notes put in the usual dated form, missed in the first review.
+  4. Decision 40: "the known gap below" is described above it, so it now says "above".
+- Not checked, as before: what lives in the owner's accounts (the Vercel plan, the spend limit, Neon's region and the live database address).
+- Documents only, so the app version stays at 1.22.3.
