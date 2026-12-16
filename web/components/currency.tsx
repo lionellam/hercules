@@ -63,7 +63,7 @@ export function NotIncluded({ items }: { items: { currency?: string; amount?: nu
 export const SETTINGS_URL = "/api/settings";
 export type Settings = { default_currency: string };
 
-// The Currency page opened from Settings: tapping a currency saves it straight away
+// The Currency page opened from Settings: tapping a currency asks first, then saves it
 export function CurrencyPage({ online, onBack, onSaved }: { online: boolean; onBack: () => void; onSaved: (code: string) => void }) {
   const current = useHomeCurrency();
   const [chosen, setChosen] = useState(current);

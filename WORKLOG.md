@@ -4565,3 +4565,16 @@ Last updated: 16 December 2026
 ### Assumptions and Notes
 
 - **Confirmed (16 December 2026):** after the deploy, the owner checked on their phone that Settings shows 1.22.5, that "Delete this expense?" shows the amount with its currency, and that the retire confirmation names Categories & budgets.
+
+---
+
+## 16 December 2026 — Document Integrity Check After 1.22.5
+
+- Since the last check, two versions: 1.22.4 (calculation tests and the experiments tidy-up) and 1.22.5 (wording fixes). All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.37, Architecture 1.14, Test Plan 2.21, Charter 0.18, Project Plan 0.22). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.5; all 100 releases have a tag, local and on GitHub. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. Links, Architecture decisions and Specification sections mentioned all exist, and the worklog is dated.
+- Found and fixed, with the owner's approval:
+  1. Test Plan L-01 had lost a comma in 1.22.5, so two points ran together.
+  2. The parse limit was still called "daily" on the Expense Flow (step 5's title and What's kept) and in the Test Plan (Section 3 and O-02), though it covers any 24 hours. It's now the "parse limit". The web README says it counts parses, saved or not.
+  3. The page-head script's comment in `web/app/layout.tsx` read "Experiment: loading-screen, themes", so a search for `Experiment: themes` missed it. Both labels are now written in full.
+  4. A comment in `web/components/currency.tsx` said tapping a currency saves it straight away; the app asks first.
+- Test Plan 2.22. Only documents and code comments changed, so the app version stays at 1.22.5.

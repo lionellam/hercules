@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.21 · Draft
+Version 2.22 · Draft
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -132,6 +132,7 @@ Produced with AI Assistance (Claude Code)
 | 2.19 | 2026-12-15 | Lionel Lam | Section 6: a Steps column added, as the expected results of S-05 to S-14 were missing from the page on GitHub; S-01 to S-04 split into steps and expected results |
 | 2.20 | 2026-12-16 | Lionel Lam | Section 1: points to the automated tests of the calculations (Architecture decision 60) |
 | 2.21 | 2026-12-16 | Lionel Lam | D-03: the amount's currency; L-01: where to restore; O-02: the limit message (1.22.5) |
+| 2.22 | 2026-12-16 | Lionel Lam | Integrity check: "parse limit" rather than "daily" (Section 3, O-02), as it covers any 24 hours; a missing comma in L-01 |
 
 ---
 
@@ -176,7 +177,7 @@ The calculations behind the figures (pace, today's budget, alerts, dates, curren
   DELETE FROM parse_events WHERE created_at > '<when testing started>';
   ```
 
-  The last line removes the records of test parses, which otherwise count towards the 100-a-day limit (O-02).
+  The last line removes the records of test parses, which otherwise count towards the parse limit (O-02).
 
 ## 4. Recording Results
 
@@ -392,7 +393,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| L-01 | Retire asks first | Open `zz-test-pets` (with a budget) → **Retire** | "Retire zz-test-pets?" explains it won't be offered for new expenses past expenses keep it, and it can be restored from Categories & budgets, plus a paragraph about its budget |
+| L-01 | Retire asks first | Open `zz-test-pets` (with a budget) → **Retire** | "Retire zz-test-pets?" explains it won't be offered for new expenses, past expenses keep it, and it can be restored from Categories & budgets, plus a paragraph about its budget |
 | L-02 | Retire and Undo | Confirm **Retire category** → tap **Undo** | "zz-test-pets retired · Undo" appears; after Undo it's back in the list with its budget |
 | L-03 | Retired group | Retire it again and let the bar time out | A collapsed "Retired (1)" row appears at the bottom. **Show** lists it in grey with its budget and a **Restore** button |
 | L-04 | Not offered for new expenses | Parse a new `[TEST]` expense and open the category list | The retired category isn't in the list |
@@ -556,7 +557,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
 | O-01 | Offline | Turn on airplane mode, open the Log screen and type something. Switch to History and back to Log | "You're offline. Parsing of expenses is not available. Please try again later." Parse and Save are dimmed. The text is still in the box after switching tabs. Back online, Parse works and the text is still there |
-| O-02 | Daily parse limit | Locally, parse 100 `[TEST]` expenses within 24 hours (or ask Claude to set up the limit), then parse once more | "You've reached the limit of 100 parses in 24 hours. Please try again later." The typed text stays in the box |
+| O-02 | Parse limit | Locally, parse 100 `[TEST]` expenses within 24 hours (or ask Claude to set up the limit), then parse once more | "You've reached the limit of 100 parses in 24 hours. Please try again later." The typed text stays in the box |
 | O-03 | Category limit | Locally, with 50 active categories, add another | "That name is already in use, or you've reached the limit of 50 categories." |
 | O-04 | Stale screen | Delete an expense on one device, then try to save an edit to it on another device that still shows it | "This expense or its category is no longer available. Please refresh and try again." |
 | O-05 | Parse timing **[Developer]** | Locally, open the browser's developer tools on the Network tab, parse a `[TEST]` expense, and select the `parse` request. Then look at the dev server's output | The request's timing shows `auth`, `limit`, `categories`, `model` and `total`. The server output has one `parse timing` line with the same steps in milliseconds, the model and the input and output tokens, and no expense text, parsed details, email address or user ID |

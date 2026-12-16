@@ -81,6 +81,6 @@ Settings → Experimental features lists features that are deployed but hidden u
 
 ## Limits and safeguards
 
-- Each user can parse up to 100 expenses in any 24 hours.
+- Each user can parse up to 100 times in any 24 hours, whether or not the expense is saved.
 - The allow-list is re-checked on every request, so removing an email revokes access immediately.
 - Deleting an expense sets `deleted_at` (soft delete); it can be restored in the database.
