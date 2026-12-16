@@ -277,13 +277,12 @@ export default function LogScreen({
               <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
             </div>
           )}
-          {/* Experiment: log-tabs. By category with only other currencies today; hidden in wider windows, as that list is */}
-          {tabbed && monthRows && !todaysHome.length && (
-            <div className="log-tab-empty">
-              <p className="sub">Nothing spent in {home} today.</p>
-            </div>
-          )}
         </div>
+      )}
+      {/* Experiment: log-tabs. By category with only other currencies today: one plain line like the one above, outside .columns so
+          the themes draw no panel round it. Hidden in wider windows, as that list is */}
+      {tabbed && logView === "categories" && monthRows && todays.length > 0 && !todaysHome.length && (
+        <p className="sub empty log-tab-empty">Nothing spent in {home} today.</p>
       )}
       {editing && <EditSheet expense={editing} categories={categories} online={online} onClose={() => setEditing(null)} onChanged={onSaved} />}
       {budgeting && <CategorySheet category={budgeting} retired={[]} online={online} onClose={() => setBudgeting(null)} onChanged={onSaved} />}

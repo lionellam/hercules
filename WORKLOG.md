@@ -4689,3 +4689,19 @@ Last updated: 16 December 2026
 
 - With Expenses showing, the category bars' fill and shrink animations aren't seen: By category already shows the new lengths when it's opened.
 - **Confirmed (16 December 2026):** after the deploy, the owner checked Log Screen Tabs on their iPhone. Which view to keep is still to be decided.
+
+---
+
+## 16 December 2026 — Version 1.23.1: Plain Message on the By Category Tab
+
+### What Was Done
+
+- The owner noticed that "Nothing spent in SGD today." (Log Screen Tabs, By category, with only other currencies logged today) had a box round it in the themes, and asked for plain text like "Nothing logged yet today."
+- `web/components/screens/log.tsx`: the message is now the same kind of line as "Nothing logged yet today.", outside the columns the themes draw panels round. Two styles it no longer needs were removed from `web/app/globals.css`.
+- Specification 1.42 (Section 4.20), Test Plan 2.26 (V-07).
+
+### Checks
+
+- The 31 calculation tests, type check and build passed; `eslint` shows only the known warning.
+- On the demo account, with one USD expense today: the message shows on By category only, with no box, and its colour, size and distance from the top band are the same as those of "Nothing logged yet today." in the classic theme and all five others, in light and dark. In a wide window it doesn't show, as before.
+- With the switch off, nothing is drawn: the line depends on the switch.

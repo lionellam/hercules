@@ -475,11 +475,9 @@ textarea::placeholder { color: var(--muted); }
   html:root .columns.log-tabbed > div > .recent-h { display: none; }
   .log-tabbed > div > .recent-h + * { margin-top: 8px; }
   .log-tabbed > div > .recent-h + .cat { margin-top: 14px; }
-  .log-tab-empty > .sub { margin-top: 16px; }
   /* Redmond's group boxes leave room for a heading on their edge */
   html:root[data-redmond] .columns.log-tabbed > div { margin-top: 12px; }
 }
 @media (min-width: 768px) {
-  html:root .log-tabs, html:root .columns.log-tabbed > .log-tab-empty { display: none; }
-  .log-tabbed:has(> .log-tab-empty) > div:first-child { grid-column: 1 / -1; }
+  html:root .log-tabs, .log-tab-empty { display: none; }
 }

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.23.1 — 16 December 2026
+
+**Changed**
+- Log Screen Tabs: "Nothing spent in SGD today." on the **By category** tab is now plain text in every theme, without a box round it, like "Nothing logged yet today."
+
+---
+
 ## 1.23.0 — 16 December 2026
 
 **Added**

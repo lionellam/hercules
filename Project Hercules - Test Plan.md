@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.25 · Draft
+Version 2.26 · Draft
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -136,6 +136,7 @@ Produced with AI Assistance (Claude Code)
 | 2.23 | 2026-12-16 | Lionel Lam | New M-89 and U-14: the bars shrink after an edit or delete; M-58 (4) and M-62 follow (1.22.6) |
 | 2.24 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "sheet" (Sections B to E, K and M) |
 | 2.25 | 2026-12-16 | Lionel Lam | New Section V (V-01 to V-09): the experimental Log Screen Tabs; U-01 follows (1.23.0) |
+| 2.26 | 2026-12-16 | Lionel Lam | V-07: the message is plain text, with no box, in every theme (1.23.1) |
 
 ---
 
@@ -664,7 +665,7 @@ On the demo account, on a phone or in a phone-width window, with **Log Screen Ta
 | V-04 | The last tab is remembered | Tap **By category**; go to History and back to Log; then close the app and open it again. Repeat with **Expenses** | Each time, Log shows the tab tapped last |
 | V-05 | Saving and editing | On **Expenses**, log an expense; tap **By category**; go back to **Expenses** and open it, change its amount, **Save** | The new expense is at the top of Expenses, and its category's total includes it. After the edit, both tabs show the new amount |
 | V-06 | From a Daily Budget Alert | Switch **Daily Budget Alerts** on too. On **Expenses**, save an expense that takes a category over today's budget, and tap the alert. Then close the app and open it again | The alert opens **By category** at that category's row, which flashes softly. After reopening, Log shows **Expenses** |
-| V-07 | Nothing logged, and other currencies | With nothing logged today, open Log; then log one expense in another currency only, and tap **By category** | First, no tabs: just "Nothing logged yet today." Then the tabs show; **Expenses** lists the expense, and **By category** says "Nothing spent in SGD today." |
+| V-07 | Nothing logged, and other currencies | With nothing logged today, open Log; then log one expense in another currency only, and tap **By category** | First, no tabs: just "Nothing logged yet today." Then the tabs show; **Expenses** lists the expense, and **By category** says "Nothing spent in SGD today." in plain text, with no box round it, in every theme |
 | V-08 | Wider windows | On a computer, widen the window to tablet width or more; then narrow it again | Wide: no tabs, and both lists side by side with their headings. Narrow: the tabs are back |
 | V-09 | Themes, and switched off | Repeat V-02 with each theme on, in light and dark; then switch **Log Screen Tabs** off | In each theme the tabs look like Summary's month switch, and the chosen one is clear. Switched off, the two lists are one above the other again, with their headings |
 

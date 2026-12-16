@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.41 · Draft 
+Version 1.42 · Draft 
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -151,6 +151,7 @@ Produced with AI Assistance (Claude Code)
 | 1.39 | 2026-12-16 | Lionel Lam | Integrity check: a bar that appears when a budget is set isn't animated (Section 4.9) |
 | 1.40 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "review sheet" and "edit sheet" (Sections 4.2, 4.7, 4.15, 5.2) |
 | 1.41 | 2026-12-16 | Lionel Lam | New Section 4.20: Log Screen Tabs, an experimental feature; listed in Section 4.7, mentioned in Sections 4.9 and 4.14 (1.23.0) |
+| 1.42 | 2026-12-16 | Lionel Lam | Section 4.20: "Nothing spent in SGD today." is one plain line in every theme, without a box (1.23.1) |
 
 ---
 
@@ -758,7 +759,7 @@ With **Log Screen Tabs** turned on, the Log screen's two lists, Today and Today 
 - **Remembered on the device:** the last tab tapped is the one shown the next time the app opens. It's saved on that device and browser only. The first time, it's **Expenses**.
 - **Wider windows (768 pixels and up):** no tabs. Both lists show side by side with their headings, as usual.
 - **Nothing logged today:** no tabs, just "Nothing logged yet today." (Section 4.17).
-- **Only other currencies today:** **By category** says "Nothing spent in SGD today." (the default currency), as it counts only that currency (Section 4.6).
+- **Only other currencies today:** **By category** says "Nothing spent in SGD today." (the default currency), as it counts only that currency (Section 4.6). It's one plain line, like "Nothing logged yet today.", with no box round it in any theme.
 - **From a Daily Budget Alert:** tapping the alert opens **By category** at the category's row (Section 4.14). It doesn't change the remembered tab, so the next time the app opens it's back on the last one tapped.
 - **The bars' animations** (Section 4.9) play only where they can be seen: after a save with **Expenses** showing, **By category** already shows the new lengths when it's opened.
 - **Switched off:** the Log screen is exactly as before.
