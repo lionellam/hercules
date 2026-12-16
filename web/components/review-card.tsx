@@ -75,7 +75,7 @@ type Props = {
   disabled?: boolean;
   // Called whenever the fields start or stop differing from `initial`
   onDirtyChange?: (dirty: boolean) => void;
-  // The review sheet after Parse (Architecture decision 38): full-width Save expense and Discard
+  // The review card after Parse (Architecture decision 38): full-width Save expense and Discard
   afterParse?: boolean;
 };
 

@@ -93,7 +93,7 @@ export default function LogScreen({
   const [parsed, setParsed] = useState<{ raw: string; fields: Fields } | null>(null);
   const [reviewDirty, setReviewDirty] = useState(false);
   const [askDiscard, setAskDiscard] = useState(false);
-  // Closing the review sheet slides it away before it is removed (Specification 4.2)
+  // Closing the review card slides it away before it is removed (Specification 4.2)
   const [reviewLeaving, leaveReview] = useLeave();
   const closeReview = () => leaveReview(() => setParsed(null));
   const [busy, setBusy] = useState(false);
@@ -155,9 +155,9 @@ export default function LogScreen({
     onSaved();
   }
 
-  // Discard and tapping outside the review sheet do the same, asking first if a detail was changed
+  // Discard and tapping outside the review card do the same, asking first if a detail was changed
   const requestDiscard = () => (reviewDirty ? setAskDiscard(true) : closeReview());
-  // Escape does the same, while the review sheet is open and no confirmation shows
+  // Escape does the same, while the review card is open and no confirmation shows
   useEscape(requestDiscard, !!parsed && !askDiscard && !reviewLeaving);
 
   const today = new Date().toLocaleDateString("en-SG", { weekday: "long", day: "numeric", month: "long" });

@@ -4651,3 +4651,15 @@ Last updated: 16 December 2026
 - Expense Flow: step 9 is now "Show the review card", and "sheet" is "review card" in steps 10, 11 and 13 and in What can go wrong.
 - Specification 1.40, Test Plan 2.24, Architecture 1.16: "review sheet", "edit sheet" and "category sheet" are now "review card", "edit card" and "category card". Still "sheet": confirmation sheets, the phone's share sheet, and where it describes how cards slide up. Version History rows, struck-through text, the changelog and earlier worklog entries are unchanged.
 - Only wording changed, so the app version stays at 1.22.6.
+
+---
+
+## 16 December 2026 — Document Integrity Check After the Review Card Wording
+
+- Since the last check: step 8 of the Expense Flow reworded, and one name for the review card. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.40, Architecture 1.16, Test Plan 2.24, Charter 0.18, Project Plan 0.22). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.6; all 101 releases have a tag, local and on GitHub. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. Links, Architecture decisions, Specification sections and mockups mentioned all exist, and the worklog is dated.
+- Found and fixed, with the owner's approval:
+  1. Comments in `web/components/screens/log.tsx`, `web/components/review-card.tsx` and `web/app/globals.css` still said "review sheet" and "edit sheet".
+  2. Architecture decision 45 still said "used by both kinds of sheet".
+- Suggested and not needed, by the owner's choice: a line in `CLAUDE.md` recording the names.
+- Architecture 1.17. Only documents and code comments changed, so the app version stays at 1.22.6.
