@@ -125,7 +125,7 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
   <p class="eyebrow">HERCULES · HOW IT WORKS · VERSION 1.22.5</p>
   <h1>Logging an expense</h1>
   <p class="lede">This swimlane diagram shows what normally happens when someone logs an expense in Hercules, from typing it on the Log screen to seeing it saved.</p>
-  <p class="lede">Each column, or lane, belongs to one part of Hercules: the person using the app, the app on their phone (client side), the app online (server side), the database where expenses are stored, and Claude, the AI that reads what was typed. Read it from top to bottom. Each step sits in the lane of whoever does it, and the arrows show what happens next.</p>
+  <p class="lede">Each column, or lane, belongs to one part of Hercules: the person using the app, the app on their phone (the client), the app online (the server), the database where expenses are stored, and Claude, the AI that reads what was typed. Read it from top to bottom. Each step sits in the lane of whoever does it, and the arrows show what happens next.</p>
   <p class="lede">Amber notes show where the flow can stop. Purple notes show what changes when the experimental Intelligent Merchant Selection is switched on.</p>
 
   <div class="top">
@@ -166,7 +166,7 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
   <div class="foot">
     <div><h2>What's kept</h2><p>Parsing doesn't save the expense; only <b>Save expense</b> does, along with the original typed text. For the parse limit, each parse is recorded with who made it and when, never the text.</p></div>
     <div><h2>What Claude sees</h2><p>The typed text, the person's category names and today's date. With Intelligent Merchant Selection on, also the merchant names from this month's and last month's expenses, but not the rest of those expenses. Never the person's name or email.</p></div>
-    <div><h2>Where each part runs</h2><p>The Hercules app is one codebase in two sides: the client side runs in the browser on the person's phone, and the server side runs on Vercel. It relies on two outside services: the database (Postgres, hosted on Neon) and Claude Haiku, Anthropic's language model.</p></div>
+    <div><h2>Where each part runs</h2><p>The Hercules app is one codebase in two parts: the client runs in the browser on the person's phone, and the server runs on Vercel. It relies on two outside services: the database (Postgres, hosted on Neon) and Claude Haiku, Anthropic's language model.</p></div>
   </div>
 </div>
 
@@ -174,8 +174,8 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
 // Lanes, left to right
 const LANES = [
   ["Person", "on their phone"],
-  ["Client side", "Log screen, in the phone's browser"],
-  ["Server side", "on Vercel"],
+  ["Client", "Log screen, in the phone's browser"],
+  ["Server", "on Vercel"],
   ["Database", "Postgres on Neon"],
   ["Claude", "Anthropic's language model"],
 ];
@@ -189,7 +189,7 @@ const GROUPS = [
 const STEPS = [
   { phase: "1 · Parse" },
   { lane: 0, title: "Type out your expense in natural language", body: "For example <code>Coffee at Ya Kun $4.50</code>, then tap the <b>Parse</b> button, or press Enter (<b>Go</b> on a phone keyboard)." },
-  { lane: 1, title: "Send the text input to the server side", body: "Sends the typed-out text and today's date, as set on the phone.",
+  { lane: 1, title: "Send the text input to the server", body: "Sends the typed-out text and today's date, as set on the phone.",
     note: "<b>Offline?</b> Nothing is sent. The screen shows “Parsing of expenses is not available”, and the text stays in the box." },
   { lane: 2, title: "Check the sign-in", body: "Reads the sign-in sent with the request." },
   { lane: 2, title: "Check the account", body: "Queries the database to check whether the account is active, and if the email address is on the allow-list.",
@@ -205,16 +205,16 @@ const STEPS = [
     exp: "<b>Intelligent Merchant Selection on?</b> Also sends those merchant names, with an instruction to use a listed name when the text refers to one.",
     note: "<b>Claude couldn't read it?</b> “The model could not parse this expense”. <b>Couldn't reach Claude?</b> “Parsing failed. Please try rephrasing.” Nothing is saved.",
     ask: { lane: 4, label: "1 request", text: "Claude Haiku reads the text and returns the amount, currency, category, merchant, date and remarks.", exp: "With the merchant names: a shop already used this month or last month comes back spelt as listed, for example “ntuc” as “NTUC FairPrice”." } },
-  { lane: 2, title: "Check and complete Claude's answer", body: "The server-side application checks Claude's answer before responding to the client. <b>Currency:</b> if the text named none, uses the person's default currency, read with the account in step 4 (set in Settings → Currency). <b>Date:</b> a date that isn't real becomes today. <b>Category:</b> matched by name to one of the categories read in step 6, otherwise Other. <b>The merchant, amount and remarks</b> are passed on as Claude gave them." },
+  { lane: 2, title: "Check and complete Claude's answer", body: "The server checks Claude's answer before responding to the client. <b>Currency:</b> if the text named none, uses the person's default currency, read with the account in step 4 (set in Settings → Currency). <b>Date:</b> a date that isn't real becomes today. <b>Category:</b> matched by name to one of the categories read in step 6, otherwise Other. <b>The merchant, amount and remarks</b> are passed on as Claude gave them." },
   { lane: 1, title: "Show “Review before saving”", body: "The details appear in a sheet over the Log screen. Nothing is saved yet." },
   { phase: "2 · Save" },
   { lane: 0, title: "Check and save", body: "Change any detail if needed, then tap <b>Save expense</b>.",
     note: "<b>Discard instead?</b> The sheet closes, nothing is saved, and the text stays in the box." },
-  { lane: 1, title: "Send the details to the server side", body: "Sends the details from the sheet, the original typed text, and whether any detail was changed." },
+  { lane: 1, title: "Send the details to the server", body: "Sends the details from the sheet, the original typed text, and whether any detail was changed." },
   { lane: 2, title: "Check the sign-in and details", body: "Checks the sign-in and the account again, then that the amount, currency, date and other details are valid.",
     note: "<b>Something invalid?</b> “Please check the amount and fields.” Nothing is saved.",
     ask: { lane: 3, label: "2 queries", text: "Returns the account, then whether the email is on the allow-list." } },
-  { lane: 2, title: "Save the expense", body: "Queries the database to check whether the chosen category belongs to the person, then adds the expense with the original typed text, tagged <b>edited</b> if any detail was changed in the sheet. Then replies to the client side.",
+  { lane: 2, title: "Save the expense", body: "Queries the database to check whether the chosen category belongs to the person, then adds the expense with the original typed text, tagged <b>edited</b> if any detail was changed in the sheet. Then replies to the client.",
     note: "<b>Category no longer active?</b> “Unknown category”. Nothing is saved.",
     ask: { lane: 3, label: "2 queries", text: "Confirms the category, then stores the new expense." } },
   { lane: 1, title: "Confirm", body: "Shows “Saved”, empties the box, and reloads Today, History and Summary so the new expense appears." },

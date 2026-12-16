@@ -4578,3 +4578,11 @@ Last updated: 16 December 2026
   3. The page-head script's comment in `web/app/layout.tsx` read "Experiment: loading-screen, themes", so a search for `Experiment: themes` missed it. Both labels are now written in full.
   4. A comment in `web/components/currency.tsx` said tapping a currency saves it straight away; the app asks first.
 - Test Plan 2.22. Only documents and code comments changed, so the app version stays at 1.22.5.
+
+---
+
+## 16 December 2026 — Expense Flow: "Client" and "Server"
+
+- The owner asked for the swimlane diagram's lanes "Client side" and "Server side" to be named **Client** and **Server**, and for the rest of the page to follow.
+- Reworded to match: the introduction ("the client", "the server"); the titles of steps 2 and 11 ("…to the server"); step 8 ("The server checks Claude's answer before responding to the client"); the end of step 13 ("Then replies to the client"); and Where each part runs ("one codebase in two parts: the client runs… and the server runs…").
+- `CLAUDE.md`'s description of the page follows. Earlier worklog entries keep the old names. Only wording changed, so the app version stays at 1.22.5.
