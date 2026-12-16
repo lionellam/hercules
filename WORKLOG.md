@@ -4705,3 +4705,7 @@ Last updated: 16 December 2026
 - The 31 calculation tests, type check and build passed; `eslint` shows only the known warning.
 - On the demo account, with one USD expense today: the message shows on By category only, with no box, and its colour, size and distance from the top band are the same as those of "Nothing logged yet today." in the classic theme and all five others, in light and dark. In a wide window it doesn't show, as before.
 - With the switch off, nothing is drawn: the line depends on the switch.
+
+### Assumptions and Notes
+
+- **Confirmed (16 December 2026):** after the deploy, the owner checked the plain message on their iPhone.
