@@ -16,7 +16,7 @@ export function levelOf(r: TodayRow | undefined): AlertLevel {
   return 0;
 }
 
-// `before`: the category's row before the change, so the toast's bar can fill from there (Architecture decision 56)
+// `before`: the category's row before the change, so the toast's bar can fill or shrink from there (Architecture decision 56)
 export type Alert = { level: 1 | 2 | 3; row: TodayRow; before?: TodayRow; monthSpent: number; budget: number };
 
 // An expense counts as changed when it's new, or its amount, currency, category or date differ

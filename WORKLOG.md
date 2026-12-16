@@ -4622,3 +4622,16 @@ Last updated: 16 December 2026
 - The owner reworded the purple note in Claude's reply at step 7: "The language model reviews and selects the most suitable option from this list of merchant names, and sends it back to the application. For example “ntuc” is returned as “NTUC FairPrice”."
 - Step 7's own purple note follows, also in the owner's words, so "this list" has something to refer to: "Sends a list of merchant names, with an instruction to pick a name from this list, when the input text references one."
 - The rest of the page was checked and still fits. Only wording changed, so the app version stays at 1.22.6.
+
+---
+
+## 16 December 2026 — Document Integrity Check After 1.22.6
+
+- Since the last check: version 1.22.6 (bars that shrink) and two wording updates to the Expense Flow. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.38, Architecture 1.15, Test Plan 2.23, Charter 0.18, Project Plan 0.22). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.22.6; all 101 releases have a tag, local and on GitHub. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. Links, Architecture decisions, Specification sections and mockups mentioned all exist, and the worklog is dated.
+- Found and fixed, with the owner's approval:
+  1. Specification 4.9 said a bar that doesn't animate always stays full. A bar that appears when a budget is set on a "Budget not set" category isn't animated either; it's now listed.
+  2. Comments in `web/app/globals.css` and `web/lib/budget-alerts.ts` mentioned only bars filling, not shrinking.
+  3. Expense Flow, step 7's purple note: "Also sends a list of merchant names", as the list goes with the typed text and categories, not in their place.
+  4. Expense Flow, Claude's reply at step 7: a comma after "For example".
+- Specification 1.39. Only documents and code comments changed, so the app version stays at 1.22.6.

@@ -221,8 +221,8 @@ textarea::placeholder { color: var(--muted); }
 .fill { height: 100%; background: var(--bar); border-radius: 3px; }
 .fill.over { background: var(--bad); }
 .fill.warn { background: var(--warn); }
-/* After a save: the fill grows from the old length to the new, and a bar crossing into "Daily budget exceeded" turns amber
-   once full, its note fading in then (components/today-bar.tsx, TodayBar; Architecture decision 56). GROW_MS matches .6s */
+/* After a save, edit or delete: the fill grows or shrinks from the old length to the new. A bar crossing into "Daily budget
+   exceeded" turns amber once full, its note fading in then; a shrinking amber or red bar changes colour first (components/today-bar.tsx, TodayBar; Architecture decision 56). GROW_MS matches .6s */
 .fill.grow { transition: width .6s cubic-bezier(.22,.8,.3,1), background-color .2s ease; }
 .day-note.after-fill { animation: note-after-fill .2s ease-out .6s both; }
 @keyframes note-after-fill { from { opacity: 0; } }
