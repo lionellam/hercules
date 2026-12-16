@@ -4610,3 +4610,7 @@ Last updated: 16 December 2026
 - Reduce Motion (simulated in the browser): the bar, alert and ring changed at once.
 - All five themes: amber returned to the theme's own colour, then the bar shrank.
 - Clean-up: the test expenses deleted, the demo account removed from the allow-list, and the test browser signed out.
+
+### Assumptions and Notes
+
+- **Confirmed (16 December 2026):** after the deploy, the owner checked on their iPhone that the bars shrink when a category's total drops.
