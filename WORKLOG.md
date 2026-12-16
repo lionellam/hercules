@@ -4688,3 +4688,4 @@ Last updated: 16 December 2026
 ### Assumptions and Notes
 
 - With Expenses showing, the category bars' fill and shrink animations aren't seen: By category already shows the new lengths when it's opened.
+- **Confirmed (16 December 2026):** after the deploy, the owner checked Log Screen Tabs on their iPhone. Which view to keep is still to be decided.
