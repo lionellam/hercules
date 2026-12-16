@@ -4586,3 +4586,27 @@ Last updated: 16 December 2026
 - The owner asked for the swimlane diagram's lanes "Client side" and "Server side" to be named **Client** and **Server**, and for the rest of the page to follow.
 - Reworded to match: the introduction ("the client", "the server"); the titles of steps 2 and 11 ("…to the server"); step 8 ("The server checks Claude's answer before responding to the client"); the end of step 13 ("Then replies to the client"); and Where each part runs ("one codebase in two parts: the client runs… and the server runs…").
 - `CLAUDE.md`'s description of the page follows. Earlier worklog entries keep the old names. Only wording changed, so the app version stays at 1.22.5.
+
+---
+
+## 16 December 2026 — Version 1.22.6: Bars That Shrink
+
+### What Was Done
+
+- The owner asked for the bars under Today by category, and in the Daily Budget Alerts alert, to animate when an edit or delete lowers a category's total. Until now a shorter bar was drawn at once (1.18.0).
+- Mockup: scenarios 7 to 12 added to `design/bar-fill-animation-mockups.html`. The owner approved them as drawn:
+  1. Ending within today's budget, the bar shrinks to its new length in 0.6 seconds, the same speed as filling.
+  2. From amber or red, it returns to the usual colour first (0.2 seconds), then shrinks. Keeping the colour until the end was set aside, as a short bar would look like a warning.
+  3. A bar that stays full, such as red to amber, changes at once. A category's last expense of the day being deleted removes its row at once.
+  4. The alert's bar and ring follow the same rules. When alerts show hasn't changed: after an edit that's still nearing or over, never after a delete.
+- `web/components/today-bar.tsx`: `shrinks` beside `grows`, and one `playBar` for both directions. A new animation on a bar cancels what's left of the one before. `web/components/budget-alerts.tsx`: the ring moves both ways.
+- Documents: Specification 1.38 (Sections 4.9 and 4.14), Architecture 1.15 (decision 56), Test Plan 2.23 (two new checks; M-58 and M-62 follow).
+- Discussed just before and dropped for now: a row gliding to its new place when the order of Today by category changes.
+
+### Checks
+
+- All 31 tests, the type check and the build passed; ESLint showed only the one known warning.
+- On the demo account, with the real Edit, Delete and Undo buttons and the bars read on every frame: 96% to 83% (bar, alert and ring); amber to 80%; "Monthly budget used" to 80%; red to 64% by a delete, with no alert; red to amber at once; a delete and then Undo (80% to 64% and back). Filling to amber and to red still works as before. A category's only expense deleted: its row went at once.
+- Reduce Motion (simulated in the browser): the bar, alert and ring changed at once.
+- All five themes: amber returned to the theme's own colour, then the bar shrank.
+- Clean-up: the test expenses deleted, the demo account removed from the allow-list, and the test browser signed out.

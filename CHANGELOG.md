@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.6 — 16 December 2026
+
+**Changed**
+- When you delete an expense or lower its amount, and its category is within today's budget afterwards, its bar under **Today by category** shrinks smoothly to its new length. An amber or red bar returns to its usual colour first. The bar and ring in a **Daily Budget Alerts** alert do the same.
+
+---
+
 ## 1.22.5 — 16 December 2026
 
 **Changed**

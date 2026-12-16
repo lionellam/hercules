@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mockup: bars that fill up after a save</title>
+<title>Mockup: bars that fill up and shrink</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Mockup: after a save, Today by category's bar and the Daily Budget Alerts toast's bar grow from the old length to the new.
-   Three saves: within today's budget, crossing into "Daily budget exceeded", and already over (no animation).
+   Scenarios 1 to 6: an expense is saved and the bar fills (built, 1.18.0 to 1.18.2).
+   Scenarios 7 to 12: an expense is edited or deleted, the category's total drops, and the bar shrinks (built, 1.22.6).
    Sizes and colours from web/app/globals.css (classic theme, light and dark). Press Play to run each one again. */
 :root { --page: #ececea; --page-text: #18181b; --page-muted: #5f5f66; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,18 +68,31 @@ body.dark .ta { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
 .ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
 .ring .fg { transition: stroke-dasharray .6s cubic-bezier(.22,.8,.3,1); }
+#new { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0 22px; margin-top: 8px; }
+#new section { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+#new h2 { align-items: flex-start; justify-content: space-between; max-width: 380px; font-size: 16px; }
+#new h2 button { flex-shrink: 0; }
 .none { margin-top: 10px; font-size: 12px; color: var(--muted); font-style: italic; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Bars that fill up after a save</h1>
-  <p class="lead">After a save, the bar under <b>Today by category</b> on the Log screen, and the bar in a Daily Budget Alerts toast, grow from the old length to the new one. They animate only <b>within today's budget</b> and when <b>crossing into "Daily budget exceeded"</b>. A crossing bar fills to the end in the usual colour, then turns amber, and the note appears. In every other case (already over, over the month, a bar getting shorter) the bar changes at once. Opening the app doesn't replay it, and with Reduce Motion on nothing animates. Each card below is one save: the toast drops in, and its bar fills just after. The Log screen's bar fills at the same time behind it.</p>
-  <p class="lead"><b>Chosen</b> (11 December 2026): scenarios 1 to 3, built in 1.18.0; scenario 4 (a category's first log of the day fills from empty), built in 1.18.1. <b>New, scenarios 5 and 6:</b> crossing the <b>monthly</b> budget line. From within today's budget, the bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in. From amber (already over today's budget), it turns red at once, with no animation.</p>
+  <h1>Bars that shrink after an edit or delete</h1>
+  <p class="lead"><b>Chosen</b> (16 December 2026), built in 1.22.6. <b>Scenarios 7 to 12:</b> when an edit or delete lowers a category's total for today, its bar shrinks to the new length in 0.6 seconds, the same speed as filling. If the bar was amber or red and the category is back <b>within today's budget</b>, it returns to the usual colour first (0.2 seconds), then shrinks. The amounts and the note change at once. A bar that stays full doesn't move.</p>
+  <p class="lead"><b>The Daily Budget Alerts toast</b> keeps its rules: after an edit it shows if the category is still at 75% or more of today's budget, and its bar and ring shrink by the same rules just after it slides in. After a delete no toast shows. If a category's last expense today is deleted or moved away, its row disappears at once, as now. With Reduce Motion on nothing animates, and opening the app plays nothing.</p>
   <div class="controls">
-    <button class="ctl" id="playall">▶ Play all</button>
-    <button class="ctl on" id="light">Light</button>
-    <button class="ctl" id="darkb">Dark</button>
+    <button class="ctl" id="playnew">▶ Play all six</button>
+    <button class="ctl on" data-mode="light">Light</button>
+    <button class="ctl" data-mode="dark">Dark</button>
+  </div>
+  <div id="new"></div>
+  <h1 style="margin-top:64px">Already built: bars that fill up after a save</h1>
+  <p class="lead">After a save, the bar under <b>Today by category</b> on the Log screen, and the bar in a Daily Budget Alerts toast, grow from the old length to the new one. They animate only <b>within today's budget</b> and when <b>crossing into "Daily budget exceeded"</b>. A crossing bar fills to the end in the usual colour, then turns amber, and the note appears. In every other case (already over, over the month) the bar changes at once. Opening the app doesn't replay it, and with Reduce Motion on nothing animates. Each card below is one save: the toast drops in, and its bar fills just after. The Log screen's bar fills at the same time behind it.</p>
+  <p class="lead"><b>Chosen</b> (11 December 2026): scenarios 1 to 3, built in 1.18.0; scenario 4 (a category's first log of the day fills from empty), built in 1.18.1. Scenarios 5 and 6, built in 1.18.2: crossing the <b>monthly</b> budget line. From within today's budget, the bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in. From amber (already over today's budget), it turns red at once, with no animation.</p>
+  <div class="controls">
+    <button class="ctl" id="playall">▶ Play all six</button>
+    <button class="ctl on" data-mode="light">Light</button>
+    <button class="ctl" data-mode="dark">Dark</button>
   </div>
   <div id="out"></div>
 </main>
@@ -94,16 +108,35 @@ const S = [
   { id: "c", title: "3. Already over today's budget (no animation)", cat: "Food &amp; Dining", n: [3, 4], of: "14.24", amt: ["17.60", "20.60"], from: 100, to: 100, already: true,
     toast: { kind: "over", t: "Food &amp; Dining is over today's budget", d: "$20.60 of $14.24 · $6.36 over" },
     cap: "<b>Saved: Bubble tea $3.00.</b> The bar was already full and amber, so nothing moves. Only the amount changes, and the toast shows its full amber bar as it is." },
-  { id: "d", title: "4. A category's first log of the day (proposed)", cat: "Food &amp; Dining", n: [0, 1], of: "14.24", amt: ["0.00", "11.25"], from: 0, to: 79, first: true, left: [null, "$2.99"],
+  { id: "d", title: "4. A category's first log of the day", cat: "Food &amp; Dining", n: [0, 1], of: "14.24", amt: ["0.00", "11.25"], from: 0, to: 79, first: true, left: [null, "$2.99"],
     toast: { kind: "near", t: "Food &amp; Dining is nearing today's budget", d: "$11.25 of $14.24 · $2.99 left" },
     cap: "<b>Saved: Chicken rice and kopi $11.25,</b> the first Food &amp; Dining expense today. Its row appears above Transport with an empty bar, which fills to 79%. The toast's ring and bar fill from empty too. A first log that goes straight over today's budget would fill to the end, then turn amber, as in 2." },
-  { id: "e", title: "5. Within today's budget, then over the monthly budget (proposed)", cat: "Shopping", n: [1, 2], of: "30.00", amt: ["12.40", "58.00"], from: 41, to: 100, cross: "over", ofAfter: "", left: ["$17.60", null],
+  { id: "e", title: "5. Within today's budget, then over the monthly budget", cat: "Shopping", n: [1, 2], of: "30.00", amt: ["12.40", "58.00"], from: 41, to: 100, cross: "over", ofAfter: "", left: ["$17.60", null],
     toast: { kind: "month", t: "Shopping is over this month's budget", d: "$1,042.00 of $1,000.00 this month · $42.00 over" },
     cap: "<b>Saved: Shoes $45.60.</b> Shopping was within today's budget and under its monthly budget ($996.40 of $1,000). The bar fills to the end in the usual colour, then turns red, and “Monthly budget exceeded” fades in. The toast's bar does the same just after it slides in. A category's first log of the day that goes over the month in one go would fill from empty, then turn red." },
   { id: "f", title: "6. Already over today's budget, then over the monthly budget (no animation)", cat: "Food &amp; Dining", n: [3, 4], of: "14.24", amt: ["17.60", "26.10"], from: 100, to: 100, already: true, startCls: "warn", startNote: "daily", endCls: "over", endNote: "monthly", ofAfter: "",
     toast: { kind: "month", t: "Food &amp; Dining is over this month's budget", d: "$508.10 of $500.00 this month · $8.10 over" },
     cap: "<b>Saved: Dinner $8.50.</b> The bar was already full and amber, so it simply turns red at once, and the note changes to “Monthly budget exceeded”. The toast shows its full red bar as it is. The same happens from “Monthly budget used”, where the bar is already full." },
 ];
+// The category's total drops: startCls and startNote are the bar's colour and note before the change
+const N = [
+  { id: "g", title: "7. Edited to a lower amount, within today's budget", cat: "Food &amp; Dining", n: [2, 2], of: "14.24", amt: ["13.50", "11.40"], from: 95, to: 80, shrink: true, left: ["$0.74", "$2.84"],
+    toast: { kind: "near", t: "Food &amp; Dining is nearing today's budget", d: "$11.40 of $14.24 · $2.84 left" },
+    cap: "<b>Edited: Lunch, $8.50 to $6.40.</b> The bar shrinks from 95% to 80%. The category is still at 75% or more of today's budget, so the toast shows as it does now, and its ring and bar shrink to the same point." },
+  { id: "h", title: "8. Deleted, within today's budget (no toast)", cat: "Transport", n: [2, 1], of: "5.00", amt: ["4.00", "2.10"], from: 80, to: 42, shrink: true, left: ["$1.00", "$2.90"],
+    cap: "<b>Deleted: MRT $1.90.</b> The bar shrinks from 80% to 42%. An edit that leaves the category under 75% of today's budget looks the same, as it shows no toast either. So does a drop from “Monthly budget used”, where the bar starts full in the usual colour." },
+  { id: "i", title: "9. Amber, edited back within today's budget", cat: "Food &amp; Dining", n: [3, 3], of: "14.24", amt: ["17.60", "11.40"], from: 100, to: 80, shrink: true, startCls: "warn", startNote: "daily", left: [null, "$2.84"],
+    toast: { kind: "near", t: "Food &amp; Dining is nearing today's budget", d: "$11.40 of $14.24 · $2.84 left" },
+    cap: "<b>Edited: Dinner, $10.70 to $4.50.</b> The bar returns to the usual colour, then shrinks to 80%. “Daily budget exceeded” is replaced by what's left. The toast's bar does the same, and its ring shrinks from full." },
+  { id: "j", title: "10. Amber, deleted back within today's budget (no toast)", cat: "Food &amp; Dining", n: [3, 2], of: "14.24", amt: ["17.60", "5.00"], from: 100, to: 35, shrink: true, startCls: "warn", startNote: "daily", left: [null, "$9.24"],
+    cap: "<b>Deleted: Dinner $12.60.</b> The bar returns to the usual colour, then shrinks to 35%." },
+  { id: "k", title: "11. Red, deleted back within both budgets (no toast)", cat: "Shopping", n: [2, 1], of: "30.00", ofBefore: "", ofAfter: "of 30.00", amt: ["58.00", "12.40"], from: 100, to: 41, shrink: true, startCls: "over", startNote: "monthly", left: [null, "$17.60"],
+    cap: "<b>Deleted: Shoes $45.60.</b> The month is back under its budget and today is within today's. The bar returns from red to the usual colour, then shrinks to 41%." },
+  { id: "l", title: "12. Still over today's budget (no animation)", cat: "Food &amp; Dining", n: [4, 4], of: "14.24", ofBefore: "", ofAfter: "of 14.24", amt: ["26.10", "17.60"], from: 100, to: 100, already: true, startCls: "over", startNote: "monthly", endCls: "warn", endNote: "daily",
+    toast: { kind: "over", t: "Food &amp; Dining is over today's budget", d: "$17.60 of $14.24 · $3.36 over" },
+    cap: "<b>Edited: Dinner, $12.50 to $4.00.</b> Back under the monthly budget but still over today's. The bar stays full, so it turns from red to amber at once, as amber to red does now. A lower total that's still amber, or still red, doesn't move either." },
+];
+const ALL = [...N, ...S];
 const notes = {
   daily: `<p class="day-note"><span class="mark"><span>!</span></span>Daily budget exceeded</p>`,
   monthly: `<p class="day-note over"><span class="mark"><span>!</span></span>Monthly budget exceeded</p>`,
@@ -114,12 +147,14 @@ const other = `<div class="cat"><div class="cat-top"><span>Transport<span class=
 function card(s) {
   if (s.first) return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div><div class="rows">${other}</div></div>`;
   return `<div class="app" id="app-${s.id}"><div class="label">Today by category</div>
-    <div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">${s.n[0]}</span></span><span><strong class="amt">${s.amt[0]}</strong> <span class="of">of ${s.of}</span></span></div>
-    <div class="track"><div class="fill ${s.already ? (s.startCls || "warn") : ""}" style="width:${s.from}%"></div></div>
-    <div class="under">${s.already ? notes[s.startNote || "daily"] : `<p class="pace"><b>Daily budget</b> · ${s.left[0]} left</p>`}</div></div></div>`;
+    <div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">${s.n[0]}</span></span><span><strong class="amt">${s.amt[0]}</strong> <span class="of">${s.ofBefore ?? "of " + s.of}</span></span></div>
+    <div class="track"><div class="fill ${s.startCls || (s.already ? "warn" : "")}" style="width:${s.from}%"></div></div>
+    <div class="under">${s.already || s.startNote ? notes[s.startNote || "daily"] : `<p class="pace"><b>Daily budget</b> · ${s.left[0]} left</p>`}</div></div></div>`;
 }
-document.getElementById("out").innerHTML = S.map((s) =>
-  `<h2>${s.title} <button class="ctl" data-play="${s.id}">▶ Play</button></h2><div class="row"><figure>${card(s)}<figcaption>${s.cap}</figcaption></figure></div>`).join("");
+const draw = (id, list) => document.getElementById(id).innerHTML = list.map((s) =>
+  `<section><h2>${s.title} <button class="ctl" data-play="${s.id}">▶ Play</button></h2><div class="row"><figure>${card(s)}<figcaption>${s.cap}</figcaption></figure></div></section>`).join("");
+draw("new", N);
+draw("out", S);
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -130,21 +165,23 @@ async function grow(fill, s, onCross) {
     return;
   }
   fill.classList.add("animate");
+  // Back within today's budget: the usual colour first, then the new length
+  if (s.shrink && s.startCls) { fill.classList.remove(s.startCls); await wait(200); }
   fill.style.width = s.to + "%";
   if (s.cross) { await wait(600); fill.classList.add(s.cross === "over" ? "over" : "warn"); onCross && onCross(true); }
 }
 async function play(id) {
-  const s = S.find((x) => x.id === id);
+  const s = ALL.find((x) => x.id === id);
   const app = document.getElementById("app-" + id);
   app.outerHTML = card(s);
   const fresh = document.getElementById("app-" + id);
   await wait(400);
   // The save: the Log bar fills behind, and the toast drops in
-  const ring = s.toast.kind === "near"
+  const ring = s.toast?.kind === "near"
     ? `<svg class="ring" viewBox="0 0 22 22"><circle class="bg" cx="11" cy="11" r="9" fill="none" stroke-width="3"/><circle class="fg" cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C * s.from / 100} ${C}" transform="rotate(-90 11 11)"/></svg>`
-    : `<span class="mark${s.toast.kind === "month" ? " over" : ""}"><span>!</span></span>`;
-  fresh.insertAdjacentHTML("afterbegin", `<div class="ta">${ring}<div class="body"><div class="t">${s.toast.t}</div><div class="d">${s.toast.d}</div>
-    <div class="track"><div class="fill ${s.already ? (s.endCls || "warn") : ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
+    : `<span class="mark${s.toast?.kind === "month" ? " over" : ""}"><span>!</span></span>`;
+  if (s.toast) fresh.insertAdjacentHTML("afterbegin", `<div class="ta">${ring}<div class="body"><div class="t">${s.toast.t}</div><div class="d">${s.toast.d}</div>
+    <div class="track"><div class="fill ${s.already ? (s.endCls || "warn") : s.startCls || ""}" style="width:${s.from}%"></div></div></div><span class="x">×</span></div>`);
   if (s.first) fresh.querySelector(".rows").insertAdjacentHTML("afterbegin", `<div class="cat"><div class="cat-top"><span>${s.cat}<span class="n">1</span></span><span><strong class="amt">${s.amt[1]}</strong> <span class="of">of ${s.of}</span></span></div>
     <div class="track"><div class="fill" style="width:0%"></div></div><div class="under"><p class="pace"><b>Daily budget</b> · ${s.left[1]} left</p></div></div>`);
   fresh.querySelector(".cat .amt").textContent = s.amt[1];
@@ -155,17 +192,19 @@ async function play(id) {
   const under = fresh.querySelector(".under");
   const endNote = notes[s.endNote || (s.cross === "over" ? "monthly" : "daily")];
   grow(fresh.querySelector(".cat .fill"), s, (fade) => { under.innerHTML = endNote; if (fade) under.firstChild.classList.add("appear"); });
+  if (!s.toast) return;
   await wait(250 + 150); // after the toast has slid in
   grow(fresh.querySelector(".ta .fill"), s);
   const fg = fresh.querySelector(".ring .fg");
+  if (fg && s.startCls) await wait(200); // with its bar, once the colour has returned
   if (fg) fg.setAttribute("stroke-dasharray", `${C * s.to / 100} ${C}`);
 }
 document.querySelectorAll("[data-play]").forEach((b) => b.addEventListener("click", () => play(b.dataset.play)));
 document.getElementById("playall").addEventListener("click", () => S.forEach((s) => play(s.id)));
-const setMode = (dark) => { document.body.classList.toggle("dark", dark); document.getElementById("light").classList.toggle("on", !dark); document.getElementById("darkb").classList.toggle("on", dark); };
-document.getElementById("light").onclick = () => setMode(false);
-document.getElementById("darkb").onclick = () => setMode(true);
-window.addEventListener("load", () => setTimeout(() => S.forEach((s) => play(s.id)), 500));
+document.getElementById("playnew").addEventListener("click", () => N.forEach((s) => play(s.id)));
+const setMode = (dark) => { document.body.classList.toggle("dark", dark); document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("on", (b.dataset.mode === "dark") === dark)); };
+document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode === "dark")));
+window.addEventListener("load", () => setTimeout(() => ALL.forEach((s) => play(s.id)), 500));
 </script>
 </body>
 </html>

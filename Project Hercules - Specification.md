@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.37 · Draft 
+Version 1.38 · Draft 
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -147,6 +147,7 @@ Produced with AI Assistance (Claude Code)
 | 1.35 | 2026-12-15 | Lionel Lam | The Purpose's section range runs to 4.19, covering the Redmond and Brushed Metal themes |
 | 1.36 | 2026-12-15 | Lionel Lam | Full check against the code: no grab handle in the Glass Theme (4.12); choosing a currency asks first (4.6); merchants from this month and last month (5.3); the parse limit covers any 24 hours (5.4); steel clear buttons in the Brushed Metal Theme (4.19); input limits (new Section 5.5); small additions to Sections 4.3 to 4.5 and 4.10; "review card" in place of "confirmation screen" |
 | 1.37 | 2026-12-16 | Lionel Lam | "Delete this expense?" shows the amount's currency (Section 4.2); one category reads "1 category" in Settings (Section 4.4) (1.22.5) |
+| 1.38 | 2026-12-16 | Lionel Lam | Today by category's bars, and the alert's bar and ring, shrink when an edit or delete lowers a category's total to within today's budget (Sections 4.9, 4.14) (1.22.6) |
 
 ---
 
@@ -407,7 +408,11 @@ Below the Today list, **Today by category** lists each category with spending to
   - **Crossing into Daily budget exceeded:** the bar fills to the end in the usual colour, then turns amber, and "Daily budget exceeded" fades in under it.
   - **Crossing into Monthly budget exceeded (since 1.18.2):** from within today's budget, the bar fills to the end in the usual colour, then turns red, and "Monthly budget exceeded" fades in under it.
   - **A category's first expense of the day (since 1.18.1):** its row appears under Today by category with an empty bar, which then fills by the same rules: in the usual colour within today's budget, or to the end and then amber (red if it also takes the month over its budget) if that one expense goes over it. This includes the day's very first expense, when Today by category itself appears.
-  In every other case the bar changes at once: already over today's budget (amber to red included), already over the monthly budget, from "Monthly budget used" (the bar is already full), or a bar getting shorter (after a delete or a lower amount). Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
+- **Bars that shrink (since 1.22.6):** when a bar gets shorter while it's on screen, as after deleting an expense or lowering its amount, it shrinks to its new length in about 0.6 seconds. The amounts and the note under the bar change at once. This happens only when the category ends up within today's budget:
+  - **From within today's budget, or from "Monthly budget used":** the bar shrinks in the usual colour.
+  - **From Daily budget exceeded or Monthly budget exceeded:** the bar first returns from amber or red to the usual colour (about 0.2 seconds), then shrinks.
+  - If a category's last expense of the day is deleted or moved to another category or date, its row disappears at once.
+- **When the bars don't move:** in every other case the bar stays full, so it changes at once: still over today's budget, still over the monthly budget, amber to red or red to amber, or going further from "Monthly budget used". Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
 
@@ -611,7 +616,7 @@ Tapping on the notification alert toast takes the user to the **Today by categor
 
 **The alert**
 
-- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save (from empty for a category's first expense of the day, since 1.18.1), as on the Log screen (Section 4.9), and in the nearing case the ring fills with it; neither moves with Reduce Motion on.
+- **Look:** a card in the screen's own colours, lifted by a shadow, just below the top of the screen, as wide as the app's column (at most 456 pixels). It shows a ring or "!" mark, the two lines above, the category's bar from Today by category (the same bar, so the two always match, in every theme), and **×** to close. The bar's unfilled part is a mid grey, so where today's budget ends shows clearly on the card (since 1.17.2); since 1.17.3 it's the same grey as on the Log screen and Summary. With a theme on, the theme's own track is used. Since 1.18.0, just after the card slides in, its bar fills from where it was before the save (from empty for a category's first expense of the day, since 1.18.1), as on the Log screen (Section 4.9), and in the nearing case the ring fills with it. Since 1.22.6, when an edit lowers the category's total but it's still nearing today's budget, the bar and ring shrink from where they were, by the same rules. Neither moves with Reduce Motion on.
 - **How long:** it slides down, stays about 5 seconds, then slides away. **×**, or swiping it up, closes it sooner.
 - **Tap to navigate:** tapping anywhere on the toast except **×** closes it, switches to the **Log** screen if needed, and scrolls down until that expense category's row under the **Today by category** section is in view. The row then flashes softly for about a second: a light tint and outline that fade away.
 - **Inside the app only:** no phone notifications, sounds or badges.

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.22 · Draft
+Version 2.23 · Draft
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -133,6 +133,7 @@ Produced with AI Assistance (Claude Code)
 | 2.20 | 2026-12-16 | Lionel Lam | Section 1: points to the automated tests of the calculations (Architecture decision 60) |
 | 2.21 | 2026-12-16 | Lionel Lam | D-03: the amount's currency; L-01: where to restore; O-02: the limit message (1.22.5) |
 | 2.22 | 2026-12-16 | Lionel Lam | Integrity check: "parse limit" rather than "daily" (Section 3, O-02), as it covers any 24 hours; a missing comma in L-01 |
+| 2.23 | 2026-12-16 | Lionel Lam | New M-89 and U-14: the bars shrink after an edit or delete; M-58 (4) and M-62 follow (1.22.6) |
 
 ---
 
@@ -446,10 +447,11 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
 | M-57 | Classic theme: bar tracks | With no theme on, in Light and then Dark (Settings → Appearance), look at Today by category on Log and at a month on Summary with budgeted categories, then open one with a pace marker | The unfilled part of every bar is a clear mid grey (lighter grey in dark), so where each budget ends is easy to see, also inside the opened category's box. Fills show clearly against it, and the pace marker stands out. A Daily Budget Alert's bar has the same grey. While the app loads, the placeholder bars stay pale. With Glossy, Glass, Mono, Redmond or Brushed Metal on, the bars keep that theme's own look (M-22, M-31, M-40, M-66, M-76) |
-| M-58 | Bars that fill up | On Log, with a budgeted category within today's budget: (1) save an expense that keeps it within; (2) save one that takes it over today's budget; (3) save another into it; (4) delete one of them; (5) reload the app | (1) The bar grows smoothly from its old length to the new, in its within-budget colour. (2) It fills to the end, then turns amber, and "Daily budget exceeded" fades in. (3) Nothing moves; only the amount changes. (4) The bar changes at once. (5) The bars show as they are, with no animation |
+| M-58 | Bars that fill up | On Log, with a budgeted category within today's budget: (1) save an expense that keeps it within; (2) save one that takes it over today's budget; (3) save another into it; (4) delete one of them, leaving the category still over today's budget; (5) reload the app | (1) The bar grows smoothly from its old length to the new, in its within-budget colour. (2) It fills to the end, then turns amber, and "Daily budget exceeded" fades in. (3) Nothing moves; only the amount changes. (4) The same: nothing moves. (5) The bars show as they are, with no animation |
 | M-60 | Bars that fill up: first expense of the day | On Log, save the first expense of the day into a budgeted category, within its daily budget; then, in another category, one that takes it straight over its daily budget | Each new row appears with an empty bar, which fills: the first in its within-budget colour; the second to the end, then amber, with "Daily budget exceeded" fading in. Rows already there when the Log screen opens never animate |
 | M-61 | Bars that fill up: the monthly budget | On Log: (1) with a category within today's budget and close to its monthly budget, save an expense that takes the month over; (2) with a category already over today's budget, save one that takes the month over; (3) save another into a category already over its monthly budget | (1) The bar fills to the end, then turns red, and "Monthly budget exceeded" fades in. (2) The bar turns red at once, with no animation. (3) Nothing moves |
-| M-62 | Bars that fill up: Reduce Motion and themes | Repeat M-58 (1) with the device's Reduce Motion on; then with Reduce Motion off and each theme on in turn | With Reduce Motion on, the bar changes with no animation. In each theme, the same animation plays in that theme's own bar |
+| M-62 | Bars that fill up: Reduce Motion and themes | Repeat M-58 (1) and M-89 (1) with the device's Reduce Motion on; then with Reduce Motion off and each theme on in turn | With Reduce Motion on, the bar changes with no animation. In each theme, the same animations play in that theme's own bar |
+| M-89 | Bars that shrink | On Log, with a budgeted category that has at least two expenses today: (1) within today's budget, lower an expense's amount, then delete one, leaving at least one; (2) over today's budget, delete or lower one so the category is back within it; (3) over the monthly budget, delete or lower one so it's back within both budgets; (4) over the monthly budget, lower one so it's back under the month but still over today's budget; (5) delete a category's only expense today | (1) Each time, the bar shrinks smoothly to its new length in its within-budget colour. (2) The bar turns from amber to its within-budget colour, then shrinks; "Daily budget · $X left" replaces "Daily budget exceeded". (3) The same, from red. (4) The bar stays full and turns from red to amber at once. (5) The row disappears at once |
 
 #### Glossy Theme
 
@@ -646,6 +648,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 | U-11 | Switched off | Switch **Daily Budget Alerts** off and repeat U-02 and U-03 | No alerts, and nothing else about saving changes |
 | U-12 | The alert's bar fills | With **Daily Budget Alerts** on: (1) save an expense that takes a category to 75% or more of today's budget; (2) save one that takes it over; (3) save a category's first expense of the day at 75% or more of its daily budget | (1) Just after the card slides in, its bar grows from where it was before the save, and the ring fills with it. (2) The bar fills to the end in its within-budget colour, then turns amber. (3) The card's bar and ring fill from empty. Each time, the Log screen's bar behind does the same. With Reduce Motion on, neither moves |
 | U-13 | The alert's bar: the monthly budget | With **Daily Budget Alerts** on, save an expense that takes a category within today's budget over its monthly budget | The card reads "…is over this month's budget"; its bar fills to the end, then turns red. The Log screen's bar behind does the same |
+| U-14 | The alert's bar shrinks | With **Daily Budget Alerts** on: (1) within today's budget, lower an expense so its category is still at 75% or more of it; (2) over today's budget, lower one so its category is back within it, at 75% or more; (3) delete an expense, leaving its category at 75% or more | (1) The card shows, and its bar and ring shrink from where they were. (2) Its bar turns from amber to the within-budget colour, then shrinks, and the ring shrinks with it. (3) No card shows. In (1) and (2) the Log screen's bar behind does the same |
 
 ---
 

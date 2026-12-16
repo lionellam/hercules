@@ -9,14 +9,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { expensesUrl, type ApiCache } from "@/lib/client";
 import { alertFor, type Alert } from "@/lib/budget-alerts";
 import { daysInMonth, localToday } from "@/lib/dates";
+import type { TodayRow } from "@/lib/pace";
 import type { Category, Expense } from "@/lib/types";
 import { useHomeCurrency, useMoney } from "./currency";
 import { useExperiment } from "./experiments";
-import { emptyRow, reduceMotion, TodayBar, WarnMark } from "./today-bar";
+import { COLOUR_MS, emptyRow, isExceeded, reduceMotion, TodayBar, WarnMark } from "./today-bar";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
 const SHOW_FOR = 5000;
-// The bar and ring fill just after the toast has slid in (.25s, alert-in in globals.css), Architecture decision 56
+// The bar and ring fill or shrink just after the toast has slid in (.25s, alert-in in globals.css), Architecture decision 56
 const FILL_AFTER = 400;
 // 1.17.0 kept the alerts shown today on the device under this key; no longer used, so it's removed when the feature runs
 const OLD_SHOWN_KEY = "hercules-budget-alerts";
@@ -132,7 +133,7 @@ function AlertBody({ alert: { level, row, before, monthSpent, budget } }: { aler
         : [`${row.category} is over this month's budget`, `${money(monthSpent)} of ${money(budget)} this month · ${money(monthSpent - budget)} over`];
   return (
     <>
-      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} from={start.state === "ok" && start.allowance ? Math.min(start.total / start.allowance, 1) : undefined} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
+      {level === 1 ? <Ring share={allowance ? Math.min(row.total / allowance, 1) : 0} from={shareOf(start)} delay={FILL_AFTER + (isExceeded(start) ? COLOUR_MS : 0)} /> : <span className={`budget-alert-mark ${level === 3 ? "over" : "warn"}`}><WarnMark /></span>}
       <span className="budget-alert-text">
         <span className="t">{title}</span>
         <span className="d">{detail}</span>
@@ -142,21 +143,28 @@ function AlertBody({ alert: { level, row, before, monthSpent, budget } }: { aler
   );
 }
 
-// How much of today's budget is used, as a ring. With `from`, it fills from there with the bar (Architecture decision 56)
-function Ring({ share, from }: { share: number; from?: number }) {
+// How far the ring was filled before the change: full once the budget is used or exceeded; none without a bar to start from
+function shareOf(r: TodayRow): number | undefined {
+  if (r.state === "ok") return r.allowance ? Math.min(r.total / r.allowance, 1) : undefined;
+  return r.state === "used" || isExceeded(r) ? 1 : undefined;
+}
+
+// How much of today's budget is used, as a ring. With `from`, it fills or shrinks from there with the bar, after `delay`
+// milliseconds (Architecture decision 56)
+function Ring({ share, from, delay }: { share: number; from?: number; delay: number }) {
   const r = 9;
   const c = 2 * Math.PI * r;
   const arc = useRef<SVGCircleElement>(null);
   useLayoutEffect(() => {
     const el = arc.current;
-    if (!el || from == null || from >= share || reduceMotion()) return;
+    if (!el || from == null || from === share || reduceMotion()) return;
     el.setAttribute("stroke-dasharray", `${c * from} ${c}`);
     void el.getBoundingClientRect();
     setTimeout(() => {
       el.classList.add("grow");
       el.setAttribute("stroke-dasharray", `${c * share} ${c}`);
-    }, FILL_AFTER);
-  }, [share, from, c]);
+    }, delay);
+  }, [share, from, delay, c]);
   return (
     <svg className="budget-alert-ring" viewBox="0 0 22 22" aria-hidden="true">
       <circle className="bg" cx="11" cy="11" r={r} fill="none" strokeWidth="3" />
