@@ -11,6 +11,7 @@ import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 import ReviewCard, { type Fields } from "../review-card";
 import { useExperiment } from "../experiments";
+import { LOG_TABS_ID, LogTabs, useLogView } from "../log-tabs";
 import { BudgetNotSet } from "../budget-not-set";
 import { TodayBar, WarnMark } from "../today-bar";
 import { CategorySheet } from "./categories";
@@ -121,6 +122,10 @@ export default function LogScreen({
   // Experiment: known-merchants. Intelligent Merchant Selection, if switched on on this device (Architecture decision 40)
   const knownMerchants = useExperiment("known-merchants");
 
+  // Experiment: log-tabs. Today's two lists under two tabs on a phone, if switched on on this device (Architecture decision 61)
+  const tabbed = useExperiment(LOG_TABS_ID);
+  const logView = useLogView();
+
   // When Parse can be used; Enter in the box follows the same rule
   const canParse = !!text.trim() && !busy && online && !parsed;
 
@@ -215,6 +220,8 @@ export default function LogScreen({
           {monthRows ? <strong>{money(todaysHome.reduce((sum, e) => sum + e.amount, 0))}</strong> : <SkeletonBar width={62} height={16} />}
         </p>
         <NotIncluded items={todays} />
+        {/* Experiment: log-tabs. Not on a day with nothing logged, which shows one plain line */}
+        {tabbed && !(monthRows && !todays.length) && <LogTabs view={logView} />}
         {error && <p className="error">{error}</p>}
         {toast && <p className="toast">{toast}</p>}
       </div>
@@ -251,7 +258,8 @@ export default function LogScreen({
       {monthRows && !todays.length ? (
         <p className="sub empty">Nothing logged yet today.</p>
       ) : (
-        <div className="columns">
+        // Experiment: log-tabs. While loading, the placeholders in the first list show under either tab
+        <div className={tabbed ? `columns log-tabbed ${monthRows ? logView : "expenses"}` : "columns"}>
           <div>
             <p className="recent-h">TODAY</p>
             {!monthRows ? (
@@ -267,6 +275,12 @@ export default function LogScreen({
           {todaysHome.length > 0 && (
             <div>
               <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
+            </div>
+          )}
+          {/* Experiment: log-tabs. By category with only other currencies today; hidden in wider windows, as that list is */}
+          {tabbed && monthRows && !todaysHome.length && (
+            <div className="log-tab-empty">
+              <p className="sub">Nothing spent in {home} today.</p>
             </div>
           )}
         </div>

@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.23.0 — 16 December 2026
+
+**Added**
+- **Log Screen Tabs**, in Settings → Experimental features. When it's on, the Log screen on a phone shows today's expenses or today by category under two tabs, **Expenses** and **By category**, and opens on the last one you used.
+
+---
+
 ## 1.22.6 — 16 December 2026
 
 **Changed**

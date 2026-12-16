@@ -4663,3 +4663,28 @@ Last updated: 16 December 2026
   2. Architecture decision 45 still said "used by both kinds of sheet".
 - Suggested and not needed, by the owner's choice: a line in `CLAUDE.md` recording the names.
 - Architecture 1.17. Only documents and code comments changed, so the app version stays at 1.22.6.
+
+---
+
+## 16 December 2026 — Version 1.23.0: Log Screen Tabs (Experimental)
+
+### What Was Done
+
+- The owner found the Log screen long on a phone, with Today by category pushed further down by each expense, and asked to try the two lists under separate tabs, as an experimental feature, to decide later which view to keep.
+- New switch **Log Screen Tabs** (id `log-tabs`), off by default. On a phone, two tabs, **Expenses** and **By category**, sit in the fixed top band under Spent today and stand in for the two headings. The last tab tapped is kept on the device and opens next time. Wider windows keep both lists side by side.
+- A Daily Budget Alert's tap opens By category at the right row, without changing the remembered tab.
+- Chosen from the mockup (`design/log-tabs-mockups.html`): tabs that stay fixed rather than scroll away, and the names "Expenses" and "By category" over "List View" and "Category View", and "List" and "Categories".
+- Code: `web/components/log-tabs.tsx`, the styles at the end of `web/app/globals.css`, and marked places in `log.tsx` and `budget-alerts.tsx`.
+- Specification 1.41 (new Section 4.20), Architecture 1.18 (decision 61), Test Plan 2.25 (new Section V), Project Plan 0.23. Application Screens: the new switch in drawing 9.1, "2 of 9 on" in 6.1 (and the user guide's copy), and a new drawing 9.10.
+
+### Checks
+
+- The 31 calculation tests, type check and build passed; `eslint` shows only the known warning.
+- On the demo account, in the browser at phone width: both tabs, the tabs staying in place while scrolling, each list starting at its top, the remembered tab after a reload, a day with nothing logged, and a day with only another currency. An alert's tap was checked in the classic and Glass themes.
+- **Found and fixed while testing:** in all five themes both lists showed under either tab, as the themes' panels set `display` themselves. The feature's rules are now stronger, and the right list was confirmed in the classic theme and all five others, in light and dark, with both lists side by side in a wide window.
+- **Switch off:** the Log screen's markup and the position and size of every element were identical to 1.22.6's, in a phone-width and a wide window.
+- Not tested on a real phone.
+
+### Assumptions and Notes
+
+- With Expenses showing, the category bars' fill and shrink animations aren't seen: By category already shows the new lengths when it's opened.

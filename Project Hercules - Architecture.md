@@ -1,7 +1,7 @@
 # Project Hercules — Architecture
 
 ```
-Version 1.17 · Draft
+Version 1.18 · Draft
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -127,6 +127,7 @@ Produced with AI Assistance (Claude Code)
 | 1.15 | 2026-12-16 | Lionel Lam | Decision 56: the bars also shrink when a total drops to within today's budget (1.22.6) |
 | 1.16 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "review sheet" and "edit sheet" |
 | 1.17 | 2026-12-16 | Lionel Lam | Integrity check: decision 45 says "card" throughout |
+| 1.18 | 2026-12-16 | Lionel Lam | New decision 61: Log Screen Tabs, experimental (1.23.0) |
 
 ---
 
@@ -264,6 +265,7 @@ Decisions are numbered in the order they were made and grouped here by topic, so
 | 20 | **Documents updated before code** (Charter v0.5, Project Plan v0.6, Specification v0.7, this document v0.1) | Keeps documentation and implementation aligned |
 | 21 | **Decisions made by Lionel Lam** | James Wong may review later |
 | 60 | **Automated tests for the calculations (1.22.4):** `npm test` in `web/` checks the rules that decide the figures and messages: spending pace, today's budget, Daily Budget Alerts, dates, currencies and the CSV's text. The tests are in `web/tests/` and use the Specification's own worked examples wherever it has them. They run with Node's built-in test runner, which needs no new package; `web/tests/resolve.mjs` lets Node find the app's files as Next.js does. They are run before every release, with the type check, and don't run on Vercel. Screens, the database and the language model are still checked by hand with the Test Plan | These rules have changed several times, and a mistake in one would show a wrong figure with no error. They are plain functions, so they can be tested without a browser or a database. Testing the screens the same way was not chosen: it needs more tools, and the looks have to be judged by eye |
+| 61 | **Log Screen Tabs, experimental (1.23.0):** with the **Log Screen Tabs** switch on (id `log-tabs`), a phone shows the Log screen's Today list or Today by category, one at a time, under two tabs fixed in the top band (Specification Section 4.20). `web/components/log-tabs.tsx` holds the tabs and which one shows: the last one tapped is kept on the device under `hercules-log-tab`, and a module variable holds the one shown since the app opened. Both lists stay drawn; the `.log-tabbed` styles at the end of `web/app/globals.css` hide the other one and the headings below 768 pixels, and hide the tabs from there up. Tapping a Daily Budget Alert calls `showByCategory`, which changes the tab shown but not the one kept, and `goToRow` waits until the row is visible. The tabs are the app's `.seg` switch, so every theme already styles them. With the switch off, the Log screen's markup is the same as before | The two lists in one column grow longer with each expense, pushing today's budgets out of view; the owner wanted to try them as separate views and decide later which to keep. Choosing by screen width in the styles, rather than in code, keeps wide windows as they are, needs no measuring, and leaves the bars' remembered lengths (decision 56) untouched. Tabs that scroll away with the list were considered; the owner preferred them fixed. Names considered: "List View" and "Category View", and "List" and "Categories"; the owner chose "Expenses" and "By category". Mockup: `design/log-tabs-mockups.html` |
 
 ## 4. Framing
 

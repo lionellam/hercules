@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.24 · Draft
+Version 2.25 · Draft
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -135,6 +135,7 @@ Produced with AI Assistance (Claude Code)
 | 2.22 | 2026-12-16 | Lionel Lam | Integrity check: "parse limit" rather than "daily" (Section 3, O-02), as it covers any 24 hours; a missing comma in L-01 |
 | 2.23 | 2026-12-16 | Lionel Lam | New M-89 and U-14: the bars shrink after an edit or delete; M-58 (4) and M-62 follow (1.22.6) |
 | 2.24 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "sheet" (Sections B to E, K and M) |
+| 2.25 | 2026-12-16 | Lionel Lam | New Section V (V-01 to V-09): the experimental Log Screen Tabs; U-01 follows (1.23.0) |
 
 ---
 
@@ -636,7 +637,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| U-01 | The switch | Open Settings → Experimental features | **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget.") is listed after Loading Screen and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
+| U-01 | The switch | Open Settings → Experimental features | **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget.") is listed after Loading Screen, off. Switching it on takes effect at once; the Settings row counts it as on |
 | U-02 | Nearing today's budget | Log `[TEST] coffee 8` in a `zz-test-` category with a $10.00 daily budget, then **Save expense** | Straight after saving, an alert drops in at the top: "**zz-test-… is nearing today's budget**", "$8.00 of $10.00 · $2.00 left", a ring, and a bar filled to 80%, matching the row under Today by category. It leaves by itself after about 5 seconds |
 | U-03 | Over today's budget | In History, edit that expense to 12.00 and **Save** | "**… is over today's budget**", "$12.00 of $10.00 · $2.00 over", an amber "!", and a full amber bar |
 | U-04 | Over the monthly budget | Edit today's expense in a category that has most of its month spent so that the month goes over | "**… is over this month's budget**", "$[month] of $[budget] this month · $[over] over", a red "!", and a full red bar, as the row's "Monthly budget exceeded" |
@@ -650,6 +651,22 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 | U-12 | The alert's bar fills | With **Daily Budget Alerts** on: (1) save an expense that takes a category to 75% or more of today's budget; (2) save one that takes it over; (3) save a category's first expense of the day at 75% or more of its daily budget | (1) Just after the card slides in, its bar grows from where it was before the save, and the ring fills with it. (2) The bar fills to the end in its within-budget colour, then turns amber. (3) The card's bar and ring fill from empty. Each time, the Log screen's bar behind does the same. With Reduce Motion on, neither moves |
 | U-13 | The alert's bar: the monthly budget | With **Daily Budget Alerts** on, save an expense that takes a category within today's budget over its monthly budget | The card reads "…is over this month's budget"; its bar fills to the end, then turns red. The Log screen's bar behind does the same |
 | U-14 | The alert's bar shrinks | With **Daily Budget Alerts** on: (1) within today's budget, lower an expense so its category is still at 75% or more of it; (2) over today's budget, lower one so its category is back within it, at 75% or more; (3) delete an expense, leaving its category at 75% or more | (1) The card shows, and its bar and ring shrink from where they were. (2) Its bar turns from amber to the within-budget colour, then shrinks, and the ring shrinks with it. (3) No card shows. In (1) and (2) the Log screen's bar behind does the same |
+
+### V. Log Screen Tabs (Experimental)
+
+On the demo account, on a phone or in a phone-width window, with **Log Screen Tabs** switched on (Settings → Experimental features) and a few `[TEST]` expenses dated today in different categories.
+
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| V-01 | The switch | Open Settings → Experimental features | **Log Screen Tabs** ("Show today's expenses and categories under separate tabs.") is listed after Daily Budget Alerts and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
+| V-02 | The two tabs | Open **Log**; tap **By category**; tap **Expenses** | Two tabs show below Spent today. **Expenses** lists today's expenses; **By category** lists each category's total for today. Only one list shows at a time, with no TODAY or TODAY BY CATEGORY heading |
+| V-03 | The tabs stay in place | Log enough expenses that the list is longer than the screen; scroll down; tap the other tab | The tabs stay in view while the list scrolls. The other list starts at its top |
+| V-04 | The last tab is remembered | Tap **By category**; go to History and back to Log; then close the app and open it again. Repeat with **Expenses** | Each time, Log shows the tab tapped last |
+| V-05 | Saving and editing | On **Expenses**, log an expense; tap **By category**; go back to **Expenses** and open it, change its amount, **Save** | The new expense is at the top of Expenses, and its category's total includes it. After the edit, both tabs show the new amount |
+| V-06 | From a Daily Budget Alert | Switch **Daily Budget Alerts** on too. On **Expenses**, save an expense that takes a category over today's budget, and tap the alert. Then close the app and open it again | The alert opens **By category** at that category's row, which flashes softly. After reopening, Log shows **Expenses** |
+| V-07 | Nothing logged, and other currencies | With nothing logged today, open Log; then log one expense in another currency only, and tap **By category** | First, no tabs: just "Nothing logged yet today." Then the tabs show; **Expenses** lists the expense, and **By category** says "Nothing spent in SGD today." |
+| V-08 | Wider windows | On a computer, widen the window to tablet width or more; then narrow it again | Wide: no tabs, and both lists side by side with their headings. Narrow: the tabs are back |
+| V-09 | Themes, and switched off | Repeat V-02 with each theme on, in light and dark; then switch **Log Screen Tabs** off | In each theme the tabs look like Summary's month switch, and the chosen one is clear. Switched off, the two lists are one above the other again, with their headings |
 
 ---
 

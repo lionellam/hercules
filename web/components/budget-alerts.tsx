@@ -13,6 +13,7 @@ import type { TodayRow } from "@/lib/pace";
 import type { Category, Expense } from "@/lib/types";
 import { useHomeCurrency, useMoney } from "./currency";
 import { useExperiment } from "./experiments";
+import { showByCategory } from "./log-tabs";
 import { COLOUR_MS, emptyRow, isExceeded, reduceMotion, TodayBar, WarnMark } from "./today-bar";
 
 export const BUDGET_ALERTS_ID = "budget-alerts";
@@ -27,7 +28,8 @@ function goToRow(name: string) {
   let tries = 0;
   const find = () => {
     const row = [...document.querySelectorAll<HTMLElement>(".cat")].find((el) => el.querySelector(".cat-top > span")?.firstChild?.textContent === name);
-    if (!row) {
+    // Experiment: log-tabs. The row can be drawn but hidden until its tab shows
+    if (!row || !row.getClientRects().length) {
       if (++tries < 60) requestAnimationFrame(find); // the Log screen may still be drawing after switching tabs
       return;
     }
@@ -88,6 +90,7 @@ export function BudgetAlerts({ cache, categories, onLog }: { cache: ApiCache; ca
     const name = alert?.row.category;
     setAlert(null);
     onLog();
+    showByCategory(); // Experiment: log-tabs
     if (name) goToRow(name);
   };
 

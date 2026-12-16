@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.22 · Draft 
-Last Reviewed: 15 December 2026
+Version 0.23 · Draft 
+Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -32,6 +32,7 @@ Produced with AI Assistance (Claude Code)
 | 0.20 | 2026-12-15 | Lionel Lam | Problem statement wording tidied, as in the Charter |
 | 0.21 | 2026-12-15 | Lionel Lam | Accuracy review: the privacy line says other invited users can't see your expenses; the review card is named as in the Charter; Phase 3 lists spending pace; the risks include the November security review; the features point to the Specification; small wording fixes |
 | 0.22 | 2026-12-15 | Lionel Lam | Integrity check: the parse limit is worded as in the Specification (any 24 hours) |
+| 0.23 | 2026-12-16 | Lionel Lam | The Experimental features line names Log Screen Tabs too (1.23.0) |
 
 ---
 
@@ -85,7 +86,7 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version
-- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, and five looks for the app — the Glossy, Glass, Mono, Redmond and Brushed Metal themes — besides the classic one
+- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, Log Screen Tabs, and five looks for the app — the Glossy, Glass, Mono, Redmond and Brushed Metal themes — besides the classic one
 - **Hosting & Deployment** — Vercel, with a Neon Postgres database; installable as a Progressive Web App (PWA)
 
 ## 6. Milestones & Deliverables (Subject to Revision)

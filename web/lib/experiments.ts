@@ -35,6 +35,12 @@ const FEATURES = [
     name: "Daily Budget Alerts",
     description: "Show an alert when a category nears or goes over today's budget.",
   },
+  // Architecture decision 61: on a phone, the Log screen's two lists under two tabs (components/log-tabs.tsx)
+  {
+    id: "log-tabs",
+    name: "Log Screen Tabs",
+    description: "Show today's expenses and categories under separate tabs.",
+  },
 ] as const satisfies readonly Feature[];
 
 // Only the ids of listed features and themes, so a mistyped one, or a check left behind after a feature is removed, fails the
