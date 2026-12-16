@@ -4561,3 +4561,7 @@ Last updated: 16 December 2026
 - All 31 tests, the type check and the build passed; ESLint showed only the one known warning. The 14 user guide pictures match their Application Screens drawings.
 - On the demo account, in the test browser: the delete confirmation read "$12.50" for an SGD expense and "USD 12.50" for a US dollar one; the retire confirmation named Categories & budgets; Parse at the limit showed the new message (100 parse records were added to the local database, so nothing was sent to the language model); and Settings read "1 category · 0 with a budget" with the category list cut to one in the browser.
 - Clean-up: the two test expenses and 100 parse records deleted, the demo account removed from the allow-list, and the test browser signed out.
+
+### Assumptions and Notes
+
+- **Confirmed (16 December 2026):** after the deploy, the owner checked on their phone that Settings shows 1.22.5, that "Delete this expense?" shows the amount with its currency, and that the retire confirmation names Categories & budgets.
