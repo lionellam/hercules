@@ -4741,3 +4741,11 @@ Last updated: 16 December 2026
   8. **New O-07, parsing fails:** "Parsing failed. Please try rephrasing." shows, and the typed text stays.
 - These would make the Test Plan 2.27 and the Specification 1.43, with the app version unchanged.
 - On the owner's Mac only: the type check reports eight errors in duplicate generated files in `web/.next` (such as `routes.d 3.ts`), not in the app's code. Clear them before the next app change.
+
+---
+
+## 16 December 2026 — Application Screens: Caption 4.3 Reworded
+
+- The owner pointed out that "Clear search results." could be read as an instruction to clear the results, more so beside the drawing's ×.
+- It now reads: "**No search results.** Hercules lets you know when nothing in the selected month matches your search." The owner chose the title from three proposals and asked for the ending "rather than leaving you wondering" to go.
+- The caption is only on Application Screens, so the user guide is unchanged. Checked in the local preview. The app version stays at 1.23.1.
