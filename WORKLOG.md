@@ -4722,3 +4722,22 @@ Last updated: 16 December 2026
   3. `CLAUDE.md`'s list of Log Screen Tabs' styles left out `.log-tab-empty`.
 - Left as it is, by the owner's choice: Specification 4.9 doesn't describe bars moving when fresh figures arrive just after Log is opened.
 - Architecture 1.19. Only documents changed, so the app version stays at 1.23.1.
+
+---
+
+## 16 December 2026 — Test Plan Check: Eight Fixes Pending
+
+**Status: pending.** The owner asked to be reminded of these later. Nothing below has been changed yet; ask before making the fixes, and recheck each point first, as the app may have moved on.
+
+- The Test Plan (2.26) was checked in full against app 1.23.1 and the Specification (1.42). All 320 tests were read; none were run by hand. The messages and pace figures match the app, every test number, drawing and file mentioned exists, and the 31 calculation tests passed.
+- To fix:
+  1. **H-03, R-02, R-03, R-11 and S-08** add up every amount in History or the CSV, but Summary's total counts only the default currency. Add up the default currency's rows only. R-02 should say expenses "dated" this month, not "logged".
+  2. **B-23, B-25, U-03 and other daily budget tests** can't pass on the last day of the month: today's budget is then all that's left, so the monthly message shows. Add a note in Section 2 to run them on another day.
+  3. **M-15, and Specification 4.10:** when loading fails, the loading screen still stays for at least half a second. Only going offline is immediate.
+  4. **Section 2, sample data:** it covers September, October and 1 to 7 November 2026 only, not "about three months". Say so, and to add `[TEST]` expenses for the current month.
+  5. **Labels:** A-04, C-06, L-11, M-13, M-14 and M-15 need **[Developer]**; T-07 needs **[Claude]**.
+  6. **Drawings:** M-73 should compare with drawing 9.9, not the mockup; Section V should mention drawing 9.10.
+  7. **New O-06, input limits:** merchant 200 characters, remarks 1,000, category name 50; amount and monthly budget at most 10,000,000.
+  8. **New O-07, parsing fails:** "Parsing failed. Please try rephrasing." shows, and the typed text stays.
+- These would make the Test Plan 2.27 and the Specification 1.43, with the app version unchanged.
+- On the owner's Mac only: the type check reports eight errors in duplicate generated files in `web/.next` (such as `routes.d 3.ts`), not in the app's code. Clear them before the next app change.
