@@ -4635,3 +4635,10 @@ Last updated: 16 December 2026
   3. Expense Flow, step 7's purple note: "Also sends a list of merchant names", as the list goes with the typed text and categories, not in their place.
   4. Expense Flow, Claude's reply at step 7: a comma after "For example".
 - Specification 1.39. Only documents and code comments changed, so the app version stays at 1.22.6.
+
+---
+
+## 16 December 2026 — Expense Flow: Step 8 Reworded
+
+- Step 8's title and text replaced with the owner's wording: "Review and complete Claude's response". It says "the server", as the lanes do. The Date sentence covers both cases: no date typed (Claude fills in today's date at step 7) and a date that isn't valid (the server replaces it with today's).
+- The rest of the page was checked and needed no change. Only wording changed, so the app version stays at 1.22.6.
