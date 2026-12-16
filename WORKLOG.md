@@ -4709,3 +4709,16 @@ Last updated: 16 December 2026
 ### Assumptions and Notes
 
 - **Confirmed (16 December 2026):** after the deploy, the owner checked the plain message on their iPhone.
+
+---
+
+## 16 December 2026 — Document Integrity Check After Log Screen Tabs
+
+- Since the last check: versions 1.23.0 (Log Screen Tabs) and 1.23.1 (its plain message). All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.42, Architecture 1.18, Test Plan 2.26, Charter 0.18, Project Plan 0.23). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.23.1; all 103 releases have a tag, local and on GitHub. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, and the four live pages matched the repository. The READMEs are up to date, and the worklog is dated. The 31 calculation tests and the type check passed.
+- Found and fixed, with the owner's approval:
+  1. Architecture decision 39 stopped at eight experimental features; Log Screen Tabs is the ninth.
+  2. Architecture decision 61 didn't mention 1.23.1's plain message.
+  3. `CLAUDE.md`'s list of Log Screen Tabs' styles left out `.log-tab-empty`.
+- Left as it is, by the owner's choice: Specification 4.9 doesn't describe bars moving when fresh figures arrive just after Log is opened.
+- Architecture 1.19. Only documents changed, so the app version stays at 1.23.1.
