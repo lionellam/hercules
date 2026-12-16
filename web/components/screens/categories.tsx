@@ -110,7 +110,7 @@ export function CategorySheet({ category, retired, online, onClose, onChanged }:
           title={`Retire ${category.name}?`}
           body={
             <>
-              <p>It won&apos;t be offered for new expenses. Past expenses keep this category, and you can restore it any time from Categories.</p>
+              <p>It won&apos;t be offered for new expenses. Past expenses keep this category, and you can restore it any time from Categories &amp; budgets.</p>
               {category.monthly_budget != null && (
                 <p>Its {money(category.monthly_budget)} budget stops being tracked. Spending already logged this month stays in Summary.</p>
               )}

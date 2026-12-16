@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   timer.lap("limit");
   if (!allowed) {
     return Response.json(
-      { error: `Daily limit of ${DAILY_PARSE_LIMIT} entries reached. Please try again tomorrow.` },
+      { error: `You've reached the limit of ${DAILY_PARSE_LIMIT} parses in 24 hours. Please try again later.` },
       { status: 429 },
     );
   }

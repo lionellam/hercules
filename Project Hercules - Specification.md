@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.36 · Draft 
-Last Reviewed: 15 December 2026
+Version 1.37 · Draft 
+Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -146,6 +146,7 @@ Produced with AI Assistance (Claude Code)
 | 1.34 | 2026-12-15 | Lionel Lam | Summary's CSV button is solid, in the main buttons' colours, in the classic light and dark look (Section 4.5) (1.22.3) |
 | 1.35 | 2026-12-15 | Lionel Lam | The Purpose's section range runs to 4.19, covering the Redmond and Brushed Metal themes |
 | 1.36 | 2026-12-15 | Lionel Lam | Full check against the code: no grab handle in the Glass Theme (4.12); choosing a currency asks first (4.6); merchants from this month and last month (5.3); the parse limit covers any 24 hours (5.4); steel clear buttons in the Brushed Metal Theme (4.19); input limits (new Section 5.5); small additions to Sections 4.3 to 4.5 and 4.10; "review card" in place of "confirmation screen" |
+| 1.37 | 2026-12-16 | Lionel Lam | "Delete this expense?" shows the amount's currency (Section 4.2); one category reads "1 category" in Settings (Section 4.4) (1.22.5) |
 
 ---
 
@@ -249,7 +250,7 @@ Confirmations are shown in the app's own confirmation sheet, which appears at th
 
 | Action | Confirmation | Afterwards |
 |---|---|---|
-| Delete an expense | "Delete this expense?", showing the expense's merchant (or typed text), category, date and amount; red "Delete expense" button | "Expense deleted" bar with **Undo** for about five seconds; Undo brings the expense back |
+| Delete an expense | "Delete this expense?", showing the expense's merchant (or typed text), category, date and amount, as "$12.50" in a dollar default currency and with its code in any other currency ("USD 12.50"); red "Delete expense" button | "Expense deleted" bar with **Undo** for about five seconds; Undo brings the expense back |
 | Retire a category | "Retire *name*?", explaining that it won't be offered for new expenses and past expenses keep it; a second paragraph when it has a budget; red "Retire category" button | "*name* retired" bar with **Undo** for about five seconds; Undo restores it |
 | Close Edit expense, Edit category or Add category with unsaved changes (Cancel, or tapping outside) | "Discard changes?", with "Discard changes" and "Keep editing" | Nothing is saved |
 | Discard on the Log screen's review card, or tapping outside it, after changing any parsed detail | "Discard your edits?" (no explanation text), with a red "Discard" and "Keep reviewing" | The typed text stays in the box |
@@ -282,7 +283,7 @@ The month's expenses are already loaded on the device, so searching needs no ser
 
 Settings is the fourth tab, with a gear icon, after Log, History and Summary. It replaces the Categories tab and lists:
 
-- **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget"). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
+- **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget", or "1 category" for one). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
 - **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 8 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.

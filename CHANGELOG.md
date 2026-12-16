@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.22.5 — 16 December 2026
+
+**Changed**
+- **Delete this expense?** shows the amount with its currency, such as "$12.50" or "USD 12.50".
+- The message at the parse limit says what the limit is: 100 parses in 24 hours.
+
+**Fixed**
+- The retire confirmation names the page where a category can be restored: Categories & budgets.
+- With one category left, Settings says "1 category", not "1 categories".
+
+---
+
 ## 1.22.4 — 16 December 2026
 
 **Behind the scenes**

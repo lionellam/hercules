@@ -6,7 +6,7 @@ import { api, fmt } from "@/lib/client";
 import { dayMonth } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
 import { ConfirmSheet, UndoContext, useEscape, useLeave } from "./confirm";
-import { useHomeCurrency } from "./currency";
+import { useHomeCurrency, useMoney } from "./currency";
 import ReviewCard, { type Fields } from "./review-card";
 
 // Wraps each occurrence of the search words in <mark>, ignoring capitals
@@ -56,6 +56,8 @@ export function EditSheet({ expense, categories, online, onClose, onChanged }: {
   }
 
   const showUndo = useContext(UndoContext);
+  const home = useHomeCurrency();
+  const money = useMoney();
   const [dirty, setDirty] = useState(false);
   const [asking, setAsking] = useState<"delete" | "discard" | null>(null);
   const requestClose = () => (dirty ? setAsking("discard") : close());
@@ -102,7 +104,8 @@ export function EditSheet({ expense, categories, online, onClose, onChanged }: {
                   {expense.category} · {dayMonth(expense.date)}
                 </div>
               </div>
-              <b>{fmt(expense.amount)}</b>
+              {/* Another currency shows its code, so a US dollar amount isn't read as the default's "$" (Specification 4.2) */}
+              <b>{expense.currency === home ? money(expense.amount) : `${expense.currency} ${fmt(expense.amount)}`}</b>
             </div>
           }
           confirmLabel="Delete expense"

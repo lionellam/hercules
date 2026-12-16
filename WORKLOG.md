@@ -4541,3 +4541,23 @@ Last updated: 16 December 2026
 
 - The first run that publishes the public pages failed on GitHub's temporary "No artifacts named github-pages" error; a re-run succeeded, and all four live pages matched the repository.
 - **Confirmed (16 December 2026):** after the deploy, the owner checked on their phone that Settings shows 1.22.4, that Log and Summary look the same as before, and that saving an expense still fills its bar under Today by category.
+
+---
+
+## 16 December 2026 — Version 1.22.5: Wording Fixes in the App
+
+### What Was Done
+
+- The owner asked whether the interface has any typos. All its on-screen text was read in the code: no spelling mistakes, but two wording slips and two messages worth improving. The owner approved fixing all four:
+  1. The retire confirmation says a category can be restored from "Categories & budgets", the page's name (it said "Categories"; noticed on 15 December).
+  2. Settings says "1 category" when only one is left, not "1 categories".
+  3. The message at the parse limit reads "You've reached the limit of 100 parses in 24 hours. Please try again later." The old one said "Daily limit of 100 entries… try again tomorrow", but the limit covers any 24 hours and counts parses, saved or not.
+  4. "Delete this expense?" shows the amount's currency: "$12.50" in a dollar default currency, and the code for any other currency, such as "USD 12.50", so a US dollar amount can't be read as the default's "$".
+- Left alone: "Still loading..." on the loading screen uses three full stops where other messages use "…".
+- Documents: Specification 1.37, Test Plan 2.21, the Expense Flow (the limit message), and Application Screens (the delete and retire confirmations); the user guide's copy of the delete drawing matches.
+
+### Checks
+
+- All 31 tests, the type check and the build passed; ESLint showed only the one known warning. The 14 user guide pictures match their Application Screens drawings.
+- On the demo account, in the test browser: the delete confirmation read "$12.50" for an SGD expense and "USD 12.50" for a US dollar one; the retire confirmation named Categories & budgets; Parse at the limit showed the new message (100 parse records were added to the local database, so nothing was sent to the language model); and Settings read "1 category · 0 with a budget" with the category list cut to one in the browser.
+- Clean-up: the two test expenses and 100 parse records deleted, the demo account removed from the allow-list, and the test browser signed out.

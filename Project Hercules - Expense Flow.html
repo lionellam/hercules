@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Expense Flow: a swimlane diagram of logging an expense (version 1.22.4), published to GitHub Pages as flow.html */
+/* Expense Flow: a swimlane diagram of logging an expense (version 1.22.5), published to GitHub Pages as flow.html */
 :root {
   --bg: #f7f8f6; --paper: #ffffff; --ink: #16191d; --ink-2: #4a5058; --rule: #dfe3df;
   --accent: #1d6b52; --accent-soft: #e3efe9; --line: #8a948f;
@@ -122,7 +122,7 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
 <body>
 <div class="wrap">
   <div class="topbar"><a class="home-link" href="./">← Hercules home</a><div class="theme-switch" role="group" aria-label="Light or dark page"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div></div>
-  <p class="eyebrow">HERCULES · HOW IT WORKS · VERSION 1.22.4</p>
+  <p class="eyebrow">HERCULES · HOW IT WORKS · VERSION 1.22.5</p>
   <h1>Logging an expense</h1>
   <p class="lede">This swimlane diagram shows what normally happens when someone logs an expense in Hercules, from typing it on the Log screen to seeing it saved.</p>
   <p class="lede">Each column, or lane, belongs to one part of Hercules: the person using the app, the app on their phone (client side), the app online (server side), the database where expenses are stored, and Claude, the AI that reads what was typed. Read it from top to bottom. Each step sits in the lane of whoever does it, and the arrows show what happens next.</p>
@@ -150,7 +150,7 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
         <tr><td>2</td><td>No internet</td><td><b>Parse</b> can't be tapped and Enter does nothing, and “You're offline. Parsing of expenses is not available. Please try again later.” shows. The text stays in the box.</td></tr>
         <tr><td>4</td><td>Not signed in, or the account isn't active or on the allow-list</td><td>They're taken to the sign-in page.</td></tr>
         <tr><td>5</td><td>The text is empty or over 500 characters, or the date isn't real</td><td>“Please enter an expense.”</td></tr>
-        <tr><td>5</td><td>100 parses in the last 24 hours</td><td>“Daily limit of 100 entries reached. Please try again tomorrow.”</td></tr>
+        <tr><td>5</td><td>100 parses in the last 24 hours</td><td>“You've reached the limit of 100 parses in 24 hours. Please try again later.”</td></tr>
         <tr><td>7</td><td>Claude can't make sense of the text</td><td>“The model could not parse this expense”</td></tr>
         <tr><td>7</td><td>Claude can't be reached, or something else fails</td><td>“Parsing failed. Please try rephrasing.”</td></tr>
         <tr><td>10</td><td>No internet</td><td><b>Save expense</b> can't be tapped.</td></tr>
@@ -196,7 +196,7 @@ const STEPS = [
     note: "<b>Not signed in, or not on the allow-list?</b> The person is taken back to the sign-in page.",
     ask: { lane: 3, label: "2 queries", text: "Returns the account status, and whether the email is on the allow-list." } },
   { lane: 2, title: "Check the input text and the daily limit", body: "First checks the request: the text must be 1 to 500 characters long, and the date must be a real date. Then queries the database for how many times this person has tapped Parse in the last 24 hours. If the count is under 100, this parse can go ahead, and the database stores a record of it: which person and what time, but not the text they typed. That record counts towards the limit even if parsing fails later.",
-    note: "<b>Text not valid?</b> “Please enter an expense.” <b>100 already?</b> “Daily limit of 100 entries reached. Please try again tomorrow.”",
+    note: "<b>Text not valid?</b> “Please enter an expense.” <b>100 already?</b> “You've reached the limit of 100 parses in 24 hours. Please try again later.”",
     ask: { lane: 3, label: "2 queries", text: "Returns the count, then stores the new parse record." } },
   { lane: 2, title: "Read the categories", body: "Queries the database for the person's expense categories, such as Food &amp; Dining or Transport, so Claude can file the expense under one of them. Categories the person has retired in Settings are left out.",
     exp: "<b>Intelligent Merchant Selection on?</b> Also queries the merchant names on this month's and last month's expenses, at most the 50 used most.",

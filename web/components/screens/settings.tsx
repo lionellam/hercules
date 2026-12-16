@@ -103,7 +103,7 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <span className="settings-text">
           <span className="t">Categories &amp; budgets</span>
           <span className="d">
-            {categories.length ? `${categories.length} categories · ${budgeted} with a budget` : "Loading…"}
+            {categories.length ? `${categories.length} ${categories.length === 1 ? "category" : "categories"} · ${budgeted} with a budget` : "Loading…"}
           </span>
         </span>
         <span className="settings-chev" aria-hidden="true">›</span>
