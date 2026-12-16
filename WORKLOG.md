@@ -4642,3 +4642,12 @@ Last updated: 16 December 2026
 
 - Step 8's title and text replaced with the owner's wording: "Review and complete Claude's response". It says "the server", as the lanes do. The Date sentence covers both cases: no date typed (Claude fills in today's date at step 7) and a date that isn't valid (the server replaces it with today's).
 - The rest of the page was checked and needed no change. Only wording changed, so the app version stays at 1.22.6.
+
+---
+
+## 16 December 2026 — One Name for the Review Card
+
+- The owner asked whether step 9 of the Expense Flow ("Show “Review before saving”") meant the review card, and to align the wording. The user guide already said "review card"; the Expense Flow said only "sheet", and the team documents used both.
+- Expense Flow: step 9 is now "Show the review card", and "sheet" is "review card" in steps 10, 11 and 13 and in What can go wrong.
+- Specification 1.40, Test Plan 2.24, Architecture 1.16: "review sheet", "edit sheet" and "category sheet" are now "review card", "edit card" and "category card". Still "sheet": confirmation sheets, the phone's share sheet, and where it describes how cards slide up. Version History rows, struck-through text, the changelog and earlier worklog entries are unchanged.
+- Only wording changed, so the app version stays at 1.22.6.

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.39 · Draft 
+Version 1.40 · Draft 
 Last Reviewed: 16 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -149,6 +149,7 @@ Produced with AI Assistance (Claude Code)
 | 1.37 | 2026-12-16 | Lionel Lam | "Delete this expense?" shows the amount's currency (Section 4.2); one category reads "1 category" in Settings (Section 4.4) (1.22.5) |
 | 1.38 | 2026-12-16 | Lionel Lam | Today by category's bars, and the alert's bar and ring, shrink when an edit or delete lowers a category's total to within today's budget (Sections 4.9, 4.14) (1.22.6) |
 | 1.39 | 2026-12-16 | Lionel Lam | Integrity check: a bar that appears when a budget is set isn't animated (Section 4.9) |
+| 1.40 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "review sheet" and "edit sheet" (Sections 4.2, 4.7, 4.15, 5.2) |
 
 ---
 
@@ -248,7 +249,7 @@ Tapping elsewhere closes the bubble. Tapping the link closes it and slides up th
 
 Confirmations are shown in the app's own confirmation sheet, which appears at the bottom of the open screen (a centred dialog on wider screens), rather than the phone's or browser's built-in prompt. The main action is on top and the way back underneath; tapping outside the sheet counts as the way back. Routine actions (saving, restoring, adding a category, changing a budget) don't ask.
 
-**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, pressing Escape, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review sheet, the edit sheets (expenses and categories) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
+**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, pressing Escape, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review card, the edit cards (expenses and categories) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
 
 | Action | Confirmation | Afterwards |
 |---|---|---|
@@ -259,7 +260,7 @@ Confirmations are shown in the app's own confirmation sheet, which appears at th
 | Switch the default currency (Settings → Currency) | "Switch to *code*?", explaining what changes (Section 4.6) | The new default is saved; no expense or budget changes |
 | Sign out (Settings) | "Sign out?", explaining that signing in with Google is needed again on this device and that expenses stay safe in the account; red "Sign out" button | Signed out, back at the sign-in screen. The page reloads fully, so nothing loaded for that person stays in the browser's memory |
 
-A sheet with no changes closes straight away, and Discard on an unchanged review card works straight away, since the typed text is still there to parse again. Only the most recent Undo is offered; a new one replaces it.
+A card with no changes closes straight away, and Discard on an unchanged review card works straight away, since the typed text is still there to parse again. Only the most recent Undo is offered; a new one replaces it.
 
 **The Escape key** (on a computer, or a tablet with a keyboard) does what tapping outside does, on whichever card or confirmation is on top:
 
@@ -355,7 +356,7 @@ A page for trying out features that are built and deployed but not yet switched 
 - **What a switch can and can't do:** a feature's code is built and deployed once, hidden behind its switch; after that it can be turned on and off as often as needed without another release. A feature that needs a database change still needs that change first.
 - **Adding and removing features:** each feature is added to the list in the code with its own name and description. When a feature is ready for everyone, its switch is removed and it is simply part of the app (a normal release); when one is dropped, its code and switch are removed. A saved switch for a feature no longer in the list is ignored.
 - **Features listed now:**
-  - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review sheet looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
+  - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review card looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
   - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen after every save or edit into a category that's at 75% of today's budget or more, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
@@ -634,7 +635,7 @@ Tapping on the notification alert toast takes the user to the **Today by categor
 
 After Parse (Section 4, step 5), the parsed fields are shown in the review card for checking and editing before anything is saved.
 
-The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the sheet for editing a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
+The review card opens in a sheet at the bottom of the screen, over the darkened Log screen (a centred dialog on wider screens), like the edit card for a saved expense, so it is clear that it needs an answer. It keeps the heading "Review before saving" and shows the typed text in quotes for reference.
 
 A pencil beside Category, Merchant and Remarks shows they can be changed, and a calendar beside Date shows it opens a date picker; the amount has no icon. The date sits at the right, in line with the other values, on every device, with one calendar beside it. On a computer, clicking the date or its calendar opens the date picker, and choosing a different day closes it; moving between months, or typing the date instead, doesn't. On a phone, tapping the empty space beside the date opens the picker too, and it closes in the phone's usual way.
 
@@ -642,9 +643,9 @@ A pencil beside Category, Merchant and Remarks shows they can be changed, and a 
 
 Below the fields are two full-width buttons, **Save expense** and **Discard**, one above the other with the same gap between them as in a confirmation such as "Delete this expense?" (8 pixels, since 1.18.3), so the two stay clearly apart in the themes that draw Discard as a button.
 
-Tapping outside the sheet, or pressing Escape, does the same as Discard: the sheet closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The sheet slides up into view and back down when it closes (Section 4.2).
+Tapping outside the card, or pressing Escape, does the same as Discard: the card closes, nothing is saved, and the typed text stays in the box, so it can be changed and parsed again (asking first if any detail was changed; Section 4.2). The card slides up into view and back down when it closes (Section 4.2).
 
-The sheet for editing a saved expense has the same pencil and calendar icons, and keeps its **Save** button and its Delete, Cancel and Save row. The currency code beside the amount is a small button that opens a list of the 20 currencies in Section 4.6, to change the currency of this expense only; the same applies when editing a saved expense.
+The edit card for a saved expense has the same pencil and calendar icons, and keeps its **Save** button and its Delete, Cancel and Save row. The currency code beside the amount is a small button that opens a list of the 20 currencies in Section 4.6, to change the currency of this expense only; the same applies when editing a saved expense.
 
 ### 4.16 History and Summary
 
@@ -785,7 +786,7 @@ Per-user and extensible — this is a **user preference**, not a global constant
 
 **Preset behavior:** each new user is seeded with their own copy of the starter list — Food & Dining, Transport, Groceries, Entertainment, Utilities, Health & Medical, Household, Shopping, Rent, Clothes, Education, Professional Development, Travel — plus an **"Other"** catch-all. The Categories & budgets page, opened from Settings (Section 4.4), adds and renames categories and sets their monthly budgets; its heading and add button stay fixed at the top while the list scrolls. Names must be unique for the user regardless of capitalisation, with a limit of 50 active categories per user. "Other" cannot be renamed or retired and stays last in the list, because the application falls back to it by name.
 
-**The category sheet:** Edit category and Add category show a pencil beside the Name and the Monthly budget, as on the review and edit expense sheets, so it's clear both can be changed; tapping the pencil puts the cursor in that box. The Name of "Other" has no pencil, as it can't be renamed. While the Name or the budget is being typed in and has something in it, its pencil turns into a ×, which empties it as on the expense sheets (Section 4.15).
+**The category card:** Edit category and Add category show a pencil beside the Name and the Monthly budget, as on the review and edit expense cards, so it's clear both can be changed; tapping the pencil puts the cursor in that box. The Name of "Other" has no pencil, as it can't be renamed. While the Name or the budget is being typed in and has something in it, its pencil turns into a ×, which empties it as on the expense cards (Section 4.15).
 
 **Encouraging budgets:** budgets are what let Hercules show spending against a plan, so the page nudges people to set them. The line under the Categories & budgets heading reads "Manage your expense categories and category budgets.", and an empty budget box shows "Set amount". A budget can still be left blank.
 

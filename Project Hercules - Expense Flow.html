@@ -155,7 +155,7 @@ table.stops { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
         <tr><td>7</td><td>Claude can't be reached, or something else fails</td><td>“Parsing failed. Please try rephrasing.”</td></tr>
         <tr><td>10</td><td>No internet</td><td><b>Save expense</b> can't be tapped.</td></tr>
         <tr><td>10</td><td>No amount, or an amount of 0 or less</td><td>“Please enter an amount.” Nothing is sent.</td></tr>
-        <tr><td>10</td><td><b>Discard</b>, tapping outside the sheet, or pressing Escape</td><td>If a detail was changed, “Discard your edits?” asks first. The sheet closes and the text stays in the box.</td></tr>
+        <tr><td>10</td><td><b>Discard</b>, tapping outside the review card, or pressing Escape</td><td>If a detail was changed, “Discard your edits?” asks first. The review card closes and the text stays in the box.</td></tr>
         <tr><td>12</td><td>No longer signed in, or the account isn't active or on the allow-list</td><td>They're taken to the sign-in page.</td></tr>
         <tr><td>12</td><td>A detail isn't valid</td><td>“Please check the amount and fields.”</td></tr>
         <tr><td>13</td><td>The chosen category isn't one of the person's active categories</td><td>“Unknown category”</td></tr>
@@ -206,15 +206,15 @@ const STEPS = [
     note: "<b>Claude couldn't read it?</b> “The model could not parse this expense”. <b>Couldn't reach Claude?</b> “Parsing failed. Please try rephrasing.” Nothing is saved.",
     ask: { lane: 4, label: "1 request", text: "Claude Haiku reads the text and returns the amount, currency, category, merchant, date and remarks.", exp: "The language model reviews and selects the most suitable option from this list of merchant names, and sends it back to the application. For example, “ntuc” is returned as “NTUC FairPrice”." } },
   { lane: 2, title: "Review and complete Claude's response", body: "The server runs a check on Claude's response before responding to the client. <b>Currency:</b> if the input text does not specify one, it uses the configured default currency associated with the account in step 4 (set in Settings → Currency). <b>Date:</b> defaulted to the current day's date if none is specified, or if the date isn't valid. <b>Category:</b> matched by name to one of the expense categories from step 6, otherwise “Other” is used. <b>The merchant, amount and remarks</b> are as returned by the language model." },
-  { lane: 1, title: "Show “Review before saving”", body: "The details appear in a sheet over the Log screen. Nothing is saved yet." },
+  { lane: 1, title: "Show the review card", body: "The details appear in a card over the Log screen, headed “Review before saving”. Nothing is saved yet." },
   { phase: "2 · Save" },
   { lane: 0, title: "Check and save", body: "Change any detail if needed, then tap <b>Save expense</b>.",
-    note: "<b>Discard instead?</b> The sheet closes, nothing is saved, and the text stays in the box." },
-  { lane: 1, title: "Send the details to the server", body: "Sends the details from the sheet, the original typed text, and whether any detail was changed." },
+    note: "<b>Discard instead?</b> The review card closes, nothing is saved, and the text stays in the box." },
+  { lane: 1, title: "Send the details to the server", body: "Sends the details from the review card, the original typed text, and whether any detail was changed." },
   { lane: 2, title: "Check the sign-in and details", body: "Checks the sign-in and the account again, then that the amount, currency, date and other details are valid.",
     note: "<b>Something invalid?</b> “Please check the amount and fields.” Nothing is saved.",
     ask: { lane: 3, label: "2 queries", text: "Returns the account, then whether the email is on the allow-list." } },
-  { lane: 2, title: "Save the expense", body: "Queries the database to check whether the chosen category belongs to the person, then adds the expense with the original typed text, tagged <b>edited</b> if any detail was changed in the sheet. Then replies to the client.",
+  { lane: 2, title: "Save the expense", body: "Queries the database to check whether the chosen category belongs to the person, then adds the expense with the original typed text, tagged <b>edited</b> if any detail was changed in the review card. Then replies to the client.",
     note: "<b>Category no longer active?</b> “Unknown category”. Nothing is saved.",
     ask: { lane: 3, label: "2 queries", text: "Confirms the category, then stores the new expense." } },
   { lane: 1, title: "Confirm", body: "Shows “Saved”, empties the box, and reloads Today, History and Summary so the new expense appears." },
