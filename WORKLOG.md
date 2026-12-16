@@ -4614,3 +4614,11 @@ Last updated: 16 December 2026
 ### Assumptions and Notes
 
 - **Confirmed (16 December 2026):** after the deploy, the owner checked on their iPhone that the bars shrink when a category's total drops.
+
+---
+
+## 16 December 2026 — Expense Flow: How a Merchant Name Is Chosen
+
+- The owner reworded the purple note in Claude's reply at step 7: "The language model reviews and selects the most suitable option from this list of merchant names, and sends it back to the application. For example “ntuc” is returned as “NTUC FairPrice”."
+- Step 7's own purple note follows, also in the owner's words, so "this list" has something to refer to: "Sends a list of merchant names, with an instruction to pick a name from this list, when the input text references one."
+- The rest of the page was checked and still fits. Only wording changed, so the app version stays at 1.22.6.
