@@ -4838,3 +4838,9 @@ Last updated: 17 December 2026
 ## 17 December 2026 — One-Pager Mockup: Sticky Navigation
 
 - Pinned the top navigation while scrolling and added space for section links to land below it. Confirmed in the narrow browser preview that the header stayed visible after tapping See how it works.
+
+---
+
+## 17 December 2026 — One-Pager Mockup: Copy Edits
+
+- Recorded the owner's revised hero, the “Say it. Check it. Save it.” steps, and the updated feature and Explore copy in the mockup. Reviewed the diff and ran the Git whitespace check.
