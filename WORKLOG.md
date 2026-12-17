@@ -4898,3 +4898,12 @@ Last updated: 17 December 2026
 - The owner chose the centred list (A) over placing the input beside the tabs (B). The tabs and selected list span the input width. Only the experimental CSS changes behaviour. Updated the specification, decision 61, manual tests, version, changelog and Expense Flow.
 - Used a separate local database and fresh Chromium sessions. Verified the demo session before each browser run. With 12 test expenses across six categories, compared the input, columns, headings, rows and bar positions and sizes with the switch off before and after at 390, 820 and 1366 pixels. All matched. With tabs enabled, clicked both tabs at all three widths in classic and each of the five experimental themes. Each showed one list aligned with the tabs and input. Captured both desktop views.
 - All 31 automated tests passed. TypeScript and production build passed. ESLint reported only the known client.ts warning. Removed the test expenses, verified zero test rows, cleared demo budgets, removed demo access and stopped the temporary app and database. Browser checks used simulated widths.
+
+---
+
+## 17 December 2026 — Product One-Pager: Draft Brought Up to Date, and a Made-Up Café
+
+- The owner's caption and coffee example were only in the published page, so copying the draft across would have lost them. Both are now in the draft, and the two files match again.
+- The coffee example is now "Coffee for $4.50 at the station café" in both, so the public page doesn't name another company.
+- A comment in `web/components/screens/log.tsx` still described Log Screen Tabs as "on a phone"; since 1.24.0 they show at every width. Only the comment changed, so the app version stays at 1.24.0.
+- Checked: the draft and the published page match apart from their expected differences, and the example fits its card at desktop and phone width. The code passes `npx tsc --noEmit`.

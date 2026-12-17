@@ -122,7 +122,7 @@ export default function LogScreen({
   // Experiment: known-merchants. Intelligent Merchant Selection, if switched on on this device (Architecture decision 40)
   const knownMerchants = useExperiment("known-merchants");
 
-  // Experiment: log-tabs. Today's two lists under two tabs on a phone, if switched on on this device (Architecture decision 61)
+  // Experiment: log-tabs. Today's two lists under two tabs, if switched on on this device (Architecture decision 61)
   const tabbed = useExperiment(LOG_TABS_ID);
   const logView = useLogView();
 
