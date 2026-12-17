@@ -4873,3 +4873,9 @@ Last updated: 17 December 2026
 
 - Updated the draft footer to “Hercules · Smart expense tracker” and removed its home link. The logo still links to the home page. Checked the draft HTML and ran the Git whitespace check.
 - After approval, applied the footer to the GitHub Pages source and updated the project instructions to reflect the logo as the home link. The owner's earlier caption and example edits were kept separate from this commit.
+
+---
+
+## 17 December 2026 — Product One-Pager: Hand Edits
+
+- Recorded the owner's revised illustration caption and coffee example in the GitHub Pages source. Reviewed the two edits and checked the diff for whitespace errors.
