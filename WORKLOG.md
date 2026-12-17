@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 16 December 2026
+Last updated: 17 December 2026
 ```
 
 ---
@@ -4749,3 +4749,11 @@ Last updated: 16 December 2026
 - The owner pointed out that "Clear search results." could be read as an instruction to clear the results, more so beside the drawing's ×.
 - It now reads: "**No search results.** Hercules lets you know when nothing in the selected month matches your search." The owner chose the title from three proposals and asked for the ending "rather than leaving you wondering" to go.
 - The caption is only on Application Screens, so the user guide is unchanged. Checked in the local preview. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — Application Screens: Pie Chart Added to Drawing 5.4
+
+- The owner noticed that drawing 5.4 (Summary for the previous month) had no pie chart. The app shows Share of spend for any month with expenses, so the drawing was wrong, not the app.
+- Added below the categories, worked out from the drawing's own October amounts and grouped as the app does it: Rent 51%, Food & Dining 16%, Groceries 11%, Shopping 9%, Transport 5% and "Everything else (2)" 8%.
+- The user guide doesn't use drawing 5.4, so it's unchanged. Checked in the local preview, in light and dark. The app version stays at 1.23.1.
