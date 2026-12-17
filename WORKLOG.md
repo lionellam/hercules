@@ -4832,3 +4832,9 @@ Last updated: 17 December 2026
 - The publishing workflow, the README and `CLAUDE.md` now include the page.
 - Two points raised with the owner and left as they are for now: the illustration shows "€12.00", where the app writes "EUR 12.00"; and the CSV text doesn't say that Summary covers only this month and last month.
 - Checked before publishing: built a local copy of the site with the workflow's own copy commands and confirmed every page the one-pager links to is there, and looked at the page in the browser. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — One-Pager Mockup: Sticky Navigation
+
+- Pinned the top navigation while scrolling and added space for section links to land below it. Confirmed in the narrow browser preview that the header stayed visible after tapping See how it works.
