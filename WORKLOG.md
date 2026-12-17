@@ -4915,3 +4915,10 @@ Last updated: 17 December 2026
 - Created a separate draft showing three small Hercules interface illustrations in place of the feature icons. The panels show a monthly budget bar and pace marker, two matching expenses in a History search, and a CSV preview.
 - Opened the mockup in the local browser and checked all three cards in the narrow dark preview. Kept the base draft and published source intact.
 - After the owner approved the preview, copied the three illustrations and their styles into the main draft and GitHub Pages source. Checked that both copies match the preview in the feature section and ran the Git whitespace check.
+
+---
+
+## 17 December 2026 — Product One-Pager: Headline Wording
+
+- The owner approved “Log expenses the way you’d say them” for the headline and browser tab title in the draft and published source. The owner chose to keep “Hercules uses AI to understand what you’re saying” under “Check it.”
+- Checked the headline, tab title and “Check it” copy in the local browser preview. This is a copy edit to the standalone page, so the app version stays at 1.24.0.
