@@ -4907,3 +4907,11 @@ Last updated: 17 December 2026
 - The coffee example is now "Coffee for $4.50 at the station café" in both, so the public page doesn't name another company.
 - A comment in `web/components/screens/log.tsx` still described Log Screen Tabs as "on a phone"; since 1.24.0 they show at every width. Only the comment changed, so the app version stays at 1.24.0.
 - Checked: the draft and the published page match apart from their expected differences, and the example fits its card at desktop and phone width. The code passes `npx tsc --noEmit`.
+
+---
+
+## 17 December 2026 — One-Pager Feature Illustration Mockup
+
+- Created a separate draft showing three small Hercules interface illustrations in place of the feature icons. The panels show a monthly budget bar and pace marker, two matching expenses in a History search, and a CSV preview.
+- Opened the mockup in the local browser and checked all three cards in the narrow dark preview. Kept the base draft and published source intact.
+- After the owner approved the preview, copied the three illustrations and their styles into the main draft and GitHub Pages source. Checked that both copies match the preview in the feature section and ran the Git whitespace check.

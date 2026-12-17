@@ -82,7 +82,6 @@ h2.section-title { font-size:clamp(30px,4vw,46px); line-height:1.05; margin:0 0 
 .step p { margin:0; color:var(--muted); font-size:16px; }
 .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .feature { padding:22px; border-radius:18px; background:var(--warm); }
-.icon { width:38px; height:38px; display:grid; place-items:center; color:var(--accent); background:var(--paper); border:1px solid var(--rule); border-radius:12px; }
 .feature h3 { font-size:20px; margin:16px 0 6px; letter-spacing:-.02em; }
 .feature p { color:var(--muted); margin:0; font-size:15px; }
 .closing { padding:74px 0 80px; text-align:center; }
@@ -107,6 +106,29 @@ footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--mute
   .closing { padding:58px 0 64px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+.feature-art { height:174px; min-width:0; padding:11px; display:grid; place-items:center; background:var(--accent-soft); border-radius:13px; }
+.feature-sample { width:min(100%,270px); height:100%; padding:12px; display:flex; flex-direction:column; justify-content:center; gap:5px; border:1px solid var(--rule); border-radius:11px; background:var(--paper); box-shadow:0 3px 8px #0000000b; font-size:13px; line-height:1.25; }
+.sample-top, .sample-row { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.sample-top { margin-bottom:3px; }
+.sample-top > strong { font:700 15px/1.25 var(--display); }
+.sample-muted { color:var(--muted); }
+.pace-track { position:relative; height:8px; margin:4px 0 2px; border-radius:5px; background:var(--rule); }
+.pace-track::before { content:""; display:block; width:55%; height:100%; background:#d97706; border-radius:5px; }
+.pace-track::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:var(--ink); border-radius:1px; }
+.pace-labels { display:flex; justify-content:space-between; gap:5px; font-size:11px; }
+.pace-over { font-weight:700; color:#9a4b05; }
+:root[data-theme="dark"] .pace-over { color:#ffbd61; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .pace-over { color:#ffbd61; } }
+.sample-search { padding:5px 8px; border-radius:6px; background:var(--bg); border:1px solid var(--rule); }
+.sample-row { padding:4px 0 0; border-top:1px solid var(--rule); }
+.sample-row mark { background:var(--accent-soft); color:var(--accent); border-radius:3px; }
+.sample-row span:last-child, .sample-table td:last-child { white-space:nowrap; }
+.csv-pill { padding:3px 6px; background:var(--ink); color:var(--bg); border-radius:5px; font-weight:700; }
+.sample-table { width:100%; border-collapse:collapse; font-size:11px; text-align:left; white-space:nowrap; }
+.sample-table th, .sample-table td { padding:4px 2px; border-bottom:1px solid var(--rule); }
+.sample-table th { color:var(--muted); }
+.sample-table :is(th, td):last-child { text-align:right; }
 </style>
 <script>
 (function(){try{var t=localStorage.getItem("hercules-pages-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -166,9 +188,34 @@ footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--mute
     <div class="shell">
       <div class="section-heading"><h2 class="section-title" id="features-title">Understand your spending</h2></div>
       <div class="features">
-        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M7 15l4-4 3 2 6-7"/></svg></div><h3>Watch your spending closely</h3><p>Set monthly budgets for categories like groceries or transport. See whether you’re on pace or spending faster than planned.</p></article>
-        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16"/><path d="M8 14h3m2 0h3m-8 3h3"/></svg></div><h3>Learn from history</h3><p>Look through your spending history with our powerful built-in search to learn where your money has gone.</p></article>
-        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg></div><h3>Take your data with you</h3><p>Your records are yours to keep. Download your expenses for safekeeping and review.</p></article>
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="Summary example. Groceries spending is 165 euros out of 300, 15 euros over pace.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>Summary</strong><span class="sample-muted">This month</span></div>
+                <div class="sample-row"><strong>Groceries</strong><span>€165 of €300</span></div>
+                <div class="pace-track"></div>
+                <div class="pace-labels"><span class="sample-muted">Marker: expected by today</span><span class="pace-over">€15 over pace</span></div>
+              </div>
+            </div><h3>Watch your spending closely</h3><p>Set monthly budgets for categories like groceries or transport. See whether you’re on pace or spending faster than planned.</p></article>
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="History search for café returns two matching expenses.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>History</strong><span class="sample-muted">December</span></div>
+                <div class="sample-search"><span class="sample-muted">Search</span> · café</div>
+                <div class="sample-row"><span>Station <mark>Café</mark></span><span>€4.50</span></div>
+                <div class="sample-row"><span>Corner <mark>Café</mark></span><span>€6.20</span></div>
+              </div>
+            </div><h3>Learn from history</h3><p>Look through your spending history with our powerful built-in search to learn where your money has gone.</p></article>
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="December expense CSV preview with date, merchant and amount columns.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>December expenses</strong><span class="csv-pill">CSV ↓</span></div>
+                <table class="sample-table">
+                  <thead><tr><th>Date</th><th>Merchant</th><th>Amount</th></tr></thead>
+                  <tbody><tr><td>12 Dec</td><td>Corner Café</td><td>€6.20</td></tr><tr><td>17 Dec</td><td>City Rail</td><td>€3.20</td></tr></tbody>
+                </table>
+              </div>
+            </div><h3>Take your data with you</h3><p>Your records are yours to keep. Download your expenses for safekeeping and review.</p></article>
       </div>
     </div>
   </section>

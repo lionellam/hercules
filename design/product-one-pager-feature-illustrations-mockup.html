@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Illustration mock · Hercules — Log expenses the way you’d say it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; }
+:root {
+  --bg: #f7f8f6; --paper: #fff; --ink: #16191d; --muted: #4a5058; --rule: #dfe3df;
+  --accent: #1d6b52; --accent-soft: #e3efe9; --accent-ink: #fff; --warm: #f0eee8;
+  --nav-height:82px;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#111416; --paper:#181c1f; --ink:#e9ece9; --muted:#a9b0b5; --rule:#2a3034; --accent:#6cc9a4; --accent-soft:#1d2c27; --accent-ink:#111416; --warm:#202522; color-scheme:dark; }
+}
+:root[data-theme="dark"] { --bg:#111416; --paper:#181c1f; --ink:#e9ece9; --muted:#a9b0b5; --rule:#2a3034; --accent:#6cc9a4; --accent-soft:#1d2c27; --accent-ink:#111416; --warm:#202522; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:var(--nav-height); }
+body { background:var(--bg); color:var(--ink); font:17px/1.55 var(--body); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.shell { width:min(1120px, 100% - 40px); margin:auto; }
+.site-header { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--rule); }
+.top { min-height:calc(var(--nav-height) - 1px); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand { display:flex; align-items:center; gap:11px; text-decoration:none; font:700 20px/1 var(--display); letter-spacing:-.02em; }
+.brand img { width:38px; height:38px; object-fit:cover; border-radius:12px; background:#fff; }
+.nav { display:flex; align-items:center; gap:26px; font-size:15px; }
+.nav a { color:var(--muted); text-decoration:none; }
+.nav a:hover { color:var(--accent); }
+.theme { display:flex; gap:2px; padding:3px; border:1px solid var(--rule); border-radius:999px; background:var(--paper); }
+.theme button { border:0; border-radius:999px; padding:5px 10px; background:none; color:var(--muted); font:13px var(--body); cursor:pointer; }
+.theme button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); font-weight:700; }
+.hero { display:grid; grid-template-columns:minmax(0, 1.08fr) minmax(340px, .92fr); gap:64px; align-items:center; padding:82px 0 88px; }
+.eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.11em; font:600 12px/1.4 var(--body); margin:0 0 18px; }
+h1,h2,h3 { font-family:var(--display); letter-spacing:-.035em; text-wrap:balance; }
+h1 { max-width:680px; font-size:clamp(42px, 6.4vw, 72px); line-height:.99; margin:0 0 22px; }
+.intro { max-width:570px; color:var(--muted); font-size:20px; line-height:1.5; margin:0; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 18px; border:1px solid var(--rule); border-radius:999px; background:var(--paper); color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; }
+.button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.button:hover { border-color:var(--accent); }
+.access { color:var(--muted); font-size:14px; margin:22px 0 0; }
+.device-stage { min-height:478px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:10px 0 18px; position:relative; isolation:isolate; }
+.device-stage::before { content:""; position:absolute; width:min(440px, 96%); aspect-ratio:1; border-radius:50%; background:var(--accent-soft); z-index:-1; }
+.phone { width:274px; height:438px; padding:10px; border:1px solid color-mix(in srgb, var(--muted) 25%, transparent); border-radius:34px; background:#202422; box-shadow:0 28px 70px rgba(0,0,0,.2); transform:rotate(2deg); }
+.screen { height:100%; border-radius:25px; overflow:hidden; background:#fff; color:#18181b; font:11px/1.35 Inter,system-ui,sans-serif; position:relative; }
+.app-head { padding:20px 16px 11px; border-bottom:1px solid #e7e7e4; background:#fff; }
+.app-head small { color:#71717a; font-size:9px; }
+.app-head h2 { font:700 19px/1.1 Inter,system-ui,sans-serif; letter-spacing:-.03em; margin:2px 0 0; }
+.input { margin:12px 13px 0; padding:10px; background:#f4f4f5; border-radius:10px; min-height:54px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px; }
+.parse { background:#18181b; color:white; border-radius:7px; padding:5px 10px; font-weight:600; }
+.spent { display:flex; justify-content:space-between; margin:11px 14px 0; color:#71717a; font-size:9px; }
+.spent b { color:#18181b; font-size:10px; }
+.phone-list { padding:0 14px 12px; }
+.label { margin-top:17px; color:#71717a; font-size:8px; letter-spacing:.08em; font-weight:700; }
+.expense { padding:9px 0; border-bottom:1px solid #e7e7e4; display:flex; justify-content:space-between; }
+.expense strong { font-size:10px; }
+.expense span { color:#71717a; font-size:9px; display:block; margin-top:2px; }
+.sheet-back { position:absolute; inset:0; background:rgba(0,0,0,.16); }
+.review { position:absolute; left:0; right:0; bottom:0; padding:15px 15px 16px; border-radius:19px 19px 0 0; background:#fff; box-shadow:0 -8px 24px rgba(0,0,0,.16); }
+.review small { color:#71717a; font-size:8px; letter-spacing:.08em; font-weight:700; }
+.amount { margin:5px 0 8px; font:700 27px/1 Inter,system-ui,sans-serif; letter-spacing:-.04em; }
+.amount span { font:600 10px Inter,system-ui,sans-serif; color:#71717a; background:#f4f4f5; border-radius:5px; padding:4px 6px; vertical-align:6px; margin-right:5px; }
+.field { display:flex; justify-content:space-between; padding:7px 0; border-top:1px solid #e7e7e4; font-size:10px; }
+.field span:first-child { color:#71717a; }
+.save { margin-top:9px; border-radius:8px; background:#18181b; color:white; text-align:center; padding:8px; font-weight:600; font-size:10px; }
+.caption { position:relative; width:100%; max-width:360px; margin:0; padding:0 8px; text-align:center; color:var(--muted); font-size:13px; }
+.section { padding:76px 0; border-top:1px solid var(--rule); }
+.section-heading { max-width:650px; margin:0 auto 38px; text-align:center; }
+.section-heading .eyebrow { color:var(--accent); font-size:12px; margin-bottom:10px; }
+h2.section-title { font-size:clamp(30px,4vw,46px); line-height:1.05; margin:0 0 12px; }
+.section-heading p { color:var(--muted); font-size:18px; margin:0; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.step { background:var(--paper); border:1px solid var(--rule); border-radius:18px; padding:22px 23px 24px; min-height:0; }
+.step h3 { font-size:22px; margin:0 0 7px; letter-spacing:-.02em; }
+.step p { margin:0; color:var(--muted); font-size:16px; }
+.features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.feature { padding:22px; border-radius:18px; background:var(--warm); }
+.feature h3 { font-size:20px; margin:16px 0 6px; letter-spacing:-.02em; }
+.feature p { color:var(--muted); margin:0; font-size:15px; }
+.closing { padding:74px 0 80px; text-align:center; }
+.closing h2 { font-size:clamp(32px,4.5vw,50px); margin:0 0 12px; }
+.closing p { color:var(--muted); font-size:18px; margin:0 auto; max-width:590px; }
+.closing .actions { justify-content:center; }
+.closing .open-source { margin-top:24px; font-size:16px; }
+.open-source strong { color:var(--ink); }
+.open-source a { color:var(--accent); text-underline-offset:3px; }
+footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--muted); font-size:14px; }
+@media (max-width:760px) {
+  .shell { width:min(100% - 32px, 600px); }
+  :root { --nav-height:68px; }
+  .nav { gap:14px; }
+  .nav a { display:none; }
+  .hero { grid-template-columns:1fr; gap:12px; padding:54px 0 48px; }
+  h1 { font-size:clamp(43px,12vw,64px); }
+  .intro { font-size:18px; }
+  .device-stage { min-height:465px; margin-top:6px; }
+  .section { padding:58px 0; }
+  .steps,.features { grid-template-columns:1fr; }
+  .closing { padding:58px 0 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+.feature-art { height:174px; min-width:0; padding:11px; display:grid; place-items:center; background:var(--accent-soft); border-radius:13px; }
+.feature-sample { width:min(100%,270px); height:100%; padding:12px; display:flex; flex-direction:column; justify-content:center; gap:5px; border:1px solid var(--rule); border-radius:11px; background:var(--paper); box-shadow:0 3px 8px #0000000b; font-size:13px; line-height:1.25; }
+.sample-top, .sample-row { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.sample-top { margin-bottom:3px; }
+.sample-top > strong { font:700 15px/1.25 var(--display); }
+.sample-muted { color:var(--muted); }
+.pace-track { position:relative; height:8px; margin:4px 0 2px; border-radius:5px; background:var(--rule); }
+.pace-track::before { content:""; display:block; width:55%; height:100%; background:#d97706; border-radius:5px; }
+.pace-track::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:var(--ink); border-radius:1px; }
+.pace-labels { display:flex; justify-content:space-between; gap:5px; font-size:11px; }
+.pace-over { font-weight:700; color:#9a4b05; }
+:root[data-theme="dark"] .pace-over { color:#ffbd61; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .pace-over { color:#ffbd61; } }
+.sample-search { padding:5px 8px; border-radius:6px; background:var(--bg); border:1px solid var(--rule); }
+.sample-row { padding:4px 0 0; border-top:1px solid var(--rule); }
+.sample-row mark { background:var(--accent-soft); color:var(--accent); border-radius:3px; }
+.sample-row span:last-child, .sample-table td:last-child { white-space:nowrap; }
+.csv-pill { padding:3px 6px; background:var(--ink); color:var(--bg); border-radius:5px; font-weight:700; }
+.sample-table { width:100%; border-collapse:collapse; font-size:11px; text-align:left; white-space:nowrap; }
+.sample-table th, .sample-table td { padding:4px 2px; border-bottom:1px solid var(--rule); }
+.sample-table th { color:var(--muted); }
+.sample-table :is(th, td):last-child { text-align:right; }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem("hercules-pages-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="top shell">
+    <a class="brand" href="../Project%20Hercules%20-%20Home%20Page.html"><img src="logo-ship-source.webp" alt=""><span>Hercules</span></a>
+    <nav class="nav" aria-label="Page sections"><a href="#how">How it works</a><a href="#features">Understand your spending</a>
+      <div class="theme" role="group" aria-label="Page appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Smart expense tracker</p>
+      <h1 id="hero-title">Log expenses the way you’d say it.</h1>
+      <p class="intro"><b>Say it. Check it. Save it.</b> Tracking your everyday spending shouldn’t feel like doing your taxes. Hercules is a smart expense tracker that uses AI to take the busywork out of logging expenses.</p>
+      <div class="actions"><a class="button primary" href="#how">See how it works <span aria-hidden="true">↓</span></a><a class="button" href="../Project%20Hercules%20-%20How%20Hercules%20Works.html">Read the user guide <span aria-hidden="true">→</span></a></div>
+      <p class="access">Works on phones, tablets and computers</p>
+    </div>
+    <div class="device-stage" aria-label="Illustration of an expense being reviewed in Hercules">
+      <div class="phone"><div class="screen">
+        <div class="app-head"><small>Thursday, 17 December</small><h2>Log an expense</h2></div>
+        <div class="input"><span>Train ticket from City Rail, EUR 3.20</span><span class="parse">Parse</span></div>
+        <div class="spent"><span>Spent today</span><b>EUR 12.00</b></div>
+        <div class="phone-list"><div class="label">TODAY</div>
+          <div class="expense"><div><strong>Lunch</strong><span>Food &amp; Dining</span></div><strong>12.00</strong></div>
+        </div>
+        <div class="sheet-back"></div>
+        <div class="review"><small>REVIEW BEFORE SAVING</small><div class="amount"><span>EUR ▾</span>3.20</div>
+          <div class="field"><span>Category</span><b>Transport</b></div>
+          <div class="field"><span>Merchant</span><b>City Rail</b></div>
+          <div class="field"><span>Date</span><b>17 Dec 2026</b></div>
+          <div class="save">Save expense</div>
+        </div>
+      </div></div>
+      <p class="caption">A sample illustration of your logged expense in the review card.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-heading"><h2 class="section-title" id="how-title">How it works</h2></div>
+      <div class="steps">
+        <article class="step"><h3>Say it</h3><p>Typing out a short note like “Coffee for $4.50 at the station café” is enough. Add a merchant, date or currency if you want to be more specific.</p></article>
+        <article class="step"><h3>Check it</h3><p>Hercules uses AI to understand what you’re saying. Stay in the loop. Check the results before deciding what gets recorded.</p></article>
+        <article class="step"><h3>Save it</h3><p>Looks right? Save it and see how your spending stacks up against your budgets.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="shell">
+      <div class="section-heading"><h2 class="section-title" id="features-title">Understand your spending</h2></div>
+      <div class="features">
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="Summary example. Groceries spending is 165 euros out of 300, 15 euros over pace.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>Summary</strong><span class="sample-muted">This month</span></div>
+                <div class="sample-row"><strong>Groceries</strong><span>€165 of €300</span></div>
+                <div class="pace-track"></div>
+                <div class="pace-labels"><span class="sample-muted">Marker: expected by today</span><span class="pace-over">€15 over pace</span></div>
+              </div>
+            </div><h3>Watch your spending closely</h3><p>Set monthly budgets for categories like groceries or transport. See whether you’re on pace or spending faster than planned.</p></article>
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="History search for café returns two matching expenses.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>History</strong><span class="sample-muted">December</span></div>
+                <div class="sample-search"><span class="sample-muted">Search</span> · café</div>
+                <div class="sample-row"><span>Station <mark>Café</mark></span><span>€4.50</span></div>
+                <div class="sample-row"><span>Corner <mark>Café</mark></span><span>€6.20</span></div>
+              </div>
+            </div><h3>Learn from history</h3><p>Look through your spending history with our powerful built-in search to learn where your money has gone.</p></article>
+        <article class="feature">
+            <div class="feature-art" role="img" aria-label="December expense CSV preview with date, merchant and amount columns.">
+              <div class="feature-sample" aria-hidden="true">
+                <div class="sample-top"><strong>December expenses</strong><span class="csv-pill">CSV ↓</span></div>
+                <table class="sample-table">
+                  <thead><tr><th>Date</th><th>Merchant</th><th>Amount</th></tr></thead>
+                  <tbody><tr><td>12 Dec</td><td>Corner Café</td><td>€6.20</td></tr><tr><td>17 Dec</td><td>City Rail</td><td>€3.20</td></tr></tbody>
+                </table>
+              </div>
+            </div><h3>Take your data with you</h3><p>Your records are yours to keep. Download your expenses for safekeeping and review.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing shell"><h2>Explore</h2><p>See what the app looks like and how it fits into everyday use.</p>
+    <div class="actions"><a class="button primary" href="../Project%20Hercules%20-%20How%20Hercules%20Works.html">Read the user guide <span aria-hidden="true">→</span></a><a class="button" href="../Project%20Hercules%20-%20Screens%20at%20a%20Glance.html">See the app screens <span aria-hidden="true">→</span></a><a class="button" href="../Project%20Hercules%20-%20Expense%20Flow.html">See how an expense is saved <span aria-hidden="true">→</span></a></div>
+    <p class="open-source"><strong>Free to use and open source.</strong> <a href="https://github.com/lionellam/hercules">View the source code on GitHub</a>.</p>
+  </section>
+</main>
+
+<footer><div class="shell">Hercules · Smart expense tracker</div></footer>
+<script>
+(function(){var root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),buttons=document.querySelectorAll("[data-theme-choice]");function sync(){var t=root.dataset.theme||(dark.matches?"dark":"light");buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===t));});}buttons.forEach(function(b){b.addEventListener("click",function(){root.dataset.theme=b.dataset.themeChoice;try{localStorage.setItem("hercules-pages-theme",b.dataset.themeChoice);}catch(e){}sync();});});dark.addEventListener("change",sync);sync();})();
+</script>
+</body>
+</html>
