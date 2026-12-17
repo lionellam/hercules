@@ -466,18 +466,13 @@ textarea::placeholder { color: var(--muted); }
 .currency-list .ck { font-weight: 700; }
 .currency-list button:disabled { cursor: default; opacity: .6; }
 
-/* Experiment: log-tabs. Log Screen Tabs (Specification 4.20): on a phone, one of the Log screen's two lists at a time, the tabs
-   standing in for the headings. Wider windows show both lists side by side, without tabs. The html:root is there to win over the
-   themes' panels, which set display themselves */
+/* Experiment: log-tabs. Use one full-width list at every size. The selectors
+   override themes that explicitly display their list panels. */
 .log-tabs { margin-top: 14px; }
-@media (max-width: 767px) {
-  html:root .columns.log-tabbed.expenses > div:nth-child(2), html:root .columns.log-tabbed.categories > div:first-child { display: none; }
-  html:root .columns.log-tabbed > div > .recent-h { display: none; }
-  .log-tabbed > div > .recent-h + * { margin-top: 8px; }
-  .log-tabbed > div > .recent-h + .cat { margin-top: 14px; }
-  /* Redmond's group boxes leave room for a heading on their edge */
-  html:root[data-redmond] .columns.log-tabbed > div { margin-top: 12px; }
-}
-@media (min-width: 768px) {
-  html:root .log-tabs, .log-tab-empty { display: none; }
-}
+.columns.log-tabbed { display: block; }
+html:root .columns.log-tabbed.expenses > div:nth-child(2), html:root .columns.log-tabbed.categories > div:first-child { display: none; }
+html:root .columns.log-tabbed > div > .recent-h { display: none; }
+.log-tabbed > div > .recent-h + * { margin-top: 8px; }
+.log-tabbed > div > .recent-h + .cat { margin-top: 14px; }
+/* Redmond's group boxes leave room for a heading on their edge */
+html:root[data-redmond] .columns.log-tabbed > div { margin-top: 12px; }

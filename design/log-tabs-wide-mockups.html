@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules · Log tabs on wider screens</title>
+<style>
+/* Classic Hercules colours and Log controls, copied from web/app/globals.css. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --text: #18181b; --muted: #71717a;
+  --line: #e7e7e4; --accent: #18181b; --accent-text: #ffffff; --soft: #f4f4f5; --switch-off: #d4d4d8; --track: #c8c8c8; --sk: #ececee; --sk-hi: #f7f7f8;
+  --bar: #18181b; --good: #15803d; --bad: #b91c1c; --hl: #fde68a;
+  --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309;
+  --g-bg: #ffffff; --g-border: #747775; --g-text: #1f1f1f;
+  --pie-1: #2a78d6; --pie-2: #eb6834; --pie-3: #1baf7a; --pie-4: #eda100; --pie-5: #e87ba4; --pie-6: #008300; --pie-rest: #a1a1aa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #18181b; --surface: #18181b; --text: #f4f4f5; --muted: #a1a1aa;
+    --line: #27272a; --accent: #f4f4f5; --accent-text: #18181b; --soft: #27272a; --switch-off: #3f3f46; --track: #555558; --sk: #27272a; --sk-hi: #323236;
+    --bar: #f4f4f5; --good: #4ade80; --bad: #f87171; --hl: #713f12; --nudge-bg: #3b2f12; --nudge-text: #fcd34d; --warn: #f59e0b; --warn-text: #fbbf24;
+    --g-bg: #131314; --g-border: #8e918f; --g-text: #e3e3e3;
+    --pie-1: #3987e5; --pie-2: #d95926; --pie-3: #199e70; --pie-4: #c98500; --pie-5: #d55181; --pie-6: #008300; --pie-rest: #71717a;
+  }
+}
+/* Same dark values, for when the toggle overrides a light device setting */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #18181b; --surface: #18181b; --text: #f4f4f5; --muted: #a1a1aa;
+  --line: #27272a; --accent: #f4f4f5; --accent-text: #18181b; --soft: #27272a; --switch-off: #3f3f46; --track: #555558; --sk: #27272a; --sk-hi: #323236;
+  --bar: #f4f4f5; --good: #4ade80; --bad: #f87171; --hl: #713f12; --nudge-bg: #3b2f12; --nudge-text: #fcd34d; --warn: #f59e0b; --warn-text: #fbbf24;
+  --g-bg: #131314; --g-border: #8e918f; --g-text: #e3e3e3;
+  --pie-1: #3987e5; --pie-2: #d95926; --pie-3: #199e70; --pie-4: #c98500; --pie-5: #d55181; --pie-6: #008300; --pie-rest: #71717a;
+}
+.app { position: relative; max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+.screen { flex: 1; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 32px) 20px 24px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.pinned-screen { padding-top: 0; }
+.pinned-top { position: sticky; top: 0; z-index: 1; flex-shrink: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+           margin: 0 -20px; padding: calc(env(safe-area-inset-top) + 32px) 20px 16px; }
+.greet { margin-bottom: 24px; }
+.input-wrap { background: var(--soft); border-radius: 16px; padding: 14px; position: relative; }
+.input-wrap textarea { padding-right: 30px; }
+textarea { width: 100%; border: none; background: transparent; resize: none; font-size: 17px; color: var(--text); outline: none; height: 56px; }
+textarea::placeholder { color: var(--muted); }
+.today-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; color: var(--muted); font-size: 14px; }
+.today-total strong { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
+.row-end { display: flex; justify-content: flex-end; }
+.btn { height: 44px; padding: 0 20px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn:disabled { opacity: .35; cursor: default; }
+.recent-h { margin-top: 28px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
+        width: 100%; background: none; border-left: none; border-right: none; border-top: none; color: inherit; text-align: left; cursor: pointer; }
+.item > div:first-child { min-width: 0; flex: 1; margin-right: 12px; }
+.item .m { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .c { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.item .a { font-weight: 600; font-variant-numeric: tabular-nums; }
+.item mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
+.today-total .sk { align-self: center; }
+.seg { display: flex; background: var(--soft); border-radius: 12px; padding: 3px; margin-top: 18px; }
+.seg button { flex: 1; height: 34px; border: none; background: none; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.cat { margin-top: 18px; }
+.cat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+.cat-top strong { flex-shrink: 0; }
+.cat-top .of { color: var(--muted); font-weight: 400; }
+.cat-top .n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.track { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; background: var(--bar); border-radius: 3px; }
+.fill.warn { background: var(--warn); }
+.day-note { margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.35; display: flex; align-items: center; gap: 6px; }
+.warn-mark { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.warn-mark span { color: var(--bg); font-size: 10px; font-weight: 800; line-height: 1; }
+.day-note.warn { color: var(--warn-text); }
+.today-total + .not-included { margin-top: 0; }
+.cat-amt { display: flex; align-items: baseline; gap: 4px; flex-shrink: 0; }
+.cat-amt strong { font-variant-numeric: tabular-nums; }
+.pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; line-height: 1.35; }
+.pace b { color: var(--text); font-weight: 600; }
+.pace svg { flex-shrink: 0; }
+.tabs { position: sticky; bottom: 0; display: flex; border-top: 1px solid var(--line); padding: 8px 0 calc(env(safe-area-inset-bottom) + 10px); background: var(--surface); }
+.tabs button { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+               font-size: 11px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.tabs button.on { color: var(--text); }
+.tabs svg { width: 22px; height: 22px; }
+/* Review controls outside the app preview. */
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+body { background:#edeeeb; color:#18181b; font:15px/1.5 -apple-system,system-ui,sans-serif; }
+button,textarea { font-family:inherit; }
+.review { max-width:1100px; margin:auto; padding:24px 16px 44px; }
+.review h1 { font-size:28px; }
+.intro,.description { color:#55565d; margin:6px 0 12px; }
+.controls,.choices { display:flex; gap:6px; flex-wrap:wrap; }
+.controls { justify-content:space-between; }
+.choices button { border:1px solid #c7c8c4; color:#18181b; background:#fff; border-radius:9px; padding:7px 12px; font-size:14px; cursor:pointer; }
+.choices button[aria-pressed="true"] { color:#fff; background:#18181b; border-color:#18181b; }
+.preview { overflow:auto; border:1px solid #c7c8c4; border-radius:12px; background:var(--bg); color:var(--text); }
+.app { width:min(100%,1000px); min-width:480px; max-width:none; min-height:600px; height:600px; overflow:auto; line-height:normal; }
+.screen { padding:0 32px 24px; }
+.pinned-top { margin:0 -32px; padding:32px 32px 16px; }
+.layout { display:grid; align-items:start; gap:0 40px; }
+.app[data-mode="both"] .layout,.app[data-mode="side"] .layout { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.app[data-mode="side"] .screen { padding-top:32px; }
+.app[data-mode="side"] .pinned-top { position:static; margin:0; padding:0; border:0; }
+.app[data-mode="side"] .seg { margin-top:0; }
+.app[data-mode="side"] .greet { margin-bottom:24px; }
+.app[data-mode="focused"] .panel > .item:first-of-type { margin-top:8px; }
+.tabs button { cursor:default; }
+@media (max-width:767px) {
+  .screen { padding-inline:20px; }
+  .pinned-top { margin-inline:-20px; padding-inline:20px; }
+  .layout { column-gap:20px; }
+}
+</style>
+</head>
+<body>
+<main class="review">
+  <h1>Log tabs on wider screens</h1>
+  <p class="intro">Switch layouts, then try Expenses and By category. All previews use the same sample spending.</p>
+  <div class="controls">
+  <div class="choices" role="group" aria-label="Layout">
+    <button type="button" data-mode="both" aria-pressed="true">Current layout</button>
+    <button type="button" data-mode="focused" aria-pressed="false">A · Centred list</button>
+    <button type="button" data-mode="side" aria-pressed="false">B · Log alongside tabs</button>
+  </div>
+  <div class="choices" role="group" aria-label="Appearance">
+    <button type="button" data-theme-choice="light" aria-pressed="true">Light</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+  </div>
+  </div>
+  <p id="description" class="description" aria-live="polite">Today’s expenses and category bars sit side by side. The experiment adds no tabs at this width today.</p>
+  <div class="preview">
+    <section class="app" data-mode="both" aria-label="Wide Log screen preview">
+      <div class="screen pinned-screen">
+        <div id="log-head" class="pinned-top">
+          <div class="greet"><h1>Log an expense</h1><p class="sub">Thursday, 17 December</p></div>
+          <div class="input-wrap">
+            <textarea aria-label="Expense to log" placeholder="e.g. Lunch at LJS for $4.50 yesterday" readonly></textarea>
+            <div class="row-end"><button class="btn btn-primary" type="button" disabled>Parse</button></div>
+          </div>
+          <p class="today-total"><span>Spent today</span><strong>$52.50</strong></p>
+        </div>
+        <div class="layout">
+          <div id="composer" hidden></div>
+          <div id="selected-list" hidden></div>
+          <div id="log-tabs" class="seg" role="group" aria-label="Show today’s" hidden>
+            <button class="on" type="button" data-view="expenses" aria-pressed="true">Expenses</button>
+            <button type="button" data-view="categories" aria-pressed="false">By category</button>
+          </div>
+          <section id="expenses" class="panel" aria-label="Today’s expenses">
+            <h3 class="recent-h">TODAY</h3>
+            <div class="item"><div><div class="m">City Market</div><div class="c">Groceries</div></div><div class="a">31.00</div></div>
+            <div class="item"><div><div class="m">Lunch</div><div class="c">Food &amp; Dining</div></div><div class="a">14.50</div></div>
+            <div class="item"><div><div class="m">Train fare</div><div class="c">Transport</div></div><div class="a">7.00</div></div>
+          </section>
+          <section id="categories" class="panel" aria-label="Today by category">
+            <h3 class="recent-h">TODAY BY CATEGORY</h3>
+            <div class="cat">
+              <div class="cat-top"><span>Groceries<span class="n">1</span></span><span class="cat-amt"><strong>31.00</strong><span class="of">of 40.00</span></span></div>
+              <div class="track"><div class="fill" style="width:77.5%"></div></div>
+              <p class="pace"><b>Daily budget</b> · $9.00 left</p>
+            </div>
+            <div class="cat">
+              <div class="cat-top"><span>Food &amp; Dining<span class="n">1</span></span><span class="cat-amt"><strong>14.50</strong><span class="of">of 12.00</span></span></div>
+              <div class="track"><div class="fill warn" style="width:100%"></div></div>
+              <p class="day-note warn"><span class="warn-mark" aria-hidden="true"><span>!</span></span>Daily budget exceeded</p>
+            </div>
+            <div class="cat">
+              <div class="cat-top"><span>Transport<span class="n">1</span></span><span class="cat-amt"><strong>7.00</strong><span class="of">of 10.00</span></span></div>
+              <div class="track"><div class="fill" style="width:70%"></div></div>
+              <p class="pace"><b>Daily budget</b> · $3.00 left</p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="App navigation">
+        <button type="button" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log</button>
+        <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
+        <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</button>
+        <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+      </nav>
+    </section>
+  </div>
+</main>
+<script>
+const app = document.querySelector(".app");
+const description = document.querySelector("#description");
+const layout = document.querySelector(".layout");
+const logHead = document.querySelector("#log-head");
+const composer = document.querySelector("#composer");
+const logTabs = document.querySelector("#log-tabs");
+const selectedList = document.querySelector("#selected-list");
+const expenses = document.querySelector("#expenses");
+const categories = document.querySelector("#categories");
+const layouts = {
+  both: "Today’s expenses and category bars sit side by side. The experiment adds no tabs at this width today.",
+  focused: "The entry box stays above the tabs and results. The tabs and selected list align with both edges of the entry box.",
+  side: "The entry box and today’s total sit on the left. The selected list fills the panel on the right.",
+};
+let mode = "both";
+let view = "expenses";
+
+function render() {
+  const tabbed = mode !== "both";
+  app.dataset.mode = mode;
+  description.textContent = layouts[mode];
+  composer.hidden = mode !== "side";
+  if (mode === "side") composer.append(logHead);
+  else layout.before(logHead);
+  selectedList.hidden = !tabbed;
+  logTabs.hidden = !tabbed;
+  if (mode === "focused") logHead.append(logTabs);
+  else selectedList.prepend(logTabs);
+  (tabbed ? selectedList : layout).append(expenses, categories);
+  expenses.hidden = tabbed && view !== "expenses";
+  categories.hidden = tabbed && view !== "categories";
+  for (const panel of [expenses, categories]) panel.querySelector("h3").hidden = tabbed;
+  for (const button of document.querySelectorAll("button[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+  for (const button of document.querySelectorAll("button[data-view]")) {
+    const active = button.dataset.view === view;
+    button.setAttribute("aria-pressed", String(active));
+    button.classList.toggle("on", active);
+  }
+}
+
+for (const button of document.querySelectorAll("button[data-mode]")) {
+  button.addEventListener("click", () => { mode = button.dataset.mode; render(); });
+}
+for (const button of document.querySelectorAll("button[data-view]")) {
+  button.addEventListener("click", () => { view = button.dataset.view; render(); });
+}
+for (const button of document.querySelectorAll("button[data-theme-choice]")) {
+  button.addEventListener("click", () => {
+    document.documentElement.dataset.theme = button.dataset.themeChoice;
+    for (const choice of document.querySelectorAll("button[data-theme-choice]")) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    }
+  });
+}
+</script>
+</body>
+</html>

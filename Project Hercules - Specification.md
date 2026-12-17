@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.42 · Draft 
-Last Reviewed: 16 December 2026
+Version 1.43 · Draft
+Last Reviewed: 17 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -152,6 +152,7 @@ Produced with AI Assistance (Claude Code)
 | 1.40 | 2026-12-16 | Lionel Lam | One name for each card: "review card" and "edit card" in place of "review sheet" and "edit sheet" (Sections 4.2, 4.7, 4.15, 5.2) |
 | 1.41 | 2026-12-16 | Lionel Lam | New Section 4.20: Log Screen Tabs, an experimental feature; listed in Section 4.7, mentioned in Sections 4.9 and 4.14 (1.23.0) |
 | 1.42 | 2026-12-16 | Lionel Lam | Section 4.20: "Nothing spent in SGD today." is one plain line in every theme, without a box (1.23.1) |
+| 1.43 | 2026-12-17 | Lionel Lam | Section 4.20: Log Screen Tabs span the entry box at every width (1.24.0) |
 
 ---
 
@@ -361,7 +362,7 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review card looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
   - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen after every save or edit into a category that's at 75% of today's budget or more, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
-  - **Log Screen Tabs** ("Show today's expenses and categories under separate tabs."): when on, on a phone the Log screen shows today's expenses or today by category, one at a time, under two tabs (Section 4.20). It takes effect straight away, and can be on with any theme.
+  - **Log Screen Tabs** ("Show today's expenses and categories under separate tabs."): when on, the Log screen shows today's expenses or today by category, one at a time, under two tabs (Section 4.20). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
@@ -380,7 +381,7 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 
 ### 4.9 Today by Category (Log Screen)
 
-Below the Today list, **Today by category** lists each category with spending today, largest first, with its number of expenses and the amount. It counts the default currency only (Section 4.6) and is hidden on a day with no spending. The heading shows no total; that's **Spent today**. With the experimental Log Screen Tabs on, it has its own tab on a phone (Section 4.20). Each budgeted category's bar shows today's spending against **today's budget** for that category, so the bars answer "how am I doing today?" rather than showing each category's share of today's spending.
+Below the Today list, **Today by category** lists each category with spending today, largest first, with its number of expenses and the amount. It counts the default currency only (Section 4.6) and is hidden on a day with no spending. The heading shows no total; that's **Spent today**. With the experimental Log Screen Tabs on, it has its own tab at every width (Section 4.20). Each budgeted category's bar shows today's spending against **today's budget** for that category, so the bars answer "how am I doing today?" rather than showing each category's share of today's spending.
 
 **Today's budget**
 
@@ -752,17 +753,17 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 
 ### 4.20 Log Screen Tabs (Experimental)
 
-With **Log Screen Tabs** turned on, the Log screen's two lists, Today and Today by category, take turns in one place on a phone instead of sitting one above the other, so today's categories aren't pushed further down with every expense logged.
+With **Log Screen Tabs** turned on, the Log screen's two lists, Today and Today by category, share one centred column at every width, so today's categories aren't pushed further down with every expense logged.
 
 - **The tabs:** **Expenses** (the Today list) and **By category** (Section 4.9), in the same style as Summary's month switch. They sit in the fixed top band, below **Spent today** (and the line about other currencies, when it shows), so they stay in place while the list scrolls. They stand in for the two headings, which don't show.
 - **Changing tab:** the list changes at once and starts at its top. Nothing in either list is different from the usual Log screen.
 - **Remembered on the device:** the last tab tapped is the one shown the next time the app opens. It's saved on that device and browser only. The first time, it's **Expenses**.
-- **Wider windows (768 pixels and up):** no tabs. Both lists show side by side with their headings, as usual.
+- **Wider windows (768 pixels and up):** the tabs and the selected list span the same width as the expense entry box. Resizing keeps the selected tab.
 - **Nothing logged today:** no tabs, just "Nothing logged yet today." (Section 4.17).
 - **Only other currencies today:** **By category** says "Nothing spent in SGD today." (the default currency), as it counts only that currency (Section 4.6). It's one plain line, like "Nothing logged yet today.", with no box round it in any theme.
 - **From a Daily Budget Alert:** tapping the alert opens **By category** at the category's row (Section 4.14). It doesn't change the remembered tab, so the next time the app opens it's back on the last one tapped.
 - **The bars' animations** (Section 4.9) play only where they can be seen: after a save with **Expenses** showing, **By category** already shows the new lengths when it's opened.
-- **Switched off:** the Log screen is exactly as before.
+- **Switched off:** both lists have headings and appear one above the other on phones and side by side from 768 pixels.
 
 ## 5. Data Model (Draft)
 

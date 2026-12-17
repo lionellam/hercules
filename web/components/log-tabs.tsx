@@ -1,8 +1,7 @@
 "use client";
 
-// Experiment: log-tabs. Log Screen Tabs (Specification 4.20, Architecture decision 61), an experimental feature: on a phone, the Log
-// screen shows today's expenses or today by category, one at a time, under two tabs fixed in the top band. Wider windows keep the
-// two side by side, so the styles (globals.css, .log-tabs and .log-tabbed) decide where the tabs show, and both lists stay drawn.
+// Experiment: log-tabs. Show one list at a time at every width (Specification 4.20,
+// Architecture decision 61). Both stay mounted so the budget bars retain their state.
 import { useSyncExternalStore } from "react";
 
 export const LOG_TABS_ID = "log-tabs";

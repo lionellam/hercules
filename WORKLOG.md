@@ -4879,3 +4879,22 @@ Last updated: 17 December 2026
 ## 17 December 2026 — Product One-Pager: Hand Edits
 
 - Recorded the owner's revised illustration caption and coffee example in the GitHub Pages source. Reviewed the two edits and checked the diff for whitespace errors.
+
+---
+
+## 17 December 2026 — Log Screen Tabs at Wider Widths
+
+- Added an interactive draft in design/log-tabs-wide-mockups.html. It compares the current side-by-side view with a centred tabbed list and a split layout with the entry box beside the tabs.
+- Opened the mock in the browser, selected both options and verified that By category shows the budget bars. The app experiment was not changed.
+
+- Reworked the preview using the classic app's Log styles and structure, including the entry box, expense rows, budget bars and bottom navigation. Added Light and Dark controls. Checked the split layout and category tab in the browser, then reduced the preview's minimum width to fit the review pane.
+
+- Aligned Option A's tabs and selected list with both edges of the expense entry box. All three now use the Log screen's content width. Checked the CSS and Git whitespace.
+
+---
+
+## 17 December 2026 — 1.24.0: Log Screen Tabs at Every Width
+
+- The owner chose the centred list (A) over placing the input beside the tabs (B). The tabs and selected list span the input width. Only the experimental CSS changes behaviour. Updated the specification, decision 61, manual tests, version, changelog and Expense Flow.
+- Used a separate local database and fresh Chromium sessions. Verified the demo session before each browser run. With 12 test expenses across six categories, compared the input, columns, headings, rows and bar positions and sizes with the switch off before and after at 390, 820 and 1366 pixels. All matched. With tabs enabled, clicked both tabs at all three widths in classic and each of the five experimental themes. Each showed one list aligned with the tabs and input. Captured both desktop views.
+- All 31 automated tests passed. TypeScript and production build passed. ESLint reported only the known client.ts warning. Removed the test expenses, verified zero test rows, cleared demo budgets, removed demo access and stopped the temporary app and database. Browser checks used simulated widths.

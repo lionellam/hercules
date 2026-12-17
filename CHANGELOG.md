@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.0 — 17 December 2026
+
+**Changed**
+- Turn on Log Screen Tabs to switch between Expenses and By category on tablets and computers too. Both views use the full width of the expense box.
+
+---
+
 ## 1.23.1 — 16 December 2026
 
 **Changed**

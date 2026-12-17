@@ -35,7 +35,7 @@ const FEATURES = [
     name: "Daily Budget Alerts",
     description: "Show an alert when a category nears or goes over today's budget.",
   },
-  // Architecture decision 61: on a phone, the Log screen's two lists under two tabs (components/log-tabs.tsx)
+  // Architecture decision 61: at every width, the Log screen's two lists under two tabs (components/log-tabs.tsx)
   {
     id: "log-tabs",
     name: "Log Screen Tabs",
