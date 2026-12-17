@@ -1,8 +1,9 @@
-# Publishes four pages to GitHub Pages: the home page ("Project Hercules - Home Page.html") as index.html,
+# Publishes five pages to GitHub Pages: the home page ("Project Hercules - Home Page.html") as index.html,
 # the user guide ("Project Hercules - How Hercules Works.html") as userguide.html,
-# "Project Hercules - Screens at a Glance.html" as screens.html, and
-# "Project Hercules - Expense Flow.html" as flow.html.
-# Only these four pages are published; nothing else in the repository goes on the site.
+# "Project Hercules - Screens at a Glance.html" as screens.html,
+# "Project Hercules - Expense Flow.html" as flow.html, and
+# "Project Hercules - Product One-Pager.html" as product.html (no other page links to it).
+# Only these five pages are published; nothing else in the repository goes on the site.
 name: Publish user guide
 
 on:
@@ -13,6 +14,7 @@ on:
       - "Project Hercules - How Hercules Works.html"
       - "Project Hercules - Screens at a Glance.html"
       - "Project Hercules - Expense Flow.html"
+      - "Project Hercules - Product One-Pager.html"
       - ".github/workflows/guide-pages.yml"
   workflow_dispatch:
 
@@ -40,6 +42,7 @@ jobs:
           cp "Project Hercules - How Hercules Works.html" _site/userguide.html
           cp "Project Hercules - Screens at a Glance.html" _site/screens.html
           cp "Project Hercules - Expense Flow.html" _site/flow.html
+          cp "Project Hercules - Product One-Pager.html" _site/product.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

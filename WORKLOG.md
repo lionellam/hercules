@@ -4794,3 +4794,41 @@ Last updated: 17 December 2026
   - Removed the Today by category section from the illustration, as the review card covered it completely.
 - The illustration still leaves out Remarks and Discard, as a simplified picture. If the page is published, its links and logo need the website's addresses, and it needs adding to the publishing workflow with "← Hercules home" at the top.
 - After the changes, checked at desktop width in light and phone width in dark. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — One-Pager for an International Audience
+
+- Revised the product introduction at the owner's request. The mock leads with typing an expense in plain language, reviewing the details, and seeing where money goes. It describes account privacy and sends visitors to the guide and screen gallery.
+- Replaced the local merchant examples in the phone illustration with a fictional railway and a euro fare. Removed decorative step labels and tightened the descriptions of budgets, history and CSV export.
+- Reloaded the local browser preview and checked that the revised phone illustration and its caption were legible and separated at the review window's width. HTML mock only.
+
+---
+
+## 17 December 2026 — One-Pager: AI Explanation in the Review Step
+
+- Removed the standalone privacy callout and its navigation link at the owner's request. Kept the AI explanation verbatim in the review step, where readers learn what happens to the text they enter.
+- Checked the mock's source for the removed section and confirmed the AI explanation appears once.
+
+---
+
+## 17 December 2026 — One-Pager: Free and Open Source
+
+- Added a short note below the Explore Hercules links and pointed it to the repository already linked from the Hercules home page. Checked the HTML and ran the Git whitespace check.
+
+---
+
+## 17 December 2026 — One-Pager: Clearer Expense Flow Link
+
+- Changed the link label to “See how an expense is saved” so visitors know what the Expense Flow diagram shows. Verified the link still points to the diagram.
+
+---
+
+## 17 December 2026 — Product One-Pager Published as a Standalone Page
+
+- The owner asked for the one-pager to go live beside the project home page, with no links to it from any existing page, so they can test it at their own pace. It's published as `product.html` from a new root file, `Project Hercules - Product One-Pager.html`.
+- The content is the draft's, unchanged. Only its links now use the website's addresses, and its logo is built into the page.
+- The wording is for a global audience by the owner's choice, for this page only, so it doesn't say that Hercules is invite-only. Every other page and document still does.
+- The publishing workflow, the README and `CLAUDE.md` now include the page.
+- Two points raised with the owner and left as they are for now: the illustration shows "€12.00", where the app writes "EUR 12.00"; and the CSV text doesn't say that Summary covers only this month and last month.
+- Checked before publishing: built a local copy of the site with the workflow's own copy commands and confirmed every page the one-pager links to is there, and looked at the page in the browser. The app version stays at 1.23.1.
