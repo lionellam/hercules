@@ -4853,3 +4853,16 @@ Last updated: 17 December 2026
 - Three fixes the owner approved, made in both files: the browser tab title uses the new headline; the illustration shows "EUR 12.00", as the app writes it, not "€12.00"; and the headline has a curly apostrophe like the rest of the page, with two hyphens used as dashes now full stops.
 - The CSV point in the entry above no longer applies, as the new wording doesn't say which months can be downloaded.
 - Checked in the local preview at desktop width in light and phone width in dark: nothing cut off, and the menu links land clear of the fixed menu. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — Document Integrity Check After the Product One-Pager
+
+- Since the last check: caption 4.3 reworded, the pie chart added to drawing 5.4, `AGENTS.md` added, and the product one-pager drafted and published. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.42, Architecture 1.19, Test Plan 2.26, Charter 0.18, Project Plan 0.23). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.23.1; there are 103 release tags, local and on GitHub. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The public pages broke no content rule, the five live pages matched the repository, and the one-pager matched its draft. Links to project files work, and the READMEs are up to date.
+- Found and fixed, with the owner's approval, all in `CLAUDE.md`:
+  1. The list of key documents left out the one-pager.
+  2. The rules for the home link and the Light / Dark switch didn't cover the one-pager.
+  3. The integrity check's steps didn't cover the one-pager.
+  4. Nothing said that the one-pager has a draft and a published copy, or which to change first.
+- Still waiting: the eight Test Plan fixes noted on 16 December. Only documents changed, so the app version stays at 1.23.1.
