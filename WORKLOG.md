@@ -4844,3 +4844,12 @@ Last updated: 17 December 2026
 ## 17 December 2026 — One-Pager Mockup: Copy Edits
 
 - Recorded the owner's revised hero, the “Say it. Check it. Save it.” steps, and the updated feature and Explore copy in the mockup. Reviewed the diff and ran the Git whitespace check.
+
+---
+
+## 17 December 2026 — Product One-Pager: Revised Wording Published
+
+- The live page (`product.html`) now matches the draft in `design/`: the menu that stays visible while scrolling, and the owner's revised wording.
+- Three fixes the owner approved, made in both files: the browser tab title uses the new headline; the illustration shows "EUR 12.00", as the app writes it, not "€12.00"; and the headline has a curly apostrophe like the rest of the page, with two hyphens used as dashes now full stops.
+- The CSV point in the entry above no longer applies, as the new wording doesn't say which months can be downloaded.
+- Checked in the local preview at desktop width in light and phone width in dark: nothing cut off, and the menu links land clear of the fixed menu. The app version stays at 1.23.1.
