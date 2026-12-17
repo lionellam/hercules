@@ -35,6 +35,7 @@ The app is invite-only: sign-in is with Google, for invited email addresses only
 | [Work Log](WORKLOG.md) | What was done, decisions made and lessons learned, by date |
 | [Changelog](CHANGELOG.md) | What's new in each version of the app |
 | [CLAUDE.md](CLAUDE.md) | How Claude sessions work on this project: the routine for changes, testing, the user guide and integrity checks (read automatically by Claude Code) |
+| [AGENTS.md](AGENTS.md) | Points Codex and other coding agents to the same routine in `CLAUDE.md` (read automatically by Codex) |
 
 ## Versions
 

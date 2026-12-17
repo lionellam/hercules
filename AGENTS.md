@@ -1,0 +1,31 @@
+# Project Hercules — Instructions for Codex and Other Coding Agents
+
+**Before doing anything else, read [CLAUDE.md](CLAUDE.md) in full and follow it.** It holds the rules and the routine for this project. They apply to every coding agent, not only Claude. It's the only copy: change a rule there, not here.
+
+When working in `web/`, follow [web/AGENTS.md](web/AGENTS.md) too.
+
+## The rules that matter most
+
+These are in `CLAUDE.md`, and are repeated here because breaking one is hard to undo:
+
+- **Commit and push only when the owner asks.** Each approval covers one commit.
+- **Never read, print or commit** `web/.env.local`, or any connection string, key or password.
+- **This repository is public.** Nothing committed may contain personal details or email addresses, other than the placeholders `demo@example.com` and `you@gmail.com`.
+- **Don't change the live database or any other service** without the owner's go-ahead.
+- **Test only on the demo account,** never the owner's.
+- **Discuss first, then documents, then code,** with a worklog entry for each change.
+
+## Working alongside another agent
+
+The owner uses Claude Code and Codex on the same folder.
+
+- Run `git status -sb` before editing and again before committing, and read a file again before changing it.
+- Treat any change you didn't make as the owner's or the other agent's. Don't undo it, overwrite it or include it in a commit without asking.
+- Stage files by name, never everything at once.
+- Stop only the servers and programs you started.
+
+## Where CLAUDE.md mentions Claude
+
+- "Claude" as the one doing the work means you. Claude Haiku is the language model the app uses, so leave those mentions as they are.
+- If you don't have a tool it mentions, such as the browser pane, use your nearest equivalent, or tell the owner what you couldn't check.
+- Sign commits as yourself, not as Claude.

@@ -4757,3 +4757,11 @@ Last updated: 17 December 2026
 - The owner noticed that drawing 5.4 (Summary for the previous month) had no pie chart. The app shows Share of spend for any month with expenses, so the drawing was wrong, not the app.
 - Added below the categories, worked out from the drawing's own October amounts and grouped as the app does it: Rent 51%, Food & Dining 16%, Groceries 11%, Shopping 9%, Transport 5% and "Everything else (2)" 8%.
 - The user guide doesn't use drawing 5.4, so it's unchanged. Checked in the local preview, in light and dark. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — AGENTS.md Added for Codex
+
+- The owner now uses Codex beside Claude Code on the same folder. Codex reads `AGENTS.md` automatically, not `CLAUDE.md`, so it wouldn't have seen the project's rules.
+- Added a root `AGENTS.md` that tells it to read and follow `CLAUDE.md`, which stays the only full copy of the rules. It repeats the few that are hardest to undo if broken, and adds how to work safely beside another agent. `web/AGENTS.md` is unchanged.
+- The README's file list now includes it. Not tested in Codex itself. The app version stays at 1.23.1.
