@@ -92,9 +92,6 @@ h2.section-title { font-size:clamp(30px,4vw,46px); line-height:1.05; margin:0 0 
 .open-source strong { color:var(--ink); }
 .open-source a { color:var(--accent); text-underline-offset:3px; }
 footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--muted); font-size:14px; }
-footer .shell { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; }
-footer a { text-decoration:none; }
-footer a:hover { color:var(--accent); }
 @media (max-width:760px) {
   .shell { width:min(100% - 32px, 600px); }
   :root { --nav-height:68px; }
@@ -181,7 +178,7 @@ footer a:hover { color:var(--accent); }
   </section>
 </main>
 
-<footer><div class="shell"><span>Hercules · Personal expense tracker</span><a href="../Project%20Hercules%20-%20Home%20Page.html">← Hercules home</a></div></footer>
+<footer><div class="shell">Hercules · Smart expense tracker</div></footer>
 <script>
 (function(){var root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),buttons=document.querySelectorAll("[data-theme-choice]");function sync(){var t=root.dataset.theme||(dark.matches?"dark":"light");buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===t));});}buttons.forEach(function(b){b.addEventListener("click",function(){root.dataset.theme=b.dataset.themeChoice;try{localStorage.setItem("hercules-pages-theme",b.dataset.themeChoice);}catch(e){}sync();});});dark.addEventListener("change",sync);sync();})();
 </script>

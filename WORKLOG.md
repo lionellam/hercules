@@ -4866,3 +4866,10 @@ Last updated: 17 December 2026
   3. The integrity check's steps didn't cover the one-pager.
   4. Nothing said that the one-pager has a draft and a published copy, or which to change first.
 - Still waiting: the eight Test Plan fixes noted on 16 December. Only documents changed, so the app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — One-Pager Mockup: Footer
+
+- Updated the draft footer to “Hercules · Smart expense tracker” and removed its home link. The logo still links to the home page. Checked the draft HTML and ran the Git whitespace check.
+- After approval, applied the footer to the GitHub Pages source and updated the project instructions to reflect the logo as the home link. The owner's earlier caption and example edits were kept separate from this commit.
