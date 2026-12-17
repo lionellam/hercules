@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hercules — Log expenses in your own words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; }
+:root {
+  --bg: #f7f8f6; --paper: #fff; --ink: #16191d; --muted: #4a5058; --rule: #dfe3df;
+  --accent: #1d6b52; --accent-soft: #e3efe9; --accent-ink: #fff; --warm: #f0eee8;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#111416; --paper:#181c1f; --ink:#e9ece9; --muted:#a9b0b5; --rule:#2a3034; --accent:#6cc9a4; --accent-soft:#1d2c27; --accent-ink:#111416; --warm:#202522; color-scheme:dark; }
+}
+:root[data-theme="dark"] { --bg:#111416; --paper:#181c1f; --ink:#e9ece9; --muted:#a9b0b5; --rule:#2a3034; --accent:#6cc9a4; --accent-soft:#1d2c27; --accent-ink:#111416; --warm:#202522; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--ink); font:17px/1.55 var(--body); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.shell { width:min(1120px, 100% - 40px); margin:auto; }
+.top { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--rule); }
+.brand { display:flex; align-items:center; gap:11px; text-decoration:none; font:700 20px/1 var(--display); letter-spacing:-.02em; }
+.brand img { width:38px; height:38px; object-fit:cover; border-radius:12px; background:#fff; }
+.nav { display:flex; align-items:center; gap:26px; font-size:15px; }
+.nav a { color:var(--muted); text-decoration:none; }
+.nav a:hover { color:var(--accent); }
+.theme { display:flex; gap:2px; padding:3px; border:1px solid var(--rule); border-radius:999px; background:var(--paper); }
+.theme button { border:0; border-radius:999px; padding:5px 10px; background:none; color:var(--muted); font:13px var(--body); cursor:pointer; }
+.theme button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); font-weight:700; }
+.hero { display:grid; grid-template-columns:minmax(0, 1.08fr) minmax(340px, .92fr); gap:64px; align-items:center; padding:82px 0 88px; }
+.eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.11em; font:600 12px/1.4 var(--body); margin:0 0 18px; }
+h1,h2,h3 { font-family:var(--display); letter-spacing:-.035em; text-wrap:balance; }
+h1 { max-width:680px; font-size:clamp(42px, 6.4vw, 72px); line-height:.99; margin:0 0 22px; }
+.intro { max-width:570px; color:var(--muted); font-size:20px; line-height:1.5; margin:0; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 18px; border:1px solid var(--rule); border-radius:999px; background:var(--paper); color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; }
+.button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.button:hover { border-color:var(--accent); }
+.access { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px; margin:22px 0 0; }
+.access svg { flex:none; color:var(--accent); }
+.device-stage { min-height:478px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:10px 0 18px; position:relative; isolation:isolate; }
+.device-stage::before { content:""; position:absolute; width:min(440px, 96%); aspect-ratio:1; border-radius:50%; background:var(--accent-soft); z-index:-1; }
+.phone { width:274px; height:438px; padding:10px; border:1px solid color-mix(in srgb, var(--muted) 25%, transparent); border-radius:34px; background:#202422; box-shadow:0 28px 70px rgba(0,0,0,.2); transform:rotate(2deg); }
+.screen { height:100%; border-radius:25px; overflow:hidden; background:#fff; color:#18181b; font:11px/1.35 Inter,system-ui,sans-serif; position:relative; }
+.app-head { padding:20px 16px 11px; border-bottom:1px solid #e7e7e4; background:#fff; }
+.app-head small { color:#71717a; font-size:9px; }
+.app-head h2 { font:700 19px/1.1 Inter,system-ui,sans-serif; letter-spacing:-.03em; margin:2px 0 0; }
+.input { margin:12px 13px 0; padding:10px; background:#f4f4f5; border-radius:10px; min-height:54px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px; }
+.parse { background:#18181b; color:white; border-radius:7px; padding:5px 10px; font-weight:600; }
+.spent { display:flex; justify-content:space-between; margin:11px 14px 0; color:#71717a; font-size:9px; }
+.spent b { color:#18181b; font-size:10px; }
+.phone-list { padding:0 14px 12px; }
+.label { margin-top:17px; color:#71717a; font-size:8px; letter-spacing:.08em; font-weight:700; }
+.expense { padding:9px 0; border-bottom:1px solid #e7e7e4; display:flex; justify-content:space-between; }
+.expense strong { font-size:10px; }
+.expense span { color:#71717a; font-size:9px; display:block; margin-top:2px; }
+.sheet-back { position:absolute; inset:0; background:rgba(0,0,0,.16); }
+.review { position:absolute; left:0; right:0; bottom:0; padding:15px 15px 16px; border-radius:19px 19px 0 0; background:#fff; box-shadow:0 -8px 24px rgba(0,0,0,.16); }
+.review small { color:#71717a; font-size:8px; letter-spacing:.08em; font-weight:700; }
+.amount { margin:5px 0 8px; font:700 27px/1 Inter,system-ui,sans-serif; letter-spacing:-.04em; }
+.amount span { font:600 10px Inter,system-ui,sans-serif; color:#71717a; background:#f4f4f5; border-radius:5px; padding:4px 6px; vertical-align:6px; margin-right:5px; }
+.field { display:flex; justify-content:space-between; padding:7px 0; border-top:1px solid #e7e7e4; font-size:10px; }
+.field span:first-child { color:#71717a; }
+.save { margin-top:9px; border-radius:8px; background:#18181b; color:white; text-align:center; padding:8px; font-weight:600; font-size:10px; }
+.caption { position:relative; width:100%; max-width:360px; margin:0; padding:0 8px; text-align:center; color:var(--muted); font-size:13px; }
+.section { padding:76px 0; border-top:1px solid var(--rule); }
+.section-heading { max-width:650px; margin:0 auto 38px; text-align:center; }
+.section-heading .eyebrow { color:var(--accent); font-size:12px; margin-bottom:10px; }
+h2.section-title { font-size:clamp(30px,4vw,46px); line-height:1.05; margin:0 0 12px; }
+.section-heading p { color:var(--muted); font-size:18px; margin:0; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.step { background:var(--paper); border:1px solid var(--rule); border-radius:18px; padding:22px 23px 24px; min-height:190px; }
+.number { color:var(--accent); font:500 13px/1.2 ui-monospace,monospace; }
+.step h3 { font-size:22px; margin:21px 0 7px; letter-spacing:-.02em; }
+.step p { margin:0; color:var(--muted); font-size:16px; }
+.features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.feature { padding:22px; border-radius:18px; background:var(--warm); }
+.icon { width:38px; height:38px; display:grid; place-items:center; color:var(--accent); background:var(--paper); border:1px solid var(--rule); border-radius:12px; }
+.feature h3 { font-size:20px; margin:16px 0 6px; letter-spacing:-.02em; }
+.feature p { color:var(--muted); margin:0; font-size:15px; }
+.trust { display:grid; grid-template-columns:.9fr 1.1fr; gap:64px; align-items:center; padding:62px; border-radius:24px; background:var(--accent-soft); }
+.trust h2 { font-size:clamp(30px,4vw,44px); line-height:1.05; margin:0; }
+.trust p { color:var(--muted); margin:0; }
+.trust p+p { margin-top:12px; }
+.closing { padding:74px 0 80px; text-align:center; }
+.closing h2 { font-size:clamp(32px,4.5vw,50px); margin:0 0 12px; }
+.closing p { color:var(--muted); font-size:18px; margin:0 auto; max-width:590px; }
+.closing .actions { justify-content:center; }
+footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--muted); font-size:14px; }
+footer .shell { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; }
+footer a { text-decoration:none; }
+footer a:hover { color:var(--accent); }
+@media (max-width:760px) {
+  .shell { width:min(100% - 32px, 600px); }
+  .top { min-height:68px; }
+  .nav { gap:14px; }
+  .nav a { display:none; }
+  .hero { grid-template-columns:1fr; gap:12px; padding:54px 0 48px; }
+  h1 { font-size:clamp(43px,12vw,64px); }
+  .intro { font-size:18px; }
+  .device-stage { min-height:465px; margin-top:6px; }
+  .section { padding:58px 0; }
+  .steps,.features { grid-template-columns:1fr; }
+  .step { min-height:0; }
+  .step h3 { margin-top:13px; }
+  .trust { grid-template-columns:1fr; gap:18px; padding:28px 24px; }
+  .closing { padding:58px 0 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem("hercules-pages-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="top shell">
+  <a class="brand" href="../Project%20Hercules%20-%20Home%20Page.html"><img src="logo-ship-source.webp" alt=""><span>Hercules</span></a>
+  <nav class="nav" aria-label="Page sections"><a href="#how">How it works</a><a href="#features">What you can do</a><a href="#about">About Hercules</a>
+    <div class="theme" role="group" aria-label="Page appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">A private expense tracker, by invitation</p>
+      <h1 id="hero-title">Log expenses in your own words.</h1>
+      <p class="intro">Type a quick note. Hercules suggests the amount, category, merchant and date. Check the details, make changes, then save.</p>
+      <div class="actions"><a class="button primary" href="#how">See how it works <span aria-hidden="true">↓</span></a><a class="button" href="../Project%20Hercules%20-%20How%20Hercules%20Works.html">Read the user guide <span aria-hidden="true">→</span></a></div>
+      <p class="access"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Invite-only · Sign in with Google · Works on phones, tablets and computers</p>
+    </div>
+    <div class="device-stage" aria-label="Illustration of an expense being reviewed in Hercules">
+      <div class="phone"><div class="screen">
+        <div class="app-head"><small>Thursday, 17 December</small><h2>Log an expense</h2></div>
+        <div class="input"><span>Lunch at Ya Kun for $4.50</span><span class="parse">Parse</span></div>
+        <div class="spent"><span>Spent today</span><b>$30.00</b></div>
+        <div class="phone-list"><div class="label">TODAY</div>
+          <div class="expense"><div><strong>Toast Box</strong><span>Food &amp; Dining</span></div><strong>30.00</strong></div>
+        </div>
+        <div class="sheet-back"></div>
+        <div class="review"><small>REVIEW BEFORE SAVING</small><div class="amount"><span>SGD ▾</span>4.50</div>
+          <div class="field"><span>Category</span><b>Food &amp; Dining</b></div>
+          <div class="field"><span>Merchant</span><b>Ya Kun</b></div>
+          <div class="field"><span>Date</span><b>17/12/2026</b></div>
+          <div class="save">Save expense</div>
+        </div>
+      </div></div>
+      <p class="caption">You check every suggestion before it’s saved.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-heading"><p class="eyebrow">Simple from the first entry</p><h2 class="section-title" id="how-title">From a quick note to a clear record.</h2><p>No long form to fill in. You stay in control of what gets saved.</p></div>
+      <div class="steps">
+        <article class="step"><span class="number">01 / WRITE</span><h3>Say what you spent</h3><p>“Lunch at Ya Kun for $4.50” is enough to get started. Add a date or currency when you need to.</p></article>
+        <article class="step"><span class="number">02 / REVIEW</span><h3>Check the details</h3><p>Hercules suggests the fields. Change the amount, category, merchant, date or remarks before saving.</p></article>
+        <article class="step"><span class="number">03 / TRACK</span><h3>See where it goes</h3><p>Your saved expenses appear in today’s list, your history and your monthly summary.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="shell">
+      <div class="section-heading"><p class="eyebrow">A clearer view of spending</p><h2 class="section-title" id="features-title">Know what’s happening with your money.</h2><p>Keep the everyday details close, and find the bigger picture when you need it.</p></div>
+      <div class="features">
+        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M7 15l4-4 3 2 6-7"/></svg></div><h3>Watch your budgets</h3><p>Set monthly limits by category. See today’s budget on Log and your spending pace on Summary.</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16"/><path d="M8 14h3m2 0h3m-8 3h3"/></svg></div><h3>Find past expenses</h3><p>Browse by month or search the selected month by merchant, category, remarks or amount.</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg></div><h3>Take a month with you</h3><p>Download a month’s expenses as a CSV file for a spreadsheet or your own records.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell" id="about" aria-labelledby="about-title">
+    <div class="trust"><h2 id="about-title">Made for a small circle, with your review built in.</h2><div><p>Hercules is an invite-only app for family and close friends. Each person signs in with Google and has their own private expense records.</p><p>AI helps interpret the words you type. It only suggests details; you can check and edit them before anything is saved. Your default currency sets which expenses count in totals and budgets; Hercules doesn’t convert currencies.</p></div></div>
+  </section>
+
+  <section class="closing shell"><h2>Get to know Hercules.</h2><p>Explore the guide for practical details, or see each screen and how an expense moves through the app.</p>
+    <div class="actions"><a class="button primary" href="../Project%20Hercules%20-%20How%20Hercules%20Works.html">Read the user guide <span aria-hidden="true">→</span></a><a class="button" href="../Project%20Hercules%20-%20Screens%20at%20a%20Glance.html">See the app screens <span aria-hidden="true">→</span></a><a class="button" href="../Project%20Hercules%20-%20Expense%20Flow.html">Follow an expense <span aria-hidden="true">→</span></a></div>
+  </section>
+</main>
+
+<footer><div class="shell"><span>Hercules · A private expense tracker</span><a href="../Project%20Hercules%20-%20Home%20Page.html">← Hercules home</a></div></footer>
+<script>
+(function(){var root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),buttons=document.querySelectorAll("[data-theme-choice]");function sync(){var t=root.dataset.theme||(dark.matches?"dark":"light");buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===t));});}buttons.forEach(function(b){b.addEventListener("click",function(){root.dataset.theme=b.dataset.themeChoice;try{localStorage.setItem("hercules-pages-theme",b.dataset.themeChoice);}catch(e){}sync();});});dark.addEventListener("change",sync);sync();})();
+</script>
+</body>
+</html>

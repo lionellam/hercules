@@ -4765,3 +4765,32 @@ Last updated: 17 December 2026
 - The owner now uses Codex beside Claude Code on the same folder. Codex reads `AGENTS.md` automatically, not `CLAUDE.md`, so it wouldn't have seen the project's rules.
 - Added a root `AGENTS.md` that tells it to read and follow `CLAUDE.md`, which stays the only full copy of the rules. It repeats the few that are hardest to undo if broken, and adds how to work safely beside another agent. `web/AGENTS.md` is unchanged.
 - The README's file list now includes it. Not tested in Codex itself. The app version stays at 1.23.1.
+
+---
+
+## 17 December 2026 — First-Visit Product One-Pager Mockup
+
+- The owner asked for a one-page introduction for people seeing Hercules for the first time, and chose the product-first direction over a screen-first or problem-to-solution opening.
+- Added `design/product-one-pager-mockup.html` as a standalone draft. It introduces natural-language expense logging, review before saving, budgets, History, CSV export, the invite-only audience and account privacy, with an app illustration and links to the existing guide and screen pages.
+- The browser pane blocked opening the local file for preview. The owner needs to open the mockup directly for review. No application tests were run; this is a design mockup, not an app change. No other project pages were changed.
+
+---
+
+## 17 December 2026 — One-Pager Illustration Spacing
+
+- The owner spotted that the caption overlapped the phone illustration at the bottom of the one-page mockup.
+- The illustration and caption now flow vertically with a dedicated gap, keeping the caption below the phone.
+- No application tests were run; this is a layout fix to the standalone mockup. Browser preview remains unavailable because the browser pane blocked the local file URL.
+
+---
+
+## 17 December 2026 — One-Pager Mockup: Checked in the Browser and Four Corrections
+
+- Checked the draft (`design/product-one-pager-mockup.html`) through a local web server, which avoids the blocked file address noted in the two entries above. At desktop, tablet and phone width nothing is cut off, the caption sits clear of the phone, every link opens and there were no errors.
+- The owner approved four changes:
+  - "Spent today" in the illustration is now $30.00, matching the one expense listed (it said $32.10).
+  - The three small headings above the titles now share one look, small and green. Two of them were larger and grey, because a general paragraph style overrode theirs.
+  - "A personal expense tracker for your circle" is now "A private expense tracker, by invitation", since the first could suggest that people share their expenses.
+  - Removed the Today by category section from the illustration, as the review card covered it completely.
+- The illustration still leaves out Remarks and Discard, as a simplified picture. If the page is published, its links and logo need the website's addresses, and it needs adding to the publishing workflow with "← Hercules home" at the top.
+- After the changes, checked at desktop width in light and phone width in dark. The app version stays at 1.23.1.
