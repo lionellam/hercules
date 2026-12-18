@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.25.0 — 18 December 2026
+
+**Added**
+
+- On Log, tap a row or bar under **Today by category** to see the merchants and amounts behind its total. One category opens at a time, with the same slide as Summary.
+
+---
+
 ## 1.24.7 — 18 December 2026
 
 **Fixed**

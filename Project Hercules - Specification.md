@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.50 · Draft
+Version 1.51 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -160,6 +160,7 @@ Produced with AI Assistance (Claude Code)
 | 1.48 | 2026-12-18 | Lionel Lam | Section 4.1: the Summary's budgeted-category chart and Daily figures slide open and closed, with reduced motion respected (1.24.4) |
 | 1.49 | 2026-12-18 | Lionel Lam | Section 4.1: the category row, budget bar and pace note ease into and out of their expanded position with the chart (1.24.5) |
 | 1.50 | 2026-12-18 | Lionel Lam | Section 4.1: the Daily figures table slides open and closed beneath its steady label, with reduced motion respected (1.24.6) |
+| 1.51 | 2026-12-18 | Lionel Lam | Section 4.9: Log category rows expand to show today’s expenses (1.25.0) |
 
 ---
 
@@ -391,6 +392,8 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 ### 4.9 Today by Category (Log Screen)
 
 Below the Today list, **Today by category** lists each category with spending today, largest first, with its number of expenses and the amount. It counts the default currency only (Section 4.6) and is hidden on a day with no spending. The heading shows no total; that's **Spent today**. With the experimental Log Screen Tabs on, it has its own tab at every width (Section 4.20). Each budgeted category's bar shows today's spending against **today's budget** for that category, so the bars answer "how am I doing today?" rather than showing each category's share of today's spending.
+
+Tap a category’s heading or budget bar to show today’s expenses in that category and the default currency. Each line shows the merchant and amount. Opening another category closes the current one. Tapping the open category collapses it. The list and category padding ease together over 220 ms, as on Summary. Reduced motion makes the change immediate. The budget setup control remains available separately.
 
 **Today's budget**
 

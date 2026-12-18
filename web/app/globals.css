@@ -291,6 +291,30 @@ textarea::placeholder { color: var(--muted); }
 /* Reaches the open category's edges, so hiding the overflow doesn't cut off the chart, which runs past the padding */
 .cat-accordion-inner { min-height: 0; overflow: hidden; margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 @media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat, .daily-panel, .daily-caret { transition: none; } }
+/* Today's Log disclosures use the Summary slide without changing the shared budget bars. */
+.log-category {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 12px;
+  transition: padding-top 220ms ease, padding-bottom 220ms ease, background-color 220ms ease;
+}
+.log-category[data-expanded="true"] { padding-block: 10px; background: var(--soft); }
+.log-category .cat-top > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.log-category-caret { flex: none; transition: transform 220ms ease; }
+.log-category[data-expanded="true"] .log-category-caret { transform: rotate(180deg); }
+.log-category-inner { min-height: 0; overflow: hidden; }
+.log-category-items { list-style: none; margin: 8px 0 0; padding: 0; }
+.log-category-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.log-category-items li > span { min-width: 0; overflow-wrap: anywhere; }
+.log-category-items strong { flex: none; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .log-category, .log-category-caret { transition: none; } }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; outline-offset: 4px; }
 .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
        padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; }

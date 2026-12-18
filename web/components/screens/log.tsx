@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { api, expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday } from "@/lib/dates";
 import { cents, todayRows } from "@/lib/pace";
@@ -28,6 +28,15 @@ function TodayByCategory({ expenses, categories, today, onSet, drawn }: {
   drawn: RefObject<Set<number> | null>;
 }) {
   const money = useMoney();
+  const disclosureId = useId();
+  const [openId, setOpenId] = useState<number | null>(null);
+  const expensesByCategory = new Map<number, Expense[]>();
+  for (const expense of expenses) {
+    if (expense.date !== today) continue;
+    const items = expensesByCategory.get(expense.category_id);
+    if (items) items.push(expense);
+    else expensesByCategory.set(expense.category_id, [expense]);
+  }
   const rows = todayRows(expenses, categories, today, daysInMonth(today.slice(0, 7)));
 
   return (
@@ -37,38 +46,63 @@ function TodayByCategory({ expenses, categories, today, onSet, drawn }: {
       {rows.map((r) => {
         const unbudgeted = r.state === "none" ? categories.find((c) => c.id === r.id) : undefined;
         const measured = r.allowance != null && (r.state === "ok" || r.state === "warn");
+        const open = openId === r.id;
+        const panelId = `${disclosureId}-${r.id}`;
         return (
-          <div className="cat" key={r.id}>
-            <div className="cat-top">
-              <span>
-                {r.category}
-                <span className="n">{r.count}</span>
-              </span>
-              <span className="cat-amt">
-                <strong>{fmt(r.total)}</strong>
-                {measured && <span className="of">of {fmt(r.allowance!)}</span>}
-              </span>
-            </div>
-            <TodayBar row={r} drawn={drawn} />
-            {/* Within today's budget: what's left of it, worded as on Summary (Specification 4.9) */}
-            {r.state === "ok" && r.allowance != null && (
-              <p className="pace">
-                {cents(r.total) === cents(r.allowance) ? (
-                  <span><b>Daily budget used</b> · {money(0)} left</span>
-                ) : (
-                  <span><b>Daily budget</b> · {money(r.allowance - r.total)} left</span>
-                )}
-              </p>
-            )}
-            {/* The month's budget exactly used up, counting today: as Summary's "Budget used" (Specification 4.9) */}
-            {r.state === "used" && (
-              <p className="pace">
-                <span><b>Monthly budget used</b> · {money(0)} left</span>
-              </p>
-            )}
-            {r.state === "warn" && <p className="day-note warn"><WarnMark />Daily budget exceeded</p>}
-            {r.state === "over" && <p className="day-note over"><WarnMark />Monthly budget exceeded</p>}
+          <div className="cat log-category" data-expanded={open} key={r.id}>
+            <button
+              type="button"
+              className="cat-toggle"
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={() => setOpenId((id) => id === r.id ? null : r.id)}
+            >
+              <div className="cat-top">
+                <span>
+                  {r.category}
+                  <span className="n">{r.count}</span>
+                </span>
+                <span className="cat-amt">
+                  <strong>{fmt(r.total)}</strong>
+                  {measured && <span className="of">of {fmt(r.allowance!)}</span>}
+                  <svg className="chev log-category-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <TodayBar row={r} drawn={drawn} />
+              {/* Within today's budget: what's left of it, worded as on Summary (Specification 4.9) */}
+              {r.state === "ok" && r.allowance != null && (
+                <p className="pace">
+                  {cents(r.total) === cents(r.allowance) ? (
+                    <span><b>Daily budget used</b> · {money(0)} left</span>
+                  ) : (
+                    <span><b>Daily budget</b> · {money(r.allowance - r.total)} left</span>
+                  )}
+                </p>
+              )}
+              {/* The month's budget exactly used up, counting today: as Summary's "Budget used" (Specification 4.9) */}
+              {r.state === "used" && (
+                <p className="pace">
+                  <span><b>Monthly budget used</b> · {money(0)} left</span>
+                </p>
+              )}
+              {r.state === "warn" && <p className="day-note warn"><WarnMark />Daily budget exceeded</p>}
+              {r.state === "over" && <p className="day-note over"><WarnMark />Monthly budget exceeded</p>}
+            </button>
             {unbudgeted && <BudgetNotSet category={unbudgeted} onSet={() => onSet(unbudgeted)} />}
+            <div id={panelId} className={`cat-accordion${open ? " open" : ""}`} aria-hidden={!open} inert={!open}>
+              <div className="log-category-inner">
+                <ul className="log-category-items">
+                  {expensesByCategory.get(r.id)?.map((expense) => (
+                    <li key={expense.id}>
+                      <span>{expense.merchant || expense.raw_input}</span>
+                      <strong>{fmt(expense.amount)}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         );
       })}
@@ -279,7 +313,7 @@ export default function LogScreen({
           {/* Shown only when today has spending in the default currency, which is all it counts */}
           {todaysHome.length > 0 && (
             <div>
-              <TodayByCategory expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
+              <TodayByCategory key={`${todayKey}-${home}`} expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
             </div>
           )}
         </div>

@@ -5050,3 +5050,17 @@ Last updated: 18 December 2026
 
 - Added J-09 to Test Plan 2.36 after 1.24.7 exposed a state issue when a chart was tapped again before its opening transition began. The developer check preserves the 13-interval rapid double-tap sequence and seven category-switch timings from the 1.24.7 verification, and checks that the final chart state matches the last tap and **Daily figures** resets appropriately.
 - This is a documentation-only update. No app version change or code test was needed.
+
+## 18 December 2026 — Log Category Accordion Mock
+
+- Prepared `design/log-today-category-accordion-mockups.html` for review. It shows collapsed and expanded **Today by category** rows in the app's Log layout, with item names and amounts, using the supplied Brushed Metal screenshot as a visual reference. The preview can switch between Classic Light, Classic Dark, Brushed Metal Light and Dark.
+- Checked category expand/collapse, independent rows, the 220 ms slide and theme switching in the browser. No app code changed; implementation awaits the owner's review.
+
+- Revised the mock after the owner corrected the theme identification. The preview now shows Classic Light and Dark, and the eventual app change must work across all themes. Each expense row shows the merchant and amount. Opening another category closes the current one, and the category padding eases over the same 220 ms as the list slide. Checked category switching and keyboard collapse in both Classic appearances and confirmed the transition durations in the browser. The revision is ready for mock review.
+
+## 18 December 2026 — Log Category Accordion (1.25.0)
+
+- The owner approved the revised mock. The **Today by category** heading row and bar open the merchant and amount list for that category. Only one category opens at a time. The panel and the category padding ease together over 220 ms. Reduced motion makes the disclosure immediate. The original budget help still has its own control, and Daily Budget Alerts still uses the same shared bar and warning mark.
+- Updated the Specification (1.51, Section 4.9), Architecture (1.28, decision 46), Test Plan (2.37, B-34 and B-35), Application Screens 2.9 and its User Guide copy, CHANGELOG, app version and both Expense Flow version references.
+- In local Chromium on the demo account, checked all ten appearances at phone and wide widths with Log Screen Tabs on and off. Clicking a bar opened the matching list, keyboard activation switched categories, and tapping the open one closed it. Measured intermediate panel heights and category padding while opening and closing. Rapid repeat taps and category switches ended in the expected state. Confirmed reduced motion, separate budget help, and exclusion of prior-day and other-currency expenses from the list. Device testing is pending.
+- All 31 automated tests, TypeScript and the production build passed. ESLint reported the existing warning in `web/lib/client.ts`. Removed six fixture expenses, verified no test expenses or demo allow-list entry remained, closed the test browser, and stopped the isolated dev server and database.
