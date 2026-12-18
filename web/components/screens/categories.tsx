@@ -1,11 +1,12 @@
 "use client";
 
 import { useContext, useState } from "react";
-import { api, fmt, useCached, type ApiCache } from "@/lib/client";
+import { api, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
 import { ConfirmSheet, UndoContext, useEscape, useLeave } from "../confirm";
 import { useHomeCurrency } from "../currency";
 import { useMoney } from "../currency";
+import { LoadFailed } from "../load-failed";
 import { EditOrClear, useFocusedField } from "../review-card";
 
 // Also opened from Summary, for a category without a budget (Architecture decision 44)
@@ -137,6 +138,8 @@ export function CategorySheet({ category, retired, online, onClose, onChanged }:
 
 export default function CategoriesScreen({ categories, online, cache, onChanged, onBack }: { categories: Category[]; online: boolean; cache: ApiCache; onChanged: () => void; onBack: () => void }) {
   const [editing, setEditing] = useState<Category | "new" | null>(null);
+  // The app already holds the categories; this loads them afresh each time the page opens, as other screens do
+  useCached<Category[]>(cache, "/api/categories");
   const retired = useCached<Category[]>(cache, "/api/categories?retired=1") ?? [];
   const [showRetired, setShowRetired] = useState(false);
   const [restoreError, setRestoreError] = useState("");
@@ -161,7 +164,9 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
           <button className="btn btn-primary" disabled={!online} onClick={() => setEditing("new")}>Add category</button>
         </div>
       </div>
-      {categories.length === 0 ? (
+      {hasFailed(cache, "/api/categories") ? (
+        <LoadFailed what="categories" online={online} onRetry={cache.retryFailed} />
+      ) : categories.length === 0 ? (
         <p className="sub empty">Loading…</p>
       ) : (
         // Experiment: themes. panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49)

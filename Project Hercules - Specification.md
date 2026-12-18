@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.46 · Draft
+Version 1.47 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -156,6 +156,7 @@ Produced with AI Assistance (Claude Code)
 | 1.44 | 2026-12-18 | Lionel Lam | Redmond Theme: with Log Screen Tabs on, the tabs sit 8 pixels below Spent today (Section 4.18) (1.24.1) |
 | 1.45 | 2026-12-18 | Lionel Lam | Section 4.10: when loading fails, the loading screen still stays for at least half a second; only going offline is immediate (no change to the app) |
 | 1.46 | 2026-12-18 | Lionel Lam | Section 4.17: a clear message, with Try again, when Log, History or Summary can't load its expenses (1.24.2) |
+| 1.47 | 2026-12-18 | Lionel Lam | Section 4.17: the same message on Categories & budgets, for categories (1.24.3) |
 
 ---
 
@@ -677,6 +678,7 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 - **Spent today** on Log and the total on Summary show a dash (—). With the experimental **Log Screen Tabs** on, the tabs don't show.
 - **Try again** brings the grey placeholders back while the app tries. It tries everything that failed to load, not only that screen's list. The app also tries again by itself when the device comes back online, when the screen is opened again, and after a save, edit or delete.
 - If expenses are already showing and a later refresh fails, they stay on the screen, with no message.
+- **Categories & budgets** does the same when the categories can't be loaded, with "Couldn't load your categories" as the first line. Its row on Settings then reads "Couldn't load". While loading, both say "Loading…".
 
 **While loading:** screens show the last-loaded data straight away and refresh it in the background; saving, editing or deleting a record reloads it. Until a screen's data has arrived for the first time (for example when the app is opened after a quiet spell, or History is moved to a month not yet loaded), grey placeholders the shape of what's coming stand in for it, with a soft shimmer (still when the device's Reduce Motion setting is on): on Log, three placeholder rows under Today and a short bar for the "Spent today" figure; on History, two placeholder day headings with rows; on Summary, a bar for the month's total and four placeholder category bars. Empty messages ("Nothing logged yet today.", "No expenses in [month].") and totals appear only once the data has arrived, so nothing shows as empty or $0.00 while it's still loading. If loading takes more than 3 seconds, a line under the placeholders reads "Taking a little longer than usual. Hercules is starting up after a quiet spell." The text box, Parse, the month buttons, search and CSV work while the data loads. Later refreshes keep showing the current data, without placeholders. With the experimental **Loading Screen** switched on, opening the app shows a loading screen over the Log screen while it loads, instead of the "Loading…" line and placeholders (Section 4.10).
 

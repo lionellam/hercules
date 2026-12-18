@@ -3,7 +3,7 @@
 // Settings (Specification 4.4): Categories & budgets, Currency, Appearance, Experimental features, Account, and the version running
 import { useState } from "react";
 import { signOutAction } from "@/app/actions";
-import type { ApiCache } from "@/lib/client";
+import { hasFailed, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
 import { ConfirmSheet } from "../confirm";
 import { CurrencyPage, SETTINGS_URL, useHomeCurrency } from "../currency";
@@ -103,7 +103,7 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <span className="settings-text">
           <span className="t">Categories &amp; budgets</span>
           <span className="d">
-            {categories.length ? `${categories.length} ${categories.length === 1 ? "category" : "categories"} · ${budgeted} with a budget` : "Loading…"}
+            {categories.length ? `${categories.length} ${categories.length === 1 ? "category" : "categories"} · ${budgeted} with a budget` : hasFailed(cache, "/api/categories") ? "Couldn't load" : "Loading…"}
           </span>
         </span>
         <span className="settings-chev" aria-hidden="true">›</span>

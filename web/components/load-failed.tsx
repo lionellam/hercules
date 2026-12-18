@@ -1,11 +1,11 @@
 "use client";
 
-// Shown in place of a screen's list when its expenses couldn't be loaded and there are none to show yet (Specification 4.17),
+// Shown in place of a screen's list when its expenses (or categories) couldn't be loaded and there are none to show yet (Specification 4.17),
 // so a failed load never looks like a day or month with no expenses. Laid out as History's "No search results"
-export function LoadFailed({ online, onRetry }: { online: boolean; onRetry: () => void }) {
+export function LoadFailed({ what = "expenses", online, onRetry }: { what?: "expenses" | "categories"; online: boolean; onRetry: () => void }) {
   return (
     <div className="no-results load-failed" role="status">
-      <b>Couldn&apos;t load your expenses</b>
+      <b>Couldn&apos;t load your {what}</b>
       {online ? (
         <>
           <span>The ones you&apos;ve saved are safe. Check your connection and try again.</span>

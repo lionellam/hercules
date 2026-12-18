@@ -4978,3 +4978,16 @@ Last updated: 18 December 2026
 - Known and left as is: if only the categories fail to load, Categories & budgets keeps showing "Loading…".
 - Deleted the two test expenses and the parse record, removed the demo account's access, signed out, and stopped the app and database.
 - **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that the message shows when expenses can't be loaded.
+
+---
+
+## 18 December 2026 — 1.24.3: The Same Message for Categories
+
+- The gap left open in 1.24.2: if the categories couldn't be loaded, Categories & budgets kept showing "Loading…". The owner asked for it to be fixed too.
+- It now shows "Couldn't load your categories" with **Try again**, using the same shared message as the other screens. Its row on Settings says "Couldn't load" instead of "Loading…". No new mockup: it's the layout the owner chose for 1.24.2.
+- The page also loads the categories afresh each time it opens, as the other screens do with their data.
+- Updated the Specification (1.47, Section 4.17), Architecture (1.23, decision 23), Test Plan (2.31, M-93), CHANGELOG, app version and the Expense Flow version.
+- Tested in the local app on the demo account at phone width, with a temporary test switch in the categories route, since removed: the Settings row and the page in the classic light theme; the offline message (simulated) and the return of the button once online; **Try again**, after which the 13 categories and the Settings count showed; and the page in all five themes. One Mono picture caught "Loading…"; opening the page five more times showed the message within a tenth of a second each time.
+- All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone or with a real loss of signal.
+- Known and left as is: if the categories fail to load but the expenses don't, the Category list on the edit card is empty.
+- Removed the demo account's access, signed out, and stopped the app and database. No expenses were added.

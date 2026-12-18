@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.3 — 18 December 2026
+
+**Fixed**
+- When your categories can't be loaded, Categories & budgets now says so, with a **Try again** button, instead of showing "Loading…" for good.
+
+---
+
 ## 1.24.2 — 18 December 2026
 
 **Fixed**
