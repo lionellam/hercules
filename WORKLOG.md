@@ -4977,3 +4977,4 @@ Last updated: 18 December 2026
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone or with a real loss of signal.
 - Known and left as is: if only the categories fail to load, Categories & budgets keeps showing "Loading…".
 - Deleted the two test expenses and the parse record, removed the demo account's access, signed out, and stopped the app and database.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that the message shows when expenses can't be loaded.
