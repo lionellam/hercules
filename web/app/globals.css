@@ -212,6 +212,8 @@ textarea::placeholder { color: var(--muted); }
               font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-bottom: 6px; flex-shrink: 0; }
 .csv-button svg { width: 16px; height: 16px; }
 .cat { margin-top: 18px; }
+/* Summary only: category header padding eases with its chart; Log also uses .cat rows */
+.summary-screen .cat { transition: padding-top 220ms ease, padding-bottom 220ms ease; }
 .cat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
 .cat-top strong { flex-shrink: 0; }
 .cat-top .of { color: var(--muted); font-weight: 400; }
@@ -287,7 +289,7 @@ textarea::placeholder { color: var(--muted); }
 .cat-accordion.open { grid-template-rows: 1fr; }
 .cat-accordion[aria-hidden="true"] { pointer-events: none; }
 .cat-accordion-inner { min-height: 0; overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .cat-accordion { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat { transition: none; } }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; outline-offset: 4px; }
 .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
        padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; }

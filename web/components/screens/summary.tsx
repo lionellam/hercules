@@ -187,7 +187,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   }
 
   return (
-    <section className="screen pinned-screen">
+    <section className="screen pinned-screen summary-screen">
       <div className="pinned-top">
         <h1>Summary</h1>
         <div className="seg">
@@ -271,7 +271,11 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
               </>
             );
             return pace && budget != null ? (
-              <div className={chartMounted ? "cat open" : "cat"} key={pace.id}>
+              <div
+                className={chartMounted ? "cat open" : "cat"}
+                key={pace.id}
+                style={chartMounted && !isOpen ? { paddingTop: 0, paddingBottom: 0 } : undefined}
+              >
                 <button className="cat-toggle" aria-expanded={isOpen} onClick={() => toggleChart(pace.id)}>
                   {body}
                 </button>

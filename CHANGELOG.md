@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.5 — 18 December 2026
+
+**Improved**
+- On Summary, the category name, amount, budget bar and pace note now ease into place as the chart opens and return smoothly when it closes.
+
+---
+
 ## 1.24.4 — 18 December 2026
 
 **Changed**

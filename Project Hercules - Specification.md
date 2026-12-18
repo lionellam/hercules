@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.48 · Draft
+Version 1.49 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -158,6 +158,7 @@ Produced with AI Assistance (Claude Code)
 | 1.46 | 2026-12-18 | Lionel Lam | Section 4.17: a clear message, with Try again, when Log, History or Summary can't load its expenses (1.24.2) |
 | 1.47 | 2026-12-18 | Lionel Lam | Section 4.17: the same message on Categories & budgets, for categories (1.24.3) |
 | 1.48 | 2026-12-18 | Lionel Lam | Section 4.1: the Summary's budgeted-category chart and Daily figures slide open and closed, with reduced motion respected (1.24.4) |
+| 1.49 | 2026-12-18 | Lionel Lam | Section 4.1: the category row, budget bar and pace note ease into and out of their expanded position with the chart (1.24.5) |
 
 ---
 
@@ -208,7 +209,7 @@ It is the reference for what the app should do. The Architecture describes how i
 
 Applies to each category that has a monthly budget and spending in the current month. The previous month shows no pace.
 
-Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. The category row, bar and pace note remain visible and in place during the slide. The **Daily figures** table stays nested under the chart and starts closed when the chart is opened. When the device requests reduced motion, the chart changes state without animation. The same motion applies in every theme while the theme's own colours and surfaces remain in place.
+Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. As the chart opens, the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 220 ms, with no final jump. The **Daily figures** table stays nested under the chart and starts closed when the chart is opened. When the device requests reduced motion, the chart and its category padding change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
 
 **Expected by today** = budget × today's day of the month ÷ days in the month. Today counts as a full day, so on the last day the expected amount equals the budget. The day is taken from the device's local date. The marker on the bar sits at this amount.
 
