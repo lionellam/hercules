@@ -296,7 +296,7 @@ textarea::placeholder { color: var(--muted); }
   margin-inline: -8px;
   padding-inline: 8px;
   border-radius: 12px;
-  transition: padding-top 220ms ease, padding-bottom 220ms ease, background-color 220ms ease;
+  transition: padding-top 220ms ease, padding-bottom 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 .log-category[data-expanded="true"] { padding-block: 10px; background: var(--soft); }
 .log-category .cat-top > span:first-child { min-width: 0; overflow-wrap: anywhere; }

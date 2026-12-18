@@ -5064,3 +5064,14 @@ Last updated: 18 December 2026
 - Updated the Specification (1.51, Section 4.9), Architecture (1.28, decision 46), Test Plan (2.37, B-34 and B-35), Application Screens 2.9 and its User Guide copy, CHANGELOG, app version and both Expense Flow version references.
 - In local Chromium on the demo account, checked all ten appearances at phone and wide widths with Log Screen Tabs on and off. Clicking a bar opened the matching list, keyboard activation switched categories, and tapping the open one closed it. Measured intermediate panel heights and category padding while opening and closing. Rapid repeat taps and category switches ended in the expected state. Confirmed reduced motion, separate budget help, and exclusion of prior-day and other-currency expenses from the list. Device testing is pending.
 - All 31 automated tests, TypeScript and the production build passed. ESLint reported the existing warning in `web/lib/client.ts`. Removed six fixture expenses, verified no test expenses or demo allow-list entry remained, closed the test browser, and stopped the isolated dev server and database.
+
+---
+
+## 18 December 2026 — 1.25.1: Open Categories on Log Match Summary
+
+- Found while reviewing 1.25.0: in the five experimental themes, an open category on Log used the plain highlight, not the look each theme gives an open category on Summary. Redmond stood out most, with a rounded white box in a theme that is otherwise square.
+- Each theme's stylesheet now gives Log's open category the same background, corners and edge as Summary's. Log keeps its own padding. Mono's outline is an inset line, so nothing moves by a pixel. The edges fade in and out with the slide (`web/app/globals.css`). The classic theme looks the same as before.
+- Updated the Architecture (1.29, decision 46), Test Plan (2.38, B-35), CHANGELOG, app version and the Expense Flow version. The Specification didn't need a change.
+- Tested in the local app on the demo account, with Log Screen Tabs on: compared the background, corners and edges of open categories on Log and Summary in light at phone width, and they matched in all five themes. The category headings didn't move sideways on opening. Looked at all five in light, and at dark Brushed Metal and Glass, at phone width, and at dark Redmond in a wide window.
+- All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone.
+- Deleted the three test expenses, removed the demo account's access, signed out, and stopped the app and database.

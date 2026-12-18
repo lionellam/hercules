@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.37 · Draft
+Version 2.38 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -148,6 +148,7 @@ Produced with AI Assistance (Claude Code)
 | 2.35 | 2026-12-18 | Lionel Lam | J-03: check that no chart labels are cut off at the sides (1.24.7) |
 | 2.36 | 2026-12-18 | Lionel Lam | New J-09: check rapid chart taps and category switches during the slide, including Daily figures reset (1.24.7) |
 | 2.37 | 2026-12-18 | Lionel Lam | B-34 and B-35: Log category disclosures, motion and themes (1.25.0) |
+| 2.38 | 2026-12-18 | Lionel Lam | B-35: an open category on Log looks like one on Summary in each theme (1.25.1) |
 
 ---
 
@@ -259,7 +260,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-32 | Monthly budget exactly used | Make `zz-test-used` with a budget of 600 and nothing spent in it before today; save a `[TEST]` expense of 600.00 in it today. Then save another `[TEST]` expense of 0.01 in it today | First: a full bar in the usual colour, the amount "600.00" on its own, and "Monthly budget used · $0.00 left" (not "Daily budget exceeded"). After the extra 0.01: a full red bar, "600.01" and "Monthly budget exceeded" |
 | B-33 | Nothing logged today | On a day with nothing logged, open **Log**; then log a `[TEST]` expense | With nothing logged: below **Spent today** $0.00 there is only "Nothing logged yet today." in grey, with no **TODAY** heading. After saving: the **TODAY** heading and the expense under it |
 | B-34 | Expand today’s categories | On Log with entries today across two categories and more than one currency, open one category from its bar and then open the other. Tap it again. Also try a category without a budget. | The open category lists only today’s expenses in the default currency, with a merchant and amount on each line. Opening the second closes the first. Tapping again closes the second. The budget help opens separately. |
-| B-35 | Category motion **[Developer]** | At phone width and in a wide window, switch categories in each theme with Log Screen Tabs off and on. Tap rapidly. Test reduced motion and keyboard activation. | The item list slides and the header offset moves smoothly, with legible text and amounts. The final open category follows the last activation. Reduced motion changes the state immediately. Closed items are hidden from assistive technology. |
+| B-35 | Category motion **[Developer]** | At phone width and in a wide window, switch categories in each theme with Log Screen Tabs off and on. Tap rapidly. Test reduced motion and keyboard activation. | The item list slides and the header offset moves smoothly, with legible text and amounts. The final open category follows the last activation. Reduced motion changes the state immediately. Closed items are hidden from assistive technology. In each theme, the open category has the same background, corners and edge as an open one on Summary. |
 
 ### C. The Review Card
 

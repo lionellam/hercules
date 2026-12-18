@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.25.1 — 18 December 2026
+
+**Improved**
+
+- In the five experimental themes, an open category under **Today by category** on Log now looks like one on Summary. In the Redmond Theme, for example, it has square corners and a sunken edge.
+
+---
+
 ## 1.25.0 — 18 December 2026
 
 **Added**

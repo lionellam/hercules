@@ -183,6 +183,8 @@ html:root[data-glass] .track { height: 9px; border-radius: 999px; background: va
 html:root[data-glass] .fill { border-radius: 999px; background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); box-shadow: 0 0 10px var(--g-tint-soft); }
 html:root[data-glass] .tick { top: -3px; height: 15px; width: 3px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
 html:root[data-glass] .cat.open { background: var(--g-control); }
+/* Log's open category looks like Summary's, at its own padding (1.25.1) */
+html:root[data-glass] .log-category[data-expanded="true"] { background: var(--g-control); border-radius: 14px; }
 html:root[data-glass] .cat.open .track { background: var(--soft); }
 
 /* Settings icons, switches and the currency pick */
