@@ -160,6 +160,8 @@ html:root[data-redmond] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; 
 
 /* Summary's months: property-sheet tabs, the chosen one raised in front */
 html:root[data-redmond] .pinned-top .seg { background: none; padding: 0 0 0 2px; border-radius: 0; margin-top: 4px; gap: 0; box-shadow: inset 0 -1px var(--d-hi); }
+/* Experiment: redmond-theme. Experiment: log-tabs. Give only the Log tabs more room below Spent today when both switches are on. */
+html:root[data-redmond] .pinned-top .seg.log-tabs { margin-top: 8px; }
 html:root[data-redmond] .pinned-top .seg button { flex: none; height: 30px; margin-top: 3px; padding: 0 14px; border-radius: 4px 4px 0 0; background: var(--bg); color: var(--text);
   box-shadow: inset 1px 1px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); }
 html:root[data-redmond] .pinned-top .seg button.on { height: 33px; margin-top: 0; font-weight: 700; box-shadow: inset 1px 1px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); position: relative; z-index: 1; }

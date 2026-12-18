@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Redmond Log tab spacing</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f4f2;
+  --bg: #c0c0c0;
+  --text: #000;
+  --muted: #3c3c3c;
+  --d-hi: #fff;
+  --d-lt: #dfdfdf;
+  --d-sh: #808080;
+  --d-dk: #0a0a0a;
+  --d-thin: inset 1px 1px var(--d-sh), inset -1px -1px var(--d-hi);
+  --d-row: #a0a0a0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: #18191b; font: 16px/1.5 system-ui, sans-serif; }
+main { width: min(1240px, 100% - 40px); margin: 0 auto; padding: 32px 0 56px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; letter-spacing: -.03em; }
+.intro { max-width: 760px; margin-top: 10px; color: #50545a; }
+.intro b { color: #18191b; }
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; align-items: start; }
+.option { min-width: 0; }
+.option-head { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+.option h2 { font-size: 19px; letter-spacing: -.02em; }
+.measure { padding: 3px 8px; border: 1px solid #d0d3d1; border-radius: 999px; background: #fff; color: #454a50; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.recommended { border-color: #9bb9a9; background: #e4efe8; color: #1d644e; }
+.note { min-height: 44px; margin-bottom: 10px; color: #555b61; font-size: 13px; }
+.screen { padding: 18px 16px 20px; background: var(--bg); color: var(--text); font: 15px/1.35 Tahoma, Verdana, Geneva, sans-serif; }
+.today-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding: 6px 8px; box-shadow: var(--d-thin); }
+.today-total strong { font-weight: 400; font-variant-numeric: tabular-nums; }
+.seg { display: flex; align-items: flex-end; gap: 0; margin-top: var(--tab-gap); padding-left: 2px; box-shadow: inset 0 -1px var(--d-hi); }
+.seg button { flex: none; height: 30px; margin-top: 3px; padding: 0 14px; border: 0; border-radius: 4px 4px 0 0; background: var(--bg); color: var(--text); font: inherit; box-shadow: inset 1px 1px var(--d-hi), inset -1px 0 var(--d-dk), inset -2px 0 var(--d-sh); white-space: nowrap; }
+.seg button.on { position: relative; z-index: 1; height: 33px; margin-top: 0; font-weight: 700; }
+.group-box { margin-top: 22px; padding: 4px 12px 8px; border: 1px solid var(--d-sh); box-shadow: inset 1px 1px var(--d-hi), 1px 1px var(--d-hi); }
+.expense { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--d-row); }
+.expense:last-child { border-bottom: 0; }
+.merchant { min-width: 0; }
+.merchant small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .options { grid-template-columns: 1fr; gap: 24px; }
+  .option { max-width: 660px; width: 100%; }
+  .note { min-height: 0; }
+}
+@media (max-width: 480px) {
+  main { width: min(100% - 28px, 660px); padding-top: 24px; }
+  .screen { padding-inline: 12px; }
+  .seg button { padding-inline: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Redmond theme: Log tab spacing</h1>
+  <p class="intro">The two tabs share one top margin, so both move down together. <b>Chosen by the owner: Option A</b>, a modest increase that keeps the Log header compact.</p>
+
+  <section class="options" aria-label="Spacing options">
+    <article class="option" style="--tab-gap: 4px">
+      <div class="option-head"><h2>Current</h2><span class="measure">4 px</span></div>
+      <p class="note">Current Redmond spacing.</p>
+      <div class="screen" aria-label="Log screen mockup with current spacing">
+        <div class="today-total"><span>Spent today</span><strong>$31.10</strong></div>
+        <div class="seg" role="group" aria-label="Today's list">
+          <button class="on" aria-pressed="true">Expenses</button><button aria-pressed="false">By category</button>
+        </div>
+        <div class="group-box">
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$2.10</span></div>
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$1.85</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="option" style="--tab-gap: 8px">
+      <div class="option-head"><h2>Option A</h2><span class="measure recommended">8 px · chosen</span></div>
+      <p class="note">Adds 4 px above both tabs.</p>
+      <div class="screen" aria-label="Log screen mockup with 8 pixel spacing above the tabs">
+        <div class="today-total"><span>Spent today</span><strong>$31.10</strong></div>
+        <div class="seg" role="group" aria-label="Today's list">
+          <button class="on" aria-pressed="true">Expenses</button><button aria-pressed="false">By category</button>
+        </div>
+        <div class="group-box">
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$2.10</span></div>
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$1.85</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="option" style="--tab-gap: 12px">
+      <div class="option-head"><h2>Option B</h2><span class="measure">12 px</span></div>
+      <p class="note">Adds 8 px above both tabs.</p>
+      <div class="screen" aria-label="Log screen mockup with 12 pixel spacing above the tabs">
+        <div class="today-total"><span>Spent today</span><strong>$31.10</strong></div>
+        <div class="seg" role="group" aria-label="Today's list">
+          <button class="on" aria-pressed="true">Expenses</button><button aria-pressed="false">By category</button>
+        </div>
+        <div class="group-box">
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$2.10</span></div>
+          <div class="expense"><div class="merchant">BUS/MRT SINGAPORE<small>Transport</small></div><span class="amount">$1.85</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>

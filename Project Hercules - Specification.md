@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.43 · Draft
-Last Reviewed: 17 December 2026
+Version 1.44 · Draft
+Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -153,6 +153,7 @@ Produced with AI Assistance (Claude Code)
 | 1.41 | 2026-12-16 | Lionel Lam | New Section 4.20: Log Screen Tabs, an experimental feature; listed in Section 4.7, mentioned in Sections 4.9 and 4.14 (1.23.0) |
 | 1.42 | 2026-12-16 | Lionel Lam | Section 4.20: "Nothing spent in SGD today." is one plain line in every theme, without a box (1.23.1) |
 | 1.43 | 2026-12-17 | Lionel Lam | Section 4.20: Log Screen Tabs span the entry box at every width (1.24.0) |
+| 1.44 | 2026-12-18 | Lionel Lam | Redmond Theme: with Log Screen Tabs on, the tabs sit 8 pixels below Spent today (Section 4.18) (1.24.1) |
 
 ---
 
@@ -681,7 +682,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Content | Grouped in group boxes: a thin etched line around each group, with the group's heading sitting on the top line. These are Log and Summary's columns, the Settings groups, the currency list and the experimental features list. On History, each day is one box, with the day in bold at the top, in searches too. A panel with nothing in it isn't drawn (Section 4.17) |
 | Buttons | Square grey buttons with a raised edge, which look pressed in while tapped. The main button (**Parse**, **Save expense**, **Save**, **Add category** and the like) has an extra black outline. **Delete**, **Retire**, **Delete expense** and **Sign out** have red text. A button that can't be used has greyed, engraved text |
 | Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length. Their pencils and calendar are outside the boxes |
-| Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark) |
+| Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark). With Log Screen Tabs on, the Log screen's **Expenses** and **By category** tabs are raised in the same style, with an 8-pixel gap below **Spent today** |
 | Budget bars | Block progress bars: small navy blocks (cyan in dark) in a sunken white track, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a black line across the bar |
 | Notes and tooltips | Summary's chart tooltip and the "Not included" bubble are pale yellow with a black edge, like the period's tooltips, and the "Budget not set" pill matches them; in dark, all three are black with a white edge |
 | Switches | Square checkboxes, before the feature's name instead of after it; a tick when on |

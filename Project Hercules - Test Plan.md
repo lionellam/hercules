@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.27 · Draft
-Last Reviewed: 17 December 2026
+Version 2.28 · Draft
+Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -138,6 +138,7 @@ Produced with AI Assistance (Claude Code)
 | 2.25 | 2026-12-16 | Lionel Lam | New Section V (V-01 to V-09): the experimental Log Screen Tabs; U-01 follows (1.23.0) |
 | 2.26 | 2026-12-16 | Lionel Lam | V-07: the message is plain text, with no box, in every theme (1.23.1) |
 | 2.27 | 2026-12-17 | Lionel Lam | V-08 and V-09: check tab alignment and the switch at wider widths (1.24.0) |
+| 2.28 | 2026-12-18 | Lionel Lam | V-09: check Redmond tab spacing and the unchanged paths when either experiment is off (1.24.1) |
 
 ---
 
@@ -668,7 +669,7 @@ On the demo account, on a phone or in a phone-width window, with **Log Screen Ta
 | V-06 | From a Daily Budget Alert | Switch **Daily Budget Alerts** on too. On **Expenses**, save an expense that takes a category over today's budget, and tap the alert. Then close the app and open it again | The alert opens **By category** at that category's row, which flashes softly. After reopening, Log shows **Expenses** |
 | V-07 | Nothing logged, and other currencies | With nothing logged today, open Log; then log one expense in another currency only, and tap **By category** | First, no tabs: just "Nothing logged yet today." Then the tabs show; **Expenses** lists the expense, and **By category** says "Nothing spent in SGD today." in plain text, with no box round it, in every theme |
 | V-08 | Wider windows | Select By category, widen from phone width to tablet width and a wide window, switch to Expenses and narrow again | The selected tab stays selected during resizing. Only its list shows. The tabs and list line up with both edges of the expense box |
-| V-09 | Themes and switched off | Try both tabs with each theme at phone width and in a wide window. Switch Log Screen Tabs off | The tabs match Summary’s month switch. With the switch off, both lists have headings and appear stacked on phones and side by side in wide windows |
+| V-09 | Themes and switched off | Try both tabs with each theme at phone width and in a wide window. With Redmond selected, switch Redmond Theme off. Then switch Log Screen Tabs off | In the other themes, the tabs match Summary’s month switch. In Redmond, a clear gap separates the tabs from Spent today. Switching Redmond Theme off restores the selected Appearance's styling. With Log Screen Tabs off, both lists have headings and appear stacked on phones and side by side in wide windows |
 
 ---
 

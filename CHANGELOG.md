@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.1 — 18 December 2026
+
+**Changed**
+- Redmond Theme: the Log Screen Tabs now have a little more space below **Spent today** when both Redmond Theme and Log Screen Tabs are on.
+
+---
+
 ## 1.24.0 — 17 December 2026
 
 **Changed**

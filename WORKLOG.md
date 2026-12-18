@@ -4931,3 +4931,14 @@ Last updated: 18 December 2026
 - The owner approved the mockup and asked to publish it. Updated both the draft and GitHub Pages source while preserving their page-specific links and logo.
 - Reviewed the published source in the local browser at the How it works section, in light mode. The input, review details and saved expense with its budget bar were clear at the preview width. The Git whitespace check passed.
 - This static one-pager change does not affect the app version, which remains 1.24.0.
+
+---
+
+## 18 December 2026 — 1.24.1: Redmond Log Tabs Spacing
+
+- The owner chose Option A: an 8px gap below **Spent today**, up from 4px, rather than Option B's 12px. Kept the change scoped to Redmond Theme and Log Screen Tabs together. The mock is `design/redmond-log-tabs-spacing-mockups.html`.
+- Updated the Specification (1.44), Architecture (1.21), Test Plan (2.28), app version, CHANGELOG and Expense Flow version.
+- In the local demo account, confirmed the rendered Redmond Log tabs have an 8px margin. With Redmond Theme off, the existing 14px margin returns; with Log Screen Tabs off, the original Today and Today by category lists return.
+- Parsed and saved one `[TEST] coffee 1.00` expense, then deleted it in the app and removed its local row and parse event. Confirmed no matching test expense remained. Signed out the demo browser, left both switches off, and stopped the local app and database.
+- All 31 automated tests passed; TypeScript passed; the production build passed. ESLint reported only its known warning in `web/lib/client.ts`. `git diff --check` passed.
+- The restricted shell initially blocked loopback access; rerunning the local app and database with local process access resolved it.
