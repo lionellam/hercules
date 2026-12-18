@@ -4898,7 +4898,7 @@ Last updated: 18 December 2026
 - The owner chose the centred list (A) over placing the input beside the tabs (B). The tabs and selected list span the input width. Only the experimental CSS changes behaviour. Updated the specification, decision 61, manual tests, version, changelog and Expense Flow.
 - Used a separate local database and fresh Chromium sessions. Verified the demo session before each browser run. With 12 test expenses across six categories, compared the input, columns, headings, rows and bar positions and sizes with the switch off before and after at 390, 820 and 1366 pixels. All matched. With tabs enabled, clicked both tabs at all three widths in classic and each of the five experimental themes. Each showed one list aligned with the tabs and input. Captured both desktop views.
 - All 31 automated tests passed. TypeScript and production build passed. ESLint reported only the known client.ts warning. Removed the test expenses, verified zero test rows, cleared demo budgets, removed demo access and stopped the temporary app and database. Browser checks used simulated widths.
-- **Confirmed (18 December 2026):** after the deploy, the owner checked 1.24.0 on their iPhone. The wider layouts were checked in simulated widths only.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked Log Screen Tabs at the wider width on their Mac.
 
 ---
 
