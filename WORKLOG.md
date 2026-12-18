@@ -5028,6 +5028,7 @@ Last updated: 18 December 2026
 - The browser reported `prefers-reduced-motion: false`, so that preference was not emulated. The Edge browser was unavailable, so a wide desktop viewport was not checked; the UI was checked at phone width. Real-device verification remains for the owner after deployment.
 - `npm test` passed all 31 tests; `npx tsc --noEmit` passed; `npx eslint .` passed with its existing warning in `web/lib/client.ts`; `npm run build` passed.
 - Restored the original Glass Theme and System appearance settings, signed out of the demo account, removed its temporary local allow-list entry, and stopped the local app and PGlite database. No commit or push was made.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that **Daily figures** slides open and closed smoothly.
 
 ---
 
@@ -5043,3 +5044,4 @@ Last updated: 18 December 2026
   - With two budgeted categories, switching between them at seven speeds always left one chart open, with **Daily figures** closed.
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Reduced motion wasn't emulated, and it wasn't tested on a real phone.
 - Deleted the one test expense, removed the demo account's access, signed out, and stopped the app and database.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that the chart's labels show in full.
