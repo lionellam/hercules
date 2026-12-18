@@ -4991,3 +4991,4 @@ Last updated: 18 December 2026
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone or with a real loss of signal.
 - Known and left as is: if the categories fail to load but the expenses don't, the Category list on the edit card is empty.
 - Removed the demo account's access, signed out, and stopped the app and database. No expenses were added.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that Categories & budgets works as usual. The message itself was only seen in the local app.
