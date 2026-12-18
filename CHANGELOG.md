@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.6 — 18 December 2026
+
+**Improved**
+- On Summary, the **Daily figures** table now slides open and closed beneath its steady label, with reduced motion respected.
+
+---
+
 ## 1.24.5 — 18 December 2026
 
 **Improved**

@@ -58,6 +58,7 @@ export function PaceNote({ total, budget, day, days }: { total: number; budget: 
 export function BurnUp({ row, budget, month, day, days }: { row: PaceRow; budget: number; month: string; day: number; days: number }) {
   const money = useMoney();
   const [hover, setHover] = useState<number | null>(null);
+  const [dailyOpen, setDailyOpen] = useState(false);
   // Runs to the edges of the open category, with small margins and no y-axis, so the plot uses most of the width
   const W = 359, H = 200, m = { l: 6, r: 6, t: 20, b: 24 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
@@ -157,28 +158,46 @@ export function BurnUp({ row, budget, month, day, days }: { row: PaceRow; budget
           </div>
         )}
       </div>
-      <details className="daily">
-        <summary>Daily figures</summary>
-        {spendDays.length ? (
-          <table>
-            <thead>
-              <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr>
-            </thead>
-            <tbody>
-              {spendDays.map((d) => (
-                <tr key={d}>
-                  <td>{shortDay(month, d)}</td>
-                  <td>{fmt(row.daily[d] / 100)}</td>
-                  <td>{fmt(cum[d])}</td>
-                  <td>{fmt(expectedBy(budget, d, days))}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p>Nothing spent yet this month.</p>
-        )}
-      </details>
+      <div className="daily">
+        <button
+          className="daily-toggle"
+          type="button"
+          aria-expanded={dailyOpen}
+          aria-controls={`daily-figures-${row.id}`}
+          onClick={() => setDailyOpen((open) => !open)}
+        >
+          <span className={`daily-caret${dailyOpen ? " open" : ""}`} aria-hidden="true" />
+          Daily figures
+        </button>
+        <div
+          id={`daily-figures-${row.id}`}
+          className={`daily-panel${dailyOpen ? " open" : ""}`}
+          aria-hidden={!dailyOpen}
+          inert={!dailyOpen}
+        >
+          <div className="daily-panel-inner">
+            {spendDays.length ? (
+              <table>
+                <thead>
+                  <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr>
+                </thead>
+                <tbody>
+                  {spendDays.map((d) => (
+                    <tr key={d}>
+                      <td>{shortDay(month, d)}</td>
+                      <td>{fmt(row.daily[d] / 100)}</td>
+                      <td>{fmt(cum[d])}</td>
+                      <td>{fmt(expectedBy(budget, d, days))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p>Nothing spent yet this month.</p>
+            )}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

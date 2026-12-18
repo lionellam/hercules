@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily figures accordion motion mockup</title>
+<style>
+:root {
+  color-scheme: light;
+  --page:#f7f7f5; --bg:#fff; --surface:#fff; --text:#18181b; --muted:#71717a;
+  --line:#e7e7e4; --soft:#f4f4f5; --track:#c8c8c8; --bar:#18181b;
+  --accent:#18181b; --accent-text:#fff; --warn:#d97706;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --page:#101113; --bg:#18181b; --surface:#18181b; --text:#f4f4f5; --muted:#a1a1aa;
+  --line:#27272a; --soft:#27272a; --track:#555558; --bar:#f4f4f5;
+  --accent:#f4f4f5; --accent-text:#18181b; --warn:#f59e0b;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+button { font:inherit; }
+main { width:min(1120px,calc(100% - 40px)); margin:0 auto; padding:34px 0 54px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(27px,4vw,36px); line-height:1.12; letter-spacing:-.035em; }
+.intro { max-width:790px; margin-top:10px; color:var(--muted); }
+.intro strong { color:var(--text); }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:20px 0 28px; }
+.theme-control { display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:var(--muted); font-size:13px; }
+.theme-control button,.sync-toggle { min-height:36px; padding:5px 11px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--text); cursor:pointer; }
+.theme-control button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:var(--accent-text); }
+.sync-toggle { background:var(--soft); font-size:13px; font-weight:600; }
+button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-offset:3px; }
+.examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:28px; }
+.example { min-width:0; }
+.example-heading { margin-bottom:12px; }
+.example-heading h2 { font-size:18px; line-height:1.25; letter-spacing:-.02em; }
+.example-heading p { min-height:42px; margin-top:5px; color:var(--muted); font-size:13px; line-height:1.45; }
+.viewport-label { margin-bottom:7px; color:var(--muted); font-size:11px; text-align:center; }
+.phone { width:min(100%,440px); height:760px; margin:0 auto; overflow:hidden; border:1px solid var(--line); background:var(--bg); color:var(--text); box-shadow:0 7px 24px rgba(0,0,0,.12); }
+.app { display:flex; width:100%; height:100%; flex-direction:column; }
+.screen { min-height:0; flex:1; overflow:auto; padding:0 20px 20px; scrollbar-width:none; }
+.screen::-webkit-scrollbar { display:none; }
+.pinned-top { position:sticky; top:0; z-index:1; flex-shrink:0; margin:0 -20px; padding:30px 20px 16px; border-bottom:1px solid var(--line); background:var(--bg); }
+.pinned-top h3 { margin:0; font-size:27px; line-height:1.15; letter-spacing:-.02em; }
+.months { display:flex; margin-top:18px; padding:3px; border-radius:12px; background:var(--soft); }
+.months span { display:grid; height:34px; flex:1; place-items:center; border-radius:10px; color:var(--muted); font-size:14px; font-weight:500; }
+.months .selected { background:var(--surface); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.total { margin-top:16px; }
+.total-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+.sub { margin-top:4px; color:var(--muted); font-size:14px; }
+.amount { font-size:32px; font-weight:700; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.csv { display:inline-flex; height:36px; flex-shrink:0; align-items:center; gap:6px; margin-bottom:6px; padding:0 13px; border-radius:10px; background:var(--accent); color:var(--accent-text); font-size:14px; font-weight:600; }
+.csv svg { width:16px; height:16px; }
+.dayline { margin-top:6px; color:var(--muted); font-size:13px; }
+.dayline b { color:var(--text); font-weight:600; }
+.category { margin-top:18px; }
+.category.open { margin-right:-12px; margin-left:-12px; padding:12px 12px 10px; border-radius:14px; background:var(--soft); }
+.category-row { display:flex; justify-content:space-between; gap:12px; margin-bottom:6px; font-size:14px; }
+.category-row strong { flex-shrink:0; }
+.count { margin-left:6px; color:var(--muted); font-size:12px; }
+.cat-amt { display:flex; flex-shrink:0; align-items:baseline; gap:4px; white-space:nowrap; }
+.of { color:var(--muted); font-weight:400; }
+.chev { width:14px; height:14px; flex-shrink:0; align-self:center; margin-left:2px; color:var(--muted); }
+.meter { position:relative; }
+.track { height:6px; overflow:hidden; border-radius:3px; background:var(--track); }
+.fill { height:100%; border-radius:3px; background:var(--bar); }
+.tick { position:absolute; top:-3px; width:2px; height:12px; border-radius:1px; background:var(--text); box-shadow:0 0 0 1.5px var(--soft); }
+.pace { margin-top:6px; color:var(--muted); font-size:12.5px; line-height:1.35; }
+.pace b { color:var(--text); font-weight:600; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+.daily { margin-top:8px; color:var(--muted); font-size:12.5px; }
+.daily summary,.daily-toggle { cursor:pointer; }
+.daily table { width:100%; margin-top:6px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.daily th,.daily td { padding:3px 0; border-bottom:1px solid var(--line); text-align:right; font-weight:400; white-space:nowrap; }
+.daily th:first-child,.daily td:first-child { text-align:left; }
+.daily td { color:var(--text); }
+.daily-toggle { display:flex; align-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; }
+.daily-toggle svg { width:11px; height:11px; flex:none; transition:transform 220ms ease; }
+.daily-toggle[aria-expanded="true"] svg { transform:rotate(90deg); }
+.daily-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows 220ms ease; }
+.daily-panel.open { grid-template-rows:1fr; }
+.daily-panel[aria-hidden="true"] { pointer-events:none; }
+.daily-inner { min-height:0; overflow:hidden; }
+.next-category { margin-top:18px; }
+.next-category .category-row { margin-bottom:6px; }
+.nav { display:flex; flex:none; justify-content:space-around; padding:8px 0 10px; border-top:1px solid var(--line); background:var(--surface); }
+.nav span { display:flex; flex:1; flex-direction:column; align-items:center; gap:4px; color:var(--muted); font-size:11px; font-weight:500; }
+.nav .current { color:var(--text); }
+.nav svg { width:22px; height:22px; }
+.note { margin-top:10px; color:var(--muted); font-size:12px; text-align:center; }
+@media (max-width:850px) { .examples { grid-template-columns:1fr; } .example { width:min(100%,520px); margin:0 auto; } .example-heading p { min-height:0; } }
+@media (max-width:480px) { main { width:calc(100% - 24px); padding-top:24px; } .controls { margin-bottom:22px; } .phone { height:min(760px,82vh); min-height:620px; } .pinned-top { padding-top:24px; } .category-row { font-size:13px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Daily figures, with a smoother slide</h1>
+  <p class="intro">The main category and chart stay open. The proposed motion lets the <strong>Daily figures table slide down and back up over the same 220 ms</strong>; the content below it follows gradually. Choose a theme, then open or close both previews together.</p>
+  <div class="controls">
+    <div class="theme-control" role="group" aria-label="Preview theme">
+      <span>Theme:</span>
+      <button type="button" data-theme="light" aria-pressed="true">Classic Light</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Classic Dark</button>
+    </div>
+    <button class="sync-toggle" id="toggle-both" type="button" aria-pressed="false">Open Daily figures in both previews</button>
+  </div>
+
+  <section class="examples" aria-label="Current and proposed Daily figures accordion motion">
+    <article class="example">
+      <header class="example-heading">
+        <h2>Current · instant</h2>
+        <p>The table appears or disappears at once. The chart and category card remain open.</p>
+      </header>
+      <p class="viewport-label">Summary preview · 440 px wide</p>
+      <div class="phone">
+        <div class="app">
+          <section class="screen">
+            <header class="pinned-top">
+              <h3>Summary</h3>
+              <div class="months"><span class="selected">December</span><span>November</span></div>
+              <div class="total">
+                <div class="total-row"><div><div class="sub">Spent so far this month</div><div class="amount">$132.50</div></div><span class="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</span></div>
+                <div class="dayline"><b>Day 18 of 31</b> · Fri, 18 Dec</div>
+              </div>
+            </header>
+            <div class="category open">
+              <div class="category-row"><span>Food &amp; Dining<span class="count">4</span></span><span class="cat-amt"><strong>132.50</strong><span class="of">of 500.00</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></div>
+              <div class="meter"><div class="track"><div class="fill" style="width:26.5%"></div></div><i class="tick" style="left:58%"></i></div>
+              <p class="pace"><b>$157.82 under pace</b> · $367.50 left, about $28.27/day</p>
+              <div class="chart">
+                <svg viewBox="0 0 359 200" role="img" aria-label="Food and Dining spending rises to 132 dollars and 50 cents by day 18 against a monthly budget of 500 dollars">
+                  <line x1="6" x2="353" y1="176" y2="176" stroke="var(--muted)" stroke-opacity=".5"/><line x1="6" x2="353" y1="48" y2="48" stroke="var(--muted)" stroke-opacity=".35"/>
+                  <text x="353" y="43" text-anchor="end" font-size="10.5" fill="var(--muted)">Budget 500</text><line x1="6" y1="176" x2="353" y2="48" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="208" x2="208" y1="16" y2="176" stroke="var(--muted)" stroke-opacity=".7"/><text x="208" y="13" text-anchor="middle" font-size="10.5" fill="var(--muted)">Today</text>
+                  <path d="M6 176 L28 176 L28 172 L39 172 L39 169 L61 169 L61 164 L83 164 L83 153 L105 153 L105 145 L128 145 L128 140 L150 140 L150 132 L173 132 L173 121 L195 121 L195 118 L208 118 L208 176Z" fill="var(--warn)" fill-opacity=".08"/>
+                  <path d="M6 176 L28 176 L28 172 L39 172 L39 169 L61 169 L61 164 L83 164 L83 153 L105 153 L105 145 L128 145 L128 140 L150 140 L150 132 L173 132 L173 121 L195 121 L195 118 L208 118" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="208" cy="118" r="4.5" fill="var(--warn)" stroke="var(--soft)" stroke-width="2"/><text x="217" y="112" font-size="11.5" font-weight="600" fill="var(--text)">$132.50</text>
+                  <text x="9" y="193" font-size="10.5" fill="var(--muted)">1 Dec</text><text x="107" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">10</text><text x="219" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">20</text><text x="353" y="193" text-anchor="end" font-size="10.5" fill="var(--muted)">31</text>
+                </svg>
+              </div>
+              <details class="daily before-daily"><summary>Daily figures</summary>
+                <table><thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead><tbody>
+                  <tr><td>Wed, 2 Dec</td><td>12.50</td><td>12.50</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>36.00</td><td>48.50</td><td>80.65</td></tr><tr><td>Fri, 11 Dec</td><td>24.00</td><td>72.50</td><td>177.42</td></tr><tr><td>Thu, 17 Dec</td><td>60.00</td><td>132.50</td><td>274.19</td></tr>
+                </tbody></table>
+              </details>
+            </div>
+            <div class="next-category"><div class="category-row"><span>Transport<span class="count">22</span></span><span class="cat-amt"><strong>112.10</strong><span class="of">of 250.00</span></span></div><div class="meter"><div class="track"><div class="fill" style="width:44.8%"></div></div></div><p class="pace"><b>$33.06 under pace</b> · $137.90 left, about $10.61/day</p></div>
+          </section>
+          <nav class="nav" aria-label="Main navigation"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</span><span class="current"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0 .3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</span></nav>
+        </div>
+      </div>
+      <p class="note">The table snaps open and shut.</p>
+    </article>
+
+    <article class="example">
+      <header class="example-heading">
+        <h2>Proposed · 220 ms slide</h2>
+        <p>The disclosure stays in place; its table slides underneath it, moving the content below along with it.</p>
+      </header>
+      <p class="viewport-label">Summary preview · 440 px wide</p>
+      <div class="phone">
+        <div class="app">
+          <section class="screen">
+            <header class="pinned-top">
+              <h3>Summary</h3>
+              <div class="months"><span class="selected">December</span><span>November</span></div>
+              <div class="total">
+                <div class="total-row"><div><div class="sub">Spent so far this month</div><div class="amount">$132.50</div></div><span class="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</span></div>
+                <div class="dayline"><b>Day 18 of 31</b> · Fri, 18 Dec</div>
+              </div>
+            </header>
+            <div class="category open">
+              <div class="category-row"><span>Food &amp; Dining<span class="count">4</span></span><span class="cat-amt"><strong>132.50</strong><span class="of">of 500.00</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></div>
+              <div class="meter"><div class="track"><div class="fill" style="width:26.5%"></div></div><i class="tick" style="left:58%"></i></div>
+              <p class="pace"><b>$157.82 under pace</b> · $367.50 left, about $28.27/day</p>
+              <div class="chart">
+                <svg viewBox="0 0 359 200" role="img" aria-label="Food and Dining spending rises to 132 dollars and 50 cents by day 18 against a monthly budget of 500 dollars">
+                  <line x1="6" x2="353" y1="176" y2="176" stroke="var(--muted)" stroke-opacity=".5"/><line x1="6" x2="353" y1="48" y2="48" stroke="var(--muted)" stroke-opacity=".35"/>
+                  <text x="353" y="43" text-anchor="end" font-size="10.5" fill="var(--muted)">Budget 500</text><line x1="6" y1="176" x2="353" y2="48" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="208" x2="208" y1="16" y2="176" stroke="var(--muted)" stroke-opacity=".7"/><text x="208" y="13" text-anchor="middle" font-size="10.5" fill="var(--muted)">Today</text>
+                  <path d="M6 176 L28 176 L28 172 L39 172 L39 169 L61 169 L61 164 L83 164 L83 153 L105 153 L105 145 L128 145 L128 140 L150 140 L150 132 L173 132 L173 121 L195 121 L195 118 L208 118 L208 176Z" fill="var(--warn)" fill-opacity=".08"/>
+                  <path d="M6 176 L28 176 L28 172 L39 172 L39 169 L61 169 L61 164 L83 164 L83 153 L105 153 L105 145 L128 145 L128 140 L150 140 L150 132 L173 132 L173 121 L195 121 L195 118 L208 118" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="208" cy="118" r="4.5" fill="var(--warn)" stroke="var(--soft)" stroke-width="2"/><text x="217" y="112" font-size="11.5" font-weight="600" fill="var(--text)">$132.50</text>
+                  <text x="9" y="193" font-size="10.5" fill="var(--muted)">1 Dec</text><text x="107" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">10</text><text x="219" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">20</text><text x="353" y="193" text-anchor="end" font-size="10.5" fill="var(--muted)">31</text>
+                </svg>
+              </div>
+              <div class="daily">
+                <button class="daily-toggle" type="button" aria-expanded="false" aria-controls="figures-panel"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5 9 6l-6 4.5z"/></svg>Daily figures</button>
+                <div class="daily-panel" id="figures-panel" aria-hidden="true"><div class="daily-inner">
+                  <table><thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead><tbody>
+                    <tr><td>Wed, 2 Dec</td><td>12.50</td><td>12.50</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>36.00</td><td>48.50</td><td>80.65</td></tr><tr><td>Fri, 11 Dec</td><td>24.00</td><td>72.50</td><td>177.42</td></tr><tr><td>Thu, 17 Dec</td><td>60.00</td><td>132.50</td><td>274.19</td></tr>
+                  </tbody></table>
+                </div></div>
+              </div>
+            </div>
+            <div class="next-category"><div class="category-row"><span>Transport<span class="count">22</span></span><span class="cat-amt"><strong>112.10</strong><span class="of">of 250.00</span></span></div><div class="meter"><div class="track"><div class="fill" style="width:44.8%"></div></div></div><p class="pace"><b>$33.06 under pace</b> · $137.90 left, about $10.61/day</p></div>
+          </section>
+          <nav class="nav" aria-label="Main navigation"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</span><span class="current"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0 .3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</span></nav>
+        </div>
+      </div>
+      <p class="note">The table and content below move over the same 220 ms as the main chart.</p>
+    </article>
+  </section>
+</main>
+<script>
+  const root = document.documentElement;
+  const toggleBoth = document.querySelector("#toggle-both");
+  const before = document.querySelector(".before-daily");
+  const proposedButton = document.querySelector(".daily-toggle");
+  const proposedPanel = document.querySelector(".daily-panel");
+  let figuresOpen = false;
+
+  function setOpen(open) {
+    figuresOpen = open;
+    before.open = open;
+    proposedButton.setAttribute("aria-expanded", String(open));
+    proposedPanel.classList.toggle("open", open);
+    proposedPanel.setAttribute("aria-hidden", String(!open));
+    toggleBoth.setAttribute("aria-pressed", String(open));
+    toggleBoth.textContent = open ? "Close Daily figures in both previews" : "Open Daily figures in both previews";
+  }
+
+  before.querySelector("summary").addEventListener("click", (event) => {
+    event.preventDefault();
+    setOpen(!figuresOpen);
+  });
+  proposedButton.addEventListener("click", () => setOpen(!figuresOpen));
+  toggleBoth.addEventListener("click", () => setOpen(!figuresOpen));
+  document.querySelectorAll("[data-theme]").forEach((button) => {
+    button.addEventListener("click", () => {
+      root.dataset.theme = button.dataset.theme;
+      document.querySelectorAll("[data-theme]").forEach((choice) => choice.setAttribute("aria-pressed", String(choice === button)));
+    });
+  });
+</script>
+</body>
+</html>
