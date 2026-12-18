@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.38 · Draft
+Version 2.39 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -149,6 +149,7 @@ Produced with AI Assistance (Claude Code)
 | 2.36 | 2026-12-18 | Lionel Lam | New J-09: check rapid chart taps and category switches during the slide, including Daily figures reset (1.24.7) |
 | 2.37 | 2026-12-18 | Lionel Lam | B-34 and B-35: Log category disclosures, motion and themes (1.25.0) |
 | 2.38 | 2026-12-18 | Lionel Lam | B-35: an open category on Log looks like one on Summary in each theme (1.25.1) |
+| 2.39 | 2026-12-18 | Lionel Lam | J-05: Daily figures column headings are bold (1.25.2) |
 
 ---
 
@@ -390,7 +391,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-02 | Lines | Look at the chart | A solid line steps up on each day with spending, a dashed line runs from zero to the budget across the month, and an upright line marks today labelled "Today" |
 | J-03 | Labels | Look at the chart | "Budget X" by the budget line, today's amount beside the dot, and dates along the bottom (first day, 10, 20, last day). No labels overlap, and none are cut off at the sides |
 | J-04 | Pointing at a day | Touch or drag across the chart (or use the arrow keys on a computer) | A box shows that day's date, amount spent so far, the expected amount, and whether it was on, over or under pace |
-| J-05 | Daily figures | Open and close **Daily figures** under the chart | Its label stays in place as the table slides smoothly open and closed beneath it; the table shows each day with spending, its amount, running total and expected amount, matching the chart |
+| J-05 | Daily figures | Open and close **Daily figures** under the chart | Its label stays in place as the table slides smoothly open and closed beneath it; the column headings are bold, above each day's spending, running total and expected amount, which match the chart |
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |
 | J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
 | J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the daily table, reopen it, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. The category name, amount, budget bar and pace note ease into and out of their expanded position with the chart, with no jump after closing. The **Daily figures** label stays in place while its table slides beneath it; after the chart has fully closed and is reopened, the daily table starts closed. The chart still shows its tooltip by touch, pointer and arrow keys |
@@ -457,7 +458,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-91 | Expenses can't be loaded while offline | Open the app, then turn on airplane mode. In History, go back to a month you haven't opened yet. Turn airplane mode off | "Couldn't load your expenses", with "You're offline. They'll show here once you're back online." and no button. Back online, the month's expenses show by themselves |
 | M-92 | Expenses already showing stay | With today's and this month's expenses showing, turn on airplane mode and switch between Log, History and Summary | The expenses and totals stay on each screen, with no "Couldn't load" message |
 | M-93 | Categories can't be loaded **[Developer]** | Locally, make the categories route return an error and reload. Look at Settings, then **Categories & budgets**; repeat in each theme. Then put the route back and tap **Try again** | The Settings row says "Couldn't load". The page says "Couldn't load your categories" in the middle, with "The ones you've saved are safe. Check your connection and try again." and a **Try again** button, with no box round it. After **Try again**, the categories show, and the Settings row counts them |
-| M-94 | Summary chart and daily table motion in every look **[Developer]** | With a budgeted category on this month's Summary, open and close its chart and its **Daily figures** table at phone width and in a wide window. Repeat in Classic Light and Dark, Glossy, Glass Light and Dark, Mono, Redmond Light and Dark, and Brushed Metal Light and Dark. In developer tools, emulate `prefers-reduced-motion: reduce` and open and close both panels again | In each look, the chart and daily table slide open and closed without clipping or overlap. The category name, amount, budget bar and pace note ease with the chart and return to their original position without a jump. The **Daily figures** label stays in place as the table moves beneath it, and content below follows the table. Theme colours, surfaces and padding remain intact, and the category list still scrolls. With reduced motion emulated, the chart, category shift and table change state without transitions |
+| M-94 | Summary chart and daily table motion in every look **[Developer]** | With a budgeted category on this month's Summary, open and close its chart and its **Daily figures** table at phone width and in a wide window. Repeat in Classic Light and Dark, Glossy, Glass Light and Dark, Mono, Redmond Light and Dark, and Brushed Metal Light and Dark. In developer tools, emulate `prefers-reduced-motion: reduce` and open and close both panels again | In each look, the chart and daily table slide open and closed without clipping or overlap. The category name, amount, budget bar and pace note ease with the chart and return to their original position without a jump. The **Daily figures** label stays in place as the table moves beneath it, and content below follows the table. The table headings are bold and easy to distinguish from the daily values. Theme colours, surfaces and padding remain intact, and the category list still scrolls. With reduced motion emulated, the chart, category shift and table change state without transitions |
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row counts it as on |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |

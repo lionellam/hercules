@@ -5019,6 +5019,7 @@ Last updated: 18 December 2026
 
 - Prepared `design/summary-daily-figures-animation-mockups.html` for review. It compares the current instant table reveal with a proposed 220 ms slide inside the open category chart, with the content below following the table. The preview includes Classic Light and Dark, follows the Summary screen layout, and has a shared toggle to compare both states.
 - Opened and closed both previews in the browser and checked the two theme appearances. The owner approved the slide on 18 December 2026; the implementation and its checks are recorded below.
+- Updated the mock on 18 December 2026 to compare regular and bold Daily figures column headings in Classic Light and Dark, with both tables open and visible for review.
 
 ## 18 December 2026 — Daily Figures Slide (1.24.6)
 
@@ -5077,3 +5078,10 @@ Last updated: 18 December 2026
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone.
 - Deleted the three test expenses, removed the demo account's access, signed out, and stopped the app and database.
 - **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that an open category on Log looks like one on Summary.
+
+## 18 December 2026 — 1.25.2: Bold Daily Figures Headings
+
+- The owner approved the mock comparing regular and bold column headings in Classic Light and Dark. On Summary, the **Daily figures** table headings now use bold text to distinguish them from the daily values. A shared table rule applies the change across themes.
+- Updated the Specification (1.52, Section 4.1), Architecture (1.30, decision 62), Test Plan (2.39, J-05 and M-94), CHANGELOG, app version and both Expense Flow version references. The Application Screens and User Guide drawings show the disclosure closed, so they don't depict the table heading change.
+- Tested locally on the demo account with a temporary `[TEST]` expense and category budget. Checked all ten appearances and confirmed **Day**, **Spent**, **Running total** and **Expected** each render at font weight 700. Captured the open table in the local demo app.
+- All 31 automated tests, TypeScript and the production build passed. ESLint showed the existing warning in `web/lib/client.ts`. Removed the test expense and sample data, restored the category's unset budget, removed demo access, signed out, and stopped the isolated app and database. Device checking remains for the owner.

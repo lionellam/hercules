@@ -330,6 +330,7 @@ textarea::placeholder { color: var(--muted); }
 .daily-panel-inner { min-height: 0; overflow: hidden; }
 .daily table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .daily th, .daily td { text-align: right; padding: 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.daily th { font-weight: 700; }
 .daily th:first-child, .daily td:first-child { text-align: left; }
 .daily td { color: var(--text); }
 .daily p { margin-top: 6px; }

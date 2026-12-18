@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.25.2 — 18 December 2026
+
+**Improved**
+
+- On Summary, the **Daily figures** table's column headings are now bold, making them easier to distinguish from the daily values.
+
+---
+
 ## 1.25.1 — 18 December 2026
 
 **Improved**

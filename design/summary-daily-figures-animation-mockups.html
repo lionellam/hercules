@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily figures accordion motion mockup</title>
+<title>Daily figures table heading mockup</title>
 <style>
 :root {
   color-scheme: light;
@@ -37,7 +37,7 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
 .example-heading h2 { font-size:18px; line-height:1.25; letter-spacing:-.02em; }
 .example-heading p { min-height:42px; margin-top:5px; color:var(--muted); font-size:13px; line-height:1.45; }
 .viewport-label { margin-bottom:7px; color:var(--muted); font-size:11px; text-align:center; }
-.phone { width:min(100%,440px); height:760px; margin:0 auto; overflow:hidden; border:1px solid var(--line); background:var(--bg); color:var(--text); box-shadow:0 7px 24px rgba(0,0,0,.12); }
+.phone { width:min(100%,440px); height:940px; margin:0 auto; overflow:hidden; border:1px solid var(--line); background:var(--bg); color:var(--text); box-shadow:0 7px 24px rgba(0,0,0,.12); }
 .app { display:flex; width:100%; height:100%; flex-direction:column; }
 .screen { min-height:0; flex:1; overflow:auto; padding:0 20px 20px; scrollbar-width:none; }
 .screen::-webkit-scrollbar { display:none; }
@@ -74,6 +74,7 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
 .daily summary,.daily-toggle { cursor:pointer; }
 .daily table { width:100%; margin-top:6px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 .daily th,.daily td { padding:3px 0; border-bottom:1px solid var(--line); text-align:right; font-weight:400; white-space:nowrap; }
+.proposed .daily th { font-weight:700; }
 .daily th:first-child,.daily td:first-child { text-align:left; }
 .daily td { color:var(--text); }
 .daily-toggle { display:flex; align-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; }
@@ -91,14 +92,14 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
 .nav svg { width:22px; height:22px; }
 .note { margin-top:10px; color:var(--muted); font-size:12px; text-align:center; }
 @media (max-width:850px) { .examples { grid-template-columns:1fr; } .example { width:min(100%,520px); margin:0 auto; } .example-heading p { min-height:0; } }
-@media (max-width:480px) { main { width:calc(100% - 24px); padding-top:24px; } .controls { margin-bottom:22px; } .phone { height:min(760px,82vh); min-height:620px; } .pinned-top { padding-top:24px; } .category-row { font-size:13px; } }
+@media (max-width:480px) { main { width:calc(100% - 24px); padding-top:24px; } .controls { margin-bottom:22px; } .phone { height:min(940px,94vh); min-height:800px; } .pinned-top { padding-top:24px; } .category-row { font-size:13px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Daily figures, with a smoother slide</h1>
-  <p class="intro">The main category and chart stay open. The proposed motion lets the <strong>Daily figures table slide down and back up over the same 220 ms</strong>; the content below it follows gradually. Choose a theme, then open or close both previews together.</p>
+  <h1>Daily figures column heading weight</h1>
+  <p class="intro">The proposed change makes the <strong>Daily figures column headings bold</strong> for clearer separation from the daily amounts. Compare the current and proposed tables in Classic Light and Dark.</p>
   <div class="controls">
     <div class="theme-control" role="group" aria-label="Preview theme">
       <span>Theme:</span>
@@ -111,8 +112,8 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
   <section class="examples" aria-label="Current and proposed Daily figures accordion motion">
     <article class="example">
       <header class="example-heading">
-        <h2>Current · instant</h2>
-        <p>The table appears or disappears at once. The chart and category card remain open.</p>
+        <h2>Current · regular weight</h2>
+        <p>All table text, including the column headings, uses regular weight.</p>
       </header>
       <p class="viewport-label">Summary preview · 440 px wide</p>
       <div class="phone">
@@ -141,7 +142,7 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
                   <text x="9" y="193" font-size="10.5" fill="var(--muted)">1 Dec</text><text x="107" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">10</text><text x="219" y="193" text-anchor="middle" font-size="10.5" fill="var(--muted)">20</text><text x="353" y="193" text-anchor="end" font-size="10.5" fill="var(--muted)">31</text>
                 </svg>
               </div>
-              <details class="daily before-daily"><summary>Daily figures</summary>
+              <details class="daily before-daily" open><summary>Daily figures</summary>
                 <table><thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead><tbody>
                   <tr><td>Wed, 2 Dec</td><td>12.50</td><td>12.50</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>36.00</td><td>48.50</td><td>80.65</td></tr><tr><td>Fri, 11 Dec</td><td>24.00</td><td>72.50</td><td>177.42</td></tr><tr><td>Thu, 17 Dec</td><td>60.00</td><td>132.50</td><td>274.19</td></tr>
                 </tbody></table>
@@ -152,13 +153,13 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
           <nav class="nav" aria-label="Main navigation"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</span><span class="current"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0 .3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</span></nav>
         </div>
       </div>
-      <p class="note">The table snaps open and shut.</p>
+      <p class="note">Compare column heading weight in the two tables.</p>
     </article>
 
-    <article class="example">
+    <article class="example proposed">
       <header class="example-heading">
-        <h2>Proposed · 220 ms slide</h2>
-        <p>The disclosure stays in place; its table slides underneath it, moving the content below along with it.</p>
+        <h2>Proposed · bold headings</h2>
+        <p>The column labels stand out from the daily figures. The rest of the table is unchanged.</p>
       </header>
       <p class="viewport-label">Summary preview · 440 px wide</p>
       <div class="phone">
@@ -188,8 +189,8 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
                 </svg>
               </div>
               <div class="daily">
-                <button class="daily-toggle" type="button" aria-expanded="false" aria-controls="figures-panel"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5 9 6l-6 4.5z"/></svg>Daily figures</button>
-                <div class="daily-panel" id="figures-panel" aria-hidden="true"><div class="daily-inner">
+                <button class="daily-toggle" type="button" aria-expanded="true" aria-controls="figures-panel"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5 9 6l-6 4.5z"/></svg>Daily figures</button>
+                <div class="daily-panel open" id="figures-panel" aria-hidden="false"><div class="daily-inner">
                   <table><thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead><tbody>
                     <tr><td>Wed, 2 Dec</td><td>12.50</td><td>12.50</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>36.00</td><td>48.50</td><td>80.65</td></tr><tr><td>Fri, 11 Dec</td><td>24.00</td><td>72.50</td><td>177.42</td></tr><tr><td>Thu, 17 Dec</td><td>60.00</td><td>132.50</td><td>274.19</td></tr>
                   </tbody></table>
@@ -201,7 +202,7 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
           <nav class="nav" aria-label="Main navigation"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</span><span class="current"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0 .3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</span></nav>
         </div>
       </div>
-      <p class="note">The table and content below move over the same 220 ms as the main chart.</p>
+      <p class="note">The bold labels distinguish headings from amounts at a glance.</p>
     </article>
   </section>
 </main>
@@ -211,7 +212,9 @@ button:focus-visible,summary:focus-visible { outline:3px solid #4b9fff; outline-
   const before = document.querySelector(".before-daily");
   const proposedButton = document.querySelector(".daily-toggle");
   const proposedPanel = document.querySelector(".daily-panel");
-  let figuresOpen = false;
+  let figuresOpen = true;
+  toggleBoth.setAttribute("aria-pressed", "true");
+  toggleBoth.textContent = "Close Daily figures in both previews";
 
   function setOpen(open) {
     figuresOpen = open;
