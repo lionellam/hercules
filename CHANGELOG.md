@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.2 — 18 December 2026
+
+**Fixed**
+- When your expenses can't be loaded, Log, History and Summary now say "Couldn't load your expenses", with a **Try again** button, instead of looking as if you had none. Totals show a dash rather than $0.00.
+- If you're offline, the message says so, and your expenses load by themselves once you're back online.
+
+---
+
 ## 1.24.1 — 18 December 2026
 
 **Changed**

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.29 · Draft
+Version 2.30 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -140,6 +140,7 @@ Produced with AI Assistance (Claude Code)
 | 2.27 | 2026-12-17 | Lionel Lam | V-08 and V-09: check tab alignment and the switch at wider widths (1.24.0) |
 | 2.28 | 2026-12-18 | Lionel Lam | V-09: check Redmond tab spacing and the unchanged paths when either experiment is off (1.24.1) |
 | 2.29 | 2026-12-18 | Lionel Lam | Eight fixes from the check of 16 December: default-currency totals (H-03, R-02, R-03, R-11, S-08), daily budget tests on a month's last day, what the sample data covers, M-15's result, missing labels, drawings 9.9 and 9.10; new O-06 (input limits) and O-07 (parsing fails) |
+| 2.30 | 2026-12-18 | Lionel Lam | New M-90 to M-92: the message when expenses can't be loaded (1.24.2) |
 
 ---
 
@@ -440,6 +441,9 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 |---|---|---|---|
 | M-07 | Loading placeholders | With **Loading Screen** off (Settings → Experimental features), open the app after it has been closed for a while (or, locally, slow the expenses route down); on Log, then Summary, then History moved to an earlier month | While loading: grey placeholder rows (Log, History) or bars (Summary) with a soft shimmer, and a short grey bar instead of "Spent today" or the month's total. No "Nothing logged yet today.", "No expenses in [month]." or $0.00 until the data arrives; then the real content replaces the placeholders. The text box, Parse, month buttons and search still work |
 | M-08 | Slow-start note | As M-07, with loading taking more than 3 seconds | "Taking a little longer than usual. Hercules is starting up after a quiet spell." appears under the placeholders and goes when the data arrives. With Reduce Motion on, the placeholders don't shimmer |
+| M-90 | Expenses can't be loaded **[Developer]** | Locally, make the expenses route return an error and reload. Look at Log, History and Summary; repeat in each theme, and with **Log Screen Tabs** on. Then put the route back and tap **Try again** | Each screen says "Couldn't load your expenses" in the middle, with "The ones you've saved are safe. Check your connection and try again." and a **Try again** button, clear to read and with no box round it. **Spent today** and Summary's total show a dash, and Log has no tabs. Nowhere says there are no expenses. After **Try again**, the placeholders show, then the expenses |
+| M-91 | Expenses can't be loaded while offline | Open the app, then turn on airplane mode. In History, go back to a month you haven't opened yet. Turn airplane mode off | "Couldn't load your expenses", with "You're offline. They'll show here once you're back online." and no button. Back online, the month's expenses show by themselves |
+| M-92 | Expenses already showing stay | With today's and this month's expenses showing, turn on airplane mode and switch between Log, History and Summary | The expenses and totals stay on each screen, with no "Couldn't load" message |
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row counts it as on |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |

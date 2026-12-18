@@ -4959,3 +4959,21 @@ Last updated: 18 December 2026
 - Checked without the screen: the last-day rule, by running the daily budget calculation for 18 and 31 December; going offline, the sample data's dates and the other labels, by reading the code.
 - Noticed, not changed: when the expenses can't be loaded, Log shows "Nothing logged yet today." and $0.00, the same as a day with nothing logged. Left for the owner to decide.
 - Put the route back, deleted the two test expenses and the parse records, removed the demo account's access, signed out, and stopped the app and database. The duplicate files in `web/.next` noted on 16 December are gone.
+
+---
+
+## 18 December 2026 — 1.24.2: A Clear Message When Expenses Can't Be Loaded
+
+- Found while checking the Test Plan earlier today: when the expenses couldn't be loaded, Log looked like a day with nothing logged. History and Summary did the same ("No expenses in December.", $0.00). The cause was shared: a failed load was kept as an empty list.
+- Mockup `design/failed-load-mockups.html`: a plain line with a link (A), or a centred message with a button (B). The owner chose B, as recommended, for all three screens.
+- A failed load is now recorded as failed (`web/lib/client.ts`), and the three screens show one shared message (`web/components/load-failed.tsx`). **Try again** loads everything that failed; it also happens by itself when the device is back online.
+- The Loading Screen's check in `hercules-app.tsx` and the Log Screen Tabs' check in `log.tsx` were adjusted to match: the loading screen still gives way when loading fails, and the tabs don't show. Neither changes anything when loading works.
+- Updated the Specification (1.46, Section 4.17), Architecture (1.22, decision 23), Test Plan (2.30, M-90 to M-92), CHANGELOG, app version and the Expense Flow version.
+- Tested in the local app on the demo account, with a temporary test switch in the expenses and summary routes, since removed:
+  - At phone width, Log, History and both months on Summary showed the message and a dash, with no "No expenses" or $0.00. **Try again** brought back the placeholders, then the figures.
+  - Offline was simulated in the browser: loaded months stayed, an unloaded month showed the offline message without a button, and it loaded by itself once back online.
+  - Checked Log in all five themes with Log Screen Tabs on (no tabs showed), Loading Screen with the Glossy Theme, Summary in dark Glass and Redmond, and wide windows in dark classic and Brushed Metal.
+  - Saving an expense after a failed load brought the list back.
+- All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone or with a real loss of signal.
+- Known and left as is: if only the categories fail to load, Categories & budgets keeps showing "Loading…".
+- Deleted the two test expenses and the parse record, removed the demo account's access, signed out, and stopped the app and database.

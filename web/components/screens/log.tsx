@@ -1,13 +1,14 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { api, expensesUrl, fmt, useCached, type ApiCache } from "@/lib/client";
+import { api, expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday } from "@/lib/dates";
 import { cents, todayRows } from "@/lib/pace";
 import type { Category, Expense } from "@/lib/types";
 import { ConfirmSheet, useEscape, useLeave } from "../confirm";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
 import { EditSheet, ExpenseRow } from "../expense-sheet";
+import { LoadFailed, NoFigure } from "../load-failed";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 import ReviewCard, { type Fields } from "../review-card";
 import { useExperiment } from "../experiments";
@@ -106,6 +107,8 @@ export default function LogScreen({
   const box = useRef<HTMLTextAreaElement>(null);
   const todayKey = localToday();
   const monthRows = useCached<Expense[]>(cache, expensesUrl(todayKey.slice(0, 7)));
+  // Couldn't be loaded, which isn't the same as nothing logged (Specification 4.17)
+  const failed = hasFailed(cache, expensesUrl(todayKey.slice(0, 7)));
   const todays = monthRows?.filter((r) => r.date === todayKey) ?? [];
   // Spent today and Today by category count the default currency only (Specification 4.6)
   const home = useHomeCurrency();
@@ -217,11 +220,11 @@ export default function LogScreen({
         <p className="today-total">
           <span>Spent today</span>
           {/* A placeholder until this month's expenses first arrive */}
-          {monthRows ? <strong>{money(todaysHome.reduce((sum, e) => sum + e.amount, 0))}</strong> : <SkeletonBar width={62} height={16} />}
+          {monthRows ? <strong>{money(todaysHome.reduce((sum, e) => sum + e.amount, 0))}</strong> : failed ? <strong><NoFigure /></strong> : <SkeletonBar width={62} height={16} />}
         </p>
         <NotIncluded items={todays} />
-        {/* Experiment: log-tabs. Not on a day with nothing logged, which shows one plain line */}
-        {tabbed && !(monthRows && !todays.length) && <LogTabs view={logView} />}
+        {/* Experiment: log-tabs. Not on a day with nothing logged, which shows one plain line, or when loading failed */}
+        {tabbed && !failed && !(monthRows && !todays.length) && <LogTabs view={logView} />}
         {error && <p className="error">{error}</p>}
         {toast && <p className="toast">{toast}</p>}
       </div>
@@ -255,7 +258,9 @@ export default function LogScreen({
       {/* With nothing logged today, one plain line in place of the Today group, as on History and Summary
           (no TODAY heading, and outside .columns so the themes draw no panel round it; decision 52).
           Shown only once that's known to be true */}
-      {monthRows && !todays.length ? (
+      {failed ? (
+        <LoadFailed online={online} onRetry={cache.retryFailed} />
+      ) : monthRows && !todays.length ? (
         <p className="sub empty">Nothing logged yet today.</p>
       ) : (
         // Experiment: log-tabs. While loading, the placeholders in the first list show under either tab

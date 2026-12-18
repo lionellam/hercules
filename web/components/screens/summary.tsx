@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { expensesUrl, fmt, summaryUrl, useCached, type ApiCache } from "@/lib/client";
+import { expensesUrl, fmt, hasFailed, summaryUrl, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
 import { cents, isOverPace, paceRows, type PaceRow } from "@/lib/pace";
 import type { Category, Expense, SummaryRow } from "@/lib/types";
 import { BurnUp, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
+import { LoadFailed, NoFigure } from "../load-failed";
 import { SkeletonBar, SkeletonCategories, SlowNote } from "../loading";
 import { CategorySheet } from "./categories";
 import { BudgetNotSet } from "../budget-not-set";
@@ -53,6 +54,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     ? homeExpenses && paceRows(homeExpenses, categories, days)
     : summaryRows?.filter((r) => (r.currency ?? home) === home);
   const notIncluded = (isCurrent ? currentExpenses : summaryRows) ?? [];
+  const failed = hasFailed(cache, isCurrent ? expensesUrl(monthKey(0)) : summaryUrl(month));
   const spentRows = rows?.filter((r) => r.total > 0);
 
   const total = rows?.reduce((s, r) => s + r.total, 0) ?? 0;
@@ -119,7 +121,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
             <div>
               <div className="sub">{offset === 0 ? "Spent so far this month" : `Spent in ${monthLabel(month)}`}</div>
               {/* A placeholder, not $0.00, until the month's figures first arrive */}
-              {rows ? <div className="big">{money(total)}</div> : <SkeletonBar width={150} height={30} className="sk-big" />}
+              {rows ? <div className="big">{money(total)}</div> : failed ? <div className="big"><NoFigure /></div> : <SkeletonBar width={150} height={30} className="sk-big" />}
             </div>
             {/* Downloads the month shown as a CSV file (Specification 4.5) */}
             <a
@@ -145,7 +147,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       </div>
       <div className="columns">
         <div>
-          {!rows && (
+          {!rows && !failed && (
             <>
               <SkeletonCategories />
               <SlowNote />
@@ -207,6 +209,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
           </div>
         )}
       </div>
+      {failed && <LoadFailed online={online} onRetry={cache.retryFailed} />}
       {rows?.length === 0 && <p className="sub empty">No expenses in {monthLabel(month, { month: "long" })}.</p>}
       {editing && <CategorySheet category={editing} retired={[]} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />}
       {downloadNote && (

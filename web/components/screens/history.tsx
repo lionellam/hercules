@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { expensesUrl, fmt, useCached, type ApiCache } from "@/lib/client";
+import { expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { dayLabel, monthKey, monthLabel } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
 import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
+import { LoadFailed } from "../load-failed";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 
 // Every word must appear somewhere in the expense, in any order, ignoring capitals (Specification 4.3)
@@ -67,7 +68,9 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
           )}
         </div>
       </div>
-      {!shown ? (
+      {hasFailed(cache, expensesUrl(month)) ? (
+        <LoadFailed online={online} onRetry={cache.retryFailed} />
+      ) : !shown ? (
         // Placeholders until the month's expenses first arrive: two day headings, each with rows
         <div className="sk-list">
           <p className="day"><SkeletonBar width={110} height={11} /></p>

@@ -2,7 +2,7 @@
 
 // The signed-in app: four screens and the tab bar. Each screen lives in ./screens.
 import { useEffect, useState } from "react";
-import { expensesUrl, summaryUrl, useApiCache, useCached, useOnline } from "@/lib/client";
+import { expensesUrl, hasFailed, summaryUrl, useApiCache, useCached, useOnline } from "@/lib/client";
 import { monthKey } from "@/lib/dates";
 import type { Category } from "@/lib/types";
 import { BudgetAlerts } from "./budget-alerts";
@@ -37,9 +37,11 @@ export default function HerculesApp({ email, defaultCurrency }: { email: string;
     load(summaryUrl(monthKey(-1)));
   }, [load]);
 
-  // Experiment: loading-screen. The Log screen's first data has arrived (or failed, which leaves an empty list), so the loading screen can go
+  // Experiment: loading-screen. The Log screen's first data has arrived (or failed), so the loading screen can go
   const monthExpenses = useCached<unknown[]>(cache, expensesUrl(monthKey(0)));
-  const logReady = loadedCategories !== undefined && monthExpenses !== undefined;
+  const logReady =
+    (loadedCategories !== undefined || hasFailed(cache, "/api/categories")) &&
+    (monthExpenses !== undefined || hasFailed(cache, expensesUrl(monthKey(0))));
   useEffect(() => {
     if (logReady) markLogReady();
   }, [logReady]);
