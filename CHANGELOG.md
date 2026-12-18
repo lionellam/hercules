@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.7 — 18 December 2026
+
+**Fixed**
+- On Summary, a category's chart is no longer cut off at the sides: the budget amount and the last day of the month show in full.
+- Tapping a category twice very quickly no longer leaves it highlighted with its chart closed.
+
+---
+
 ## 1.24.6 — 18 December 2026
 
 **Improved**

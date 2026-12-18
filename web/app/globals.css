@@ -288,7 +288,8 @@ textarea::placeholder { color: var(--muted); }
 .cat-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
 .cat-accordion.open { grid-template-rows: 1fr; }
 .cat-accordion[aria-hidden="true"] { pointer-events: none; }
-.cat-accordion-inner { min-height: 0; overflow: hidden; }
+/* Reaches the open category's edges, so hiding the overflow doesn't cut off the chart, which runs past the padding */
+.cat-accordion-inner { min-height: 0; overflow: hidden; margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 @media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat, .daily-panel, .daily-caret { transition: none; } }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; outline-offset: 4px; }
 .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;

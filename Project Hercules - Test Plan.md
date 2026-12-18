@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.34 · Draft
+Version 2.35 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -145,6 +145,7 @@ Produced with AI Assistance (Claude Code)
 | 2.32 | 2026-12-18 | Lionel Lam | New J-08: the Summary chart closes cleanly and resets Daily figures; new M-94: animation in every theme and reduced motion (1.24.4) |
 | 2.33 | 2026-12-18 | Lionel Lam | J-08 and M-94: check the category header eases with the Summary chart and returns without a jump (1.24.5) |
 | 2.34 | 2026-12-18 | Lionel Lam | J-05, J-08 and M-94: check the Daily figures table slides beneath its steady label, resets with its chart, and respects reduced motion in every theme (1.24.6) |
+| 2.35 | 2026-12-18 | Lionel Lam | J-03: check that no chart labels are cut off at the sides (1.24.7) |
 
 ---
 
@@ -382,7 +383,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 |---|---|---|---|
 | J-01 | Opening and closing | Tap a budgeted category on this month's Summary | Its chart opens below the bar; tapping again closes it. Only budgeted categories open |
 | J-02 | Lines | Look at the chart | A solid line steps up on each day with spending, a dashed line runs from zero to the budget across the month, and an upright line marks today labelled "Today" |
-| J-03 | Labels | Look at the chart | "Budget X" by the budget line, today's amount beside the dot, and dates along the bottom (first day, 10, 20, last day). No labels overlap |
+| J-03 | Labels | Look at the chart | "Budget X" by the budget line, today's amount beside the dot, and dates along the bottom (first day, 10, 20, last day). No labels overlap, and none are cut off at the sides |
 | J-04 | Pointing at a day | Touch or drag across the chart (or use the arrow keys on a computer) | A box shows that day's date, amount spent so far, the expected amount, and whether it was on, over or under pace |
 | J-05 | Daily figures | Open and close **Daily figures** under the chart | Its label stays in place as the table slides smoothly open and closed beneath it; the table shows each day with spending, its amount, running total and expected amount, matching the chart |
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |

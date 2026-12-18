@@ -5028,3 +5028,18 @@ Last updated: 18 December 2026
 - The browser reported `prefers-reduced-motion: false`, so that preference was not emulated. The Edge browser was unavailable, so a wide desktop viewport was not checked; the UI was checked at phone width. Real-device verification remains for the owner after deployment.
 - `npm test` passed all 31 tests; `npx tsc --noEmit` passed; `npx eslint .` passed with its existing warning in `web/lib/client.ts`; `npm run build` passed.
 - Restored the original Glass Theme and System appearance settings, signed out of the demo account, removed its temporary local allow-list entry, and stopped the local app and PGlite database. No commit or push was made.
+
+---
+
+## 18 December 2026 — 1.24.7: Summary Charts No Longer Cut Off
+
+- Found while reviewing 1.24.4 to 1.24.6. The chart is drawn slightly wider than the text above it, and the new sliding wrapper hid whatever was outside its own edges. In the classic theme, "Budget 500" read "Budget 50" and the last day "31" read "3", at phone and wide widths.
+- The wrapper now reaches the open category's edges, with matching padding, so the chart shows in full and nothing else moves (`web/app/globals.css`).
+- Also fixed: two taps about 20 ms apart once left a category highlighted with its chart closed. A chart closed before its slide starts has no transition to end, so closed charts are now also removed after 400 ms (`web/components/screens/summary.tsx`).
+- Updated the Architecture (1.27, decision 62), Test Plan (2.35, J-03), CHANGELOG, app version and the Expense Flow version. The Specification already says what should happen, so it didn't change.
+- Tested in the local app on the demo account:
+  - No chart labels were cut off in the classic theme or any of the five themes, at phone width and 1280 pixels wide, measured in light. Looked at classic light at both widths and dark Brushed Metal at phone width.
+  - 52 double taps at 13 speeds, from 0 to 220 ms apart: the category always ended up closed. Closing and reopening partway still worked, and the padding still eased.
+  - With two budgeted categories, switching between them at seven speeds always left one chart open, with **Daily figures** closed.
+- All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Reduced motion wasn't emulated, and it wasn't tested on a real phone.
+- Deleted the one test expense, removed the demo account's access, signed out, and stopped the app and database.

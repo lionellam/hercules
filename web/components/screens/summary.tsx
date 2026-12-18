@@ -172,6 +172,17 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     };
   }, [open, mountedCharts, expandedCharts]);
 
+  // A close tapped before the slide has started has no transition to end, so closed charts are also removed after a moment
+  useEffect(() => {
+    if (![...mountedCharts].some((id) => id !== open)) return;
+    const onlyOpen = (current: Set<number>) => new Set([...current].filter((id) => id === open));
+    const t = setTimeout(() => {
+      setMountedCharts(onlyOpen);
+      setExpandedCharts(onlyOpen);
+    }, 400);
+    return () => clearTimeout(t);
+  }, [open, mountedCharts]);
+
   function finishChartClose(id: number, event: React.TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.propertyName !== "grid-template-rows" || open === id) return;
     setMountedCharts((current) => {
