@@ -42,6 +42,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const shareMode = useSyncExternalStore(noSubscribe, sharesFiles, () => false);
   const month = monthKey(offset);
   const isCurrent = offset === 0;
+  const [mountedCharts, setMountedCharts] = useState<Set<number>>(() => new Set());
+  const [expandedCharts, setExpandedCharts] = useState<Set<number>>(() => new Set());
   const today = localToday();
   const day = Number(today.slice(8));
   const days = daysInMonth(monthKey(0));
@@ -103,8 +105,85 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   function showMonth(to: number) {
     setOffset(to);
     setOpen(null);
+    setMountedCharts(new Set());
+    setExpandedCharts(new Set());
     // Otherwise the other month opens partway down
     window.scrollTo({ top: 0 });
+  }
+
+  function toggleChart(id: number) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (open === id) {
+      setOpen(null);
+      setExpandedCharts((current) => {
+        const next = new Set(current);
+        next.delete(id);
+        return reduceMotion ? new Set() : next;
+      });
+      if (reduceMotion || !expandedCharts.has(id)) {
+        setMountedCharts((current) => {
+          const next = new Set(current);
+          next.delete(id);
+          return reduceMotion ? new Set() : next;
+        });
+      }
+      return;
+    }
+
+    const wasMounted = mountedCharts.has(id);
+    setOpen(id);
+    if (reduceMotion) {
+      setMountedCharts(new Set([id]));
+      setExpandedCharts(new Set([id]));
+      return;
+    }
+    setMountedCharts((current) => {
+      const next = new Set(current);
+      next.add(id);
+      if (open !== null && !expandedCharts.has(open)) next.delete(open);
+      return next;
+    });
+    setExpandedCharts((current) => {
+      const next = new Set(current);
+      if (open !== null) next.delete(open);
+      if (wasMounted) next.add(id);
+      return next;
+    });
+  }
+
+  // Give a newly mounted panel one paint at its closed height before expanding it.
+  useEffect(() => {
+    if (open === null || !mountedCharts.has(open) || expandedCharts.has(open)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const frame = requestAnimationFrame(() => {
+        setExpandedCharts((current) => new Set(current).add(open));
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        setExpandedCharts((current) => new Set(current).add(open));
+      });
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [open, mountedCharts, expandedCharts]);
+
+  function finishChartClose(id: number, event: React.TransitionEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget || event.propertyName !== "grid-template-rows" || open === id) return;
+    setMountedCharts((current) => {
+      const next = new Set(current);
+      next.delete(id);
+      return next;
+    });
+    setExpandedCharts((current) => {
+      const next = new Set(current);
+      next.delete(id);
+      return next;
+    });
   }
 
   return (
@@ -157,6 +236,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
             const budget = isCurrent ? (r.budget ?? null) : null;
             const pace = budget != null && "daily" in r ? r : null;
             const isOpen = pace != null && open === pace.id;
+            const chartMounted = pace != null && mountedCharts.has(pace.id);
+            const chartExpanded = pace != null && expandedCharts.has(pace.id);
             // This month, a category without a budget points to setting one. A retired category (no longer in the list)
             // and every category in a past month show their name and amount only (Specification 4.1)
             const unbudgeted = isCurrent && budget == null && "id" in r ? categories.find((c) => c.id === r.id) : undefined;
@@ -190,11 +271,22 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
               </>
             );
             return pace && budget != null ? (
-              <div className={isOpen ? "cat open" : "cat"} key={pace.id}>
-                <button className="cat-toggle" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : pace.id)}>
+              <div className={chartMounted ? "cat open" : "cat"} key={pace.id}>
+                <button className="cat-toggle" aria-expanded={isOpen} onClick={() => toggleChart(pace.id)}>
                   {body}
                 </button>
-                {isOpen && <BurnUp row={pace} budget={budget} month={monthKey(0)} day={day} days={days} />}
+                {chartMounted && (
+                  <div
+                    className={chartExpanded ? "cat-accordion open" : "cat-accordion"}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    onTransitionEnd={(event) => finishChartClose(pace.id, event)}
+                  >
+                    <div className="cat-accordion-inner">
+                      <BurnUp row={pace} budget={budget} month={monthKey(0)} day={day} days={days} />
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="cat" key={"id" in r ? r.id : r.category}>

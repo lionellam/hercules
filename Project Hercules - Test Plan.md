@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.31 · Draft
+Version 2.32 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -142,6 +142,7 @@ Produced with AI Assistance (Claude Code)
 | 2.29 | 2026-12-18 | Lionel Lam | Eight fixes from the check of 16 December: default-currency totals (H-03, R-02, R-03, R-11, S-08), daily budget tests on a month's last day, what the sample data covers, M-15's result, missing labels, drawings 9.9 and 9.10; new O-06 (input limits) and O-07 (parsing fails) |
 | 2.30 | 2026-12-18 | Lionel Lam | New M-90 to M-92: the message when expenses can't be loaded (1.24.2) |
 | 2.31 | 2026-12-18 | Lionel Lam | New M-93: the same message for categories (1.24.3) |
+| 2.32 | 2026-12-18 | Lionel Lam | New J-08: the Summary chart closes cleanly and resets Daily figures; new M-94: animation in every theme and reduced motion (1.24.4) |
 
 ---
 
@@ -384,6 +385,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-05 | Daily figures | Open **Daily figures** under the chart | A table of each day with spending: amount, running total and expected amount, matching the chart |
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |
 | J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
+| J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. After a chart has fully closed and is reopened, **Daily figures** starts closed. The category row, budget bar and pace note remain visible, and the chart still shows its tooltip by touch, pointer and arrow keys |
 
 ### K. Categories and Budgets
 
@@ -446,6 +448,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-91 | Expenses can't be loaded while offline | Open the app, then turn on airplane mode. In History, go back to a month you haven't opened yet. Turn airplane mode off | "Couldn't load your expenses", with "You're offline. They'll show here once you're back online." and no button. Back online, the month's expenses show by themselves |
 | M-92 | Expenses already showing stay | With today's and this month's expenses showing, turn on airplane mode and switch between Log, History and Summary | The expenses and totals stay on each screen, with no "Couldn't load" message |
 | M-93 | Categories can't be loaded **[Developer]** | Locally, make the categories route return an error and reload. Look at Settings, then **Categories & budgets**; repeat in each theme. Then put the route back and tap **Try again** | The Settings row says "Couldn't load". The page says "Couldn't load your categories" in the middle, with "The ones you've saved are safe. Check your connection and try again." and a **Try again** button, with no box round it. After **Try again**, the categories show, and the Settings row counts them |
+| M-94 | Summary chart motion in every look **[Developer]** | With a budgeted category on this month's Summary, open and close its chart at phone width and in a wide window. Repeat in Classic Light and Dark, Glossy, Glass Light and Dark, Mono, Redmond Light and Dark, and Brushed Metal Light and Dark. In developer tools, emulate `prefers-reduced-motion: reduce` and open and close the chart again | In each look, the chart slides open and closed without clipping or overlap; the theme's own colours, surfaces, bars and chart styling remain. The row, budget bar and pace note stay in place, and the category list still scrolls. With reduced motion emulated, the chart opens and closes without a transition |
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row counts it as on |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |

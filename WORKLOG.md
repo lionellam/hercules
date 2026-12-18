@@ -4992,3 +4992,15 @@ Last updated: 18 December 2026
 - Known and left as is: if the categories fail to load but the expenses don't, the Category list on the edit card is empty.
 - Removed the demo account's access, signed out, and stopped the app and database. No expenses were added.
 - **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that Categories & budgets works as usual. The message itself was only seen in the local app.
+
+---
+
+## 18 December 2026 — Summary Accordion Motion (1.24.4)
+
+- The first draft mistakenly used Brushed Metal after I misidentified the screenshot. The owner clarified it was Glossy and asked for Classic Light and Classic Dark previews. Reworked `design/summary-accordion-animation-mockups.html` to compare a restrained slide with a more noticeable slide-and-fade in both classic appearances.
+- Checked both appearances in the local browser. Opened and closed the chart and nested **Daily figures** panel in both options; confirmed closing the chart resets the table in the light view. Reduced-motion styling is included, but the browser's system preference was not changed during this review.
+- The owner approved Option A. The Summary chart now opens and closes with a shared 220 ms vertical slide, with no fade. The chart stays mounted during the slide, becomes inert and hidden from assistive technology as soon as it closes, and unmounts at the end so **Daily figures** resets on the next open. Reduced motion disables the transition.
+- Updated the Specification (1.48, Section 4.1), Architecture (1.24, decision 62), Test Plan (2.32, J-08 and M-94), CHANGELOG, app version and Expense Flow version (1.24.4).
+- Checked locally while signed in to the demo account: the chart opened in Classic Light and Dark, Glossy, Glass Light and Dark, Mono, Redmond Light and Dark, and Brushed Metal Light and Dark. Checked at phone width and a 1280-pixel wide viewport. Opened **Daily figures**, closed and reopened the chart, and confirmed the disclosure reset. Arrow-key chart inspection still showed its tooltip.
+- The browser's reduced-motion preference was not emulated. To check switching, added one `$1.00` `[TEST]` bus expense to Transport through the local keyword stand-in; opening Transport closed Food & Dining, and its **Daily figures** started closed. Deleted the expense in the app, confirmed Summary returned to its prior $10.00 total, then permanently removed the exact soft-deleted test row and verified no matching row remained. The local demo sign-in was confirmed signed out, its allow-list entry was removed, and the app and local database started for this check were stopped.
+- `npm test` passed all 31 tests, `npx tsc --noEmit` passed, `npx eslint .` passed with its existing warning in `web/lib/client.ts`, and `npm run build` passed. No push was made.

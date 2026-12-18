@@ -1,7 +1,7 @@
 # Project Hercules — Architecture
 
 ```
-Version 1.23 · Draft
+Version 1.24 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -133,6 +133,7 @@ Produced with AI Assistance (Claude Code)
 | 1.21 | 2026-12-18 | Lionel Lam | Decision 57: 8px between Spent today and Redmond Log Screen Tabs when both experiments are on (1.24.1) |
 | 1.22 | 2026-12-18 | Lionel Lam | Decision 23: failed loads are recorded and shown as such, not as an empty list (1.24.2) |
 | 1.23 | 2026-12-18 | Lionel Lam | Decision 23: failed loads of the categories are shown too (1.24.3) |
+| 1.24 | 2026-12-18 | Lionel Lam | New decision 62: the Summary's budgeted-category chart slides open and closed in every theme (1.24.4) |
 
 ---
 
@@ -271,6 +272,7 @@ Decisions are numbered in the order they were made and grouped here by topic, so
 | 21 | **Decisions made by Lionel Lam** | James Wong may review later |
 | 60 | **Automated tests for the calculations (1.22.4):** `npm test` in `web/` checks the rules that decide the figures and messages: spending pace, today's budget, Daily Budget Alerts, dates, currencies and the CSV's text. The tests are in `web/tests/` and use the Specification's own worked examples wherever it has them. They run with Node's built-in test runner, which needs no new package; `web/tests/resolve.mjs` lets Node find the app's files as Next.js does. They are run before every release, with the type check, and don't run on Vercel. Screens, the database and the language model are still checked by hand with the Test Plan | These rules have changed several times, and a mistake in one would show a wrong figure with no error. They are plain functions, so they can be tested without a browser or a database. Testing the screens the same way was not chosen: it needs more tools, and the looks have to be judged by eye |
 | 61 | **Log Screen Tabs, experimental (1.23.0):** with the **Log Screen Tabs** switch on (id `log-tabs`), the app shows the Log screen's Today list or Today by category, one at a time, under two tabs fixed in the top band (Specification Section 4.20). `web/components/log-tabs.tsx` holds the tabs and which one shows: the last one tapped is kept on the device under `hercules-log-tab`, and a module variable holds the one shown since the app opened. Both lists stay drawn; the `.log-tabbed` styles at the end of `web/app/globals.css` hide the other one and the headings at every width. Tapping a Daily Budget Alert calls `showByCategory`, which changes the tab shown but not the one kept, and `goToRow` waits until the row is visible. The tabs are the app's `.seg` switch, so every theme already styles them. With the switch off, the Log screen's markup is the same as before. *Updated 16 December 2026 (1.23.1):* By category's message when only other currencies were logged today (`.log-tab-empty`) sits outside `.columns`, like "Nothing logged yet today.", so the themes draw no panel round it | The two lists in one column grow longer with each expense, pushing today's budgets out of view; the owner wanted to try them as separate views and decide later which to keep. ~~Tabs originally appeared only below 768 pixels.~~ *17 December 2026 (1.24.0):* The owner chose option A in `design/log-tabs-wide-mockups.html` over moving the input beside the tabs. A single column keeps the input, tabs and list aligned as the window grows. Only experimental styles override the wide grid. Tabs that scroll away with the list were considered; the owner preferred them fixed. Names considered: "List View" and "Category View", and "List" and "Categories"; the owner chose "Expenses" and "By category". Mockup: `design/log-tabs-mockups.html` |
+| 62 | **Summary pace chart slides open and closed (1.24.4):** the budgeted-category chart remains mounted only while opening or closing, inside a shared panel wrapper that animates its height over 220 ms. It is unmounted after a completed close, which resets the nested **Daily figures** disclosure and avoids keeping closed charts mounted. The wrapper is hidden from assistive technology and made inert as soon as it closes, so chart controls cannot receive focus or input while hidden. The transition is a vertical slide without a fade; `prefers-reduced-motion` disables it. The shared CSS rule is independent of the experimental theme styles, which continue to own the open category's colours and surfaces (Specification Section 4.1) | The open/close motion makes the chart easier to follow while retaining the one-open-category rule. Keeping only the transitioning chart mounted preserves the existing rendering behavior, and the inert closed panel protects keyboard and pointer use. A shared height transition keeps all themes on the same motion without changing their appearance. The owner chose Option A, the smooth slide, from `design/summary-accordion-animation-mockups.html` |
 
 ## 4. Framing
 

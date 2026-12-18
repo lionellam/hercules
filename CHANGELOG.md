@@ -6,6 +6,13 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.24.4 — 18 December 2026
+
+**Changed**
+- Summary's budgeted-category charts now slide open and closed, with reduced motion respected. After a chart has fully closed, **Daily figures** starts closed when you open it again.
+
+---
+
 ## 1.24.3 — 18 December 2026
 
 **Fixed**
