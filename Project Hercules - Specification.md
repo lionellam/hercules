@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.52 · Draft
+Version 1.53 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -162,6 +162,7 @@ Produced with AI Assistance (Claude Code)
 | 1.50 | 2026-12-18 | Lionel Lam | Section 4.1: the Daily figures table slides open and closed beneath its steady label, with reduced motion respected (1.24.6) |
 | 1.51 | 2026-12-18 | Lionel Lam | Section 4.9: Log category rows expand to show today’s expenses (1.25.0) |
 | 1.52 | 2026-12-18 | Lionel Lam | Section 4.1: Daily figures column headings use bold text (1.25.2) |
+| 1.53 | 2026-12-18 | Lionel Lam | Document integrity check: Section 4.9 describes the arrow on each category, and what shows for an expense with no merchant |
 
 ---
 
@@ -394,7 +395,7 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 
 Below the Today list, **Today by category** lists each category with spending today, largest first, with its number of expenses and the amount. It counts the default currency only (Section 4.6) and is hidden on a day with no spending. The heading shows no total; that's **Spent today**. With the experimental Log Screen Tabs on, it has its own tab at every width (Section 4.20). Each budgeted category's bar shows today's spending against **today's budget** for that category, so the bars answer "how am I doing today?" rather than showing each category's share of today's spending.
 
-Tap a category’s heading or budget bar to show today’s expenses in that category and the default currency. Each line shows the merchant and amount. Opening another category closes the current one. Tapping the open category collapses it. The list and category padding ease together over 220 ms, as on Summary. Reduced motion makes the change immediate. The budget setup control remains available separately.
+Tap a category’s heading or budget bar to show today’s expenses in that category and the default currency. Each line shows the merchant and amount; an expense with no merchant shows the text originally typed instead. A small arrow at the right of each category's heading points down when its list is closed and up when it's open. Opening another category closes the current one. Tapping the open category collapses it. The list and category padding ease together over 220 ms, as on Summary. Reduced motion makes the change immediate. The budget setup control remains available separately.
 
 **Today's budget**
 

@@ -5086,3 +5086,18 @@ Last updated: 18 December 2026
 - Tested locally on the demo account with a temporary `[TEST]` expense and category budget. Checked all ten appearances and confirmed **Day**, **Spent**, **Running total** and **Expected** each render at font weight 700. Captured the open table in the local demo app.
 - All 31 automated tests, TypeScript and the production build passed. ESLint showed the existing warning in `web/lib/client.ts`. Removed the test expense and sample data, restored the category's unset budget, removed demo access, signed out, and stopped the isolated app and database.
 - **Confirmed (18 December 2026):** the owner checked the change on their device and confirmed the Daily figures headings display correctly.
+
+---
+
+## 18 December 2026 — Document Integrity Check After 1.25.2
+
+- Since the last check (17 December): the one-pager's illustrations, Log Screen Tabs at every width (1.24.0, 1.24.1), the failed-load messages (1.24.2, 1.24.3), the Summary slides (1.24.4 to 1.24.7), Log's category lists (1.25.0, 1.25.1) and the bold Daily figures headings (1.25.2). All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.52, Architecture 1.30, Test Plan 2.39, Charter 0.18, Project Plan 0.23). `web/package.json`, the CHANGELOG and the Expense Flow read 1.25.2. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The five live pages matched the repository, and the one-pager matched its draft. Links between the documents work, and the Charter, Project Plan and READMEs are up to date.
+- Found and fixed, with the owner's approval:
+  1. Architecture decision 62 gave the Daily figures headings' weight as 600; the app uses 700 (Architecture 1.31).
+  2. Ten Application Screens drawings (2.2, 2.3, 2.5 and 9.4 to 9.10) lacked the arrow each category under Today by category has had since 1.25.0. Added, and to the user guide's copy of 2.2.
+  3. Specification Section 4.9 didn't mention that arrow, or that an expense with no merchant shows the text originally typed (Specification 1.53).
+  4. `CLAUDE.md` left `web/app/redmond.css` out of the files that belong to Log Screen Tabs.
+  5. Version 1.24.4 had no tag. `v1.24.4` now points at its commit (`609faea`) and is on GitHub.
+- **Lesson:** when a change adds something to a row or control, update every drawing that shows it, not only the one that features it.
+- Only documents changed, so the app version stays at 1.25.2.
