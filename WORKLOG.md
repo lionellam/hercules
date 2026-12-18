@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 18 December 2026
+Last updated: 19 December 2026
 ```
 
 ---
@@ -5114,3 +5114,12 @@ Last updated: 18 December 2026
 - Verified the signed-in demo account before testing in a local browser. Checked zero budgets, adding a budget and a category without one, editing, retiring, restoring, clearing, inclusion of **Other**, decimal totals, and switching from SGD to MYR without changing the amount. Checked that the button and total fit side by side at two phone widths and a wide width. Captured the live demo screen. Owner device verification is pending.
 - All 31 automated tests, TypeScript and the production build passed. ESLint reported only its known warning in `web/lib/client.ts`. The first isolated build couldn't resolve the symlinked dependencies, so the successful build used a separate copy with local dependencies. Restored the demo currency to SGD, signed out, removed the two test categories and temporary budget, removed demo access, verified no fixtures, budgets or demo allow-list entries remained in the isolated database, and stopped the local test app and database.
 - **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that **Categories & budgets** shows the **Monthly budget total** beside **Add category**.
+
+## 19 December 2026 — Commit Identity Rule
+
+- The owner noticed a GitHub user they didn't know credited with commits in this repository. GitHub credits a commit by the email address written in it. Two Codex commits (`609faea`, `f4d24c7`) were signed with the placeholder `you@gmail.com`, and nine with `demo@example.com`, so GitHub matched them to strangers' accounts. GitHub's activity log shows every push came from the owner's account, and neither stranger has access.
+- Likely cause: `AGENTS.md` told other agents to "Sign commits as yourself", with no address to use, and named the two placeholders as the only addresses allowed in the repository.
+- Added a commit identity rule to `CLAUDE.md`, with a check to run before pushing, and to `AGENTS.md`: use the Git name and email already set on the machine, and credit an AI assistant in a `Co-Authored-By` line. Tried the check on recent commits: it flagged the Codex ones and nothing else.
+- The earlier commits stay as they are: correcting them would rewrite the public history, changing later commit IDs and breaking the version tags and this log's references.
+- **Lesson:** when reviewing another agent's commits, check who they're signed as, not only what they change.
+- Only documents changed, so the app version stays at 1.26.0.
