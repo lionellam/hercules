@@ -78,6 +78,24 @@ h2.section-title { font-size:clamp(30px,4vw,46px); line-height:1.05; margin:0 0 
 .section-heading p { color:var(--muted); font-size:18px; margin:0; }
 .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .step { background:var(--paper); border:1px solid var(--rule); border-radius:18px; padding:22px 23px 24px; min-height:0; }
+.step-art { height:154px; min-width:0; padding:11px; display:grid; place-items:center; margin-bottom:17px; background:var(--accent-soft); border-radius:13px; }
+.step-sample { width:min(100%,300px); min-height:100%; padding:12px; display:flex; flex-direction:column; justify-content:center; gap:7px; border:1px solid var(--rule); border-radius:11px; background:var(--paper); box-shadow:0 3px 8px #0000000b; font-size:13px; line-height:1.25; }
+.step-sample-top, .step-sample-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.step-sample-top { margin-bottom:2px; }
+.step-sample-top strong { font:700 15px/1.25 var(--display); }
+.step-muted { color:var(--muted); }
+.step-input { padding:9px 10px; border:1px solid var(--rule); border-radius:7px; background:var(--bg); }
+.step-cursor { display:inline-block; width:1px; height:14px; margin-left:2px; vertical-align:-2px; background:var(--accent); }
+.step-review-label { color:var(--accent); font-size:11px; font-weight:700; }
+.step-sample-row { padding-top:5px; border-top:1px solid var(--rule); }
+.step-sample-row > span:first-child { color:var(--muted); }
+.step-art-review .step-sample { gap:3px; padding:8px; font-size:12px; }
+.step-art-review .step-sample-top strong { font-size:14px; }
+.step-art-review .step-sample-row { padding-top:3px; }
+.step-saved { display:inline-flex; align-items:center; gap:5px; padding:4px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; }
+.step-budget { display:flex; flex-direction:column; gap:5px; margin-top:1px; font-size:11px; }
+.step-budget-track { height:6px; overflow:hidden; border-radius:5px; background:var(--rule); }
+.step-budget-track::before { content:""; display:block; width:40%; height:100%; border-radius:inherit; background:var(--accent); }
 .step h3 { font-size:22px; margin:0 0 7px; letter-spacing:-.02em; }
 .step p { margin:0; color:var(--muted); font-size:16px; }
 .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
@@ -177,9 +195,37 @@ footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--mute
     <div class="shell">
       <div class="section-heading"><h2 class="section-title" id="how-title">How it works</h2></div>
       <div class="steps">
-        <article class="step"><h3>Say it</h3><p>Typing out a short note like “Coffee for $4.50 at the station café” is enough. Add a merchant, date or currency if you want to be more specific.</p></article>
-        <article class="step"><h3>Check it</h3><p>Hercules uses AI to understand what you’re saying. Stay in the loop. Check the results before deciding what gets recorded.</p></article>
-        <article class="step"><h3>Save it</h3><p>Looks right? Save it and see how your spending stacks up against your budgets.</p></article>
+        <article class="step">
+          <div class="step-art" role="img" aria-label="Expense note typed into Hercules: Coffee for $4.50 at the station café.">
+            <div class="step-sample" aria-hidden="true">
+              <div class="step-sample-top"><strong>New expense</strong><span class="step-muted">Draft</span></div>
+              <div class="step-input">Coffee for $4.50 at the station café<span class="step-cursor"></span></div>
+            </div>
+          </div>
+          <h3>Say it</h3><p>Typing out a short note like “Coffee for $4.50 at the station café” is enough. Add a merchant, date or currency if you want to be more specific.</p>
+        </article>
+        <article class="step">
+          <div class="step-art step-art-review" role="img" aria-label="Review the suggested merchant, amount, category and date before saving the expense.">
+            <div class="step-sample" aria-hidden="true">
+              <div class="step-sample-top"><strong>Review details</strong><span class="step-review-label">Suggested</span></div>
+              <div class="step-sample-row"><span>Merchant</span><strong>Station café</strong></div>
+              <div class="step-sample-row"><span>Amount</span><strong>$4.50</strong></div>
+              <div class="step-sample-row"><span>Category</span><strong>Food &amp; drink</strong></div>
+              <div class="step-sample-row"><span>Date</span><strong>Today</strong></div>
+            </div>
+          </div>
+          <h3>Check it</h3><p>Hercules uses AI to understand what you’re saying. Stay in the loop. Check the results before deciding what gets recorded.</p>
+        </article>
+        <article class="step">
+          <div class="step-art" role="img" aria-label="The saved $4.50 station café expense appears in the log, alongside an updated food and drink budget bar.">
+            <div class="step-sample" aria-hidden="true">
+              <div class="step-sample-top"><strong>Today</strong><span class="step-saved">✓ Saved</span></div>
+              <div class="step-sample-row"><span>Station café<br><small class="step-muted">Food &amp; drink</small></span><strong>$4.50</strong></div>
+              <div class="step-budget"><div class="step-sample-row"><span>Food &amp; drink</span><strong>$48 of $120</strong></div><div class="step-budget-track"></div></div>
+            </div>
+          </div>
+          <h3>Save it</h3><p>Looks right? Save it and see how your spending stacks up against your budgets.</p>
+        </article>
       </div>
     </div>
   </section>

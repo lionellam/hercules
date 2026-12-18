@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 17 December 2026
+Last updated: 18 December 2026
 ```
 
 ---
@@ -4922,3 +4922,12 @@ Last updated: 17 December 2026
 
 - The owner approved “Log expenses the way you’d say them” for the headline and browser tab title in the draft and published source. The owner chose to keep “Hercules uses AI to understand what you’re saying” under “Check it.”
 - Checked the headline, tab title and “Check it” copy in the local browser preview. This is a copy edit to the standalone page, so the app version stays at 1.24.0.
+
+---
+
+## 18 December 2026 — Product One-Pager: How It Works Illustrations
+
+- Added interface illustrations to “Say it,” “Check it” and “Save it,” following the same café expense from text entry through review to the saved log. Used the pale green tiles and inset panels from “Understand your spending.”
+- The owner approved the mockup and asked to publish it. Updated both the draft and GitHub Pages source while preserving their page-specific links and logo.
+- Reviewed the published source in the local browser at the How it works section, in light mode. The input, review details and saved expense with its budget bar were clear at the preview width. The Git whitespace check passed.
+- This static one-pager change does not affect the app version, which remains 1.24.0.
