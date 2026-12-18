@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.28 · Draft
+Version 2.29 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -139,6 +139,7 @@ Produced with AI Assistance (Claude Code)
 | 2.26 | 2026-12-16 | Lionel Lam | V-07: the message is plain text, with no box, in every theme (1.23.1) |
 | 2.27 | 2026-12-17 | Lionel Lam | V-08 and V-09: check tab alignment and the switch at wider widths (1.24.0) |
 | 2.28 | 2026-12-18 | Lionel Lam | V-09: check Redmond tab spacing and the unchanged paths when either experiment is off (1.24.1) |
+| 2.29 | 2026-12-18 | Lionel Lam | Eight fixes from the check of 16 December: default-currency totals (H-03, R-02, R-03, R-11, S-08), daily budget tests on a month's last day, what the sample data covers, M-15's result, missing labels, drawings 9.9 and 9.10; new O-06 (input limits) and O-07 (parsing fails) |
 
 ---
 
@@ -161,11 +162,13 @@ The calculations behind the figures (pace, today's budget, alerts, dates, curren
 3. Allow a test email address: `npm run allow -- add <your test email>`.
 4. Start the app: `npm run dev`, then open http://localhost:3000.
 5. Sign in with **Dev sign in**, using the allowed email address.
-6. Optional: load sample data with `npm run sample -- add <your test email>`, which adds about three months of made-up expenses. Remove them afterwards with `npm run sample -- remove <your test email>`.
+6. Optional: load sample data with `npm run sample -- add <your test email>`, which adds made-up expenses for September, October and 1 to 7 November 2026 only. Add `[TEST]` expenses for the current month where a test needs them. Remove the sample expenses afterwards with `npm run sample -- remove <your test email>`.
 
 **Parsing locally:** with no Anthropic API key in `web/.env.local`, a simple keyword stand-in replaces Claude. It recognises amounts, "yesterday", and a few words per category (lunch, grab, NTUC, and so on). Test cases marked **[Claude]** need a real API key, since they test how well the real model reads text.
 
 **Window sizes:** tests name three: **phone width** (a phone, or a browser window narrower than about 770 pixels), **tablet width** (a tablet, or a window wider than that) and a **wide window** (a full laptop or desktop screen, about 1,280 pixels or more). The exact width doesn't matter; the browser's developer tools can set one if needed.
+
+**Daily budget tests:** run any test that uses up or goes over today's budget (such as B-23, B-25 and U-03) on any day except the last of the month. On that day, today's budget is all that's left of the monthly budget, so the monthly message shows instead.
 
 **[Developer]:** test cases marked **[Developer]** need the browser's developer tools, the dev server's output, the database or a command line. Ask Claude to run them if you'd rather not.
 
@@ -200,7 +203,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | A-01 | Sign-in screen | Open the app while signed out | The Hercules sign-in screen shows the ship picture, "Hercules" and "Log expenses the way you'd say them.", and "Sign in with Google" at the bottom. |
 | A-02 | Invited account signs in | Sign in with an allowed email address | The Log screen opens, showing "Log an expense" with today's date in grey just below it |
 | A-03 | Uninvited account is refused | Sign in with an email address that isn't on the allow-list | Back on the sign-in screen with "This account hasn't been invited. Ask the app owner to add your email address." |
-| A-04 | Removing access takes effect at once | While signed in on one device, remove that email address from the allow-list (`npm run allow -- remove <email>`), then reload the app | The sign-in screen appears; the person can't get back in. Add the address again afterwards |
+| A-04 | Removing access takes effect at once **[Developer]** | While signed in on one device, remove that email address from the allow-list (`npm run allow -- remove <email>`), then reload the app | The sign-in screen appears; the person can't get back in. Add the address again afterwards |
 | A-05 | Signing out | Settings → **Sign out** → **Sign out** on the confirmation | "Sign out?" appears first, with a red Sign out button. After confirming, the sign-in screen appears; opening the app again asks you to sign in |
 | A-06 | Data needs sign-in | While signed out, open `http://localhost:3000/api/expenses?month=2026-11` in the browser | The page shows `{"error":"Not signed in"}` and no expenses |
 | A-07 | Each person sees only their own expenses | Allow a second test email address. Sign in as each in turn, logging one `[TEST]` expense as each | Each account sees only its own expense in Today, History and Summary |
@@ -259,7 +262,7 @@ After Parse, the review card opens in a sheet over the Log screen. Its save butt
 | C-03 | Discard without changes | Parse `[TEST] lunch 5.50` → tap **Discard** | The card closes straight away, with no question. The typed text stays in the box. Nothing is saved |
 | C-04 | Discard after a change asks first | Parse, change the amount → tap **Discard** | "Discard your edits?" appears, with no explanation text and a red **Discard**. **Keep reviewing** returns to the card with your change. **Discard** closes the card; the typed text stays; nothing is saved |
 | C-05 | Amount must be above zero | On a card, set the amount to 0 or text such as "abc" → Save | "Please enter an amount." Nothing is saved |
-| C-06 | Impossible date is refused | Using the browser's developer tools or the API, try to save an expense dated 2026-02-31 | The save is refused with "Please check the amount and fields." |
+| C-06 | Impossible date is refused **[Developer]** | Using the browser's developer tools or the API, try to save an expense dated 2026-02-31 | The save is refused with "Please check the amount and fields." |
 | C-07 | The review card | On a phone, parse `[TEST] lunch 5.50` | A card opens at the bottom over the darkened Log screen, with no handle, sliding up from the bottom edge as the background darkens. It shows "REVIEW BEFORE SAVING", the typed text in quotes, the amount with its currency, and Category, Merchant, Date and Remarks. Category, Merchant and Remarks each have a pencil, Date has a calendar, and the amount has no icon. Below are full-width **Save expense** and **Discard** buttons. The Today list can't be tapped while the card is open |
 | C-08 | Tapping outside without changes | Parse `[TEST] lunch 5.50` → tap the darkened area above the card | The card closes straight away, as with Discard. The typed text stays in the box and Parse can be tapped again. Nothing is saved |
 | C-09 | Tapping outside after a change | Parse, change the merchant → tap the darkened area | "Discard your edits?" appears. **Keep reviewing** returns to the card with the change; **Discard** closes it, the typed text stays, nothing is saved |
@@ -336,7 +339,7 @@ Use a month with several expenses, such as one filled with sample data.
 |---|---|---|---|
 | H-01 | This month | Open **Summary** | "Spent so far this month", the total with a **CSV** button beside it, and "Day X of Y" with today's date. There is no comparison with last month |
 | H-02 | Last month | Tap last month's name at the top | "Spent in [month]" and that month's total. No day line, no comparison with the month before, no pace notes and no bars |
-| H-03 | Totals match History | Add up a month's amounts in History (or use a search for each category) | Each category's figure on Summary matches |
+| H-03 | Totals match History | Add up a month's amounts in the default currency in History (or use a search for each category), leaving out other currencies | Each category's figure on Summary matches. Expenses in other currencies aren't counted in it |
 | H-04 | Only categories with spending | Have a category with a budget but no spending this month | It isn't listed on Summary |
 | H-05 | No budget, this month | Look at a category with spending this month and no budget, in the light theme and then the dark theme | Its name, number of expenses and amount on its own (not "x of budget"), with no bar. Below it: "Budget not set for this category" and an "i" in a circle, in a yellow pill, in both themes |
 | H-06 | Bars with a budget | Set a budget on a category with spending this month | It reads "x of budget", and the bar fills against the budget |
@@ -409,7 +412,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | L-08 | Summary while retired | Look at this month's Summary | The retired category's spending still counts in the total. Its row shows its name, number of expenses and amount only: no bar, no pace note and no "Budget not set" line, even though it still has a budget |
 | L-09 | Restore button | Categories & budgets → Retired → **Restore** | It returns to the main list with its budget; the Retired row disappears when empty |
 | L-10 | Re-adding the name restores it | Retire it, then **Add category**, type `ZZ-TEST-PETS` and leave the budget empty | A note says it was retired and saving restores it, and the button reads **Restore**. After saving, it's back as "zz-test-pets" (its original spelling), with no budget and with its past expenses |
-| L-11 | Retired categories can't be renamed | Via the API, try to rename a retired category | Refused with "That name is already in use, or this category has been retired." |
+| L-11 | Retired categories can't be renamed **[Developer]** | Via the API, try to rename a retired category | Refused with "That name is already in use, or this category has been retired." |
 
 ### M. Look and Layout
 
@@ -440,9 +443,9 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row counts it as on |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |
-| M-13 | Slow load | With it on, locally slow the expenses route by about 5 seconds, then reload | After 3 seconds, "Still loading..." appears under "Hercules". When the data arrives, the screen fades to a filled-in Log screen |
-| M-14 | Loading takes too long | As M-13, with a delay of about 15 seconds | At 10 seconds the loading screen gives way to the Log screen, which shows its grey placeholders and "Taking a little longer than usual. Hercules is starting up after a quiet spell." The figures replace them when they arrive |
-| M-15 | Loading fails | With it on, locally make the expenses route return an error, then reload | The loading screen gives way straight away, and the Log screen shows what it shows with the switch off. The app isn't stuck on the loading screen |
+| M-13 | Slow load **[Developer]** | With it on, locally slow the expenses route by about 5 seconds, then reload | After 3 seconds, "Still loading..." appears under "Hercules". When the data arrives, the screen fades to a filled-in Log screen |
+| M-14 | Loading takes too long **[Developer]** | As M-13, with a delay of about 15 seconds | At 10 seconds the loading screen gives way to the Log screen, which shows its grey placeholders and "Taking a little longer than usual. Hercules is starting up after a quiet spell." The figures replace them when they arrive |
+| M-15 | Loading fails **[Developer]** | With it on, locally make the expenses route return an error, then reload | The loading screen gives way to the Log screen before "Still loading..." appears, and the Log screen shows what it shows with the switch off. The app isn't stuck on the loading screen |
 | M-16 | Themes and Reduce Motion | With it on: set Appearance to **Dark** and reload; then turn on the device's Reduce Motion setting and reload | In Dark, the loading screen is white, and the Log screen after it is dark. With Reduce Motion on, it disappears without fading |
 | M-17 | Sizes and sign-in | With it on: reload in a computer browser window, wide and narrow; sign out, then sign in again | The white screen fills the window, with the picture and name in the middle at the same size as on a phone. The sign-in screen shows without it; after signing in, the loading screen shows, then the Log screen |
 | M-18 | Switched off | Switch **Loading Screen** off and reload | "Loading…" shows, then the Log screen with its placeholders until the data arrives (M-07). No loading screen. On another device or browser where it was never switched on, it is off |
@@ -534,7 +537,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
-| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like its mockup: brushed aluminium with soft brush streaks, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
+| M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like drawing 9.9: brushed aluminium with soft brush streaks, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
 | M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable; the plates have a quiet grey edge, not a white outline. Light: light aluminium. It follows each change at once |
 | M-75 | Only one theme | With it on, switch **Glass Theme** on; then switch Brushed Metal Theme on again; then try **Glossy Theme**, **Mono Theme** and **Redmond Theme** | Each switch turns the others off at once (their switches flip), and only the newest theme shows |
 | M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove with a soft glow: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
@@ -568,6 +571,8 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | O-03 | Category limit | Locally, with 50 active categories, add another | "That name is already in use, or you've reached the limit of 50 categories." |
 | O-04 | Stale screen | Delete an expense on one device, then try to save an edit to it on another device that still shows it | "This expense or its category is no longer available. Please refresh and try again." |
 | O-05 | Parse timing **[Developer]** | Locally, open the browser's developer tools on the Network tab, parse a `[TEST]` expense, and select the `parse` request. Then look at the dev server's output | The request's timing shows `auth`, `limit`, `categories`, `model` and `total`. The server output has one `parse timing` line with the same steps in milliseconds, the model and the input and output tokens, and no expense text, parsed details, email address or user ID |
+| O-06 | Input limits | Parse `[TEST] lunch 5.50`. On the review card, paste more than 200 characters into Merchant and more than 1,000 into Remarks; then change the amount to 10000001 and tap **Save expense**. In Settings → Categories & budgets, tap **Add category** and paste more than 50 characters into the name; then name it `zz-test-limit`, with a monthly budget of 10000001, and tap **Save** | Merchant stops at 200 characters, Remarks at 1,000 and the category name at 50. The expense is refused with "Please check the amount and fields." and the category with "Please check the name and budget." Nothing is saved |
+| O-07 | Parsing fails **[Developer]** | Locally, start the app with a made-up API key: `ANTHROPIC_API_KEY=not-a-real-key npm run dev`. Type `[TEST] lunch 5.50` and tap **Parse**. Restart the app normally afterwards | "Parsing failed. Please try rephrasing." shows. No review card opens, and the typed text stays in the box |
 
 ### P. Data Safety Checks (Database) **[Developer]**
 
@@ -601,8 +606,8 @@ These need a look at the local database; ask Claude to run them.
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
 | R-01 | Button placement and look | With every theme off in Experimental features, open Summary, in light and then dark appearance. Then switch on **Mono Theme** and open Summary again; switch it off afterwards | A **CSV** button sits beside the month's total. It is solid, in the same colours as **Parse** on Log but smaller: black with white text in light, near-white with dark text in dark. In the Mono Theme it has a white outline and no fill |
-| R-02 | This month | On this month, tap **CSV**; open the file in a spreadsheet | The file `hercules-expenses-YYYY-MM.csv` downloads (a phone shows its save or share options). A message names the file. It has a header row and one row per expense logged this month, oldest first, and the Amount column adds up to Summary's total |
-| R-03 | Last month | Switch to last month, tap **CSV** | The file is named for last month and contains the whole month; its total matches last month's Summary |
+| R-02 | This month | On this month, tap **CSV**; open the file in a spreadsheet | The file `hercules-expenses-YYYY-MM.csv` downloads (a phone shows its save or share options). A message names the file. It has a header row and one row per expense dated this month, oldest first. The Amount column, counting only rows in the default currency, adds up to Summary's total |
+| R-03 | Last month | Switch to last month, tap **CSV** | The file is named for last month and contains the whole month. Its Amount column, counting only rows in the default currency, matches last month's Summary total |
 | R-04 | Columns | Look at the header row and a few rows | Date, Category, Merchant, Amount, Currency, Remarks, What you typed, Edited (Yes/No), Logged at (Singapore time); amounts have two decimal places |
 | R-05 | Deleted expenses left out | Delete a `[TEST]` expense, then download | The deleted expense isn't in the file |
 | R-06 | Commas, quotes and symbols | Save `[TEST] lunch, with "Ann" café 9.50` with remark `=SUM(1)`, then download and open | The text shows exactly as typed, including the comma, quotes and é; the remark shows as text (`'=SUM(1)`), not as a calculated result |
@@ -610,7 +615,7 @@ These need a look at the local database; ask Claude to run them.
 | R-08 | Signed out | While signed out, open `/api/expenses/export?month=` with this month | `{"error":"Not signed in"}`; no file |
 | R-09 | Another person's data | As a second test account (see A-07), download the same month | Only that account's expenses are in the file |
 | R-10 | iPhone home-screen app **[Phone]** | Open Hercules from the home-screen icon → Summary → **CSV**; choose **Save to Files**; then try again and close the share sheet without choosing | The share sheet opens over the app. The file saves to Files with the right name and contents. Closing the sheet returns to Summary; the app never gets stuck on a download screen |
-| R-11 | File refreshed after a change **[Phone]** | In the home-screen app: Summary → **CSV**, close the share sheet. Log `[TEST] coffee 1.00` → Save. Back to Summary → **CSV** → **Save to Files**; open the file. Then delete the test expense | The share sheet opens at once both times. The second file includes the `[TEST]` expense, and its Amount column adds up to the new total on Summary |
+| R-11 | File refreshed after a change **[Phone]** | In the home-screen app: Summary → **CSV**, close the share sheet. Log `[TEST] coffee 1.00` → Save. Back to Summary → **CSV** → **Save to Files**; open the file. Then delete the test expense | The share sheet opens at once both times. The second file includes the `[TEST]` expense, and its Amount column, counting only rows in the default currency, adds up to the new total on Summary |
 
 ### T. Default Currency
 
@@ -624,7 +629,7 @@ Use a test account (see A-07) for the tests that change the default (T-03, T-05,
 | T-04 | Plain dollar sign | With the default SGD, parse `[TEST] lunch $12` | The review card shows **SGD** (never USD) |
 | T-05 | Nothing named | With the default MYR, parse `[TEST] lunch 12` | The review card shows **MYR** |
 | T-06 | Plain dollar, non-dollar default | With the default MYR, parse `[TEST] coffee $5` | The review card shows **USD** |
-| T-07 | Named currency kept | Parse `[TEST] dinner 450 baht`, then `[TEST] hotel USD 120`, then `[TEST] taxi 30 pesos MXN` | THB, USD and MXN respectively, whatever the default |
+| T-07 | Named currency kept **[Claude]** | Parse `[TEST] dinner 450 baht`, then `[TEST] hotel USD 120`, then `[TEST] taxi 30 pesos MXN` | THB, USD and MXN respectively, whatever the default |
 | T-08 | Picker on the review card | Parse `[TEST] lunch 12`; tap the code beside the amount; choose **JPY**; Save; open the expense from Today | The list shows the 20 currencies; the saved expense is in JPY and is marked "edited". In the Today list it shows "JPY 12.00" |
 | T-09 | Lists follow the default | With an SGD and an MYR `[TEST]` expense today, switch the default between SGD and MYR and look at Today and History | The amount in the default currency shows the number alone; the other shows its code |
 | T-10 | Budget labels | Change the default to MYR; open Categories & budgets and a category | The budget box reads "Monthly budget (MYR)". Budget amounts are unchanged |
@@ -657,7 +662,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 
 ### V. Log Screen Tabs (Experimental)
 
-On the demo account, on a phone or in a phone-width window, with **Log Screen Tabs** switched on (Settings → Experimental features) and a few `[TEST]` expenses dated today in different categories.
+On the demo account, on a phone or in a phone-width window, with **Log Screen Tabs** switched on (Settings → Experimental features) and a few `[TEST]` expenses dated today in different categories. Drawing 9.10 on Application Screens shows the two tabs.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -686,7 +691,7 @@ A quick check on the live app after each deploy. Use your own account, and remov
 | S-05 | Signed-out data check | In a private browser window, open `/api/expenses?month=` with this month (for example `2026-11`) on the live address | `{"error":"Not signed in"}` |
 | S-06 | User guide, application screens, expense flow and source code | Open https://lionellam.github.io/hercules/, then each of its four cards. On the user guide, Application Screens and Expense flow pages, tap **← Hercules home** at the top | The home page loads with its four cards two by two (one column on a phone); they open the user guide (`userguide.html`), Application Screens (`screens.html`), Expense flow (`flow.html`) and the repository on GitHub. From each of those three pages, **← Hercules home** returns to the home page |
 | S-07 | Version | Settings → look at the bottom, above the tab bar | After a release, the version matches the newest entry in `CHANGELOG.md`, the short code matches the latest commit, and "Last updated" is the time of this deploy |
-| S-08 | CSV download | Summary → **CSV** on this month; open the file. In the iPhone home-screen app, the share sheet opens instead: choose **Save to Files**, then open the file | The file downloads (or saves to Files), and its Amount column adds up to this month's total on Summary |
+| S-08 | CSV download | Summary → **CSV** on this month; open the file. In the iPhone home-screen app, the share sheet opens instead: choose **Save to Files**, then open the file | The file downloads (or saves to Files), and its Amount column, counting only rows in the default currency, adds up to this month's total on Summary |
 | S-09 | Security headers **[Developer]** | On the live address, check the response headers as in A-11 (or `curl -sI` the address) | The four headers from A-11 are there, as well as `Strict-Transport-Security` |
 | S-10 | Light and dark on the GitHub Pages | Open https://lionellam.github.io/hercules/ and choose **Dark** with the switch at the top right. Open each card, reload one page, then choose **Light** on any page and go back to the home page. On Application Screens, use **App theme** in the bar | Every page has the same **Light / Dark** switch at the top right, on the row with **← Hercules home** (alone on the home page). The first time, it matches the device's setting. Dark stays on as you move between pages and after the reload; choosing Light on any page carries to the others. **App theme** changes only the drawings, not the page |
 | S-11 | Documents-only push | After the next push that changes only documents (nothing under `web/`), including one more than 10 commits after the last app change, look at the commit's Vercel check on GitHub, then Settings → the bottom | Vercel reports the build as skipped (ignored build step), not deployed. Settings still shows the same version, short code and "Last updated" as before the push |

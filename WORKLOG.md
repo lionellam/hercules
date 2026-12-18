@@ -4942,3 +4942,18 @@ Last updated: 18 December 2026
 - Parsed and saved one `[TEST] coffee 1.00` expense, then deleted it in the app and removed its local row and parse event. Confirmed no matching test expense remained. Signed out the demo browser, left both switches off, and stopped the local app and database.
 - All 31 automated tests passed; TypeScript passed; the production build passed. ESLint reported only its known warning in `web/lib/client.ts`. `git diff --check` passed.
 - The restricted shell initially blocked loopback access; rerunning the local app and database with local process access resolved it.
+
+---
+
+## 18 December 2026 — Test Plan: The Eight Fixes
+
+- Made the eight fixes listed on 16 December ("Test Plan Check: Eight Fixes Pending"), after the owner approved the wording. Test Plan 2.29, Specification 1.45. The app version stays at 1.24.1, as only documents changed.
+- Two points differ from the list. The note on a month's last day is a general rule, not a list of tests, since others are affected too (such as M-58 and V-06). O-07 starts the app with a made-up API key, so it needs no real one.
+- Before the edits, checked the behaviour in the local app on the demo account:
+  - **Totals:** with 10.00 and 5.50 in SGD and USD 120.00 this month, Summary showed $15.50 and listed the USD as not included. The CSV held all three rows.
+  - **Loading fails:** with the expenses route made to return an error for the test, the loading screen left within a second, "Still loading..." never appeared, and the Log screen showed.
+  - **Labels:** without an API key, "450 baht" and "30 pesos MXN" came back as SGD, so T-07 does need Claude.
+  - **Input limits and parsing failure:** the limits and all three messages were as written in O-06 and O-07.
+- Checked without the screen: the last-day rule, by running the daily budget calculation for 18 and 31 December; going offline, the sample data's dates and the other labels, by reading the code.
+- Noticed, not changed: when the expenses can't be loaded, Log shows "Nothing logged yet today." and $0.00, the same as a day with nothing logged. Left for the owner to decide.
+- Put the route back, deleted the two test expenses and the parse records, removed the demo account's access, signed out, and stopped the app and database. The duplicate files in `web/.next` noted on 16 December are gone.

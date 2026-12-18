@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.44 · Draft
+Version 1.45 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -154,6 +154,7 @@ Produced with AI Assistance (Claude Code)
 | 1.42 | 2026-12-16 | Lionel Lam | Section 4.20: "Nothing spent in SGD today." is one plain line in every theme, without a box (1.23.1) |
 | 1.43 | 2026-12-17 | Lionel Lam | Section 4.20: Log Screen Tabs span the entry box at every width (1.24.0) |
 | 1.44 | 2026-12-18 | Lionel Lam | Redmond Theme: with Log Screen Tabs on, the tabs sit 8 pixels below Spent today (Section 4.18) (1.24.1) |
+| 1.45 | 2026-12-18 | Lionel Lam | Section 4.10: when loading fails, the loading screen still stays for at least half a second; only going offline is immediate (no change to the app) |
 
 ---
 
@@ -462,7 +463,8 @@ With **Loading Screen** turned on, launching Hercules will display the app's loa
 |---|---|
 | Still loading after 3 seconds | "Still loading..." appears under "Hercules", in grey |
 | Still loading after 10 seconds | It gives way to the Log screen, which shows its grey placeholders and its slow-start note (Section 4.17) until the data arrives |
-| Loading fails, or the device goes offline | It gives way to the Log screen straight away, which shows what it shows with the switch off |
+| Loading fails | It gives way to the Log screen as soon as the failure is known, but after at least half a second. The Log screen shows what it shows with the switch off |
+| The device goes offline | It gives way to the Log screen straight away, which shows its offline message |
 
 The app never stays stuck on the loading screen.
 
