@@ -324,6 +324,9 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
+.m .budget-actions { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.m .budget-total { margin-left: auto; text-align: right; font-size: 10px; color: var(--m-muted); }
+.m .budget-total strong { display: block; color: var(--m-text); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m .cat-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
 .m .cat-row > span:last-child { color: var(--m-muted); font-size: 11.5px; }
 .m .cat-row > span.set { color: var(--m-text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -1013,7 +1016,7 @@ html.wv-lock { overflow: hidden; }
           <div class="back">‹ Settings</div>
           <h5>Categories &amp; budgets</h5>
           <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
-          <div style="margin-top:10px"><span class="btn">Add category</span></div>
+          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
         </div>
         <div class="body">
           <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>
@@ -1028,7 +1031,7 @@ html.wv-lock { overflow: hidden; }
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
-      <figcaption><span class="no">7.1</span><b>Organise spending your way.</b> Manage your expense categories and assign monthly budgets to the ones you want to track.</figcaption>
+      <figcaption><span class="no">7.1</span><b>Organise spending your way.</b> Set category budgets and see how much you’ve budgeted in the <b>Monthly budget total</b>.</figcaption>
     </figure>
     <figure id="s7-2">
       <div class="phone"><div class="m">
@@ -1091,7 +1094,7 @@ html.wv-lock { overflow: hidden; }
           <div class="back">‹ Settings</div>
           <h5>Categories &amp; budgets</h5>
           <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
-          <div style="margin-top:10px"><span class="btn">Add category</span></div>
+          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 2,000.00</strong></span></div>
         </div>
         <div class="body">
           <div class="cat-row"><span>Health &amp; Medical</span><span>No budget</span></div>

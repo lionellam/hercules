@@ -5101,3 +5101,15 @@ Last updated: 18 December 2026
   5. Version 1.24.4 had no tag. `v1.24.4` now points at its commit (`609faea`) and is on GitHub.
 - **Lesson:** when a change adds something to a row or control, update every drawing that shows it, not only the one that features it.
 - Only documents changed, so the app version stays at 1.25.2.
+
+## 18 December 2026 — Monthly Budget Total Mock
+
+- Created `design/categories-monthly-budget-mockup.html` for review. The mock puts a right aligned **Monthly budget total** beside **Add category** in the fixed header and uses an explicit currency code, with fictional budgets that add up to the displayed example. The proposed total covers active categories with a budget.
+- Opened the Classic Dark preview in the browser pane. The appearance control also offers Classic Light. This is a standalone mock awaiting review.
+
+## 18 December 2026 — Monthly Budget Total (1.26.0)
+
+- The owner approved the mock and confirmed the total should count only categories with defined budgets. **Categories & budgets** shows the sum beside **Add category**, with the default currency code. It counts active categories, including **Other** if budgeted, and omits retired categories and categories without a budget. The amount is calculated in cents from the active list.
+- Updated the Specification (1.54, Section 4.4), Architecture (1.32, decision 63), Test Plan (2.40, K-11 and K-12), Application Screens (7.1 and 7.5), the User Guide and its copy of 7.1, CHANGELOG, app version, and both Expense Flow version references. Checked that drawing 7.1 matches in both documents.
+- Verified the signed-in demo account before testing in a local browser. Checked zero budgets, adding a budget and a category without one, editing, retiring, restoring, clearing, inclusion of **Other**, decimal totals, and switching from SGD to MYR without changing the amount. Checked that the button and total fit side by side at two phone widths and a wide width. Captured the live demo screen. Owner device verification is pending.
+- All 31 automated tests, TypeScript and the production build passed. ESLint reported only its known warning in `web/lib/client.ts`. The first isolated build couldn't resolve the symlinked dependencies, so the successful build used a separate copy with local dependencies. Restored the demo currency to SGD, signed out, removed the two test categories and temporary budget, removed demo access, verified no fixtures, budgets or demo allow-list entries remained in the isolated database, and stopped the local test app and database.

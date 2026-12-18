@@ -268,6 +268,9 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
+.m .budget-actions { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.m .budget-total { margin-left: auto; text-align: right; font-size: 10px; color: var(--m-muted); }
+.m .budget-total strong { display: block; color: var(--m-text); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m .cat-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
 .m .cat-row > span:last-child { color: var(--m-muted); font-size: 11.5px; }
 .m .cat-row > span.set { color: var(--m-text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -889,6 +892,7 @@ html { scroll-behavior: smooth; }
     <p>Select the category you want to rename and update its name. The new name is reflected in its historical expense records as well.</p>
     <h3>Setting or changing a budget</h3>
     <p>Select a category and enter its monthly budget in your default currency. You can leave the budget blank if you do not wish to track spending against a monthly limit. Categories with configured budgets display additional spending information on the <b>Log</b> and <b>Summary</b> screens.</p>
+    <p>The <b>Monthly budget total</b> beside <b>Add category</b> adds up the budgets you’ve set for active categories. It shows the total in your default currency.</p>
     <h3>Retiring a category</h3>
     <p>If you no longer use a category, you can retire it rather than delete it. Open the category and tap <b>Retire</b>. Retired categories are no longer offered or suggested for new expenses, but existing expenses retain their original category association. An <b>Undo</b> notification appears briefly after retirement if you change your mind.</p>
     <h3>Restoring a retired category</h3>
@@ -902,7 +906,7 @@ html { scroll-behavior: smooth; }
           <div class="back">‹ Settings</div>
           <h5>Categories &amp; budgets</h5>
           <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
-          <div style="margin-top:10px"><span class="btn">Add category</span></div>
+          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
         </div>
         <div class="body">
           <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>
@@ -917,7 +921,7 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="tabs" data-on="settings"></div>
       </div></div>
-        <figcaption><b>Organise spending your way.</b> Manage your expense categories and assign monthly budgets to the ones you want to track.</figcaption>
+        <figcaption><b>Organise spending your way.</b> Set category budgets and see how much you’ve budgeted in the <b>Monthly budget total</b>.</figcaption>
       </figure>
     </div>
 

@@ -4,8 +4,7 @@ import { useContext, useState } from "react";
 import { api, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
 import { ConfirmSheet, UndoContext, useEscape, useLeave } from "../confirm";
-import { useHomeCurrency } from "../currency";
-import { useMoney } from "../currency";
+import { useHomeCurrency, useMoney } from "../currency";
 import { LoadFailed } from "../load-failed";
 import { EditOrClear, useFocusedField } from "../review-card";
 
@@ -137,12 +136,18 @@ export function CategorySheet({ category, retired, online, onClose, onChanged }:
 }
 
 export default function CategoriesScreen({ categories, online, cache, onChanged, onBack }: { categories: Category[]; online: boolean; cache: ApiCache; onChanged: () => void; onBack: () => void }) {
+  const home = useHomeCurrency();
   const [editing, setEditing] = useState<Category | "new" | null>(null);
   // The app already holds the categories; this loads them afresh each time the page opens, as other screens do
   useCached<Category[]>(cache, "/api/categories");
   const retired = useCached<Category[]>(cache, "/api/categories?retired=1") ?? [];
   const [showRetired, setShowRetired] = useState(false);
   const [restoreError, setRestoreError] = useState("");
+  const categoriesFailed = hasFailed(cache, "/api/categories");
+  const budgetTotalCents = categories.reduce(
+    (cents, category) => cents + Math.round((category.monthly_budget ?? 0) * 100),
+    0,
+  );
 
   async function restore(c: Category) {
     setRestoreError("");
@@ -160,11 +165,17 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
         <button className="back-link" onClick={onBack}>‹ Settings</button>
         <h1>Categories &amp; budgets</h1>
         <p className="sub">Manage your expense categories and category budgets.</p>
-        <div className="row-start">
+        <div className="row-start category-budget-actions">
           <button className="btn btn-primary" disabled={!online} onClick={() => setEditing("new")}>Add category</button>
+          {!categoriesFailed && categories.length > 0 && (
+            <dl className="category-budget-total">
+              <dt>Monthly budget total</dt>
+              <dd>{home} {fmt(budgetTotalCents / 100)}</dd>
+            </dl>
+          )}
         </div>
       </div>
-      {hasFailed(cache, "/api/categories") ? (
+      {categoriesFailed ? (
         <LoadFailed what="categories" online={online} onRetry={cache.retryFailed} />
       ) : categories.length === 0 ? (
         <p className="sub empty">Loading…</p>

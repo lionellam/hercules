@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.26.0 — 18 December 2026
+
+**Added**
+
+- **Categories & budgets** shows your total monthly budget beside **Add category**. It adds the budgets you’ve set for active categories and displays the total in your default currency.
+
+---
+
 ## 1.25.2 — 18 December 2026
 
 **Improved**

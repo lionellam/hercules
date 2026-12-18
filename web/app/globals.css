@@ -67,6 +67,10 @@ textarea::placeholder { color: var(--muted); }
 .today-total strong { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
 .row-end { display: flex; justify-content: flex-end; }
 .row-start { display: flex; margin-top: 16px; }
+.category-budget-actions { align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.category-budget-total { margin: 0 0 0 auto; max-width: 100%; text-align: right; line-height: 1.2; }
+.category-budget-total dt { color: var(--muted); font-size: 12px; }
+.category-budget-total dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .btn { height: 44px; padding: 0 20px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-primary { background: var(--accent); color: var(--accent-text); }
 .btn-ghost { background: transparent; color: var(--muted); }

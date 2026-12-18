@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.39 · Draft
+Version 2.40 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -150,6 +150,7 @@ Produced with AI Assistance (Claude Code)
 | 2.37 | 2026-12-18 | Lionel Lam | B-34 and B-35: Log category disclosures, motion and themes (1.25.0) |
 | 2.38 | 2026-12-18 | Lionel Lam | B-35: an open category on Log looks like one on Summary in each theme (1.25.1) |
 | 2.39 | 2026-12-18 | Lionel Lam | J-05: Daily figures column headings are bold (1.25.2) |
+| 2.40 | 2026-12-18 | Lionel Lam | K-11 and K-12: monthly budget total, excluded categories, default currency and layout (1.26.0) |
 
 ---
 
@@ -411,6 +412,8 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | K-08 | Other can't be renamed or retired | Open **Other** | The name can't be edited and has no pencil; there's no Retire button; the note says it can't be renamed or retired. The budget can still be changed, and has a pencil |
 | K-09 | Pencils on the category card | Open a category's edit card, tap the pencil beside **Name**, then the pencil beside **Monthly budget**; then do the same on **Add category** | A pencil shows to the right of each value. Tapping a pencil puts the cursor in that box, with the keyboard open on a phone |
 | K-10 | Clearing on the category card | Open a `zz-test-` category with a budget; tap **Name**, then its ×; type the name back; tap **Monthly budget**, then its ×; **Cancel**. Then open **Other** and tap its Name | Each × empties its box (the budget shows "Set amount"), with the cursor still in it and the keyboard open on a phone. **Other**'s Name can't be typed in and shows no × |
+| K-11 | Monthly budget total | On the demo account, open **Categories & budgets** and note the total. Add two test categories, one with a budget of 50.25 and one without a budget. Change 50.25 to 70.50, retire the budgeted category, restore it, then clear its budget | The total shows the sum of active category budgets with two decimal places and the default currency code. It increases by 50.25 after adding both categories, increases by another 20.25 after editing, returns to the starting total on retirement, increases by 70.50 on restoration and returns to the starting total when the budget is cleared |
+| K-12 | Budget total layout and currency | View **Categories & budgets** at phone width and in a wide window. Scroll at phone width. Change the default currency, then return to the page | The total and **Add category** remain readable without overlap, and stay with the header while the category list scrolls at phone width. The total shows the new currency code with the same amount |
 
 ### L. Retiring and Restoring Categories
 

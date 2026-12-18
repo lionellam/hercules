@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules · Monthly budget total mockup</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --canvas: #101012; --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --line: #27272a;
+    font: 15px/1.4 Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --canvas: #eff0f2; --bg: #fff; --text: #18181b; --muted: #71717a; --line: #e4e4e7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--canvas); color: var(--text); }
+  button, select { font: inherit; }
+  .preview-tools {
+    max-width: 440px; margin: 0 auto 14px; display: flex; flex-wrap: wrap;
+    gap: 8px 20px; justify-content: space-between; align-items: center;
+  }
+  .preview-tools h1 { margin: 0; font-size: 14px; }
+  .preview-tools label { font-size: 13px; color: var(--muted); }
+  .preview-tools select {
+    padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px;
+    color: var(--text); background: var(--bg); margin-left: 4px;
+  }
+  .app {
+    margin: auto; width: 100%; max-width: 440px; height: min(840px, calc(100svh - 85px));
+    min-height: 400px; display: flex; flex-direction: column; container-type: inline-size;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  }
+  .header { padding: 22px 20px 16px; border-bottom: 1px solid var(--line); }
+  .back { font-size: 14px; color: var(--muted); font-weight: 500; }
+  h2 { margin: 10px 0 0; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+  .description { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+  .header-row {
+    margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 10px 14px;
+  }
+  .add {
+    display: flex; align-items: center; min-height: 44px; padding: 0 20px;
+    border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 600;
+  }
+  .total { margin: 0 0 0 auto; text-align: right; line-height: 1.2; }
+  .total dt { color: var(--muted); font-size: 12px; }
+  .total dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @container (max-width: 330px) {
+    .header { padding-inline: 16px; }
+    .total dd { font-size: 17px; }
+  }
+  .categories { flex: 1; overflow: auto; margin: 0; padding: 0 20px; list-style: none; }
+  .categories li {
+    min-height: 44px; padding: 9px 0; display: flex; align-items: center;
+    justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line);
+  }
+  .categories li:last-child { border-bottom: 0; }
+  .value { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .value.unset { font-weight: 400; color: var(--muted); }
+  .tabbar {
+    border-top: 1px solid var(--line); display: grid;
+    grid-template-columns: repeat(4, 1fr); padding: 8px 0 16px; color: var(--muted);
+  }
+  .tab { text-align: center; font-size: 11px; }
+  .tab[aria-current] { color: var(--text); }
+  .icon { display: block; height: 25px; font: 24px/1 system-ui, sans-serif; margin-bottom: 3px; }
+  .bars { position: relative; margin-inline: auto; width: 16px; }
+  .bars::before { content: ""; position: absolute; width: 2px; height: 15px; bottom: 4px; left: 7px;
+    border-radius: 1px; background: currentColor; box-shadow: none; }
+  .bars::after { content: ""; position: absolute; width: 2px; height: 10px; bottom: 4px; left: 2px;
+    border-radius: 1px; background: currentColor; box-shadow: 10px 0 currentColor; }
+</style>
+</head>
+<body>
+<header class="preview-tools">
+  <h1>Monthly budget total preview</h1>
+  <label>Appearance
+    <select id="appearance">
+      <option value="dark">Classic Dark</option>
+      <option value="light">Classic Light</option>
+    </select>
+  </label>
+</header>
+<main class="app" aria-labelledby="screen-title">
+  <header class="header">
+    <div class="back">‹ Settings</div>
+    <h2 id="screen-title">Categories &amp; budgets</h2>
+    <p class="description">Manage your expense categories and category budgets.</p>
+    <div class="header-row">
+      <span class="add">Add category</span>
+      <dl class="total">
+        <dt>Monthly budget total</dt>
+        <dd>SGD 2,850.00</dd>
+      </dl>
+    </div>
+  </header>
+  <ul class="categories" aria-label="Category budgets">
+    <li>Food &amp; Dining <span class="value">400.00</span></li>
+    <li>Transport <span class="value">180.00</span></li>
+    <li>Groceries <span class="value">320.00</span></li>
+    <li>Recreation &amp; Entertainment <span class="value">120.00</span></li>
+    <li>Utilities &amp; Subscriptions <span class="value">140.00</span></li>
+    <li>Health &amp; Medical <span class="value">160.00</span></li>
+    <li>Household <span class="value">70.00</span></li>
+    <li>Shopping <span class="value">80.00</span></li>
+    <li>Rent <span class="value">1,300.00</span></li>
+    <li>Clothes <span class="value">80.00</span></li>
+    <li>Travel <span class="value unset">No budget</span></li>
+  </ul>
+  <footer class="tabbar" aria-label="App tabs">
+    <span class="tab"><span class="icon" aria-hidden="true">＋</span>Log</span>
+    <span class="tab"><span class="icon" aria-hidden="true">☰</span>History</span>
+    <span class="tab"><span class="icon bars" aria-hidden="true"></span>Summary</span>
+    <span class="tab" aria-current="page"><span class="icon" aria-hidden="true">⚙</span>Settings</span>
+  </footer>
+</main>
+<script>
+  const appearance = document.querySelector('#appearance');
+  appearance.addEventListener('change', () => {
+    document.documentElement.dataset.theme = appearance.value;
+  });
+</script>
+</body>
+</html>

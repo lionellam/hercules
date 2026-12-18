@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.53 · Draft
+Version 1.54 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -163,6 +163,7 @@ Produced with AI Assistance (Claude Code)
 | 1.51 | 2026-12-18 | Lionel Lam | Section 4.9: Log category rows expand to show today’s expenses (1.25.0) |
 | 1.52 | 2026-12-18 | Lionel Lam | Section 4.1: Daily figures column headings use bold text (1.25.2) |
 | 1.53 | 2026-12-18 | Lionel Lam | Document integrity check: Section 4.9 describes the arrow on each category, and what shows for an expense with no merchant |
+| 1.54 | 2026-12-18 | Lionel Lam | Section 4.4: Categories & budgets shows the sum of active category budgets in the default currency (1.26.0) |
 
 ---
 
@@ -308,6 +309,8 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 - **At the bottom of the screen,** just above the tab bar: the app's version number, with a short code for the build in brackets, and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
 Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency or Experimental features was open when you left it.
+
+On **Categories & budgets**, the fixed header shows **Monthly budget total** beside **Add category**, with a muted label above a bold, right aligned amount. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total uses the default currency code and two decimal places (for example "SGD 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total. If the button and total cannot fit beside each other, the total moves below the button.
 
 ### 4.5 Downloading Expenses (CSV)
 
