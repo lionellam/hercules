@@ -5064,6 +5064,7 @@ Last updated: 18 December 2026
 - Updated the Specification (1.51, Section 4.9), Architecture (1.28, decision 46), Test Plan (2.37, B-34 and B-35), Application Screens 2.9 and its User Guide copy, CHANGELOG, app version and both Expense Flow version references.
 - In local Chromium on the demo account, checked all ten appearances at phone and wide widths with Log Screen Tabs on and off. Clicking a bar opened the matching list, keyboard activation switched categories, and tapping the open one closed it. Measured intermediate panel heights and category padding while opening and closing. Rapid repeat taps and category switches ended in the expected state. Confirmed reduced motion, separate budget help, and exclusion of prior-day and other-currency expenses from the list. Device testing is pending.
 - All 31 automated tests, TypeScript and the production build passed. ESLint reported the existing warning in `web/lib/client.ts`. Removed six fixture expenses, verified no test expenses or demo allow-list entry remained, closed the test browser, and stopped the isolated dev server and database.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that tapping a category under **Today by category** opens and closes its list of merchants and amounts.
 
 ---
 
@@ -5075,3 +5076,4 @@ Last updated: 18 December 2026
 - Tested in the local app on the demo account, with Log Screen Tabs on: compared the background, corners and edges of open categories on Log and Summary in light at phone width, and they matched in all five themes. The category headings didn't move sideways on opening. Looked at all five in light, and at dark Brushed Metal and Glass, at phone width, and at dark Redmond in a wide window.
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Not tested on a real phone.
 - Deleted the three test expenses, removed the demo account's access, signed out, and stopped the app and database.
+- **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that an open category on Log looks like one on Summary.
