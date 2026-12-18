@@ -5045,3 +5045,8 @@ Last updated: 18 December 2026
 - All 31 automated tests, TypeScript and the production build passed; ESLint showed only its known warning. Reduced motion wasn't emulated, and it wasn't tested on a real phone.
 - Deleted the one test expense, removed the demo account's access, signed out, and stopped the app and database.
 - **Confirmed (18 December 2026):** after the deploy, the owner checked on their iPhone that the chart's labels show in full.
+
+## 18 December 2026 — Rapid Summary Accordion Regression Check
+
+- Added J-09 to Test Plan 2.36 after 1.24.7 exposed a state issue when a chart was tapped again before its opening transition began. The developer check preserves the 13-interval rapid double-tap sequence and seven category-switch timings from the 1.24.7 verification, and checks that the final chart state matches the last tap and **Daily figures** resets appropriately.
+- This is a documentation-only update. No app version change or code test was needed.

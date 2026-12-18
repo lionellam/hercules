@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.35 · Draft
+Version 2.36 · Draft
 Last Reviewed: 18 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -146,6 +146,7 @@ Produced with AI Assistance (Claude Code)
 | 2.33 | 2026-12-18 | Lionel Lam | J-08 and M-94: check the category header eases with the Summary chart and returns without a jump (1.24.5) |
 | 2.34 | 2026-12-18 | Lionel Lam | J-05, J-08 and M-94: check the Daily figures table slides beneath its steady label, resets with its chart, and respects reduced motion in every theme (1.24.6) |
 | 2.35 | 2026-12-18 | Lionel Lam | J-03: check that no chart labels are cut off at the sides (1.24.7) |
+| 2.36 | 2026-12-18 | Lionel Lam | New J-09: check rapid chart taps and category switches during the slide, including Daily figures reset (1.24.7) |
 
 ---
 
@@ -389,6 +390,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |
 | J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
 | J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the daily table, reopen it, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. The category name, amount, budget bar and pace note ease into and out of their expanded position with the chart, with no jump after closing. The **Daily figures** label stays in place while its table slides beneath it; after the chart has fully closed and is reopened, the daily table starts closed. The chart still shows its tooltip by touch, pointer and arrow keys |
+| J-09 | Rapid taps and category switches **[Developer]** | In the local app with two budgeted categories, use browser automation to double tap the same category 13 times, with intervals from 0 to 220 ms. Then switch between the two categories at seven points during opening or closing. Repeat once with **Daily figures** open before the chart starts closing | After each sequence settles, the chart state matches the last tap. A closed chart has no highlighted category row, no more than one chart is open, and **Daily figures** is closed when a chart opens after a category switch or a completed close |
 
 ### K. Categories and Budgets
 
