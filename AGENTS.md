@@ -11,7 +11,7 @@ These are in `CLAUDE.md`, and are repeated here because breaking one is hard to 
 - **Commit and push only when the owner asks.** Each approval covers one commit.
 - **Never read, print or commit** `web/.env.local`, or any connection string, key or password.
 - **This repository is public.** Nothing committed may contain personal details or email addresses, other than the placeholders `demo@example.com` and `you@gmail.com`.
-- **Commit with the Git name and email already set on this machine.** Never set or override them, and never use a placeholder or made-up address as the commit's author: GitHub credits the commit to whoever's account has that address. Run the check in `CLAUDE.md` (Ground rules, Commit identity) before pushing.
+- **Commit with the Git name and email already set on this machine.** Never set or override them, and never use a placeholder or made-up address as the commit's author: GitHub credits the commit to whoever's account has that address. The rule above against email addresses covers files and commit messages, not the author details Git adds to each commit: the owner has chosen to keep their own address there. Run the check in `CLAUDE.md` (Ground rules, Commit identity) before pushing.
 - **Don't change the live database or any other service** without the owner's go-ahead.
 - **Test only on the demo account,** never the owner's.
 - **Discuss first, then documents, then code,** with a worklog entry for each change.
