@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.55 · Draft
+Version 1.56 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -165,6 +165,7 @@ Produced with AI Assistance (Claude Code)
 | 1.53 | 2026-12-18 | Lionel Lam | Document integrity check: Section 4.9 describes the arrow on each category, and what shows for an expense with no merchant |
 | 1.54 | 2026-12-18 | Lionel Lam | Section 4.4: Categories & budgets shows the sum of active category budgets in the default currency (1.26.0) |
 | 1.55 | 2026-12-19 | Lionel Lam | Section 4.20: budget warning notes fade once when first shown under By category and do not replay on tab switches (1.26.1) |
+| 1.56 | 2026-12-19 | Lionel Lam | Section 4.9: a bar can move just after the Log screen opens, if its figures are then refreshed (no change to the app) |
 
 ---
 
@@ -436,7 +437,7 @@ Tap a category’s heading or budget bar to show today’s expenses in that cate
   - **From within today's budget, or from "Monthly budget used":** the bar shrinks in the usual colour.
   - **From Daily budget exceeded or Monthly budget exceeded:** the bar first returns from amber or red to the usual colour (about 0.2 seconds), then shrinks.
   - If a category's last expense of the day is deleted or moved to another category or date, its row disappears at once.
-- **When the bars don't move:** a bar that stays full changes at once: still over today's budget, still over the monthly budget, amber to red or red to amber, or going further from "Monthly budget used". When a budget is set on a "Budget not set" category, its bar appears at its length, with no animation. Opening the app or the Log screen draws the bars as they are, without playing it. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
+- **When the bars don't move:** a bar that stays full changes at once: still over today's budget, still over the monthly budget, amber to red or red to amber, or going further from "Monthly budget used". When a budget is set on a "Budget not set" category, its bar appears at its length, with no animation. Opening the app or the Log screen draws the bars as they are, without playing it. The Log screen first shows the last figures it had, then refreshes them (Section 4.17), so if they changed meanwhile, for example on another device, a bar can move just after the screen opens. With the device's Reduce Motion setting on, nothing animates. The themes play it the same way.
 
 **Worked example** — 25 November, day 25 of 30, so 6 days are left, counting today:
 

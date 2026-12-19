@@ -5158,3 +5158,16 @@ Last updated: 19 December 2026
   3. The Project Plan's Budget Tracking line left out the Monthly budget total (1.26.0) and listing a category's expenses on Log (1.25.0) (Project Plan 0.24).
 - **Lesson:** Claude reviewed the shorter guide wording earlier the same day and missed the rent example. When text is shortened, check each example left in it against the Specification's rules, as well as what was cut.
 - Only documents changed, so the app version stays at 1.26.1.
+
+## 19 December 2026 — Test Plan Audit
+
+- At the owner's request, Claude read all 334 test cases and compared them with the Specification and the code. The tests themselves were not run. The messages the plan quotes match the app's wording, and every test referred to by another exists.
+- Found and fixed (Test Plan 2.42, 336 test cases):
+  1. B-21 and B-22 failed early in every month although the app was right: with a fixed budget of 300, today's budget was under 5.00 until about the 12th. The budget now depends on the days left, so today's budget is always 10.00. B-23 and B-24 have matching figures.
+  2. Section L started from a category that K-05 had renamed, and L-05 needed an expense logged before an earlier step. Section L now has its own setup.
+  3. Added tests for an alert after Undo (U-15) and for going offline during the loading screen (M-95). U-06 also covers spending exactly the monthly budget, and B-34 an expense with no merchant.
+  4. M-60 and Specification Section 4.9 said bars never move when the Log screen opens. They can, if older figures are then refreshed (Specification 1.56).
+  5. Explained the demo account, which currency tests need a real API key, and what to put back after testing.
+- The new and changed tests were checked against the code, not run in the app.
+- Left for later: merging the checks repeated for each theme, and splitting or trimming the longest ones.
+- Only documents changed, so the app version stays at 1.26.1.
