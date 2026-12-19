@@ -5193,3 +5193,10 @@ Last updated: 19 December 2026
 
 - Codex, reviewing Claude's Test Plan audit, found that B-23 fails on the last day of the month: today's budget is then all that's left of the monthly budget, so spending 12.00 goes over the month and the app correctly shows "Monthly budget exceeded". Section 2 already ruled that day out for B-23, but the reworded B-21, which starts the sequence, ruled out only the 1st.
 - B-21 now says to run B-21 to B-24 on any day except the 1st or the last day of the month (Test Plan 2.44). The app was right, so its version stays at 1.26.1.
+
+## 19 December 2026 — User Guide v2 preview
+
+- The owner requested a separate manual for review. The full draft in `design/user-guide-v2-mockup.html` groups instructions by task, with worked examples, a topic menu and troubleshooting.
+- At the owner's request, GitHub Pages publishes the preview at `userguide-v2.html` for review by direct link. The home page still points to `userguide.html`. Replacing it requires separate approval. Locally prepared all six pages and verified both guides and the home page matched their respective sources byte for byte.
+- Checked the instructions against the app source, including month searches, currencies, budget calculations and CSV exports. All seven drawings matched Application Screens. Checked internal links and tested the preview locally at 320, 375, 539 and 1230 pixels with no horizontal page overflow. Tried the mobile menu, desktop index, troubleshooting answers and light and dark modes.
+- No signed-in app walkthrough or physical device test. No app or version change.
