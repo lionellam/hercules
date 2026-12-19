@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.26.4 — 19 December 2026
+
+**Changed**
+
+- Summary’s **Daily figures** table is back to its smaller text and closer rows, as before 1.26.2.
+
+---
+
 ## 1.26.3 — 19 December 2026
 
 **Fixed**

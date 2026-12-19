@@ -5227,3 +5227,9 @@ Last updated: 19 December 2026
 - The first draft of J-10 used 12,500,000.00, which the app refuses: the most it accepts for an expense or a budget is 10,000,000.
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the two test expenses and the test category.
 - Updated Specification 1.58, Architecture 1.36 (decision 62), Test Plan 2.46, the changelog and the Expense Flow version.
+
+## 19 December 2026 — Daily figures sizing undone (1.26.4)
+
+- After seeing 1.26.3, the owner asked to go back to the look before the text size and row height changes. `web/app/globals.css` is again exactly as in 1.26.1: smaller text, closer rows, and neither the rule that split amounts nor the sideways scroll.
+- Released as a new version, so 1.26.2 and 1.26.3 stay in the history. The mock in `design/summary-daily-figures-row-size-mockup.html` is kept as a record.
+- Updated Specification 1.59, Architecture 1.37 (decision 62), Test Plan 2.47 (J-05 restored, J-10 removed), the changelog and the Expense Flow version.
