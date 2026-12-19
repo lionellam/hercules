@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hercules User Guide — Copy Refresh Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; }
+[hidden] { display: none !important; }
+/* Layout: a user guide in a reading column with a sticky contents rail on wide screens; app mockups sit in phone frames between the steps. */
+:root {
+  --bg: #f7f8f6;
+  --paper: #ffffff;
+  --ink: #16191d;
+  --ink-2: #4a5058;
+  --rule: #dfe3df;
+  --accent: #1d6b52;
+  --accent-soft: #e3efe9;
+  --warn: #9b2c1f;
+  --amber: #b45309;
+  --code-bg: #eef1ee;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --frame: #d8ddd9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111416; --paper: #181c1f; --ink: #e9ece9; --ink-2: #a9b0b5; --rule: #2a3034;
+    --accent: #6cc9a4; --accent-soft: #1d2c27; --warn: #f08a7c; --amber: #fbbf24; --code-bg: #1f2528; --frame: #2f363a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111416; --paper: #181c1f; --ink: #e9ece9; --ink-2: #a9b0b5; --rule: #2a3034;
+  --accent: #6cc9a4; --accent-soft: #1d2c27; --warn: #f08a7c; --amber: #fbbf24; --code-bg: #1f2528; --frame: #2f363a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+       padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px; display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 56px; }
+/* Wide screens: Contents runs down the left beside the heading and the guide. Narrow screens stack heading, Contents, guide */
+.wrap > header.hero { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+.wrap > nav.toc { grid-column: 1; grid-row: 1 / span 2; }
+.wrap > main { grid-column: 2; grid-row: 2; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14.5px; }
+nav.toc p { font-family: var(--font-display); font-weight: 700; margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc li.part { margin-top: 14px; font-weight: 700; color: var(--ink); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+nav.toc a { color: var(--ink-2); text-decoration: none; display: block; padding: 3px 0 3px 10px; border-left: 2px solid transparent; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); border-left-color: var(--accent); outline: none; }
+main { min-width: 0; }
+header.hero { padding-bottom: 28px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+/* The way back to the home page, at the top of the page */
+.home-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+.home-link:hover, .home-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); letter-spacing: .04em; margin: 0 0 14px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 0 0 18px; font-weight: 700; }
+h2 { font-size: 30px; line-height: 1.15; margin: 64px 0 14px; font-weight: 700; scroll-margin-top: 24px; }
+h3 { font-size: 21px; margin: 36px 0 8px; font-weight: 500; scroll-margin-top: 24px; }
+.part-title { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 80px 0 -40px; padding-top: 22px; border-top: 3px solid var(--ink); }
+p, li { max-width: 68ch; }
+.lede { font-size: 20px; color: var(--ink-2); line-height: 1.5; margin: 0 0 22px; max-width: none; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; color: var(--ink-2); }
+.meta b { color: var(--ink); font-weight: 600; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.formula { font-family: var(--font-mono); font-size: 15px; background: var(--accent-soft); color: var(--ink); padding: 14px 18px; border-radius: 10px; max-width: 68ch; overflow-x: auto; }
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 20px 0; max-width: 68ch; color: var(--ink-2); }
+.callout b { color: var(--ink); }
+
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.principle { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.principle h4 { font-family: var(--font-display); font-size: 17px; margin: 0 0 6px; font-weight: 700; }
+.principle p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.red { color: var(--warn); font-weight: 600; }
+.amber { color: var(--amber); font-weight: 600; }
+
+.steps { list-style: none; padding: 0; margin: 22px 0; counter-reset: step; display: grid; gap: 14px; max-width: 72ch; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; max-width: none; }
+.steps li::before { content: counter(step); font-family: var(--font-mono); font-size: 13px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2); margin-top: 1px; }
+.steps li.ai::before { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.steps b { font-weight: 700; }
+.tag-ai { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+
+.boundary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.boundary > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.boundary h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 16px; }
+.boundary .yes h4 { color: var(--accent); }
+.boundary ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15.5px; }
+
+.decisions { display: grid; gap: 10px; margin: 16px 0 8px; }
+.decision { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.decision .n { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); padding-top: 3px; }
+.decision h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; font-family: var(--font-body); }
+.decision p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+.decision.old { opacity: .7; }
+.decision.old h4 { text-decoration: line-through; }
+
+.figure-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin: 26px 0 10px; }
+figure { margin: 0; min-width: 0; }
+/* A pair of drawings: both phones share one row, so they're always the same height, with the captions underneath */
+.figure-row.pair { display: grid; grid-template-columns: repeat(auto-fill, 300px); gap: 28px; }
+.figure-row.pair > figure { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
+figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; max-width: 320px; line-height: 1.45; }
+figcaption b { color: var(--ink); }
+.diagram { overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin: 20px 0; }
+.diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+
+.costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+.cost { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.cost .v { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.cost .k { font-size: 14px; color: var(--ink-2); }
+ul.plain { padding-left: 20px; }
+ul.plain li { margin-bottom: 6px; }
+footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+
+/* ---------- App mockups: copied from Application Screens (keep them the same; each phone's data-screen names its source) ---------- */
+/* Every phone is the same height (613 pixels), so they look like one device on the page and in the white view;
+   the extra space goes to the screen's content, with the tab bar staying at the bottom. Don't raise it: trim a drawing that grows
+   taller, or cut off a list longer than the screen with .phone.cut */
+.phone { width: 300px; max-width: 100%; min-height: 613px; border-radius: 26px; border: 1px solid var(--frame); overflow: hidden; display: flex; flex-direction: column;
+         box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 26px rgba(0,0,0,.07); }
+/* A list longer than the screen is cut off at the same height, as on Application Screens (its 9.1) */
+.phone.cut { height: 613px; }
+.phone.cut .m { min-height: 0; }
+.phone.cut .body { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.m { --m-bg: #fff; --m-text: #18181b; --m-muted: #71717a; --m-line: #e7e7e4; --m-soft: #f4f4f5; --m-track: #c8c8c8; --m-bar: #18181b; --m-bad: #b91c1c; --m-good: #15803d; --m-hl: #fde68a; --m-off: #d4d4d8;
+     --m-pie-1: #2a78d6; --m-pie-2: #eb6834; --m-pie-3: #1baf7a; --m-pie-4: #eda100; --m-pie-5: #e87ba4; --m-pie-rest: #a1a1aa; --m-g-border: #747775; --m-nudge-bg: #fef3c7; --m-nudge-text: #854d0e; --m-warn: #d97706; --m-warn-text: #b45309;
+     background: var(--m-bg); color: var(--m-text); font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 13px; line-height: 1.35; color-scheme: light;
+     position: relative; flex: 1; display: flex; flex-direction: column; min-height: 560px; }
+.m.dark, body.mdark .m { --m-bg: #18181b; --m-text: #f4f4f5; --m-muted: #a1a1aa; --m-line: #27272a; --m-soft: #27272a; --m-track: #555558; --m-bar: #f4f4f5; --m-bad: #f87171; --m-good: #4ade80; --m-hl: #713f12; --m-off: #3f3f46;
+     --m-pie-1: #3987e5; --m-pie-2: #d95926; --m-pie-3: #199e70; --m-pie-4: #c98500; --m-pie-5: #d55181; --m-pie-rest: #71717a; --m-g-border: #8e918f; --m-nudge-bg: #3b2f12; --m-nudge-text: #fcd34d; --m-warn: #f59e0b; --m-warn-text: #fbbf24; color-scheme: dark; }
+.m .fade { opacity: .35; }
+.m .top { padding: 20px 16px 12px; border-bottom: 1px solid var(--m-line); }
+.m .top.flat { border-bottom: none; }
+.m h5 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.m .sub { color: var(--m-muted); font-size: 11.5px; }
+/* Log: the date just below the heading */
+.m h5 + .sub { margin-top: 3px; }
+.m .body { padding: 0 16px 16px; }
+.m .input { position: relative; background: var(--m-soft); border-radius: 12px; padding: 10px 11px 8px; margin-top: 12px; }
+.m .input .txt { font-size: 14px; min-height: 36px; padding-right: 24px; }
+.m .input .txt.ph { color: var(--m-muted); }
+.m .input .row { display: flex; justify-content: flex-end; }
+.m .mx { position: absolute; top: 9px; right: 9px; width: 17px; height: 17px; border-radius: 50%; background: var(--m-muted); color: var(--m-bg); display: grid; place-items: center; font-size: 11px; font-weight: 700; line-height: 1; }
+.m .btn { display: inline-grid; place-items: center; height: 32px; padding: 0 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; background: var(--m-bar); color: var(--m-bg); }
+.m .btn.ghost { background: none; color: var(--m-muted); }
+.m .btn.red { background: none; color: var(--m-bad); }
+.m .btn.small { height: 26px; padding: 0 10px; font-size: 11px; background: var(--m-soft); color: var(--m-text); }
+.m .btn.dim { opacity: .35; }
+.m .spent { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; color: var(--m-muted); font-size: 12px; }
+.m .spent b { color: var(--m-text); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.m .h { margin-top: 18px; font-size: 10.5px; color: var(--m-muted); font-weight: 600; letter-spacing: .05em; }
+.m .item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); }
+.m .item .nm { font-weight: 500; font-size: 13px; }
+.m .item .c { color: var(--m-muted); font-size: 11px; margin-top: 1px; }
+.m .item .a { font-weight: 600; font-variant-numeric: tabular-nums; }
+.m .edited { font-size: 9.5px; color: var(--m-muted); border: 1px solid var(--m-line); border-radius: 5px; padding: 0 4px; margin-left: 5px; }
+.m .day { font-size: 10px; font-weight: 600; color: var(--m-muted); letter-spacing: .06em; margin: 14px 0 2px; }
+.m .empty { color: var(--m-muted); font-size: 12px; margin-top: 20px; }
+.m .toast { color: var(--m-good); font-size: 12px; font-weight: 500; text-align: center; margin-top: 8px; }
+.m .offline { background: var(--m-soft); color: var(--m-muted); font-size: 11px; text-align: center; padding: 7px 8px; border-radius: 10px; margin-top: 12px; }
+.m .notice { background: var(--m-soft); font-size: 11.5px; padding: 9px 11px; border-radius: 10px; margin-bottom: 12px; text-align: left; }
+.m .cat { margin-top: 13px; }
+.m .cat.open { background: var(--m-soft); margin: 13px -10px 0; padding: 10px 10px 8px; border-radius: 12px; }
+.m .cat-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 5px; align-items: baseline; }
+.m .cat-top .n { color: var(--m-muted); font-size: 10.5px; margin-left: 4px; }
+.m .cat-top strong { font-variant-numeric: tabular-nums; }
+.m .cat-top .chev { width: 11px; height: 11px; color: var(--m-muted); margin-left: 3px; vertical-align: -1px; }
+.m .of { color: var(--m-muted); font-weight: 400; }
+.m .meter { position: relative; }
+.m .track { height: 5px; background: var(--m-track); border-radius: 3px; overflow: hidden; }
+.m .cat.open .track { background: var(--m-track); }
+.m .fill { height: 100%; background: var(--m-bar); border-radius: 3px; }
+.m .fill.over { background: var(--m-bad); }
+.m .fill.warn { background: var(--m-warn); }
+.m .dn { margin-top: 2px; font-size: 10.5px; font-weight: 600; line-height: 1.15; display: flex; align-items: center; gap: 5px; }
+/* The "!" before the note, as in the app: a filled circle in the note's colour */
+.m .dn .wm { display: grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.m .dn .wm span { color: var(--m-bg); font-size: 8px; font-weight: 800; line-height: 1; }
+.m .dn.warn { color: var(--m-warn-text); }
+.m .dn.over { color: var(--m-bad); }
+.m .tick { position: absolute; top: -3px; width: 2px; height: 11px; background: var(--m-text); transform: translateX(-1px); border-radius: 1px; box-shadow: 0 0 0 1.5px var(--m-bg); }
+.m .cat.open .tick { box-shadow: 0 0 0 1.5px var(--m-soft); }
+.m .pace { margin-top: 5px; font-size: 10.5px; color: var(--m-muted); }
+.m .pace b { color: var(--m-text); font-weight: 600; }
+/* Log's "Daily budget · $X left" under a Today by category bar: as tight as the exceeded notes (.dn) */
+.m .pace.dl { margin-top: 2px; line-height: 1.15; }
+.m .nb { display: flex; width: fit-content; align-items: center; gap: 4px; margin-top: 1px; background: var(--m-nudge-bg); color: var(--m-nudge-text); font-weight: 500; border-radius: 999px; padding: 0 5px 0 7px; }
+.m .nbi { display: grid; place-items: center; width: 11px; height: 11px; border-radius: 50%; border: 1px solid currentColor; font: italic 700 7.5px/1 Georgia, serif; }
+.m .pace.bad, .m .pace.bad b { color: var(--m-bad); }
+/* Over pace (1.22.0): the bar, a mark and the bold words in amber, as Log's "Daily budget exceeded"; the amount left stays grey */
+.m .pace.warn { display: flex; align-items: center; gap: 4px; }
+.m .pace.warn .wm { display: grid; place-items: center; width: 11px; height: 11px; border-radius: 50%; background: var(--m-warn-text); flex-shrink: 0; }
+.m .pace.warn .wm span { color: var(--m-bg); font-size: 7.5px; font-weight: 800; line-height: 1; }
+.m .pace.warn b { color: var(--m-warn-text); }
+.m .seg { display: flex; background: var(--m-soft); border-radius: 10px; padding: 3px; margin-top: 12px; }
+.m .seg span { flex: 1; text-align: center; padding: 6px 0; border-radius: 8px; font-size: 12px; color: var(--m-muted); }
+.m .seg span.on { background: var(--m-bg); color: var(--m-text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.m .big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.m .dayline { font-size: 11px; color: var(--m-muted); margin-top: 3px; }
+.m .dayline b { color: var(--m-text); }
+.m .chart { position: relative; margin: 10px -10px 0; }
+.m .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.m .ctip { position: absolute; background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 10px; padding: 6px 9px; font-size: 10.5px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+.m .ctip .k { color: var(--m-muted); }
+.m .daily { font-size: 11px; color: var(--m-muted); margin-top: 6px; }
+.m .month { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-weight: 600; font-size: 13px; }
+.m .month i { font-style: normal; background: var(--m-soft); width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--m-text); }
+.m .card-t { font-size: 10px; font-weight: 600; color: var(--m-muted); letter-spacing: .06em; margin-bottom: 8px; }
+.m .m-raw { color: var(--m-muted); font-size: 11px; font-style: italic; margin-bottom: 6px; }
+.m .amt { display: flex; align-items: baseline; gap: 5px; margin-bottom: 8px; }
+.m .amt .pick { font-weight: 600; background: var(--m-soft); border-radius: 6px; padding: 2px 6px; font-size: 13px; align-self: center; }
+.m .amt b { font-size: 26px; font-weight: 700; }
+.m .field { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--m-line); font-size: 12.5px; }
+.m .field > span:first-child { color: var(--m-muted); }
+.m .field > span:last-child { font-weight: 500; }
+.m .field .ph { color: var(--m-muted); font-weight: 400; }
+.m .ico { width: 13px; height: 13px; color: var(--m-muted); margin-left: 6px; vertical-align: -2px; }
+.m .box { margin-top: 10px; }
+.m .box label { display: block; font-size: 11px; color: var(--m-muted); margin-bottom: 4px; }
+.m .box div { background: var(--m-soft); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
+.m .box div.ph { color: var(--m-muted); }
+.m .acts { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.m .acts .r { display: flex; gap: 4px; }
+.m .tabs { display: flex; border-top: 1px solid var(--m-line); padding: 7px 0 10px; margin-top: auto; background: var(--m-bg); }
+.m .tabs span { flex: 1; text-align: center; font-size: 9.5px; color: var(--m-muted); font-weight: 500; }
+.m .tabs span.on { color: var(--m-text); }
+.m .tabs svg { display: block; width: 18px; height: 18px; margin: 0 auto 2px; }
+.m .m-pie { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.m .m-pie svg { flex: 0 0 92px; width: 92px; height: 92px; }
+.m .m-pie path { stroke: var(--m-bg); stroke-width: 1.5; }
+.m .m-pie ul { flex: 1; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.m .m-pie li { display: flex; gap: 6px; align-items: center; font-size: 10.5px; padding: 1.5px 0; }
+.m .m-pie .sw { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.m .m-pie .nm { flex: 1; min-width: 0; }
+.m .m-pie .pct { color: var(--m-muted); font-variant-numeric: tabular-nums; }
+.m .signin { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 56px 22px 34px; text-align: center; }
+/* Copied from Application Screens so any of its drawings can be copied here as is: the ship picture (sign-in and loading screen), the loading screen, and the Daily Budget Alerts toast */
+.m .art { width: 146px; height: 146px; border-radius: 23px; margin: 0 auto 14px; background: #ffffff url("data:image/jpeg;base64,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") center / cover no-repeat; }
+.m .splash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 22px 50px; text-align: center; background: #ffffff; color: #18181b; }
+.m .splash .art { width: 130px; height: 130px; border-radius: 23px; margin: 0 auto; }
+.m .splash h6 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin: 15px 0 0; }
+.m .ba { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 3; display: flex; gap: 9px; align-items: flex-start; background: var(--m-bg); border: 1px solid var(--m-line);
+         border-radius: 12px; padding: 9px 8px 9px 10px; box-shadow: 0 8px 22px rgba(0,0,0,.16), 0 2px 5px rgba(0,0,0,.08); }
+.m.dark .ba, body.mdark .m .ba { background: #232326; border-color: #34343a; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.m .ba .bt { flex: 1; min-width: 0; }
+.m .ba .t { font-weight: 600; font-size: 12px; line-height: 1.3; }
+.m .ba .d { color: var(--m-muted); font-size: 10.5px; margin-top: 1px; }
+.m .ba .track { margin-top: 6px; }
+.m .ba .x { color: var(--m-muted); font-size: 15px; line-height: 1; padding: 0 2px; }
+.m .ba .ring { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
+.m .ba .ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
+.m .signin h6 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+.m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
+.m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
+.m .budget-actions { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.m .budget-total { margin-left: auto; text-align: right; font-size: 10px; color: var(--m-muted); }
+.m .budget-total strong { display: block; color: var(--m-text); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m .cat-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
+.m .cat-row > span:last-child { color: var(--m-muted); font-size: 11.5px; }
+.m .cat-row > span.set { color: var(--m-text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.m .cat-row .c { color: var(--m-muted); font-size: 11px; }
+.m .mretired { display: flex; justify-content: space-between; padding: 14px 0 6px; border-bottom: 1px solid var(--m-line); font-size: 10px; font-weight: 600; color: var(--m-muted); letter-spacing: .06em; }
+.m .note { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
+.m .msearch { display: flex; align-items: center; gap: 7px; margin-top: 10px; background: var(--m-soft); border-radius: 10px; height: 34px; padding: 0 8px 0 10px; font-size: 13px; }
+.m .msearch svg { width: 14px; height: 14px; color: var(--m-muted); flex-shrink: 0; }
+.m .msearch .q { flex: 1; }
+.m .msearch .q.ph { color: var(--m-muted); }
+.m .msearch .mx { position: static; }
+.m .mcount { display: flex; justify-content: space-between; color: var(--m-muted); font-size: 11.5px; margin-top: 12px; }
+.m .mcount b { color: var(--m-text); font-variant-numeric: tabular-nums; }
+.m mark { background: var(--m-hl); color: inherit; border-radius: 3px; padding: 0 1px; }
+.m .nores { text-align: center; padding: 48px 10px 0; color: var(--m-muted); font-size: 12px; }
+.m .nores b { display: block; color: var(--m-text); font-size: 13.5px; margin-bottom: 4px; }
+.m .back { color: var(--m-muted); font-size: 11.5px; font-weight: 500; margin-bottom: 4px; }
+.m .sh { font-size: 10px; font-weight: 600; color: var(--m-muted); letter-spacing: .06em; margin: 16px 0 4px; }
+.m .srow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--m-line); }
+.m .srow .ic { width: 26px; height: 26px; border-radius: 8px; background: var(--m-soft); display: grid; place-items: center; flex-shrink: 0; }
+.m .srow .ic svg { width: 14px; height: 14px; }
+.m .srow .tx { flex: 1; min-width: 0; }
+.m .srow .t { font-weight: 500; font-size: 13px; }
+.m .srow .d { color: var(--m-muted); font-size: 10.5px; margin-top: 1px; }
+.m .srow .chev { color: var(--m-muted); font-size: 15px; }
+.m .srow.out .t { color: var(--m-bad); }
+.m .srow.out { justify-content: center; }
+.m .srow.out .tx { flex: none; }
+.m .ver { text-align: center; color: var(--m-muted); font-size: 10px; margin-top: 18px; line-height: 1.6; }
+.m .mtotal { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.m .mcsv { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 8px; background: var(--m-bar); color: var(--m-bg); font-size: 11px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; }
+.m .mcsv svg { width: 12px; height: 12px; }
+.m .ni { position: relative; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--m-muted); margin-top: 3px; }
+.m .ni .q { width: 14px; height: 14px; border-radius: 50%; border: 1.2px solid var(--m-muted); display: grid; place-items: center; font-size: 9px; font-weight: 700; }
+.m .ni .q.on { background: var(--m-text); border-color: var(--m-text); color: var(--m-bg); }
+.m .ni-tip { position: absolute; left: 0; top: calc(100% + 8px); z-index: 2; width: 220px; padding: 8px 11px; border-radius: 10px; background: var(--m-text); color: var(--m-bg); font-size: 11px; line-height: 1.4; }
+.m .ni-tip::before { content: ""; position: absolute; top: -4px; left: 147px; width: 9px; height: 9px; background: var(--m-text); transform: rotate(45deg); }
+.m .clist { margin-top: 4px; }
+.m .clist div { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
+.m .clist b { width: 36px; font-weight: 600; }
+.m .clist span { flex: 1; }
+.m .clist .on span { font-weight: 600; }
+.m .xrow { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--m-line); }
+.m .xrow .t { font-weight: 600; font-size: 13px; }
+.m .xrow .d { color: var(--m-muted); font-size: 11px; margin-top: 2px; line-height: 1.4; min-height: 2.8em; } /* room for two lines, so the rows are even, as in the app on a phone */
+.m .switch { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--m-off); flex-shrink: 0; margin-left: auto; }
+.m .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.m .switch.on { background: var(--m-bar); }
+.m .switch.on::after { transform: translateX(16px); background: var(--m-bg); }
+.m .sk { height: 30px; border-radius: 8px; background: var(--m-soft); margin-top: 10px; }
+/* Sheets that slide up over the screen */
+.m .m-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--m-bg); border-radius: 18px 18px 0 0; padding: 16px 16px 18px; box-shadow: 0 -6px 22px rgba(0,0,0,.16); }
+.m.dark .m-sheet, body.mdark .m .m-sheet { box-shadow: 0 -6px 22px rgba(0,0,0,.5); border-top: 1px solid var(--m-line); }
+.m .m-sheet.under { opacity: .5; bottom: 120px; transform: scale(.96); }
+.m .m-confirm-t { font-size: 15px; font-weight: 700; }
+.m .m-confirm-b { color: var(--m-muted); font-size: 11.5px; margin-top: 5px; }
+.m .m-confirm-b + .m-confirm-b { margin-top: 6px; }
+.m .m-ref { margin-top: 10px; border: 1px solid var(--m-line); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; font-size: 12px; }
+.m .m-ref .c { color: var(--m-muted); font-size: 10.5px; margin-top: 1px; }
+.m .m-red { margin-top: 12px; background: var(--m-bad); color: #fff; border-radius: 10px; text-align: center; padding: 9px 0; font-weight: 600; font-size: 12.5px; }
+.m .m-save { margin-top: 12px; background: var(--m-bar); color: var(--m-bg); border-radius: 10px; text-align: center; padding: 9px 0; font-weight: 600; font-size: 12.5px; }
+.m .m-cancel { text-align: center; color: var(--m-muted); font-weight: 600; font-size: 12.5px; padding: 9px 0 0; }
+.m .m-undo { margin: auto 12px 10px; background: var(--m-bar); color: var(--m-bg); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.m .m-undo + .tabs { margin-top: 0; }
+.m .m-undo b { text-decoration: underline; text-underline-offset: 2px; }
+.m .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.18); z-index: 2; }
+
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wrap > header.hero, .wrap > nav.toc, .wrap > main { grid-column: 1; grid-row: auto; }
+  /* The rule moves from under the heading to under Contents, so it separates Contents from the guide */
+  .wrap > header.hero { border-bottom: none; padding-bottom: 0; }
+  .wrap > main { border-top: 1px solid var(--rule); }
+  nav.toc { position: static; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); padding: 14px 16px; margin: 28px 0; }
+  nav.toc ol { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  nav.toc li.part { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .boundary { grid-template-columns: 1fr; }
+  nav.toc ol { grid-template-columns: 1fr; }
+  h2 { font-size: 26px; }
+  .phone { width: 100%; }
+  figcaption { max-width: none; }
+  .figure-row.pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+/* Light / Dark switch, the same on all four pages: top right, beside the way home. The choice is remembered across the pages */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; min-height: 32px; }
+.topbar.solo { justify-content: flex-end; }
+.topbar .home-link { margin: 0; }
+.theme-switch { display: inline-flex; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--paper); }
+.theme-switch button { font: inherit; font-size: 13.5px; line-height: 1.4; border: 0; background: none; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.theme-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+</style>
+<script>
+/* Apply a remembered light or dark choice before the page is drawn; with none, the device's setting applies */
+(function () { try { var t = localStorage.getItem("hercules-pages-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body>
+<!-- Icons used by the mockups -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-summary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7l9 9-6 6-9-9V5zM8 9h.01"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M15.5 9.5a6 6 0 1 1-6 6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.430 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.160 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <header class="hero" id="overview">
+    <div class="topbar"><a class="home-link" href="../">← Hercules home</a><div class="theme-switch" role="group" aria-label="Light or dark page"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div></div>
+    <p class="eyebrow">HERCULES · USER GUIDE</p>
+    <h1>Hercules User Guide</h1>
+    <p class="lede"><b>Track expenses in your own words.</b> Describe what you spent, review the details Hercules suggests, then save it. Set category budgets and see where your money goes.</p>
+    <div class="meta">
+      <span><b>Works on:</b> phones, tablets and computers</span>
+      <span><b>Updated:</b> 19 December 2026</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#about">What is Hercules?</a></li>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#log">Recording an expense</a></li>
+      <li><a href="#writing">Describing expenses in your own words</a></li>
+      <li><a href="#today">Tracking daily budgets</a></li>
+      <li><a href="#fix">Editing and deleting expenses</a></li>
+      <li><a href="#history">Viewing expense history</a></li>
+      <li><a href="#summary">Understanding your spending summary</a></li>
+      <li><a href="#pace">Reading your spending pace</a></li>
+      <li><a href="#settings">Settings and preferences</a></li>
+      <li><a href="#categories">Managing categories and budgets</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <h2 id="about">What is Hercules?</h2>
+    <p>Hercules helps you record expenses and understand your spending. Describe a purchase in your own words. Hercules uses AI to suggest the amount, category and other details, which you can check before saving.</p>
+
+    <h2 id="start">Getting started</h2>
+    <p>To start using Hercules:</p>
+    <ol class="steps">
+      <li><span>Open the Hercules web app.</span></li>
+      <li><span>Tap <b>Sign in with Google</b> and use an account approved for access.</span></li>
+      <li><span>To open Hercules like an app, add it to your device's home screen from your browser menu.</span></li>
+    </ol>
+    <h3>Choosing your appearance</h3>
+    <p>In <b>Settings</b> → <b>Appearance</b>, choose <b>System</b>, <b>Light</b> or <b>Dark</b>. Hercules remembers your choice on this device.</p>
+
+    <h2 id="log">Recording an expense</h2>
+    <p>In <b>Log</b>, describe an expense and tap <b>Parse</b>. Check the suggested details, make any changes, then tap <b>Save expense</b>.</p>
+    <h3>Check the details</h3>
+    <p>Before saving, you can review or change:</p>
+    <ul class="plain">
+      <li>Amount and currency</li>
+      <li>Expense category</li>
+      <li>Merchant</li>
+      <li>Transaction date</li>
+      <li>Remarks</li>
+    </ul>
+    <p>Saved expenses appear on <b>Log</b>, <b>History</b> and <b>Summary</b>.</p>
+    <div class="figure-row pair">
+      <figure>
+        <div class="phone" data-screen="2.2"><div class="m">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$32.10</b></div>
+        </div>
+        <div class="body">
+          <div class="h">TODAY</div>
+          <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+          <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+          <div class="h">TODAY BY CATEGORY</div>
+          <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">1</span></span><span><strong>30.00</strong> <span class="of">of 16.67</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+          <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+        <figcaption><b>Describe it in your own words.</b> Hercules suggests the details for you to review.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" data-screen="2.4"><div class="m">
+        <div class="fade">
+          <div class="top">
+            <h5>Log an expense</h5>
+            <div class="sub">Saturday, 7 November</div>
+            <div class="input"><div class="txt">Lunch at Ya Kun for $4.50</div><span class="mx">×</span><div class="row"><span class="btn dim">Parse</span></div></div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="card-t">REVIEW BEFORE SAVING</div>
+          <div class="m-raw">“Lunch at Ya Kun for $4.50”</div>
+          <div class="amt"><span class="pick">SGD ▾</span><b>4.50</b></div>
+          <div class="field"><span>Category</span><span>Food &amp; Dining<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Merchant</span><span>Ya Kun<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Date</span><span>07/11/2026<svg class="ico"><use href="#i-cal"/></svg></span></div>
+          <div class="field"><span>Remarks</span><span><span class="ph">Optional</span><svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="m-save">Save expense</div>
+          <div class="m-cancel">Discard</div>
+        </div>
+      </div></div>
+        <figcaption><b>Review before saving.</b> Check the interpreted details and make any necessary changes before confirming the expense.</figcaption>
+      </figure>
+    </div>
+    <div class="callout"><b>A note on AI models:</b> Hercules supports natural-language expense parsing through its configured language model. You may be able to use a different supported model, although parsing quality and accuracy may vary.</div>
+
+    <h2 id="writing">Describing expenses in your own words</h2>
+    <p>Write a short note as you would say it. Include the amount and, when useful, the shop or service and date.</p>
+    <h3>Some examples</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Your entry</th><th>Amount</th><th>Category</th><th>Merchant</th></tr></thead>
+      <tbody>
+        <tr><td>Lunch at Ya Kun 4.50</td><td class="num">$4.50</td><td>Food &amp; Dining</td><td>Ya Kun</td></tr>
+        <tr><td>Grab home 14.20 yesterday</td><td class="num">$14.20</td><td>Transport</td><td>Grab</td></tr>
+        <tr><td>NTUC groceries $62.30 on 3 Nov</td><td class="num">$62.30</td><td>Groceries</td><td>NTUC</td></tr>
+        <tr><td>Movie with the kids last Saturday 38</td><td class="num">$38.00</td><td>Entertainment</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <h3>A few things to know</h3>
+    <ul class="plain">
+      <li><b>Dates:</b> If you leave out the date, Hercules uses today. You can also write a date such as "yesterday", "last Friday" or "3 November".</li>
+      <li><b>Currencies:</b> Your default currency is used unless you name another, such as "450 baht", "USD 120" or "€30". You can change it in the review card. Other currencies are saved but are not converted or included in totals and budgets.</li>
+      <li><b>Categories:</b> Hercules suggests a category from your list. If none fits, it suggests <b>Other</b>. You can change the suggestion before saving.</li>
+      <li><b>Remarks:</b> Add a note to help you remember the expense, such as "Dinner with friends".</li>
+    </ul>
+
+    <h2 id="today">Tracking daily budgets</h2>
+    <p>On <b>Log</b>, <b>Today by category</b> shows today's spending against each category's daily budget.</p>
+    <p>Tap a category or its bar to see today’s expenses. Only one category opens at a time.</p>
+    <h3>How to read the daily budget</h3>
+    <p>The daily budget is based on the monthly amount left and the days remaining in the month.</p>
+    <p>Spending less today leaves more for the days ahead. Spending more leaves less.</p>
+    <h3>Understanding the budget indicators</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><b>Daily budget</b> · $X left</td><td>You still have $X available to spend today.</td></tr>
+        <tr><td><b>Daily budget used</b> · $0.00 left</td><td>You have used today's entire allowance.</td></tr>
+        <tr><td><span class="amber">! Daily budget exceeded</span></td><td>Today's allowance has been exceeded, but the monthly budget has not.</td></tr>
+        <tr><td><b>Monthly budget used</b> · $0.00 left</td><td>The entire monthly budget has been used.</td></tr>
+        <tr><td><span class="red">! Monthly budget exceeded</span></td><td>Spending has exceeded the monthly budget.</td></tr>
+        <tr><td>Budget not set for this category</td><td>No monthly budget is set. Add one under <b>Settings</b> → <b>Categories &amp; budgets</b> if you want to track this category.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="figure-row">
+      <figure>
+        <div class="phone" data-screen="2.9"><div class="m">
+        <div class="top">
+          <h5>Log an expense</h5>
+          <div class="sub">Saturday, 7 November</div>
+          <div class="input"><div class="txt ph">e.g. Lunch at LJS for $4.50 yesterday</div><div class="row"><span class="btn dim">Parse</span></div></div>
+          <div class="spent"><span>Spent today</span><b>$177.10</b></div>
+        </div>
+        <div class="body">
+          <div class="h">TODAY BY CATEGORY</div>
+          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">1</span></span><span><strong>120.00</strong><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill over" style="width:100%"></div></div><div class="dn over"><span class="wm"><span>!</span></span>Monthly budget exceeded</div></div>
+          <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">2</span></span><span><strong>34.50</strong> <span class="of">of 16.67</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill warn" style="width:100%"></div></div><div class="dn warn"><span class="wm"><span>!</span></span>Daily budget exceeded</div></div>
+          <div class="cat"><div class="cat-top"><span>Groceries<span class="n">1</span></span><span><strong>12.50</strong> <span class="of">of 12.50</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pace dl"><b>Daily budget used</b> · $0.00 left</div></div>
+          <div class="cat"><div class="cat-top"><span>Health &amp; Medical<span class="n">1</span></span><span><strong>8.00</strong><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="pace nb">Budget not set for this category <span class="nbi">i</span></div></div>
+          <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
+        </div>
+        <div class="tabs" data-on="log"></div>
+      </div></div>
+        <figcaption><b>See today’s spending by category.</b> Tap a category to view its expenses.</figcaption>
+      </figure>
+    </div>
+    <div class="callout"><p><b>Log and Summary show different daily amounts.</b></p><p>On <b>Log</b>, the daily budget is an allowance for today. On <b>Summary</b>, “about $X/day” is a guide for each day left after today. They answer different questions.</p></div>
+
+    <h2 id="fix">Editing and deleting expenses</h2>
+    <p>Expense records can be updated or removed from either the <b>Log</b> or <b>History</b> screen.</p>
+    <h3>Editing an expense</h3>
+    <ol class="steps">
+      <li><span>Select the expense you want to change. The <b>Edit expense</b> card opens.</span></li>
+      <li><span>Update any of the available fields.</span></li>
+      <li><span>Tap <b>Save</b> to apply your changes.</span></li>
+    </ol>
+    <p>Updated expenses are marked with an <b>edited</b> indicator so you can distinguish them from records that have not been modified.</p>
+    <div class="figure-row pair"><figure><div class="phone" data-screen="4.1"><div class="m">
+        <div class="top">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div>
+        </div>
+        <div class="body">
+          <div class="day">SAT, 7 NOV</div>
+          <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+          <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm">Golden Village</div><div class="c">Entertainment<span class="edited">edited</span></div></div><div class="a">80.00</div></div>
+          <div class="item"><div><div class="nm">Saizeriya</div><div class="c">Food &amp; Dining</div></div><div class="a">35.00</div></div>
+          <div class="day">THU, 5 NOV</div>
+          <div class="item"><div><div class="nm">Polyclinic</div><div class="c">Health &amp; Medical</div></div><div class="a">45.00</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div><figcaption><b>Tap any expense to edit it.</b> Expenses you've changed show an <b>edited</b> tag.</figcaption></figure><figure><div class="phone" data-screen="3.1"><div class="m">
+        <div class="fade">
+          <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="card-t">EDIT EXPENSE</div>
+          <div class="m-raw">“saizeriya dinner 35”</div>
+          <div class="amt"><span class="pick">SGD ▾</span><b>35.00</b></div>
+          <div class="field"><span>Category</span><span>Food &amp; Dining<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Merchant</span><span>Saizeriya<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Date</span><span>06/11/2026<svg class="ico"><use href="#i-cal"/></svg></span></div>
+          <div class="field"><span>Remarks</span><span>Dinner with Mum<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="acts"><span class="btn red">Delete</span><span class="r"><span class="btn ghost">Cancel</span><span class="btn">Save</span></span></div>
+        </div>
+      </div></div><figcaption><b>Keep your records accurate.</b> Open any expense to update its details, add remarks or remove the record.</figcaption></figure></div>
+    <h3>Deleting an expense</h3>
+    <ol class="steps">
+      <li><span>Open the expense you want to remove.</span></li>
+      <li><span>Tap <b>Delete</b>.</span></li>
+      <li><span>Review the confirmation message.</span></li>
+      <li><span>Tap <b>Delete expense</b> to proceed.</span></li>
+    </ol>
+    <p>The expense is removed from <b>History</b> and <b>Summary</b>.</p>
+    <h3>Undoing a deletion</h3>
+    <p>Accidentally deleted an expense? Hercules displays a notification with an <b>Undo</b> option for approximately five seconds after deletion. Tap on <b>Undo</b> within that period to restore the expense.</p>
+    <div class="figure-row pair">
+      <figure>
+        <div class="phone" data-screen="3.3"><div class="m">
+        <div class="fade">
+          <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div></div>
+          <div class="body">
+            <div class="day">SAT, 7 NOV</div>
+            <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+            <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="m-confirm-t">Delete this expense?</div>
+          <div class="m-confirm-b">It will be removed from History and Summary.</div>
+          <div class="m-ref"><div><div>Saizeriya</div><div class="c">Food &amp; Dining · 6 Nov</div></div><b>$35.00</b></div>
+          <div class="m-red">Delete expense</div>
+          <div class="m-cancel">Cancel</div>
+        </div>
+      </div></div>
+        <figcaption><b>Delete with confidence.</b> A confirmation step helps prevent accidental removal of expense records.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" data-screen="3.4"><div class="m">
+        <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div><div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div></div>
+        <div class="body">
+          <div class="day">SAT, 7 NOV</div>
+          <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+          <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm">Golden Village</div><div class="c">Entertainment</div></div><div class="a">80.00</div></div>
+          <div class="day">THU, 5 NOV</div>
+          <div class="item"><div><div class="nm">Polyclinic</div><div class="c">Health &amp; Medical</div></div><div class="a">45.00</div></div>
+        </div>
+        <div class="m-undo"><span>Expense deleted</span><b>Undo</b></div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+        <figcaption><b>Changed your mind? Undo it.</b> Restore a deleted expense with a single tap while the undo notification is available.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="history">Viewing expense history</h2>
+    <p>The <b>History</b> screen provides a chronological record of your expenses, organised by month and grouped by day.</p>
+    <h3>Browsing previous months</h3>
+    <p>Use the arrows either side of the month name, below the <b>History</b> heading, to switch between months. Tap on any expense item to view, edit or delete it.</p>
+    <h3>Searching for expenses</h3>
+    <p>Use the search box to find expenses within the currently selected month. For example, entering "Grab" displays matching transactions.</p>
+    <p>Hercules also calculates the combined amount of the matching expenses, making it easier to see how much you have spent on a particular merchant or item. Search results highlight the matching records and display their combined total.</p>
+    <div class="figure-row pair">
+      <figure>
+        <div class="phone" data-screen="4.1"><div class="m">
+        <div class="top">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div>
+        </div>
+        <div class="body">
+          <div class="day">SAT, 7 NOV</div>
+          <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
+          <div class="item"><div><div class="nm">MRT</div><div class="c">Transport</div></div><div class="a">2.10</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm">Golden Village</div><div class="c">Entertainment<span class="edited">edited</span></div></div><div class="a">80.00</div></div>
+          <div class="item"><div><div class="nm">Saizeriya</div><div class="c">Food &amp; Dining</div></div><div class="a">35.00</div></div>
+          <div class="day">THU, 5 NOV</div>
+          <div class="item"><div><div class="nm">Polyclinic</div><div class="c">Health &amp; Medical</div></div><div class="a">45.00</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+        <figcaption><b>Your spending history, organised.</b> Browse expenses by month and day, with each transaction showing its category and amount.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" data-screen="4.2"><div class="m">
+        <div class="top">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="q">grab</span><span class="mx">×</span></div>
+        </div>
+        <div class="body">
+          <div class="mcount"><span>3 results</span><b>$52.80</b></div>
+          <div class="day">SUN, 8 NOV</div>
+          <div class="item"><div><div class="nm"><mark>Grab</mark></div><div class="c">Transport</div></div><div class="a">26.40</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm"><mark>Grab</mark></div><div class="c">Transport</div></div><div class="a">18.90</div></div>
+          <div class="day">MON, 2 NOV</div>
+          <div class="item"><div><div class="nm"><mark>Grab</mark></div><div class="c">Transport</div></div><div class="a">7.50</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+        <figcaption><b>Find expenses quickly.</b> Search within the selected month and see the combined value of matching transactions.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="summary">Understanding your spending summary</h2>
+    <p>The <b>Summary</b> screen gives you an overview of your monthly spending. You can switch between the current month and the previous month to compare your expenditure.</p>
+    <h3>What does Summary show?</h3>
+    <ul class="plain">
+      <li><b>Total spending:</b> the total amount spent during the selected month.</li>
+      <li><b>Spending by category:</b> see how much you have spent in each expense category, alongside its corresponding budget where one has been configured.</li>
+      <li><b>Share of spend:</b> a pie chart showing how your expenditure is distributed across categories. This helps you identify which categories account for the largest proportion of your spending.</li>
+      <li><b>Spending pace:</b> for the current month, budgeted categories also display spending-pace indicators. These help you understand whether your spending is ahead of or behind the expected budget rate.</li>
+    </ul>
+    <h3>Monthly budget management</h3>
+    <p>You can configure a category's budget (for expense categories with no defined budget) directly from the <b>Summary</b> screen by selecting a category without a budget and tapping on the tooltip link <b>Set a budget for…</b>. Alternatively, category budgets can be managed under <b>Settings</b> → <b>Categories &amp; budgets</b>.</p>
+    <h3>Exporting your expenses</h3>
+    <p>Tap the <b>CSV</b> button to download the expenses for the selected month. The exported file can be opened in spreadsheet applications for further analysis or record-keeping.</p>
+    <div class="figure-row pair">
+      <figure>
+        <div class="phone" data-screen="5.1"><div class="m">
+        <div class="top">
+          <h5>Summary</h5>
+          <div class="seg"><span class="on">November</span><span>October</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
+        </div>
+        <div class="body">
+          <div class="cat"><div class="cat-top"><span>Rent<span class="n">1</span></span><span><strong>2,000.00</strong> <span class="of">of 2,000.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace"><b>Budget used</b> · $0.00 left</div></div>
+          <div class="cat"><div class="cat-top"><span>Shopping<span class="n">1</span></span><strong>640.00</strong></div><div class="pace nb">Budget not set for this category <span class="nbi">i</span></div></div>
+          <div class="cat open"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span><svg class="chev"><use href="#i-chev-up"/></svg></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
+            <div class="chart"><svg viewBox="0 0 359 200" role="img" aria-label="Burn-up chart: $210 spent by 7 November against $116.67 expected">
+              <line x1="6" x2="353" y1="176" y2="176" stroke="var(--m-muted)" stroke-opacity=".5"/>
+              <line x1="6" x2="353" y1="36.7" y2="36.7" stroke="var(--m-muted)" stroke-opacity=".35"/>
+              <text x="353" y="31.7" text-anchor="end" font-size="10.5" fill="var(--m-muted)">Budget 500</text>
+              <line x1="6" y1="176" x2="353" y2="36.7" stroke="var(--m-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="87" x2="87" y1="16" y2="176" stroke="var(--m-muted)" stroke-opacity=".7"/>
+              <text x="87" y="13" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">Today</text>
+              <path d="M6 176 L17.6 176 L17.6 170.8 L29.1 170.8 L29.1 161.9 L40.7 161.9 L40.7 155 L52.3 155 L52.3 143.5 L63.8 143.5 L63.8 135.6 L75.4 135.6 L75.4 125.9 L87 125.9 L87 117.5 L87 176 Z" fill="var(--m-warn)" fill-opacity=".09"/>
+              <path d="M6 176 L17.6 176 L17.6 170.8 L29.1 170.8 L29.1 161.9 L40.7 161.9 L40.7 155 L52.3 155 L52.3 143.5 L63.8 143.5 L63.8 135.6 L75.4 135.6 L75.4 125.9 L87 125.9 L87 117.5" fill="none" stroke="var(--m-warn)" stroke-width="2" stroke-linejoin="round"/>
+              <text x="13.6" y="192" text-anchor="start" font-size="10.5" fill="var(--m-muted)">1 Nov</text>
+              <text x="121.7" y="192" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">10</text>
+              <text x="237.3" y="192" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">20</text>
+              <text x="353" y="192" text-anchor="end" font-size="10.5" fill="var(--m-muted)">30</text>
+              <circle cx="87" cy="117.5" r="4.5" fill="var(--m-warn)" stroke="var(--m-soft)" stroke-width="2"/>
+              <text x="96" y="110.5" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--m-text)">$210.00</text>
+            </svg></div>
+          </div>
+        </div>
+        <div class="tabs" data-on="summary"></div>
+      </div></div>
+        <figcaption><b>Your monthly spending at a glance.</b> See total expenditure, category budgets and remaining daily allowances. Select a category to explore its spending pace, or export the month's expenses to <b>CSV</b>.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" data-screen="5.3"><div class="m">
+        <div class="top">
+          <h5>Summary</h5>
+          <div class="seg"><span class="on">November</span><span>October</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
+        </div>
+        <div class="body">
+          <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div></div>
+          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>128.00</strong> <span class="of">of 100.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace bad"><b>Over budget by $28.00</b></div></div>
+          <div class="cat"><div class="cat-top"><span>Transport<span class="n">3</span></span><span><strong>30.00</strong> <span class="of">of 150.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill" style="width:20%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace"><b>On pace</b> · $120.00 left, about $5.22/day</div></div>
+          <div class="h" style="margin-top:20px">SHARE OF SPEND</div>
+          <div class="m-pie"><svg viewBox="0 0 100 100" role="img" aria-label="Share of spend pie chart"><path d="M50 50 L50.00 0.00 A50 50 0 1 1 13.97 84.67 Z" fill="var(--m-pie-1)"/><path d="M50 50 L13.97 84.67 A50 50 0 0 1 6.04 26.18 Z" fill="var(--m-pie-2)"/><path d="M50 50 L6.04 26.18 A50 50 0 0 1 19.35 10.49 Z" fill="var(--m-pie-3)"/><path d="M50 50 L19.35 10.49 A50 50 0 0 1 30.20 4.09 Z" fill="var(--m-pie-4)"/><path d="M50 50 L30.20 4.09 A50 50 0 0 1 38.27 1.40 Z" fill="var(--m-pie-5)"/><path d="M50 50 L38.27 1.40 A50 50 0 0 1 50.00 0.00 Z" fill="var(--m-pie-rest)"/></svg><ul><li><span class="sw" style="background:var(--m-pie-1)"></span><span class="nm">Rent</span><span class="pct">63%</span></li><li><span class="sw" style="background:var(--m-pie-2)"></span><span class="nm">Shopping</span><span class="pct">20%</span></li><li><span class="sw" style="background:var(--m-pie-3)"></span><span class="nm">Food &amp; Dining</span><span class="pct">7%</span></li><li><span class="sw" style="background:var(--m-pie-4)"></span><span class="nm">Entertainment</span><span class="pct">4%</span></li><li><span class="sw" style="background:var(--m-pie-5)"></span><span class="nm">Utilities</span><span class="pct">3%</span></li><li><span class="sw" style="background:var(--m-pie-rest)"></span><span class="nm">Everything else (3)</span><span class="pct">4%</span></li></ul></div>
+        </div>
+        <div class="tabs" data-on="summary"></div>
+      </div></div>
+        <figcaption><b>Know where you stand.</b> Spending indicators show whether each category is on pace, ahead of its expected spending rate or over its monthly budget.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="pace">Reading your spending pace</h2>
+    <p>Summary compares your spending with an even pace across the month. The indicators show whether you are close to, ahead of or behind that pace.</p>
+    <p></p>
+    <h3>What the indicators mean</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><b>On pace</b></td><td>Your spending is close to the expected pace for this point in the month.</td></tr>
+        <tr><td><span class="amber">$X over pace</span></td><td>You have spent $X more than the expected amount by today.</td></tr>
+        <tr><td><b>$X under pace</b></td><td>You have spent $X less than the expected amount.</td></tr>
+        <tr><td><b>Budget used</b></td><td>You have used the entire monthly budget.</td></tr>
+        <tr><td><span class="red">Over budget by $X</span></td><td>Your spending has exceeded the monthly budget.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Amber means spending is ahead of pace but still within the monthly budget. Red means the monthly budget has been exceeded. Pace is a guide, not a prediction, and counts expenses in your default currency.</p>
+    <h3>Amount left</h3>
+    <p>The indicator can also show how much of the budget remains and an approximate daily amount for the rest of the month.</p>
+    <h3>See the daily details</h3>
+    <p>A budgeted category on <b>Summary</b> opens a chart comparing actual spending with the expected pace. It marks today and lets you inspect individual days:</p>
+    <ul class="plain">
+      <li><b>Solid line:</b> your spending so far.</li>
+      <li><b>Dashed line:</b> the expected pace.</li>
+      <li><b>Today marker:</b> where you are in the month.</li>
+    </ul>
+    <p>Touch or drag across the chart to see a day’s figures. Expand <b>Daily figures</b> to see them in a table.</p>
+    <div class="callout"><b>Ahead of pace does not always mean over budget.</b> A large early-month expense, such as rent, can put a category ahead of pace without exceeding its monthly budget.</div>
+
+    <h2 id="settings">Settings and preferences</h2>
+    <p>Use <b>Settings</b> to manage:</p>
+    <ul class="plain">
+      <li><b>Categories &amp; budgets:</b> organise categories and set monthly budgets.</li>
+      <li><b>Currency:</b> choose your default currency. Totals and budgets use it. Other currencies are not converted or included.</li>
+      <li><b>Appearance:</b> choose <b>System</b>, <b>Light</b> or <b>Dark</b>. Hercules remembers your choice on this device.</li>
+      <li><b>Experimental features:</b> try optional features and themes.</li>
+      <li><b>Account:</b> see the signed-in account or sign out.</li>
+    </ul>
+    <div class="figure-row pair">
+      <figure>
+        <div class="phone" data-screen="6.1"><div class="m">
+        <div class="top"><h5>Settings</h5></div>
+        <div class="body">
+          <div class="sh">SPENDING</div>
+          <div class="srow"><span class="ic"><svg><use href="#i-tag"/></svg></span><span class="tx"><div class="t">Categories &amp; budgets</div><div class="d">14 categories · 5 with a budget</div></span><span class="chev">›</span></div>
+          <div class="srow"><span class="ic"><svg><use href="#i-coin"/></svg></span><span class="tx"><div class="t">Currency</div><div class="d">SGD · Singapore dollar</div></span><span class="chev">›</span></div>
+          <div class="sh">APPEARANCE</div>
+          <div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
+          <div class="sh">EXPERIMENTAL</div>
+          <div class="srow"><span class="ic"><svg><use href="#i-flask"/></svg></span><span class="tx"><div class="t">Experimental features</div><div class="d">2 of 9 on</div></span><span class="chev">›</span></div>
+          <div class="sh">ACCOUNT</div>
+          <div class="srow"><span class="ic"><svg><use href="#i-user"/></svg></span><span class="tx"><div class="t">Signed in</div><div class="d">you@gmail.com</div></span></div>
+          <div class="srow out"><span class="tx"><div class="t">Sign out</div></span></div>
+          <div class="ver">Version X.Y.Z (abc1234)<br>Last updated DD Mon YYYY, HH:MM</div>
+        </div>
+        <div class="tabs" data-on="settings"></div>
+      </div></div>
+        <figcaption><b>Make Hercules your own.</b> Manage your categories and budgets, choose your default currency and appearance, and configure experimental features.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" data-screen="6.2"><div class="m">
+        <div class="top"><h5>Settings</h5></div>
+        <div class="body fade">
+          <div class="sh">SPENDING</div>
+          <div class="srow"><span class="tx"><div class="t">Categories &amp; budgets</div><div class="d">14 categories · 5 with a budget</div></span><span class="chev">›</span></div>
+          <div class="srow"><span class="tx"><div class="t">Currency</div><div class="d">SGD · Singapore dollar</div></span><span class="chev">›</span></div>
+          <div class="sh">APPEARANCE</div>
+          <div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="m-confirm-t">Sign out?</div>
+          <div class="m-confirm-b">You'll need to sign in with Google again to use Hercules on this device. Your expenses stay safe in your account.</div>
+          <div class="m-red">Sign out</div>
+          <div class="m-cancel">Cancel</div>
+        </div>
+      </div></div>
+        <figcaption><b>Sign out confirmation.</b> Confirm before signing out.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="categories">Managing categories and budgets</h2>
+    <p>Go to <b>Settings</b> → <b>Categories &amp; budgets</b> to organise categories and set monthly budgets.</p>
+    <h3>Adding a category</h3>
+    <ol class="steps">
+      <li><span>Tap <b>Add category</b>.</span></li>
+      <li><span>Enter the category name.</span></li>
+      <li><span>Optionally, specify a monthly budget.</span></li>
+      <li><span>Save your changes.</span></li>
+    </ol>
+    <p>The category is ready to use when you record an expense.</p>
+    <h3>Renaming a category</h3>
+    <p>Open a category to change its name. The new name also appears on past expenses.</p>
+    <h3>Setting or changing a budget</h3>
+    <p>Open a category and enter a monthly budget in your default currency. Leave it blank if you do not want to track a budget. Budgeted categories show more detail on <b>Log</b> and <b>Summary</b>.</p>
+    <p>The <b>Monthly budget total</b> beside <b>Add category</b> adds up the budgets you’ve set for active categories. It shows the total in your default currency.</p>
+    <h3>Retiring a category</h3>
+    <p>Open the category and tap <b>Retire</b>. It will not appear in new expenses, and past expenses keep the category. You can tap <b>Undo</b> in the notification shortly after retiring it.</p>
+    <h3>Restoring a retired category</h3>
+    <p>Open the <b>Retired</b> section and tap <b>Restore</b> to use a category again.</p>
+    <h3>Special category: Other</h3>
+    <p><b>Other</b> is for expenses that do not fit another category. It cannot be renamed or retired.</p>
+    <div class="figure-row">
+      <figure>
+        <div class="phone" data-screen="7.1"><div class="m">
+        <div class="top">
+          <div class="back">‹ Settings</div>
+          <h5>Categories &amp; budgets</h5>
+          <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
+          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
+        </div>
+        <div class="body">
+          <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>
+          <div class="cat-row"><span>Transport</span><span class="set">150.00</span></div>
+          <div class="cat-row"><span>Groceries</span><span class="set">400.00</span></div>
+          <div class="cat-row"><span>Entertainment</span><span class="set">100.00</span></div>
+          <div class="cat-row"><span>Utilities</span><span>No budget</span></div>
+          <div class="cat-row"><span>Health &amp; Medical</span><span>No budget</span></div>
+          <div class="cat-row"><span>Rent</span><span class="set">2,000.00</span></div>
+          <div class="cat-row"><span>Other</span><span>No budget</span></div>
+          <div class="mretired"><span>RETIRED (1)</span><span>SHOW</span></div>
+        </div>
+        <div class="tabs" data-on="settings"></div>
+      </div></div>
+        <figcaption><b>Organise spending your way.</b> Set budgets and check the <b>Monthly budget total</b>.</figcaption>
+      </figure>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* Light / Dark switch: shows the page's current look, and remembers a choice for all four pages */
+(function () {
+  var root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)");
+  var buttons = document.querySelectorAll("[data-theme-choice]");
+  function show() {
+    var now = root.dataset.theme || (dark.matches ? "dark" : "light");
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeChoice === now)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.theme = b.dataset.themeChoice;
+      try { localStorage.setItem("hercules-pages-theme", b.dataset.themeChoice); } catch (e) {}
+      show();
+    });
+  });
+  dark.addEventListener("change", show);
+  show();
+})();
+</script>
+<script>
+// Tab bars: <div class="tabs" data-on="log"> becomes the four tabs with one highlighted
+const TABS = [["log", "Log"], ["history", "History"], ["summary", "Summary"], ["settings", "Settings"]];
+document.querySelectorAll(".tabs[data-on]").forEach((bar) => {
+  bar.innerHTML = TABS.map(([id, label]) =>
+    `<span${id === bar.dataset.on ? ' class="on"' : ""}><svg><use href="#i-${id}"/></svg>${label}</span>`).join("");
+});
+</script>
+</body>
+</html>

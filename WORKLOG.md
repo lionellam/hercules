@@ -5125,6 +5125,11 @@ Last updated: 19 December 2026
 - **Lesson:** when reviewing another agent's commits, check who they're signed as, not only what they change.
 - Only documents changed, so the app version stays at 1.26.0.
 
+## 19 December 2026 — User Guide Copy Refresh Mock
+
+- Created `design/user-guide-copy-refresh-mockup.html` as a standalone preview of the proposed plain-language edits. It shortens introductory and instructional copy, removes repeated explanations, and keeps key product terms and safety-relevant distinctions clear.
+- Opened the mock in the local browser for review. The User Guide source document was not changed; implementation awaits the owner's review.
+
 ## 19 December 2026 — Log Tab Budget Warning Fade Mock
 
 - Prepared `design/log-tab-budget-warning-fade-mockup.html` to show Option A, scoped to **Log Screen Tabs**: warnings fade the first time **By category** is shown after a budget is exceeded, then stay visible when the user switches away and returns. Classic Light and Dark appearances are included; the tabs-off behavior is unchanged.
