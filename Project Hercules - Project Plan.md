@@ -1,7 +1,7 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.24 · Draft
+Version 0.25 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -34,6 +34,7 @@ Produced with AI Assistance (Claude Code)
 | 0.22 | 2026-12-15 | Lionel Lam | Integrity check: the parse limit is worded as in the Specification (any 24 hours) |
 | 0.23 | 2026-12-16 | Lionel Lam | The Experimental features line names Log Screen Tabs too (1.23.0) |
 | 0.24 | 2026-12-19 | Lionel Lam | Integrity check: Budget Tracking includes the total of the monthly budgets (1.26.0) and tapping a category on the Log screen to list today's expenses in it (1.25.0) |
+| 0.25 | 2026-12-19 | Lionel Lam | Accuracy review: inviting someone takes two steps, the allow-list and Google Cloud's test users; the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Budget Tracking is split by screen |
 
 ---
 
@@ -55,7 +56,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - Provide private, per-account data for a small group of invited users
 - Keep running costs minimal (model usage under US$5 per month; hosting on free tiers)
 - Achieve reliable parsing (target: less than 10% of entries require manual correction)
-- Demonstrate the viability of the CPMAI framework in conceiving of and developing cognitive projects
+- Put the CPMAI (Cognitive Project Management for AI) methodology into practice on a real project; it is the method behind the PMI-CPMAI (PMI Certified Professional in Managing AI) certification
 
 ## 4. Product Vision
 
@@ -83,7 +84,11 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **Review Card** — editable review step, opened over the Log screen, before data is committed to the database
 - **Expense Storage** — structured, queryable storage of logged expenses, scoped per user; edits and soft deletes supported, with a confirmation before deleting and Undo afterwards
 - **History & Summary** — month-by-month list of expenses with a search for the month shown, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
-- **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, with the total of those budgets on the Categories & budgets page, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget, and tapping any category lists today's expenses in it; the experimental Daily Budget Alerts show an alert when a category nears or goes over it
+- **Budget Tracking** — an optional monthly budget for each category, and tracking against it:
+  - **Categories & budgets** (in Settings) — set or change any budget, and see the total of them all; a category without one can also be given a budget from Summary or Log
+  - **Summary** — the current month's spending against each budget, with spending pace: a marker for the amount expected by today, a note, and a burn-up chart for each budgeted category
+  - **Log** — Today by category measures today's spending in each budgeted category against a daily budget; tapping any category lists today's expenses in it
+  - **Daily Budget Alerts** (experimental) — an alert when a category nears or goes over its daily budget, or goes over its monthly budget
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version
@@ -98,21 +103,32 @@ Phased and iterative, as follows:
 Python CLI with natural language parsing working end-to-end via a local model (Phi-4 via Ollama), with a confirmation step, local SQLite storage, history and summary views. Proved out the core parsing approach.
 - **Phase 2 — Web App v1 (complete — live since 1 November 2026; released as version 1.0.0 on 9 November)**
 Google sign-in with allow-list; Log screen with inline confirmation card (*since 1.3.0, a sheet over the Log screen*); History (month-by-month, with edit and soft delete); Summary (current and previous month). Installable as a PWA. One-off import of existing CLI data.
-- **Phase 3 — Budgets & Queries**
-Budget definitions by category (a simple monthly budget per category was delivered early, in November 2026), and the ability to query/report on spending via natural language or simple views. Spending pace on Summary and searching History by month were also delivered early, in November 2026. Daily budgets on the Log screen and the experimental Daily Budget Alerts followed, in November and December 2026.
-- **Phase 4 — Polish**
-Allow-list administration and other refinements based on use. Category management (including retiring and restoring) and the monthly CSV export were delivered early, in November 2026.
+- **Phase 3 — Budgets & Queries (partly delivered)**
+Budgets by category, and ways to ask about spending.
+  - **Delivered early, November–December 2026:** a monthly budget per category and the total of those budgets, spending pace on Summary, searching History by month, daily budgets on the Log screen, and the experimental Daily Budget Alerts
+  - **Still to do:** budget history (only the current amount is kept, so past months aren't compared with a budget), and asking about spending in plain language
+- **Phase 4 — Polish (partly delivered)**
+Allow-list administration, and other refinements based on use.
+  - **Delivered early, November–December 2026:** managing categories, including retiring and restoring them; the monthly CSV download; a default currency for each person; and the other experimental features (see Section 5), including the five themes
+  - **Still to do:** a screen for managing the allow-list
 
 ## 7. Risks, Dependencies and Open Questions
 
 - How should multi-item entries in a single input be handled (e.g. "coffee $4 and lunch $12")?
 - Parsing reliability is dependent on the chosen language model's performance on free-form, informal text
-- Expense text is sent to a cloud model provider (Anthropic) for parsing, and, with the experimental Intelligent Merchant Selection on, this month's and last month's merchant names — accepted, on the basis that API data is not used for training
+- Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training:
+  - **Every time:** the text typed, and the names of the person's active categories, so the model can pick one
+  - **Only with the experimental Intelligent Merchant Selection on:** the merchant names from this month and last month
 - Dependency on third-party services: Anthropic (model), Vercel (hosting), Neon (database), Google (sign-in)
+- Losing data — everyone's expenses are in one Neon database, with no separate backup. *Open: decide whether to keep regular backups, and where*
+  - **What helps now:** a deleted expense stays in the database and can be recovered. Neon's free plan can also restore the database to an earlier point, but only up to 6 hours back (Neon's published limit, checked 19 December 2026)
+  - **What's missing:** a mistake noticed later than that, or losing the Neon account, could lose everything. The CSV download isn't a full backup: it covers one person's expenses, for this month or last month only
 - Model usage costs — mitigated by a US$5 monthly spend limit on the Anthropic account and a limit of 100 parses per user in any 24 hours
 - Users need a Google account to sign in
 - Security of user data and API keys — addressed by a security review on 20 November 2026, which found access checks, database queries and secret handling sound; security headers and a framework update followed in 1.5.1 (Architecture decision 41). Two low-priority hardening items are set aside
-- The allow-list is managed manually (an `allowed_emails` database table, using `npm run allow`) until an administration screen is built
+- Inviting someone is done by hand, in two places, and they can't sign in until both are done:
+  - **Hercules' allow-list** — an `allowed_emails` database table, managed with `npm run allow` until an administration screen is built
+  - **Google Cloud's test users** — needed while the app's Google sign-in is in "Testing" mode, which allows up to 100 people
 - Vercel's free Hobby plan is intended for personal, non-commercial use — terms confirmed on 2 November 2026 as suitable for a private family app
 
 ## 8. Review Checkpoints

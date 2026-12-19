@@ -1,7 +1,7 @@
 # Project Hercules — Architecture
 
 ```
-Version 1.33 · Draft
+Version 1.34 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -143,6 +143,7 @@ Produced with AI Assistance (Claude Code)
 | 1.31 | 2026-12-18 | Lionel Lam | Document integrity check: decision 62 gives the column headings' weight as 700, as in the app |
 | 1.32 | 2026-12-18 | Lionel Lam | Decision 63: show the monthly budget total from the active category list (1.26.0) |
 | 1.33 | 2026-12-19 | Lionel Lam | Decision 61: clear the one-time budget warning fade when leaving By category, only with Log Screen Tabs on (1.26.1) |
+| 1.34 | 2026-12-19 | Lionel Lam | Decision 4: clarified that the names of the person's active categories are sent with each entry (no change to the app) |
 
 ---
 
@@ -203,7 +204,7 @@ Decisions are numbered in the order they were made and grouped here by topic, so
 
 | # | Decision | Reason |
 |---|---|---|
-| 4 | **Expense text may be sent to a cloud model provider**, using a provider whose API data is not used for training | Enables a hosted app without running inference at home. Accepted trade-off against the earlier local-only privacy stance. *Updated 20 November 2026 (1.5.0):* with the experimental Intelligent Merchant Selection switched on, the merchant names from the current month's expenses are sent with each entry too (decision 40). *Updated 22 November 2026 (1.5.6):* this month's and last month's merchant names |
+| 4 | **Expense text may be sent to a cloud model provider**, using a provider whose API data is not used for training | Enables a hosted app without running inference at home. Accepted trade-off against the earlier local-only privacy stance. *Updated 20 November 2026 (1.5.0):* with the experimental Intelligent Merchant Selection switched on, the merchant names from the current month's expenses are sent with each entry too (decision 40). *Updated 22 November 2026 (1.5.6):* this month's and last month's merchant names. *Clarified 19 December 2026:* the names of the person's active categories have always been sent with each entry too, so the model can pick one |
 | 5 | **Anthropic, Claude Haiku 5.5** (`claude-haiku-5-5`), with structured outputs | Fast and inexpensive (US$0.10 / US$0.50 per million input/output tokens); simple extraction is well within its abilities; structured outputs guarantee valid JSON, removing parse failures seen with the local model. Swapping models later is a configuration change. Gemini's free tier was considered (26 Oct 2026) but not chosen: its terms allow free-tier inputs to be used to improve Google's products, conflicting with decision 4, while Haiku's expected cost is only around US$0.10/month |
 | 6 | **Cloud model only** for the web app | A cloud-hosted app cannot reach Ollama on a home machine. The parser code is kept tidy enough to add another backend later |
 | 7 | **Cost guards:** US$5/month spend limit on the Anthropic account; 100 parses per user in any 24 hours in the app | Normal use costs cents per month; the limits protect against bugs or misuse |

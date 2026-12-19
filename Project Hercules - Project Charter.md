@@ -3,8 +3,8 @@
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.18 · Draft
-Last Reviewed: 15 December 2026
+Version 0.19 · Draft
+Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -30,6 +30,7 @@ Produced with AI Assistance (Claude Code)
 | 0.16 | 2026-11-22 | Lionel Lam | Constraints: Intelligent Merchant Selection sends this month's and last month's merchant names (1.5.6) |
 | 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Phase 3 notes daily budgets on the Log screen and the experimental Daily Budget Alerts, delivered early; the data model points to Specification Section 5 for the full schema |
 | 0.18 | 2026-12-15 | Lionel Lam | Accuracy review: title added; the dashboard non-goal notes the daily budget bars and Daily Budget Alerts, delivered early; the core flow covers any device and the review card; the data model is no longer marked proposed; small wording fixes |
+| 0.19 | 2026-12-19 | Lionel Lam | Accuracy review: the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Phase 2 gives the release date of version 1.0.0 |
 
 ---
 
@@ -42,7 +43,7 @@ Produced with AI Assistance (Claude Code)
 
 A hosted, mobile-first web app for logging and tracking personal expenses in plain language. Access is invite-only, for family members and close friends, with each person's data private to their own account. A cloud-hosted language model acts as the Natural Language Interface.
 
-The objectives of this project are to address a personal need to manage and track individual expenses and budgets, and to validate the feasibility of the CPMAI framework in a real cognitive project. The Phase 1 proof of concept (a Python CLI using a locally-hosted model, Phi-4 via Ollama) validated the natural language parsing approach; the web app moves inference to a cloud model for reliability, speed, and ease of hosting.
+The objectives of this project are to address a personal need to manage and track individual expenses and budgets, and to apply, in a real project, the CPMAI (Cognitive Project Management for AI) methodology, which the PMI-CPMAI (PMI Certified Professional in Managing AI) certification is based on. The Phase 1 proof of concept (a Python CLI using a locally-hosted model, Phi-4 via Ollama) validated the natural language parsing approach; the web app moves inference to a cloud model for reliability, speed, and ease of hosting.
 
 ## 2. Problem Statement
 
@@ -111,14 +112,21 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - How to handle multi-item entries in a single input?
 - ~~Finalize the fixed category taxonomy~~ — *Resolved: categories are per-user and extensible; new users are seeded with a starter list. See spec for details.*
 - ~~Containerize the app, or run natively on the home server?~~ — *Resolved: hosted on Vercel; self-hosting is a non-goal for now.*
-- Expense text is sent to a cloud model provider (Anthropic) for parsing, and, with the experimental Intelligent Merchant Selection on, this month's and last month's merchant names — accepted, on the basis that API data is not used for training
+- Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training:
+  - **Every time:** the text typed, and the names of the person's active categories, so the model can pick one
+  - **Only with the experimental Intelligent Merchant Selection on:** the merchant names from this month and last month
 - Dependency on third-party services (Anthropic, Vercel, Neon, Google)
+- Losing data: everyone's expenses are in one Neon database, with no separate backup, and Neon's free plan can only restore the last 6 hours. Should there be regular backups, and where? (details in the Project Plan, Section 7)
 - Users need a Google account to sign in
 - ~~Security risks — how do we protect user data and API keys adequately?~~ — *Addressed (20 November 2026): a security review found access checks, database queries and secret handling sound; security headers and a framework update followed in 1.5.1 (Architecture decision 41). Two low-priority hardening items are set aside.*
 
 ## 9. Milestones (Draft - To be reviewed)
 
 - **Phase 1 —** CLI parsing + local database (complete — proof of concept)
-- **Phase 2 —** Web App v1: sign-in, log with confirmation, history, summary, edit/delete, CLI data import (complete — live since 1 November 2026; version 1.0.0)
-- **Phase 3 —** Budgets & queries (monthly budgets per category, with spending pace, and History search delivered early, November 2026; daily budgets on the Log screen and the experimental Daily Budget Alerts followed, November–December 2026)
-- **Phase 4 —** Polish (allow-list administration; category management, including retiring and restoring, and the monthly CSV download delivered early, November 2026)
+- **Phase 2 —** Web App v1: sign-in, log with confirmation, history, summary, edit/delete, CLI data import (complete — live since 1 November 2026; released as version 1.0.0 on 9 November)
+- **Phase 3 —** Budgets & queries (partly delivered)
+  - **Delivered early, November–December 2026:** monthly budgets per category, with spending pace; History search; daily budgets on the Log screen; and the experimental Daily Budget Alerts
+  - **Still to do:** budget history, and asking about spending in plain language
+- **Phase 4 —** Polish (partly delivered)
+  - **Delivered early, November–December 2026:** category management, including retiring and restoring; the monthly CSV download; a default currency for each person; and the other experimental features, including five themes
+  - **Still to do:** a screen for managing the allow-list

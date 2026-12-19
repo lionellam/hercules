@@ -5174,3 +5174,17 @@ Last updated: 19 December 2026
 - Removed the test expenses, categories and parse records. The demo account's counts and budgets match those before the run.
 - Left for later: merging the checks repeated for each theme, and splitting or trimming the longest ones.
 - Only documents changed, so the app version stays at 1.26.1.
+
+## 19 December 2026 — Project Plan and Charter Review
+
+- At the owner's request, Claude read both documents in full and compared them with the code, the Specification, the Architecture, the CHANGELOG and the READMEs. The goals, scope, user flow, model, hosting, limits, currencies, starter categories and licence matched the app.
+- Six fixes, each reviewed by the owner in turn (Charter 0.19, Project Plan 0.25, Architecture 1.34):
+  1. **Privacy risk:** both documents left out that the names of the person's active categories are sent to Anthropic with every parse. Added, and clarified in Architecture decision 4. The app has always done this; nothing changed in it. The owner confirmed this is accepted, like the rest of the risk.
+  2. **Inviting someone** takes two steps. The Plan now names Google Cloud's test users as well as the allow-list.
+  3. **Phases 3 and 4** now say what has been delivered and what is still to do. The default currency and the experimental features, including the five themes, weren't in any phase; they're now under Phase 4.
+  4. **Losing data** is a new open risk: one Neon database, no separate backup found in the project's documents, and a 6-hour restore limit on Neon's free plan (from Neon's website; the owner's account was not checked).
+  5. **CPMAI:** the owner pointed out that it could mean the PMI-CPMAI certification or the method behind it. Both documents now name each one, and the objective is to apply the methodology rather than to prove it.
+  6. **Wording:** the Plan's Budget Tracking entry is split by screen, and the Charter says 1.0.0 was released on 9 November, after going live on 1 November.
+- **Decision still open:** whether to keep regular backups of the database, and where.
+- The Charter's success criteria (logging a day's expenses in under 30 seconds, and correcting less than 10% of entries) have no recorded result yet.
+- Only documents changed, so the app version stays at 1.26.1.
