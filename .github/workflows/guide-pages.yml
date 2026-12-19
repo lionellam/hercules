@@ -1,10 +1,11 @@
-# Publishes six pages to GitHub Pages: the home page ("Project Hercules - Home Page.html") as index.html,
+# Publishes seven pages to GitHub Pages: the home page ("Project Hercules - Home Page.html") as index.html,
 # the user guide ("Project Hercules - How Hercules Works.html") as userguide.html,
 # "design/user-guide-v2-mockup.html" as userguide-v2.html for review by direct link,
 # "Project Hercules - Screens at a Glance.html" as screens.html,
-# "Project Hercules - Expense Flow.html" as flow.html, and
-# "Project Hercules - Product One-Pager.html" as product.html (no other page links to it).
-# Only these six pages are published; nothing else in the repository goes on the site.
+# "Project Hercules - Expense Flow.html" as flow.html,
+# "Project Hercules - Product One-Pager.html" as product.html, and
+# "design/product-one-pager-v2-mockup.html" as product-v2.html for review by direct link.
+# Neither product page is linked from the other pages.
 name: Publish user guide
 
 on:
@@ -17,6 +18,7 @@ on:
       - "Project Hercules - Screens at a Glance.html"
       - "Project Hercules - Expense Flow.html"
       - "Project Hercules - Product One-Pager.html"
+      - "design/product-one-pager-v2-mockup.html"
       - ".github/workflows/guide-pages.yml"
   workflow_dispatch:
 
@@ -46,6 +48,7 @@ jobs:
           cp "Project Hercules - Screens at a Glance.html" _site/screens.html
           cp "Project Hercules - Expense Flow.html" _site/flow.html
           cp "Project Hercules - Product One-Pager.html" _site/product.html
+          cp "design/product-one-pager-v2-mockup.html" _site/product-v2.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

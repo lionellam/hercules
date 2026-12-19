@@ -5200,3 +5200,9 @@ Last updated: 19 December 2026
 - At the owner's request, GitHub Pages publishes the preview at `userguide-v2.html` for review by direct link. The home page still points to `userguide.html`. Replacing it requires separate approval. Locally prepared all six pages and verified both guides and the home page matched their respective sources byte for byte.
 - Checked the instructions against the app source, including month searches, currencies, budget calculations and CSV exports. All seven drawings matched Application Screens. Checked internal links and tested the preview locally at 320, 375, 539 and 1230 pixels with no horizontal page overflow. Tried the mobile menu, desktop index, troubleshooting answers and light and dark modes.
 - No signed-in app walkthrough or physical device test. No app or version change.
+
+## 19 December 2026 — Product one-pager v2 preview
+
+- The owner asked for a short introduction for prospective users. The separate draft in `design/product-one-pager-v2-mockup.html` lets visitors switch between three sample purchases and see how a note becomes a suggested expense. Two examples show how budgets and search help answer everyday questions.
+- Tried all three examples and both colour modes locally. Checked the final headline and page width at 320, 375, 744, 880 and 1200 pixels. The headline stayed on two lines and the page fit each width. The examples use fixed data and save nothing.
+- The owner requested a separate GitHub Pages preview at `product-v2.html`. Prepared all seven pages locally and verified both product pages matched their sources and no other page linked to v2. The original `product.html` and the app are unchanged.
