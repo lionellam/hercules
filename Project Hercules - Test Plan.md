@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.44 · Draft
+Version 2.45 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -155,6 +155,7 @@ Produced with AI Assistance (Claude Code)
 | 2.42 | 2026-12-19 | Lionel Lam | Audit fixes: B-21 to B-24 work on any day but the 1st; Section L has its own setup; new M-95 and U-15, and B-34 and U-06 check more; M-60 allows for older figures refreshing; the demo account, the tests that need Claude and the clean-up explained (Sections 2, 3 and T) |
 | 2.43 | 2026-12-19 | Lionel Lam | L-03: the number beside Retired counts every retired category, not only the test one |
 | 2.44 | 2026-12-19 | Lionel Lam | B-21 to B-24 are run on any day except the 1st or the last day of the month |
+| 2.45 | 2026-12-19 | Lionel Lam | J-05: compare Daily figures with Today by category rows at phone width (1.26.2) |
 
 ---
 
@@ -399,7 +400,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-02 | Lines | Look at the chart | A solid line steps up on each day with spending, a dashed line runs from zero to the budget across the month, and an upright line marks today labelled "Today" |
 | J-03 | Labels | Look at the chart | "Budget X" by the budget line, today's amount beside the dot, and dates along the bottom (first day, 10, 20, last day). No labels overlap, and none are cut off at the sides |
 | J-04 | Pointing at a day | Touch or drag across the chart (or use the arrow keys on a computer) | A box shows that day's date, amount spent so far, the expected amount, and whether it was on, over or under pace |
-| J-05 | Daily figures | Open and close **Daily figures** under the chart | Its label stays in place as the table slides smoothly open and closed beneath it; the column headings are bold, above each day's spending, running total and expected amount, which match the chart |
+| J-05 | Daily figures | Open and close **Daily figures** under the chart | Its label stays in place as the table slides smoothly open and closed beneath it; the column headings are bold, above each day's spending, running total and expected amount, which match the chart. At phone width, compare with expanded **Today by category** rows on Log. The table text and row spacing match the Log rows, dividers span the available category width, and all four columns remain readable, with headings wrapping where needed. |
 | J-06 | Over-budget chart | Open the category from H-07 | The line and shading are red |
 | J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
 | J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the daily table, reopen it, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. The category name, amount, budget bar and pace note ease into and out of their expanded position with the chart, with no jump after closing. The **Daily figures** label stays in place while its table slides beneath it; after the chart has fully closed and is reopened, the daily table starts closed. The chart still shows its tooltip by touch, pointer and arrow keys |

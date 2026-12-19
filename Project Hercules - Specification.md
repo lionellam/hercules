@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.56 · Draft
+Version 1.57 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -166,6 +166,7 @@ Produced with AI Assistance (Claude Code)
 | 1.54 | 2026-12-18 | Lionel Lam | Section 4.4: Categories & budgets shows the sum of active category budgets in the default currency (1.26.0) |
 | 1.55 | 2026-12-19 | Lionel Lam | Section 4.20: budget warning notes fade once when first shown under By category and do not replay on tab switches (1.26.1) |
 | 1.56 | 2026-12-19 | Lionel Lam | Section 4.9: a bar can move just after the Log screen opens, if its figures are then refreshed (no change to the app) |
+| 1.57 | 2026-12-19 | Lionel Lam | Section 4.1: align Daily figures table sizing with Today by category expense rows (1.26.2) |
 
 ---
 
@@ -216,7 +217,7 @@ It is the reference for what the app should do. The Architecture describes how i
 
 Applies to each category that has a monthly budget and spending in the current month. The previous month shows no pace.
 
-Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. As the chart opens, the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 220 ms, with no final jump. The **Daily figures** disclosure stays nested under the chart and starts closed when the chart is opened. Its label remains in place while the table slides vertically open or closed beneath it over 220 ms, without a fade; content below the table follows its movement. The table column headings are bold to distinguish them from the daily values. Closing the chart while the table is open resets the disclosure, so it starts closed when the chart is reopened. When the device requests reduced motion, the chart, category padding and Daily figures table change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
+Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. As the chart opens, the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 220 ms, with no final jump. The **Daily figures** disclosure stays nested under the chart and starts closed when the chart is opened. Its label remains in place while the table slides vertically open or closed beneath it over 220 ms, without a fade; content below the table follows its movement. The table column headings are bold to distinguish them from the daily values. The table uses 14 px text and 8 px vertical cell padding, as in the Log screen’s Today by category expense rows. It spans the available category content width. Bold headings can wrap on narrow screens. Closing the chart while the table is open resets the disclosure, so it starts closed when the chart is reopened. When the device requests reduced motion, the chart, category padding and Daily figures table change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
 
 **Expected by today** = budget × today's day of the month ÷ days in the month. Today counts as a full day, so on the last day the expected amount equals the budget. The day is taken from the device's local date. The marker on the bar sits at this amount.
 

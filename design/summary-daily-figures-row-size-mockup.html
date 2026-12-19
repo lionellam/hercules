@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules · Daily figures comparison</title>
+<style>
+:root { color-scheme: light; --bg:#f4f6f5; --text:#18181b; --muted:#606066; --line:#18181b34; --panel:#ffffffb8; --app:linear-gradient(135deg,#f2f8fa,#fcf2f8 55%,#eef9f3); --accent:#286856 }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#151719; --text:#f4f4f5; --muted:#b0b0b8; --line:#ffffff36; --panel:#24272bdc; --app:#18181b; --accent:#8cd3b8 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+main { max-width:1320px; margin:auto; padding:clamp(14px,3vw,40px) }
+h1 { margin:0; font-size:clamp(25px,4vw,40px); letter-spacing:-.035em }
+p { margin:8px 0; color:var(--muted) }
+.controls { display:flex; flex-wrap:wrap; gap:8px 22px; margin:18px 0 24px }
+select { font:inherit; color:inherit; padding:5px; background:var(--bg); border:1px solid var(--line); border-radius:6px }
+.compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:18px }
+.compare.narrow section { width:min(100%,320px); margin-inline:auto }
+h2 { font-size:16px; margin:0 0 9px }
+section:last-child h2 { color:var(--accent) }
+.screen { padding:14px 12px; border:1px solid var(--line); border-radius:18px; background:var(--app) }
+header { font-size:24px; letter-spacing:-.025em; font-weight:700; margin:0 0 12px }
+.panel { padding:12px; border-radius:13px; background:var(--panel) }
+.category { display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-size:14px }
+.category strong { text-align:right }
+.category span { color:var(--muted); font-weight:400 }
+.bar { height:7px; margin-top:6px; border-radius:10px; background:linear-gradient(90deg,var(--accent) 61%,var(--line) 61%) }
+.pace { font-size:12.5px; margin:5px 0 16px }
+.daily { font-size:12.5px; color:var(--muted) }
+table { width:100%; border-collapse:collapse; margin-top:6px; font-variant-numeric:tabular-nums }
+th,td { text-align:right; padding:3px 0; border-bottom:1px solid var(--line) }
+th:first-child,td:first-child { text-align:left }
+td { color:var(--text) }
+.proposed table { font-size:14px }
+.proposed th,.proposed td { padding:8px 0 8px 6px }
+.proposed :is(th,td):first-child { padding-left:0 }
+.proposed td { white-space:nowrap }
+.proposed tbody tr:first-child td { border-top:1px solid var(--line) }
+.current { margin-inline:3px }
+.log-list { list-style:none; padding:0; margin:8px 0 0; font-size:14px; font-variant-numeric:tabular-nums }
+.log-list li { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding:8px 0 }
+@media(max-width:960px) { .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)) } }
+</style>
+<main>
+<h1>Daily figures</h1>
+<p>Compare today’s expense rows with the current and proposed Summary table.</p>
+<div class="controls">
+<label>Appearance <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Preview width <select id="width"><option value="">Fit available space</option><option value="narrow">Narrow phone</option></select></label>
+</div>
+<div class="compare">
+<section><h2>Log · Today by category</h2><div class="screen"><header>Log an expense</header>
+<div class="panel"><div class="category">Food &amp; Dining <strong>7.85 ⌃</strong></div><div class="bar"></div><p class="pace">Daily budget · 0.21 left</p>
+<ul class="log-list"><li><span>Station Café</span><strong>4.50</strong></li><li><span>Corner Bakery</span><strong>3.35</strong></li></ul></div></div></section>
+<section><h2>Summary · Current</h2><div class="screen"><header>Summary</header><div class="panel"><div class="category">Food &amp; Dining <strong>152.32 <span>of 250.00</span> ⌃</strong></div><div class="bar"></div><p class="pace">On pace · 97.68 left</p><div class="daily current"><div>▾ Daily figures</div><table><thead><tr><th scope="col">Day</th><th scope="col">Spent</th><th scope="col">Running total</th><th scope="col">Expected</th></tr></thead><tbody><tr><td>Tue, 1 Dec</td><td>9.40</td><td>9.40</td><td>8.06</td></tr><tr><td>Wed, 2 Dec</td><td>9.43</td><td>18.83</td><td>16.13</td></tr><tr><td>Thu, 3 Dec</td><td>2.80</td><td>21.63</td><td>24.19</td></tr><tr><td>Fri, 4 Dec</td><td>7.00</td><td>28.63</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>16.18</td><td>44.81</td><td>40.32</td></tr><tr><td>Sun, 6 Dec</td><td>32.86</td><td>77.67</td><td>48.39</td></tr></tbody></table></div></div></div></section><section><h2>Summary · Proposed</h2><div class="screen"><header>Summary</header><div class="panel"><div class="category">Food &amp; Dining <strong>152.32 <span>of 250.00</span> ⌃</strong></div><div class="bar"></div><p class="pace">On pace · 97.68 left</p><div class="daily proposed"><div>▾ Daily figures</div><table><thead><tr><th scope="col">Day</th><th scope="col">Spent</th><th scope="col">Running total</th><th scope="col">Expected</th></tr></thead><tbody><tr><td>Tue, 1 Dec</td><td>9.40</td><td>9.40</td><td>8.06</td></tr><tr><td>Wed, 2 Dec</td><td>9.43</td><td>18.83</td><td>16.13</td></tr><tr><td>Thu, 3 Dec</td><td>2.80</td><td>21.63</td><td>24.19</td></tr><tr><td>Fri, 4 Dec</td><td>7.00</td><td>28.63</td><td>32.26</td></tr><tr><td>Sat, 5 Dec</td><td>16.18</td><td>44.81</td><td>40.32</td></tr><tr><td>Sun, 6 Dec</td><td>32.86</td><td>77.67</td><td>48.39</td></tr></tbody></table></div></div></div></section>
+</div>
+<p>The proposed table uses the Log rows’ 14 px type and 8 px vertical padding. The dividers span the available width inside the category panel. The four headings can wrap to make room for the figures.</p>
+</main>
+<script>
+document.querySelector('#theme').addEventListener('change', event => {
+  document.documentElement.dataset.theme = event.target.value;
+});
+document.querySelector('#width').addEventListener('change', event => {
+  document.querySelector('.compare').classList.toggle('narrow', event.target.value === 'narrow');
+});
+</script>
+</html>

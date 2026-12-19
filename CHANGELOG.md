@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.26.2 — 19 December 2026
+
+**Improved**
+
+- Summary’s **Daily figures** table uses larger text and roomier rows that match the expense list under **Today by category** on Log.
+
+---
+
 ## 1.26.1 — 19 December 2026
 
 **Improved**

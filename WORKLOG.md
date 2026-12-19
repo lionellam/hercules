@@ -5206,3 +5206,15 @@ Last updated: 19 December 2026
 - The owner asked for a short introduction for prospective users. The separate draft in `design/product-one-pager-v2-mockup.html` lets visitors switch between three sample purchases and see how a note becomes a suggested expense. Two examples show how budgets and search help answer everyday questions.
 - Tried all three examples and both colour modes locally. Checked the final headline and page width at 320, 375, 744, 880 and 1200 pixels. The headline stayed on two lines and the page fit each width. The examples use fixed data and save nothing.
 - The owner requested a separate GitHub Pages preview at `product-v2.html`. Prepared all seven pages locally and verified both product pages matched their sources and no other page linked to v2. The original `product.html` and the app are unchanged.
+
+## 19 December 2026 — Daily figures row size mock
+
+- The owner asked to compare the Summary table with the expanded Today by category expense rows on Log. The mock in `design/summary-daily-figures-row-size-mockup.html` shows both screens and proposes 14 px table type, 8 px vertical padding and dividers across the available category width. Bold headings can wrap when space is tight.
+- Opened the mock in the browser and checked the 320 px panel preset and dark appearance. The sample table fit and its computed font size matched the Log sample. This is a layout preview awaiting review.
+
+## 19 December 2026 — Daily figures row sizing (1.26.2)
+
+- The owner approved the mock. Summary’s Daily figures table now uses the Log expense rows’ 14 px text and 8 px vertical padding. It spans the category content width, retains bold headings and allows cell text to wrap if space is tight.
+- Verified the existing local demo session before opening Summary. At a 320 px viewport, all four columns fit in the available 250 px, with computed values of 14 px and 8 px. Confirmed the disclosure closed and reopened with keyboard input. The demo already contained a budgeted category with one spending day. Used that data as-is, so no cleanup was needed. No physical-device or full theme sweep.
+- All 31 tests, TypeScript and the production build passed. ESLint reported the existing warning in `web/lib/client.ts` and no errors.
+- Updated the Specification, Architecture decision 62, Test Plan J-05, changelog and Expense Flow version. Application Screens shows the disclosure closed, so the drawing and user guide instructions still apply.
