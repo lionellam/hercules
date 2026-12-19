@@ -5129,6 +5129,9 @@ Last updated: 19 December 2026
 
 - Created `design/user-guide-copy-refresh-mockup.html` as a standalone preview of the proposed plain-language edits. It shortens introductory and instructional copy, removes repeated explanations, and keeps key product terms and safety-relevant distinctions clear.
 - Opened the mock in the local browser for review. The User Guide source document was not changed; implementation awaits the owner's review.
+- Claude checked the mock against the app and the current guide, and corrected two points at the owner's request: adding Hercules to the home screen (on iPhone it's under Safari's Share button, not a browser menu) and what a plain dollar sign means when the default currency isn't a dollar one. Put back three details the mock had dropped: the daily budget example, that changing the default currency doesn't change past expenses, and where to find the app version.
+- On review, the owner asked for three passages the mock had cut to be reinstated: "Why Hercules?", the explanation of the daily budget versus "about $X/day" with its worked examples, and the note on the 5% tolerance for On pace. They're back in the original wording.
+- After reviewing it, the owner approved applying the mock to the user guide. The guide now has the mock's wording, and differs from it only in the page title and the home link. The pictures are unchanged and still match Application Screens. Only documents changed, so the app version stays at 1.26.1.
 
 ## 19 December 2026 — Log Tab Budget Warning Fade Mock
 

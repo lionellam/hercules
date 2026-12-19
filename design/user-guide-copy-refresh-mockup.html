@@ -427,14 +427,24 @@ html { scroll-behavior: smooth; }
 
     <h2 id="about">What is Hercules?</h2>
     <p>Hercules helps you record expenses and understand your spending. Describe a purchase in your own words. Hercules uses AI to suggest the amount, category and other details, which you can check before saving.</p>
+    <h3>Why Hercules?</h3>
+    <div class="principles">
+      <div class="principle"><h4>Expense tracking without the paperwork</h4><p>Traditional expense trackers often require you to complete several fields for every transaction. Hercules replaces much of that manual effort with a simple, conversational input.</p></div>
+      <div class="principle"><h4>Affordable to operate</h4><p>Hercules is designed to run on relatively inexpensive hosting infrastructure, with AI processing costs kept low. Actual costs depend on your hosting arrangement and usage.</p></div>
+      <div class="principle"><h4>Budgets that help you stay on track</h4><p>Hercules goes beyond showing how much you have spent. Its budget indicators help you understand whether your spending is keeping pace with your monthly budget and how much you can reasonably spend over the remaining days of the month.</p></div>
+    </div>
 
     <h2 id="start">Getting started</h2>
     <p>To start using Hercules:</p>
     <ol class="steps">
       <li><span>Open the Hercules web app.</span></li>
       <li><span>Tap <b>Sign in with Google</b> and use an account approved for access.</span></li>
-      <li><span>To open Hercules like an app, add it to your device's home screen from your browser menu.</span></li>
+      <li><span>To open Hercules like an app, add it to your device's home screen:</span></li>
     </ol>
+    <ul class="plain">
+      <li><b>iPhone (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>.</li>
+      <li><b>Android (Chrome):</b> open the three-dot menu, then tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+    </ul>
     <h3>Choosing your appearance</h3>
     <p>In <b>Settings</b> → <b>Appearance</b>, choose <b>System</b>, <b>Light</b> or <b>Dark</b>. Hercules remembers your choice on this device.</p>
 
@@ -513,7 +523,7 @@ html { scroll-behavior: smooth; }
     <h3>A few things to know</h3>
     <ul class="plain">
       <li><b>Dates:</b> If you leave out the date, Hercules uses today. You can also write a date such as "yesterday", "last Friday" or "3 November".</li>
-      <li><b>Currencies:</b> Your default currency is used unless you name another, such as "450 baht", "USD 120" or "€30". You can change it in the review card. Other currencies are saved but are not converted or included in totals and budgets.</li>
+      <li><b>Currencies:</b> Your default currency is used unless you name another, such as "450 baht", "USD 120" or "€30". A plain dollar sign, as in "$25.50", means your default currency if it is a dollar currency, and US dollars if not. You can change it in the review card. Other currencies are saved but are not converted or included in totals and budgets.</li>
       <li><b>Categories:</b> Hercules suggests a category from your list. If none fits, it suggests <b>Other</b>. You can change the suggestion before saving.</li>
       <li><b>Remarks:</b> Add a note to help you remember the expense, such as "Dinner with friends".</li>
     </ul>
@@ -522,7 +532,7 @@ html { scroll-behavior: smooth; }
     <p>On <b>Log</b>, <b>Today by category</b> shows today's spending against each category's daily budget.</p>
     <p>Tap a category or its bar to see today’s expenses. Only one category opens at a time.</p>
     <h3>How to read the daily budget</h3>
-    <p>The daily budget is based on the monthly amount left and the days remaining in the month.</p>
+    <p>The daily budget is based on the monthly amount left and the days remaining in the month. For example, if you start the day with $300 left and 10 days to go, counting today, your daily budget is $30.</p>
     <p>Spending less today leaves more for the days ahead. Spending more leaves less.</p>
     <h3>Understanding the budget indicators</h3>
     <div class="table-wrap"><table>
@@ -558,7 +568,7 @@ html { scroll-behavior: smooth; }
         <figcaption><b>See today’s spending by category.</b> Tap a category to view its expenses.</figcaption>
       </figure>
     </div>
-    <div class="callout"><p><b>Log and Summary show different daily amounts.</b></p><p>On <b>Log</b>, the daily budget is an allowance for today. On <b>Summary</b>, “about $X/day” is a guide for each day left after today. They answer different questions.</p></div>
+    <div class="callout"><p><b>Daily budget versus the "about $X/day" (on Summary screen)</b></p><p>The daily budget on the <b>Log</b> screen is calculated differently from <b>the "about $X/day"</b> on the <b>Summary</b> screen.</p><p><b>Daily budget:</b> how much can I spend today, and stay within the monthly budget?</p><p>The daily budget is calculated at the beginning of each day by taking the budget remaining prior to the day and dividing that amount by the number of days remaining in the month including the current day. For example, if today is November 9, and I have used up $80 of a $300 budget as of the previous day, this leaves me with $220 to spend for the remainder of the month, including November 9. The daily budget is calculated by dividing $220 by <b>22 days</b>, giving $10 as the daily budget. Any spending for that expense category within this amount is said to be within the daily budget for this category.</p><p><b>The "about $X/day":</b> how much can I spend on each remaining day this month, after today, without exceeding the monthly budget?</p><p>This figure is calculated by taking the budget remaining and dividing it by the number of days remaining in the month, starting from the following day. For example, if today is November 9, and I have $210 remaining (after having used up $10 for that day) to spend for this expense category until the end of the month, this figure is calculated by dividing the balance of $210 by the number of days remaining in the month after today, which is 21 days. This gives a figure of $10/day for the remaining 21 days of November.</p><p>To give another example, if today is November 9, and I have $188 remaining (after having spent $32 that day, exceeding the $10 daily budget by $22) to spend for this expense category until the end of the month, this figure is calculated by dividing the balance of $188 by the number of days remaining in the month after today, which is 21 days. This gives a figure of about $8.95/day for the remaining 21 days of November.</p></div>
 
     <h2 id="fix">Editing and deleting expenses</h2>
     <p>Expense records can be updated or removed from either the <b>Log</b> or <b>History</b> screen.</p>
@@ -787,7 +797,8 @@ html { scroll-behavior: smooth; }
         <tr><td><span class="red">Over budget by $X</span></td><td>Your spending has exceeded the monthly budget.</td></tr>
       </tbody>
     </table></div>
-    <p>Amber means spending is ahead of pace but still within the monthly budget. Red means the monthly budget has been exceeded. Pace is a guide, not a prediction, and counts expenses in your default currency.</p>
+    <p>Amber means spending is ahead of pace but still within the monthly budget. Red means the monthly budget has been exceeded.</p>
+    <div class="callout"><p><b>Spending pace indicators</b> help you see whether your spending is broadly keeping up with your monthly budget. Hercules calculates how much you would be expected to have spent by today, assuming your budget is spread evenly across the days of the month. It then allows a tolerance of 5% of the full monthly budget above or below that expected amount. If your actual spending falls within this range, the indicator shows <b>On pace</b>. If it is above the range, it shows <b>Over pace</b> in amber; if it is below, it shows <b>Under pace</b>. Spending beyond the monthly budget is shown separately in red as <b>Over budget</b>, while spending that exactly uses the budget is shown as <b>Budget used</b>.</p><p>These indicators are a guide to spending progress, not a prediction of future spending. They apply only to categories with a monthly budget and count expenses in your default currency.</p></div>
     <h3>Amount left</h3>
     <p>The indicator can also show how much of the budget remains and an approximate daily amount for the rest of the month.</p>
     <h3>See the daily details</h3>
@@ -804,10 +815,11 @@ html { scroll-behavior: smooth; }
     <p>Use <b>Settings</b> to manage:</p>
     <ul class="plain">
       <li><b>Categories &amp; budgets:</b> organise categories and set monthly budgets.</li>
-      <li><b>Currency:</b> choose your default currency. Totals and budgets use it. Other currencies are not converted or included.</li>
+      <li><b>Currency:</b> choose your default currency. Totals and budgets use it. Other currencies are not converted or included. Changing your default currency does not change past expenses.</li>
       <li><b>Appearance:</b> choose <b>System</b>, <b>Light</b> or <b>Dark</b>. Hercules remembers your choice on this device.</li>
       <li><b>Experimental features:</b> try optional features and themes.</li>
       <li><b>Account:</b> see the signed-in account or sign out.</li>
+      <li><b>App version:</b> shown at the bottom of <b>Settings</b>. Include it if you report a problem.</li>
     </ul>
     <div class="figure-row pair">
       <figure>
