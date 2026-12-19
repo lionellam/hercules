@@ -5124,3 +5124,16 @@ Last updated: 19 December 2026
 - The earlier commits stay as they are: correcting them would rewrite the public history, changing later commit IDs and breaking the version tags and this log's references.
 - **Lesson:** when reviewing another agent's commits, check who they're signed as, not only what they change.
 - Only documents changed, so the app version stays at 1.26.0.
+
+## 19 December 2026 — Log Tab Budget Warning Fade Mock
+
+- Prepared `design/log-tab-budget-warning-fade-mockup.html` to show Option A, scoped to **Log Screen Tabs**: warnings fade the first time **By category** is shown after a budget is exceeded, then stay visible when the user switches away and returns. Classic Light and Dark appearances are included; the tabs-off behavior is unchanged.
+- Opened the mock for review and checked the first reveal and return to **By category** in the browser. App code and product documents were not changed; implementation awaits the owner's review.
+
+## 19 December 2026 — Log Tab Budget Warning Fade (1.26.1)
+
+- The owner approved Option A. With **Log Screen Tabs** on, `web/components/screens/log.tsx` clears the `.after-fill` marker when the user leaves **By category**. This ends an interrupted fade at full opacity, so returning to the tab doesn't replay it. The cleanup is scoped to the tabbed view; the tabs-off path is unchanged.
+- Updated Specification 1.55, Architecture 1.33 decision 61 and Test Plan 2.41 (V-10), plus CHANGELOG, the app version and both Expense Flow version references.
+- On the local demo account, saved one `[TEST]` expense for each warning type. Both notes began their first fade. Switched away during the monthly warning's fade and back, then switched tabs repeatedly; neither warning replayed. The tabs-off layout still showed both lists and warnings. Checked Classic Light and Dark, and Glass, Glossy, Mono, Redmond and Brushed Metal in System appearance.
+- `npm test` passed all 31 tests; `npx tsc --noEmit` passed; ESLint reported only its existing warning in `web/lib/client.ts`; the production build passed after allowing Next.js to fetch its configured fonts; `git diff --check` passed. The specific fresh-crossing-after-return-to-budget case in V-10 was not exercised, and owner device verification is pending.
+- Removed the two test expenses, two parse events and two temporary categories from the local demo database. Verified 13 active categories, 5 budgeted categories, a monthly total of SGD 3,800, and no remaining temporary fixtures or recent test parse events. Restored the original System appearance, Glass Theme, Log Screen Tabs and Daily Budget Alerts settings. The local app remains available at `http://localhost:3000` for owner review.

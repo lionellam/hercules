@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.40 · Draft
-Last Reviewed: 18 December 2026
+Version 2.41 · Draft
+Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -151,6 +151,7 @@ Produced with AI Assistance (Claude Code)
 | 2.38 | 2026-12-18 | Lionel Lam | B-35: an open category on Log looks like one on Summary in each theme (1.25.1) |
 | 2.39 | 2026-12-18 | Lionel Lam | J-05: Daily figures column headings are bold (1.25.2) |
 | 2.40 | 2026-12-18 | Lionel Lam | K-11 and K-12: monthly budget total, excluded categories, default currency and layout (1.26.0) |
+| 2.41 | 2026-12-19 | Lionel Lam | V-10: warning notes fade once on first view under By category and don't replay when switching tabs (1.26.1) |
 
 ---
 
@@ -697,6 +698,7 @@ On the demo account, on a phone or in a phone-width window, with **Log Screen Ta
 | V-07 | Nothing logged, and other currencies | With nothing logged today, open Log; then log one expense in another currency only, and tap **By category** | First, no tabs: just "Nothing logged yet today." Then the tabs show; **Expenses** lists the expense, and **By category** says "Nothing spent in SGD today." in plain text, with no box round it, in every theme |
 | V-08 | Wider windows | Select By category, widen from phone width to tablet width and a wide window, switch to Expenses and narrow again | The selected tab stays selected during resizing. Only its list shows. The tabs and list line up with both edges of the expense box |
 | V-09 | Themes and switched off | Try both tabs with each theme at phone width and in a wide window. With Redmond selected, switch Redmond Theme off. Then switch Log Screen Tabs off | In the other themes, the tabs match Summary’s month switch. In Redmond, a clear gap separates the tabs from Spent today. Switching Redmond Theme off restores the selected Appearance's styling. With Log Screen Tabs off, both lists have headings and appear stacked on phones and side by side in wide windows |
+| V-10 | Warning notes fade once **[Developer]** | With Log Screen Tabs on and Daily Budget Alerts off, on **Expenses** save `[TEST]` expenses that take one category over today's budget and another over its monthly budget. Switch to **By category**, then to **Expenses** and back several times, including once before the fade finishes. Repeat in Light, Dark and with each experimental theme on. Turn Log Screen Tabs off and trigger a warning again | Each warning note fades in on its first view under **By category**. Later tab switches, including one during the fade, don't replay it. A new crossing after spending returns within budget fades once. With tabs off, the note fades once on the visible list. Bars and amounts remain correct in every theme |
 
 ---
 

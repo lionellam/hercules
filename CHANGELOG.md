@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.26.1 — 19 December 2026
+
+**Improved**
+
+- With **Log Screen Tabs** on, daily and monthly budget warnings fade in the first time **By category** shows them. Switching tabs no longer replays the fade.
+
+---
+
 ## 1.26.0 — 18 December 2026
 
 **Added**

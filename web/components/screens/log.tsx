@@ -162,6 +162,16 @@ export default function LogScreen({
   // Experiment: log-tabs. Today's two lists under two tabs, if switched on on this device (Architecture decision 61)
   const tabbed = useExperiment(LOG_TABS_ID);
   const logView = useLogView();
+  const categoryList = useRef<HTMLDivElement>(null);
+  const previousLogView = useRef(logView);
+
+  // Experiment: log-tabs. display:none cancels the warning fade; clear its marker when leaving By category so it won't replay on return.
+  useLayoutEffect(() => {
+    if (tabbed && previousLogView.current === "categories" && logView !== "categories") {
+      categoryList.current?.querySelectorAll<HTMLElement>(".day-note.after-fill").forEach((note) => note.classList.remove("after-fill"));
+    }
+    previousLogView.current = logView;
+  }, [tabbed, logView]);
 
   // When Parse can be used; Enter in the box follows the same rule
   const canParse = !!text.trim() && !busy && online && !parsed;
@@ -312,7 +322,7 @@ export default function LogScreen({
           </div>
           {/* Shown only when today has spending in the default currency, which is all it counts */}
           {todaysHome.length > 0 && (
-            <div>
+            <div ref={categoryList}>
               <TodayByCategory key={`${todayKey}-${home}`} expenses={monthHome} categories={categories} today={todayKey} onSet={setBudgeting} drawn={drawn} />
             </div>
           )}

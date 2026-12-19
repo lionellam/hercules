@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.54 · Draft
-Last Reviewed: 18 December 2026
+Version 1.55 · Draft
+Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -164,6 +164,7 @@ Produced with AI Assistance (Claude Code)
 | 1.52 | 2026-12-18 | Lionel Lam | Section 4.1: Daily figures column headings use bold text (1.25.2) |
 | 1.53 | 2026-12-18 | Lionel Lam | Document integrity check: Section 4.9 describes the arrow on each category, and what shows for an expense with no merchant |
 | 1.54 | 2026-12-18 | Lionel Lam | Section 4.4: Categories & budgets shows the sum of active category budgets in the default currency (1.26.0) |
+| 1.55 | 2026-12-19 | Lionel Lam | Section 4.20: budget warning notes fade once when first shown under By category and do not replay on tab switches (1.26.1) |
 
 ---
 
@@ -793,6 +794,7 @@ With **Log Screen Tabs** turned on, the Log screen's two lists, Today and Today 
 - **Only other currencies today:** **By category** says "Nothing spent in SGD today." (the default currency), as it counts only that currency (Section 4.6). It's one plain line, like "Nothing logged yet today.", with no box round it in any theme.
 - **From a Daily Budget Alert:** tapping the alert opens **By category** at the category's row (Section 4.14). It doesn't change the remembered tab, so the next time the app opens it's back on the last one tapped.
 - **The bars' animations** (Section 4.9) play only where they can be seen: after a save with **Expenses** showing, **By category** already shows the new lengths when it's opened.
+- **Exceeded-budget warning fade:** a daily or monthly warning fades in the first time its note appears under **By category** after a budget crossing. Switching to **Expenses** and back does not replay it; leaving while it is fading ends the fade. A new crossing can fade in again. This applies only with **Log Screen Tabs** on; with it off, the existing fade plays on the visible list.
 - **Switched off:** both lists have headings and appear one above the other on phones and side by side from 768 pixels.
 
 ## 5. Data Model (Draft)
