@@ -5218,3 +5218,12 @@ Last updated: 19 December 2026
 - Verified the existing local demo session before opening Summary. At a 320 px viewport, all four columns fit in the available 250 px, with computed values of 14 px and 8 px. Confirmed the disclosure closed and reopened with keyboard input. The demo already contained a budgeted category with one spending day. Used that data as-is, so no cleanup was needed. No physical-device or full theme sweep.
 - All 31 tests, TypeScript and the production build passed. ESLint reported the existing warning in `web/lib/client.ts` and no errors.
 - Updated the Specification, Architecture decision 62, Test Plan J-05, changelog and Expense Flow version. Application Screens shows the disclosure closed, so the drawing and user guide instructions still apply.
+
+## 19 December 2026 — Daily figures amounts no longer split (1.26.3)
+
+- Reviewing 1.26.2, Claude found that on phones the **Daily figures** table could split an amount or a heading across two lines: "2,000.0" then "0" at 375 px in all five themes, and even "10.00" at 320 px in every look. `overflow-wrap: anywhere` let the browser narrow a column past the width of its amounts. 1.26.1 didn't split them.
+- The rule is gone, so text wraps only between words. The size and spacing from 1.26.2 are unchanged. If the amounts are too wide for the category, the table scrolls sideways inside it.
+- Ran the new test J-10 on the local demo account, in the classic look (dark) and all five themes. At 375 px, amounts of 2,000.00 fitted whole in all of them; at 320 px too, except that Mono's table slides by 5 px. At 8,500,000.00 nothing split, the table slid to its last column where needed, and the page itself didn't move sideways. The table still slides open and closed. Not tested on a real phone.
+- The first draft of J-10 used 12,500,000.00, which the app refuses: the most it accepts for an expense or a budget is 10,000,000.
+- All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the two test expenses and the test category.
+- Updated Specification 1.58, Architecture 1.36 (decision 62), Test Plan 2.46, the changelog and the Expense Flow version.

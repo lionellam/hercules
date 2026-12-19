@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.26.3 — 19 December 2026
+
+**Fixed**
+
+- On phones, larger amounts in Summary’s **Daily figures** no longer split across two lines. If they’re too wide for the screen, the table scrolls sideways.
+
+---
+
 ## 1.26.2 — 19 December 2026
 
 **Improved**

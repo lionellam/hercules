@@ -331,14 +331,14 @@ textarea::placeholder { color: var(--muted); }
 .daily-caret.open { transform: rotate(90deg); }
 .daily-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
 .daily-panel.open { grid-template-rows: 1fr; }
-.daily-panel-inner { min-height: 0; overflow: hidden; }
+/* Amounts too wide for the panel scroll sideways in it, rather than being cut off or split (1.26.3) */
+.daily-panel-inner { min-height: 0; overflow: auto hidden; }
 .daily table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .daily th, .daily td {
   text-align: right;
   padding: 8px 0 8px 6px;
   border-bottom: 1px solid var(--line);
   font-weight: 400;
-  overflow-wrap: anywhere;
 }
 .daily th { font-weight: 700; }
 .daily th:first-child, .daily td:first-child { text-align: left; padding-left: 0; }
