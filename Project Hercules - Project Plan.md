@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.23 · Draft 
-Last Reviewed: 16 December 2026
+Version 0.24 · Draft
+Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -33,6 +33,7 @@ Produced with AI Assistance (Claude Code)
 | 0.21 | 2026-12-15 | Lionel Lam | Accuracy review: the privacy line says other invited users can't see your expenses; the review card is named as in the Charter; Phase 3 lists spending pace; the risks include the November security review; the features point to the Specification; small wording fixes |
 | 0.22 | 2026-12-15 | Lionel Lam | Integrity check: the parse limit is worded as in the Specification (any 24 hours) |
 | 0.23 | 2026-12-16 | Lionel Lam | The Experimental features line names Log Screen Tabs too (1.23.0) |
+| 0.24 | 2026-12-19 | Lionel Lam | Integrity check: Budget Tracking includes the total of the monthly budgets (1.26.0) and tapping a category on the Log screen to list today's expenses in it (1.25.0) |
 
 ---
 
@@ -82,7 +83,7 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **Review Card** — editable review step, opened over the Log screen, before data is committed to the database
 - **Expense Storage** — structured, queryable storage of logged expenses, scoped per user; edits and soft deletes supported, with a confirmation before deleting and Undo afterwards
 - **History & Summary** — month-by-month list of expenses with a search for the month shown, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
-- **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget, and the experimental Daily Budget Alerts show an alert when a category nears or goes over it
+- **Budget Tracking** — category-based budgets and tracking against them; an optional monthly budget per category, shown against the current month's spend in Summary, is in place, with the total of those budgets on the Categories & budgets page, along with spending pace (an expected-by-today marker, a pace note and a burn-up chart per budgeted category); on the Log screen, Today by category measures each budgeted category's spending today against a daily budget, and tapping any category lists today's expenses in it; the experimental Daily Budget Alerts show an alert when a category nears or goes over it
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version

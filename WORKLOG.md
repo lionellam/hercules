@@ -5147,3 +5147,14 @@ Last updated: 19 December 2026
 - Removed the two test expenses, two parse events and two temporary categories from the local demo database. Verified 13 active categories, 5 budgeted categories, a monthly total of SGD 3,800, and no remaining temporary fixtures or recent test parse events. Restored the original System appearance, Glass Theme, Log Screen Tabs and Daily Budget Alerts settings. The local app remains available at `http://localhost:3000` for owner review.
 - Afterwards, Claude tested the case V-10 had left open, on the local demo account in the classic look at phone width: with **Log Screen Tabs** on, a category went over its daily budget, came back within it, then went over again. The warning faded in once more, and didn't replay on switching tabs. Removed the test expenses and category.
 - **Confirmed (19 December 2026):** after the deploy, the owner checked on their iPhone that, with **Log Screen Tabs** on, budget warnings under **By category** fade in once and don't fade in again when switching tabs.
+
+## 19 December 2026 — Document Integrity Check After 1.26.1
+
+- Since the last check (18 December, after 1.25.2): the Monthly budget total (1.26.0), the commit identity rule, the one-time fade of budget warnings (1.26.1) and the user guide's shorter wording. All six steps run.
+- In order: version headers matched their last Version History rows (Specification 1.55, Architecture 1.33, Test Plan 2.41, Charter 0.18, Project Plan 0.23). `web/package.json`, its lock file, the CHANGELOG and the Expense Flow read 1.26.1. There are 116 release tags, local and on GitHub, one for each version in the CHANGELOG. The 14 user guide pictures matched Application Screens, with no drawing styles missing. The five live pages matched the repository, and the one-pager matched its draft. Links between the documents work, and the READMEs are up to date.
+- Found and fixed, each reviewed by the owner in turn:
+  1. The user guide's shorter wording said a large early expense "such as rent" can put a category ahead of pace, but rent that uses its whole budget shows "Budget used". The owner chose to put back the original paragraph, "An important distinction", over a shorter correction. Changed in the mock too.
+  2. `CLAUDE.md` left the code marked `Experiment: log-tabs` in `web/components/screens/log.tsx` and `web/components/budget-alerts.tsx` out of the parts that belong to Log Screen Tabs.
+  3. The Project Plan's Budget Tracking line left out the Monthly budget total (1.26.0) and listing a category's expenses on Log (1.25.0) (Project Plan 0.24).
+- **Lesson:** Claude reviewed the shorter guide wording earlier the same day and missed the rent example. When text is shortened, check each example left in it against the Specification's rules, as well as what was cut.
+- Only documents changed, so the app version stays at 1.26.1.
