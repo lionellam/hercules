@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.43 · Draft
+Version 2.44 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -154,6 +154,7 @@ Produced with AI Assistance (Claude Code)
 | 2.41 | 2026-12-19 | Lionel Lam | V-10: warning notes fade once on first view under By category and don't replay when switching tabs (1.26.1) |
 | 2.42 | 2026-12-19 | Lionel Lam | Audit fixes: B-21 to B-24 work on any day but the 1st; Section L has its own setup; new M-95 and U-15, and B-34 and U-06 check more; M-60 allows for older figures refreshing; the demo account, the tests that need Claude and the clean-up explained (Sections 2, 3 and T) |
 | 2.43 | 2026-12-19 | Lionel Lam | L-03: the number beside Retired counts every retired category, not only the test one |
+| 2.44 | 2026-12-19 | Lionel Lam | B-21 to B-24 are run on any day except the 1st or the last day of the month |
 
 ---
 
@@ -254,7 +255,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-17 | Intelligent Merchant Selection switched off **[Claude]** **[Developer]** | Switch it off, then parse `[TEST] ntuc 45.20` | The merchant comes back as typed ("ntuc" or "NTUC"), not changed to a merchant you've used before. The server log's parse timing line has no `merchants` step or `merchants_sent` count; with the switch on (B-15) it has both, and never the names |
 | B-19 | Intelligent Merchant Selection keeps new merchants when many are known **[Claude]** **[Developer]** | Run by Claude against the parser itself, nothing saved: with the switch's merchant list holding 50 known merchants (none of them Sheng Siong, Prime Supermarket or Din Tai Fung), parse each of these 10 times: `Groceries from Sheng Siong at $7`, `Bought vegetables from Prime Supermarket $12`, `dintaifung dinner 48`, `ntuc 45.20`, `Bus fare $2`. Repeat with the switch off | Switch on: Sheng Siong, Prime Supermarket and Din Tai Fung come back in every run (never no merchant); `ntuc` comes back as "NTUC FairPrice"; `Bus fare` has no merchant. Switch off: the prompt has no list of known merchants, and each merchant comes back as typed |
 | B-20 | Intelligent Merchant Selection uses last month's merchants **[Claude]** **[Developer]** | With nothing saved this month under the names below, save `[TEST] groceries 20` with the merchant changed to "NTUC FairPrice", dated in last month, and `[TEST] cake 15` with the merchant "Swensens", dated two months ago. Switch **Intelligent Merchant Selection** on, then parse `[TEST] ntuc 45.20` and `[TEST] swensens 9` | The first review card shows "NTUC FairPrice" (last month's merchant is on the list). The second shows the merchant as typed or tidied ("Swensens" or "Swensen's"), as with the switch off, never a listed name: two months ago is not on the list. The server log's `merchants_sent` count includes last month's merchant |
-| B-21 | Today's budget | Run on any day except the 1st. Make `zz-test-daily` with a budget of 200 plus 10 for each day left in the month, counting today (for example 320 on the 19th of a 30-day month, with 12 days left), and save a `[TEST]` expense of 200.00 in it dated the 1st of this month. Then save a `[TEST]` expense of 5.00 in it today | Under **Today by category**, its row reads "5.00 of 10.00". Its bar is half full, in the usual colour, with "Daily budget · $5.00 left" under it; "Daily budget" is in the usual text colour and the rest in grey |
+| B-21 | Today's budget | Run B-21 to B-24 on any day except the 1st or the last day of the month. Make `zz-test-daily` with a budget of 200 plus 10 for each day left in the month, counting today (for example 320 on the 19th of a 30-day month, with 12 days left), and save a `[TEST]` expense of 200.00 in it dated the 1st of this month. Then save a `[TEST]` expense of 5.00 in it today | Under **Today by category**, its row reads "5.00 of 10.00". Its bar is half full, in the usual colour, with "Daily budget · $5.00 left" under it; "Daily budget" is in the usual text colour and the rest in grey |
 | B-22 | Today's budget stays the same all day | Save another `[TEST]` expense of 1.00 in `zz-test-daily` today | The row reads "6.00 of 10.00", with today's budget still 10.00, and "Daily budget · $4.00 left" |
 | B-23 | Daily budget exceeded | Save another `[TEST]` expense of 6.00 in `zz-test-daily` today. Look in the light theme, then the dark theme | The bar is full and amber, the amount reads "12.00 of 10.00", and "Daily budget exceeded" shows under the bar in amber, starting with a "!" in a filled amber circle, in both themes |
 | B-24 | Monthly budget exceeded | Save a `[TEST]` expense in `zz-test-daily` today of 10 for each day left in the month, counting today (for example 120.00 with 12 days left), which takes the month over its budget. Look in both themes | The bar is full and red, the amount shows on its own with no "of", and "Monthly budget exceeded" shows under the bar in red, starting with a "!" in a filled red circle, in both themes |

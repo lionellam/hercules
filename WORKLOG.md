@@ -5188,3 +5188,8 @@ Last updated: 19 December 2026
 - **Decision still open:** whether to keep regular backups of the database, and where.
 - The Charter's success criteria (logging a day's expenses in under 30 seconds, and correcting less than 10% of entries) have no recorded result yet.
 - Only documents changed, so the app version stays at 1.26.1.
+
+## 19 December 2026 — Test Plan: B-21 to B-24 on the Last Day of the Month
+
+- Codex, reviewing Claude's Test Plan audit, found that B-23 fails on the last day of the month: today's budget is then all that's left of the monthly budget, so spending 12.00 goes over the month and the app correctly shows "Monthly budget exceeded". Section 2 already ruled that day out for B-23, but the reworded B-21, which starts the sequence, ruled out only the 1st.
+- B-21 now says to run B-21 to B-24 on any day except the 1st or the last day of the month (Test Plan 2.44). The app was right, so its version stays at 1.26.1.
