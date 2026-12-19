@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.42 · Draft
+Version 2.43 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -153,6 +153,7 @@ Produced with AI Assistance (Claude Code)
 | 2.40 | 2026-12-18 | Lionel Lam | K-11 and K-12: monthly budget total, excluded categories, default currency and layout (1.26.0) |
 | 2.41 | 2026-12-19 | Lionel Lam | V-10: warning notes fade once on first view under By category and don't replay when switching tabs (1.26.1) |
 | 2.42 | 2026-12-19 | Lionel Lam | Audit fixes: B-21 to B-24 work on any day but the 1st; Section L has its own setup; new M-95 and U-15, and B-34 and U-06 check more; M-60 allows for older figures refreshing; the demo account, the tests that need Claude and the clean-up explained (Sections 2, 3 and T) |
+| 2.43 | 2026-12-19 | Lionel Lam | L-03: the number beside Retired counts every retired category, not only the test one |
 
 ---
 
@@ -428,7 +429,7 @@ Before starting, make `zz-test-pets` with a budget of 50 and log a `[TEST]` expe
 |---|---|---|---|
 | L-01 | Retire asks first | Open `zz-test-pets` (with a budget) → **Retire** | "Retire zz-test-pets?" explains it won't be offered for new expenses, past expenses keep it, and it can be restored from Categories & budgets, plus a paragraph about its budget |
 | L-02 | Retire and Undo | Confirm **Retire category** → tap **Undo** | "zz-test-pets retired · Undo" appears; after Undo it's back in the list with its budget |
-| L-03 | Retired group | Retire it again and let the bar time out | A collapsed "Retired (1)" row appears at the bottom. **Show** lists it in grey with its budget and a **Restore** button |
+| L-03 | Retired group | Retire it again and let the bar time out | A collapsed "Retired (1)" row appears at the bottom; the number is higher if other categories are already retired. **Show** lists it in grey with its budget and a **Restore** button |
 | L-04 | Not offered for new expenses | Parse a new `[TEST]` expense and open the category list | The retired category isn't in the list |
 | L-05 | Past expenses keep it | With the category retired, find its `[TEST]` expense in History | The expense still shows the category name |
 | L-06 | Editing an old expense | Open that expense, change the amount → Save | The category shows "zz-test-pets (retired)"; the expense saves normally |

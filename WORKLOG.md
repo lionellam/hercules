@@ -5169,5 +5169,8 @@ Last updated: 19 December 2026
   4. M-60 and Specification Section 4.9 said bars never move when the Log screen opens. They can, if older figures are then refreshed (Specification 1.56).
   5. Explained the demo account, which currency tests need a real API key, and what to put back after testing.
 - The new and changed tests were checked against the code, not run in the app.
+- **Afterwards, run on the local demo account,** on 1.26.1 at phone width: B-21 to B-24 (B-23 and B-24 in light and dark), B-34, L-01 to L-11, M-60, M-95, U-06 and U-15 all passed, with no problems found in the app. M-95 was run in a separate test browser, with the connection cut while loading; for M-60, the change made elsewhere went straight through the app's server. T-04 to T-08 and T-12's USD expense were run through the stand-in's code: only T-07 needs a real API key, as Section T now says. Not run on a real phone.
+- L-03 expected "Retired (1)", but the demo account already has a retired category, so it showed 2. Its wording now allows for that (Test Plan 2.43).
+- Removed the test expenses, categories and parse records. The demo account's counts and budgets match those before the run.
 - Left for later: merging the checks repeated for each theme, and splitting or trimming the longest ones.
 - Only documents changed, so the app version stays at 1.26.1.
