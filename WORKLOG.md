@@ -5353,3 +5353,11 @@ Last updated: 20 December 2026
 - The owner reworded ten drawing captions in the user guide. After reviewing a list of them, they approved using the new wording on Application Screens for seven: 2.4, 3.3, 3.4, 4.1, 5.5, 5.6 and 6.1.
 - Drawings 2.2, 2.9 and 7.1 keep their own captions on Application Screens for now. The owner will review these separately.
 - Captions only: the drawings are unchanged and the app stays on 1.27.6.
+
+## 20 December 2026 — Captions for drawings 2.2, 2.9 and 7.1
+
+- The owner reviewed the three remaining captions one at a time. The user guide and Application Screens now use the same caption for each.
+  - **2.2:** the guide follows Application Screens ("Describe it naturally.").
+  - **2.9:** both pages use the guide's wording plus a sentence on comparing spending with each daily budget.
+  - **7.1:** both pages use the guide's wording plus a sentence on the Monthly budget total.
+- Captions only: the drawings are unchanged and the app stays on 1.27.6.
