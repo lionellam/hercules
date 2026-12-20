@@ -338,14 +338,15 @@ textarea::placeholder { color: var(--muted); }
 .daily th:first-child, .daily td:first-child { text-align: left; }
 .daily td { color: var(--text); }
 /* Each day opens a card of its expenses (Architecture decision 64). The 7px padding above makes the rows easier to tap */
-.daily tbody tr { cursor: pointer; transition: background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.daily tbody tr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Only with a mouse or trackpad: on a touch screen a row would light up as a finger scrolls past */
 @media (hover: hover) and (pointer: fine) {
   .daily tbody tr:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
   .daily tbody tr:active { background: color-mix(in srgb, var(--text) 10%, transparent); }
 }
-/* The day whose card is open, on every device: set by a completed tap, so never by scrolling */
-.daily tbody tr.chosen { background: color-mix(in srgb, var(--text) 10%, transparent); }
+/* A tapped day lights up briefly as its card opens, on every device: set by a completed tap, so never by scrolling */
+.daily tbody tr.tapped { animation: day-tapped .5s ease-out; }
+@keyframes day-tapped { 0%, 40% { background-color: color-mix(in srgb, var(--text) 10%, transparent); } 100% { background-color: transparent; } }
 .day-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .daily p { margin-top: 6px; }
 .pie { display: flex; align-items: center; gap: 16px; margin-top: 16px; }

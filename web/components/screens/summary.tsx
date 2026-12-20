@@ -307,7 +307,6 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                         month={monthKey(0)}
                         day={day}
                         days={days}
-                        openDay={openDay?.id === pace.id ? Number(openDay.date.slice(8)) : null}
                         onDay={(d) => setOpenDay({ id: pace.id, category: pace.category, date: `${monthKey(0)}-${String(d).padStart(2, "0")}` })}
                       />
                     </div>

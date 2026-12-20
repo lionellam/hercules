@@ -55,10 +55,12 @@ export function PaceNote({ total, budget, day, days }: { total: number; budget: 
 }
 
 // Running total against the budget spread evenly over the month
-export function BurnUp({ row, budget, month, day, days, openDay, onDay }: { row: PaceRow; budget: number; month: string; day: number; days: number; openDay: number | null; onDay: (day: number) => void }) {
+export function BurnUp({ row, budget, month, day, days, onDay }: { row: PaceRow; budget: number; month: string; day: number; days: number; onDay: (day: number) => void }) {
   const money = useMoney();
   const [hover, setHover] = useState<number | null>(null);
   const [dailyOpen, setDailyOpen] = useState(false);
+  // The day just tapped lights up for a moment
+  const [tapped, setTapped] = useState<number | null>(null);
   // Runs to the edges of the open category, with small margins and no y-axis, so the plot uses most of the width
   const W = 359, H = 200, m = { l: 6, r: 6, t: 20, b: 24 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
@@ -184,7 +186,12 @@ export function BurnUp({ row, budget, month, day, days, openDay, onDay }: { row:
                 <tbody>
                   {spendDays.map((d) => (
                     // The whole row opens the day's card (Architecture decision 64); the button is for keyboards and screen readers
-                    <tr key={d} className={d === openDay ? "chosen" : undefined} onClick={() => onDay(d)}>
+                    <tr
+                      key={d}
+                      className={d === tapped ? "tapped" : undefined}
+                      onClick={() => { setTapped(d); onDay(d); }}
+                      onAnimationEnd={() => setTapped(null)}
+                    >
                       <td>
                         <button type="button" className="day-open" aria-haspopup="dialog">{shortDay(month, d)}</button>
                       </td>

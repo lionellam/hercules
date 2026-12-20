@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.2 — 20 December 2026
+
+**Changed**
+
+- Tapping a day under **Daily figures** now lights it up only for a moment, as its card opens. It no longer stays shaded until the card closes.
+
+---
+
 ## 1.27.1 — 20 December 2026
 
 **Fixed**
