@@ -96,11 +96,10 @@ html:root[data-redmond] .search-field { border-radius: 0; background: var(--d-fi
 html:root[data-redmond] .search-field:focus-within { box-shadow: var(--d-sunken); }
 /* History's date cards (Specification 4.3): small raised windows, with no soft shadow */
 html:root[data-redmond] .history-date-chip { border-radius: 0; color: var(--d-sel-text); background: var(--d-t1); } /* the title bar's colour (1.28.1) */
-html:root[data-redmond] .history-date-card { border: 0; border-radius: 0; box-shadow: var(--d-window); padding: 11px 13px; }
-html:root[data-redmond] .history-date-action svg { border-radius: 0; padding: 4px; color: var(--text); background: none; }
-html:root[data-redmond] .history-date-action span { color: var(--text); }
-html:root[data-redmond] .history-date-picker input { height: 40px; border: 0; border-radius: 0; background: var(--d-field); box-shadow: var(--d-sunken); }
-html:root[data-redmond] .history-date-picker input:focus { box-shadow: var(--d-sunken); }
+/* History's filters (1.29.0): the date field is sunken, as the search field */
+html:root[data-redmond] .filter-toggle svg { color: var(--text); }
+html:root[data-redmond] .filter-panel input { height: 40px; border: 0; border-radius: 0; background: var(--d-field); }
+html:root[data-redmond] .filter-panel input, html:root[data-redmond] .filter-panel input:focus { box-shadow: var(--d-sunken); }
 html:root[data-redmond] .field input,
 html:root[data-redmond] .field select { background: var(--d-field); box-shadow: var(--d-sunken); padding: 5px 7px; border-radius: 0; text-align: left; text-align-last: left; font-weight: 400; }
 html:root[data-redmond] .field input[type="date"]::-webkit-date-and-time-value { text-align: left; }

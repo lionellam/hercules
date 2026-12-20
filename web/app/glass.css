@@ -79,6 +79,7 @@ html:root[data-glass] body { background: transparent; }
 html:root[data-glass] body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
 
 /* Floating surfaces: frosted glass */
+html:root[data-glass] .pinned-top,
 html:root[data-glass] .tabs,
 html:root[data-glass] .undo-bar,
 html:root[data-glass] .sheet,
@@ -89,17 +90,11 @@ html:root[data-glass] .confirm-sheet {
 
 /* The top of each screen: a full-width frosted band, flush with the top and sides as in the normal look (1.13.1), with a fine
    line and a soft shadow along its bottom edge. The content scrolls under it. Its size and padding are the normal look's */
-html:root[data-glass] .pinned-top { background: none; border: none; border-bottom: 1px solid transparent; border-radius: 0;
-  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+html:root[data-glass] .pinned-top { border: none; border-bottom: 1px solid var(--g-edge); border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.12);
   /* The band spans the whole window at every size, while its contents stay lined up with the centred column below
      (1.13.2): it reaches out to the window's edges, and pads back in by the same amount */
   margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
-/* The band's glass is a layer of its own (1.28.1): a blur inside a blurred surface can't see past it, and History's date cards hang
-   below the band over the list. It covers the band's own edge, so it draws the bottom line and its highlight too */
-html:root[data-glass] .pinned-top::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--g-float);
-  border-bottom: 1px solid var(--g-edge); box-shadow: inset 0 -1px 0 rgba(255,255,255,.18); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
-/* On short screens the band isn't pinned (globals.css), but must still hold that layer */
-@media (max-height: 500px) { html:root[data-glass] .pinned-top { position: relative; } }
 /* No sideways scrolling from the band reaching the window's edges, where a scrollbar takes up width */
 html:root[data-glass] body { overflow-x: clip; }
 
@@ -182,13 +177,9 @@ html:root[data-glass] .seg button.on { background: var(--g-seg-thumb); color: va
 html:root[data-glass] .input-wrap { background: var(--g-input); border: 1px solid var(--g-ctl-edge); border-radius: 22px; box-shadow: var(--g-hi); }
 html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
 html:root[data-glass] .search-field:focus-within { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
-/* History's date cards (1.28.1): frosted, with the list blurred behind them; the date chip is tinted blue */
-html:root[data-glass] .history-date-card { border-color: var(--g-ctl-edge); border-radius: 24px; background: var(--g-strong); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-hi), var(--g-drop); }
-html:root[data-glass] .history-date-action { min-height: 50px; padding: 6px 16px 6px 8px; border-radius: 999px; }
-html:root[data-glass] .history-date-action svg { border-radius: 50%; color: var(--g-tint); background: var(--g-tint-soft); }
-html:root[data-glass] .history-date-picker { padding: 11px 14px 14px; }
-html:root[data-glass] .history-date-picker input { padding: 4px 14px; background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
-html:root[data-glass] .history-date-picker input:focus { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
+/* History's filters (1.29.0): the date field is glass, as the search field; the date chip is tinted blue */
+html:root[data-glass] .filter-panel input { padding: 4px 14px; background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .filter-panel input:focus { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
 html:root[data-glass] .history-date-chip { border-radius: 999px; padding: 4px 9px; color: var(--g-tint); background: var(--g-tint-soft); }
 
 /* Budget bars: a glass track and a softly glowing fill */

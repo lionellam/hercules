@@ -5441,3 +5441,12 @@ Last updated: 20 December 2026
 - Updated the changelog, Specification 4.3, 4.11 to 4.13, 4.18 and 4.19, Architecture decision 50 and the Expense Flow version. Added Test Plan M-96. Drawings 4.4 and 4.6 lost their green on Application Screens and in the user guide; the guide's wording is unchanged.
 - Checked in the app on the demo account. The **Filter by date** card: Glossy, Glass (light and dark) and Mono. The date card: Glossy, Glass light, Brushed Metal light and classic light. The date chip: Glossy, Brushed Metal dark, Redmond light and classic light. The other combinations were seen only in the mockup, which uses the app's own styles. All 31 tests, the type check and the production build passed; the code check gave only its usual warning. No expenses were created.
 - Confirmed by the owner on their iPhone (20 December 2026): the date filter's look in each theme, and the Glass Theme's top band and frosted cards.
+
+## 20 December 2026 — History's filters open below the search field (1.29.0)
+
+- The owner wanted something more scalable than the cards floating over the list, and suggested a section that opens below the search field. They chose a labelled **Filters** row over a filter icon inside the search field, kept the date as a chip in the search field with a single **×**, and shortened the chip to just the date. Mockup: `design/history-filters-accordion-mockup.html`, with all six looks.
+- The floating cards and their styling in every theme are gone. Choosing a date, the **Show** button and the jump to the date's month work as before.
+- The Glass Theme's top band is back to its 1.28.0 form, as nothing hangs below it any more.
+- Opening **Filters** partway down the list hid about two rows at first, because the browser held the list still. Fixed, and added to the Test Plan as G-19.
+- Updated the changelog, Specification 4, 4.3, 4.11 to 4.13, 4.18 and 4.19, Architecture decisions 32 and 50, Test Plan G-14 to G-19 and M-96, Application Screens 3.4 and 4.1 to 4.6, and the Expense Flow version. In the user guide, the "Filtering by date" wording, one caption and seven History pictures were updated; the owner reviewed the wording first.
+- Checked in the app on the demo account in all six looks, at phone width, and in a short and a wide window. No expenses were created.

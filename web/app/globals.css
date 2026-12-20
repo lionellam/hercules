@@ -137,7 +137,7 @@ textarea::placeholder { color: var(--muted); }
 .month-switch button:disabled { opacity: .35; cursor: default; }
 .month-switch strong { font-size: 15px; }
 /* History search (Specification 4.3) */
-.history-search { position: relative; margin-top: 12px; }
+.history-search { margin-top: 12px; }
 .search-field { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 12px; height: 42px; padding: 0 4px 0 12px; }
 .search-field:focus-within { box-shadow: 0 0 0 2px var(--text); }
 .search-field svg { width: 17px; height: 17px; color: var(--muted); flex-shrink: 0; }
@@ -147,22 +147,30 @@ textarea::placeholder { color: var(--muted); }
 .search-clear span { width: 20px; height: 20px; border-radius: 50%; background: var(--muted); color: var(--bg); display: grid; place-items: center; font-size: 14px; line-height: 1; font-weight: 700; }
 .history-date-chip { flex: none; white-space: nowrap; border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600;
                      color: var(--bg); background: var(--text); }
-.history-date-card { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 2; border: 1px solid var(--line); border-radius: 12px;
-                     background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 9px 12px; }
-.history-date-action { display: flex; width: 100%; align-items: center; gap: 11px; min-height: 48px;
-                       font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
-.history-date-action svg { flex: none; box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 9px;
-                           color: var(--text); background: var(--soft); }
-.history-date-action span { margin-left: auto; color: var(--muted); font-size: 21px; line-height: 1; }
-.history-date-picker label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
-.history-date-picker div { display: flex; gap: 8px; }
-.history-date-picker input { flex: 1; width: 0; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
-                             background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 10px; }
-.history-date-picker input:focus { outline: none; box-shadow: 0 0 0 2px var(--text); } /* as the search field's */
+/* Filters (1.29.0): a row below the search field that opens and closes the filter options, sliding the list down */
+/* Partway down the list, some browsers would hold the list still as the filters open, and so cover part of it */
+.history-screen { overflow-anchor: none; }
+.filter-toggle { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; margin: 4px 0 -8px; padding: 0; border: none; background: none;
+                 color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.filter-toggle:focus-visible { outline-offset: 2px; border-radius: 8px; }
+.filter-toggle svg { flex: none; width: 17px; height: 17px; color: var(--muted); }
+.filter-toggle .filter-caret { width: 15px; height: 15px; margin-left: auto; transition: transform 220ms ease; }
+.filter-toggle[aria-expanded="true"] .filter-caret { transform: rotate(180deg); }
+/* Hidden as well as shut, so the keyboard skips what's inside */
+.filter-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 220ms ease, margin-top 220ms ease, visibility 220ms; }
+.filter-panel.open { grid-template-rows: 1fr; margin-top: 6px; visibility: visible; }
+/* Reaches a little past the fields, so hiding the overflow doesn't cut off their focus outline */
+.filter-panel-inner { min-height: 0; overflow: hidden; margin: 0 -3px; padding: 0 3px; }
+.filter-panel label { display: block; padding-top: 10px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.filter-panel form > div { display: flex; gap: 8px; padding-bottom: 4px; }
+.filter-panel input { flex: 1; width: 0; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+                      background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 10px; }
+.filter-panel input:focus { outline: none; box-shadow: 0 0 0 2px var(--text); } /* as the search field's */
 /* Safari's own look for a date field ignores these and centres the date */
-.history-date-picker input { -webkit-appearance: none; appearance: none; }
-.history-date-picker input::-webkit-date-and-time-value { text-align: left; }
-.history-date-picker .btn { flex: none; }
+.filter-panel input { -webkit-appearance: none; appearance: none; }
+.filter-panel input::-webkit-date-and-time-value { text-align: left; }
+.filter-panel .btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .filter-panel, .filter-toggle .filter-caret { transition: none; } }
 .search-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 16px; }
 .search-count b { color: var(--text); font-variant-numeric: tabular-nums; }
 .no-results { text-align: center; padding: 48px 12px 0; }

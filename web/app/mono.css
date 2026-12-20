@@ -79,11 +79,9 @@ html:root[data-mono] .input-wrap { background: transparent; border: 1px solid va
 html:root[data-mono] .input-wrap:focus-within { border-color: var(--text); }
 html:root[data-mono] .search-field { background: transparent; border: 1px solid var(--m-box); border-radius: 10px; }
 html:root[data-mono] .search-field:focus-within { box-shadow: none; border-color: var(--text); }
-/* History's date cards (1.28.1): black with a thin white outline, as the small notes; the date chip solid white, as the chosen segment */
-html:root[data-mono] .history-date-card { border-color: var(--text); border-radius: 10px; background: var(--bg); box-shadow: none; }
-html:root[data-mono] .history-date-action svg { border: 1px solid var(--m-box); border-radius: 8px; color: var(--text); background: none; padding: 6px; }
-html:root[data-mono] .history-date-picker input { background: none; border-color: var(--m-box); border-radius: 8px; }
-html:root[data-mono] .history-date-picker input:focus { box-shadow: none; border-color: var(--text); }
+/* History's filters (1.29.0): the date field is outlined, as the search field; the date chip solid white, as the chosen segment */
+html:root[data-mono] .filter-panel input { background: none; border-color: var(--m-box); border-radius: 10px; }
+html:root[data-mono] .filter-panel input:focus { box-shadow: none; border-color: var(--text); }
 html:root[data-mono] .history-date-chip { border-radius: 4px; color: var(--bg); background: var(--text); }
 html:root[data-mono] .offline { background: transparent; border: 1px solid var(--m-box); }
 

@@ -354,14 +354,14 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 .m .msearch .q.ph { color: var(--m-muted); }
 .m .msearch .mx { position: static; }
 .m .msearch .date-chip { color: var(--m-bg); background: var(--m-text); padding: 3px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; white-space: nowrap; }
-.m .mdate-focus { outline: 2px solid var(--m-text); }
-.m .mdate-card { position: absolute; z-index: 1; left: 14px; right: 14px; top: calc(100% - 7px); padding: 9px; display: flex; align-items: center; gap: 8px; background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 10px; box-shadow: 0 5px 15px #0002; font-size: 12px; font-weight: 600; }
-.m .mdate-card > svg { box-sizing: content-box; width: 14px; height: 14px; padding: 5px; border-radius: 7px; color: var(--m-text); background: var(--m-soft); }
-.m .mdate-card i { margin-left: auto; color: var(--m-muted); font-style: normal; }
-.m .mdate-pick { display: block; }
-.m .mdate-pick > div { display: flex; gap: 7px; margin-top: 5px; }
-.m .mdate-pick .f { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 9px; border: 1px solid var(--m-line); border-radius: 8px; background: var(--m-soft); font-size: 12.5px; font-weight: 400; }
-.m .mdate-pick .f svg { color: var(--m-text); width: 14px; height: 14px; }
+.m .mfilt { display: flex; align-items: center; gap: 7px; margin-top: 8px; height: 20px; font-size: 12px; font-weight: 600; }
+.m .mfilt svg { width: 14px; height: 14px; color: var(--m-muted); flex-shrink: 0; }
+.m .mfilt .car { width: 12px; height: 12px; margin-left: auto; }
+.m .mfilt.open .car { transform: rotate(180deg); }
+.m .mdate { margin-top: 10px; font-size: 11px; font-weight: 600; }
+.m .mdate > div { display: flex; gap: 7px; margin-top: 6px; }
+.m .mdate .f { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 9px; border: 1px solid var(--m-line); border-radius: 8px; background: var(--m-soft); font-size: 12.5px; font-weight: 400; }
+.m .mdate .f svg { width: 14px; height: 14px; }
 .m .mcount { display: flex; justify-content: space-between; color: var(--m-muted); font-size: 11.5px; margin-top: 12px; }
 .m .mcount b { color: var(--m-text); font-variant-numeric: tabular-nums; }
 .m mark { background: var(--m-hl); color: inherit; border-radius: 3px; padding: 0 1px; }
@@ -790,7 +790,7 @@ html.wv-lock { overflow: hidden; }
     </figure>
     <figure id="s3-4">
       <div class="phone"><div class="m">
-        <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div><div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div></div>
+        <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div><div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div><div class="mfilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></div>
         <div class="body">
           <div class="day">SAT, 7 NOV</div>
           <div class="item"><div><div class="nm">Toast Box</div><div class="c">Food &amp; Dining</div></div><div class="a">30.00</div></div>
@@ -817,6 +817,7 @@ html.wv-lock { overflow: hidden; }
           <h5>History</h5>
           <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
           <div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div>
+          <div class="mfilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <div class="body">
           <div class="day">SAT, 7 NOV</div>
@@ -838,6 +839,7 @@ html.wv-lock { overflow: hidden; }
           <h5>History</h5>
           <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
           <div class="msearch"><svg><use href="#i-search"/></svg><span class="q">grab</span><span class="mx">×</span></div>
+          <div class="mfilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <div class="body">
           <div class="mcount"><span>3 results</span><b>$52.80</b></div>
@@ -858,6 +860,7 @@ html.wv-lock { overflow: hidden; }
           <h5>History</h5>
           <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
           <div class="msearch"><svg><use href="#i-search"/></svg><span class="q">sushi</span><span class="mx">×</span></div>
+          <div class="mfilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <div class="body">
           <div class="nores"><b>No search results</b>Nothing in November 2026 matches “sushi”.</div>
@@ -868,11 +871,12 @@ html.wv-lock { overflow: hidden; }
     </figure>
     <figure id="s4-4">
       <div class="phone"><div class="m">
-        <div class="top" style="position:relative">
+        <div class="top">
           <h5>History</h5>
           <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
-          <div class="msearch mdate-focus"><svg><use href="#i-search"/></svg><span>Search expenses</span></div>
-          <div class="mdate-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2M8 17h2"/></svg><span>Filter by date</span><i>›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div>
+          <div class="mfilt open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="mdate"><span>Date</span><div><span class="f">dd/mm/yyyy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span><span class="btn" style="opacity:.35">Show</span></div></div>
         </div>
         <div class="body">
           <div class="day">SUN, 8 NOV</div>
@@ -883,15 +887,16 @@ html.wv-lock { overflow: hidden; }
         </div>
         <div class="tabs" data-on="history"></div>
       </div></div>
-      <figcaption><span class="no">4.4</span><b>Open the date picker.</b> Tap the search field, then tap the <b>Filter by date</b> button.</figcaption>
+      <figcaption><span class="no">4.4</span><b>Open the filters.</b> Tap <b>Filters</b> below the search field.</figcaption>
     </figure>
     <figure id="s4-5">
       <div class="phone"><div class="m">
-        <div class="top" style="position:relative">
+        <div class="top">
           <h5>History</h5>
           <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
-          <div class="msearch"><svg><use href="#i-search"/></svg><span>Search expenses</span></div>
-          <div class="mdate-card mdate-pick"><span>Date</span><div><span class="f">14/03/2025<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span><span class="btn">Show</span></div></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="q ph">Search expenses</span></div>
+          <div class="mfilt open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="mdate"><span>Date</span><div><span class="f">14/03/2025<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span><span class="btn">Show</span></div></div>
         </div>
         <div class="body">
           <div class="day">SUN, 8 NOV</div>
@@ -909,7 +914,8 @@ html.wv-lock { overflow: hidden; }
         <div class="top">
           <h5>History</h5>
           <div class="month"><i>‹</i><span>March 2025</span><i>›</i></div>
-          <div class="msearch"><svg><use href="#i-search"/></svg><span class="date-chip">Filter by 14 Mar 2025</span><span class="q">grab</span><span class="mx">×</span></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="date-chip">14 Mar 2025</span><span class="q">grab</span><span class="mx">×</span></div>
+          <div class="mfilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Filters<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <div class="body">
           <div class="mcount"><span>2 results</span><b>$34.50</b></div>

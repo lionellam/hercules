@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useRef, useState } from "react";
 import { expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { dayLabel, dayMonth, isRealDate, monthKey, monthLabel, monthRange, shiftDays } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
@@ -23,12 +22,11 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
   const [editing, setEditing] = useState<Expense | null>(null);
   const [query, setQuery] = useState("");
   const [date, setDate] = useState("");
-  const [dateCard, setDateCard] = useState<"action" | "picker" | null>(null);
-  // The date in the card, which filters nothing until Show: a date field reports a change at each digit typed, and an iPhone
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  // The date under Filters, which filters nothing until Show: a date field reports a change at each digit typed, and an iPhone
   // fills in today as soon as an empty one opens
   const [draftDate, setDraftDate] = useState("");
-  const searchArea = useRef<HTMLDivElement>(null);
-  const dateInput = useRef<HTMLInputElement>(null);
+  const filtersButton = useRef<HTMLButtonElement>(null);
   const currentMonth = monthKey(0);
   const month = browsedMonth ?? currentMonth;
   const monthName = monthLabel(month);
@@ -44,7 +42,7 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
   function clearSearch() {
     setQuery("");
     setDate("");
-    setDateCard(null);
+    setFiltersOpen(false);
   }
 
   function changeMonth(by: -1 | 1) {
@@ -60,37 +58,23 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
     if (!isRealDate(draftDate)) return;
     setDate(draftDate);
     setBrowsedMonth(draftDate.slice(0, 7));
-    setDateCard(null);
+    setFiltersOpen(false);
     window.scrollTo({ top: 0 });
   }
 
-  useEffect(() => {
-    if (!dateCard) return;
-    function dismissOutside(event: PointerEvent) {
-      if (event.target instanceof Node && !searchArea.current?.contains(event.target)) setDateCard(null);
-    }
-    document.addEventListener("pointerdown", dismissOutside);
-    return () => document.removeEventListener("pointerdown", dismissOutside);
-  }, [dateCard]);
+  function toggleFilters() {
+    setDraftDate(date);
+    setFiltersOpen(!filtersOpen);
+  }
 
-  function openDatePicker() {
-    // Show the input before opening it, while still inside the user's tap or keystroke.
-    flushSync(() => {
-      setDraftDate(date);
-      setDateCard("picker");
-    });
-    const input = dateInput.current;
-    if (!input) return;
-    input.focus({ preventScroll: true });
-    try {
-      input.showPicker?.();
-    } catch {
-      // The visible native field can still be opened or edited directly.
-    }
+  function closeOnEscape(e: React.KeyboardEvent) {
+    if (e.key !== "Escape") return;
+    setFiltersOpen(false);
+    filtersButton.current?.focus({ preventScroll: true }); // the field it was on is now hidden
   }
 
   return (
-    <section className="screen pinned-screen">
+    <section className="screen pinned-screen history-screen">
       <div className="pinned-top">
         <h1>History</h1>
         <div className="month-switch">
@@ -98,22 +82,13 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
           <strong>{monthName}</strong>
           <button onClick={() => changeMonth(1)} disabled={month >= currentMonth} aria-label="Next month">›</button>
         </div>
-        <div
-          className="history-search"
-          ref={searchArea}
-          onBlur={(e) => {
-            if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setDateCard(null);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && dateCard) setDateCard(null);
-          }}
-        >
+        <div className="history-search">
           <div className="search-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-4-4" />
             </svg>
-            {selectedDate && <span className="history-date-chip" id="history-date-chip">Filter by {selectedDate}</span>}
+            {selectedDate && <span className="history-date-chip" id="history-date-chip">{selectedDate}</span>}
             <input
               id="history-search"
               type="text"
@@ -121,12 +96,7 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
               enterKeyHint="search"
               autoComplete="off"
               value={query}
-              onFocus={() => setDateCard("action")}
-              onClick={() => setDateCard("action")}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setDateCard(null); // so it doesn't cover the results line
-              }}
+              onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && clearSearch()}
               placeholder={date ? "" : "Search expenses"}
               aria-label={`Search expenses in ${monthName}`}
@@ -138,25 +108,28 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
               </button>
             )}
           </div>
-          {dateCard === "action" && (
-            <button type="button" className="history-date-card history-date-action" onClick={openDatePicker}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <rect x="4" y="5" width="16" height="15" rx="2" />
-                <path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2M8 17h2" />
-              </svg>
-              Filter by date
-              <span aria-hidden="true">›</span>
-            </button>
-          )}
-          {dateCard === "picker" && (
-            <form className="history-date-card history-date-picker" onSubmit={showDate}>
-              <label htmlFor="history-date">Date</label>
-              <div>
-                <input id="history-date" ref={dateInput} type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)} />
-                <button className="btn btn-primary" disabled={!isRealDate(draftDate)}>Show</button>
-              </div>
-            </form>
-          )}
+          <button type="button" className="filter-toggle" ref={filtersButton} aria-expanded={filtersOpen} aria-controls="history-filters" onClick={toggleFilters}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
+              <circle cx="16" cy="8" r="2.6" />
+              <circle cx="8" cy="16" r="2.6" />
+            </svg>
+            Filters
+            <svg className="filter-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="history-filters" className={filtersOpen ? "filter-panel open" : "filter-panel"} onKeyDown={closeOnEscape}>
+            <div className="filter-panel-inner">
+              <form onSubmit={showDate}>
+                <label htmlFor="history-date">Date</label>
+                <div>
+                  <input id="history-date" type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)} />
+                  <button className="btn btn-primary" disabled={!isRealDate(draftDate)}>Show</button>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
       {hasFailed(cache, expenseListUrl) ? (

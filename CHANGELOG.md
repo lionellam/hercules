@@ -6,6 +6,15 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.29.0 — 20 December 2026
+
+**Changed**
+
+- On History, the date filter has moved into a **Filters** row below the search field. Tap it to open the date field, choose a date and tap **Show**. The list slides down to make room, so nothing is covered.
+- The chosen date shows in the search field as just the date, leaving more room to type.
+
+---
+
 ## 1.28.1 — 20 December 2026
 
 **Improved**

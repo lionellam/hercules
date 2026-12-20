@@ -150,12 +150,9 @@ html:root[data-metal] .amount-field { background: var(--m-well); border: 1px sol
 html:root[data-metal] .search-field:focus-within { box-shadow: var(--m-well-shadow), 0 0 0 2px var(--m-accent); }
 html:root[data-metal] .amount-field { align-items: center; padding: 6px 12px 6px 8px; }
 
-/* History's date cards (1.28.1): raised plates, with a chrome disc behind the calendar and a well for the date; the date chip is a steel pill */
-html:root[data-metal] .history-date-card { border-color: var(--m-plate-edge); border-radius: 14px; background: var(--m-plate-grain), var(--m-plate); background-blend-mode: soft-light, normal;
-  box-shadow: var(--m-plate-hi), var(--m-rim), var(--m-plate-drop); text-shadow: var(--m-engrave); }
-html:root[data-metal] .history-date-action svg { border: 1px solid #8a9097; border-radius: 50%; padding: 6px; color: #2a2d31; background: var(--m-streak), var(--m-chrome); box-shadow: var(--m-chrome-shadow); }
-html:root[data-metal] .history-date-picker input { background: var(--m-well); border-color: var(--m-well-edge); box-shadow: var(--m-well-shadow); }
-html:root[data-metal] .history-date-picker input:focus { box-shadow: var(--m-well-shadow), 0 0 0 2px var(--m-accent); }
+/* History's filters (1.29.0): the date field is a well, as the search field; the date chip is a steel pill */
+html:root[data-metal] .filter-panel input { background: var(--m-well); border-color: var(--m-well-edge); box-shadow: var(--m-well-shadow); }
+html:root[data-metal] .filter-panel input:focus { box-shadow: var(--m-well-shadow), 0 0 0 2px var(--m-accent); }
 html:root[data-metal] .history-date-chip { border: 1px solid var(--m-steel-edge); border-radius: 999px; padding: 3px 9px; color: var(--m-steel-text); text-shadow: var(--m-engrave); background: var(--m-steel); box-shadow: var(--m-steel-shadow); }
 
 /* Buttons: pills. The main ones glossy blue; the rest, and the main one with nothing to do, chrome with a streak of light */
