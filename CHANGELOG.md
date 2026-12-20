@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.1 — 20 December 2026
+
+**Fixed**
+
+- On phones, the days under **Daily figures** no longer light up as you scroll past them. A day is shaded only when you tap it, while its card is open.
+
+**Changed**
+
+- The small arrow at the end of each day is gone. Tap anywhere on a day to see its expenses, as before.
+
+---
+
 ## 1.27.0 — 20 December 2026
 
 **Added**

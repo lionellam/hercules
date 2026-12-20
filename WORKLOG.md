@@ -5252,3 +5252,13 @@ Last updated: 20 December 2026
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
 - Updated Specification 1.60, Architecture 1.38, Test Plan 2.48 (J-11 to J-14), the changelog and the Expense Flow version. Application Screens shows **Daily figures** closed, so its drawing still applies. The user guide doesn't mention the card yet; that's for the owner to decide.
 - **Confirmed (20 December 2026):** after the deploy, the owner checked on their iPhone that tapping a day under **Daily figures** opens the card of that day's expenses.
+
+## 20 December 2026 — Daily figures: no highlight while scrolling, no arrow (1.27.1)
+
+- The owner found on their phone that the days under **Daily figures** lit up while scrolling past them, and asked for that to stop, and for the arrow at the far right to be removed for now.
+- The cause was the shading for a pressed row, which phones also apply when a finger lands on a row to scroll. It should have been limited to devices with a mouse in 1.27.0, as the shading under the pointer was. Both now apply only with a mouse or trackpad, and the phone's own tap flash is off for these rows.
+- The owner was happy for a row to light up when it's tapped to open the card. A phone can't tell a tap from a scroll until the finger lifts, so the row is shaded once the tap completes, and stays shaded until its card closes. Checked in Classic Dark and Light; the same shading applied in all five themes.
+- The whole row still opens the day's card. Mono keeps the gaps between its columns from 1.27.0.
+- Tried on the local demo account with six test expenses. At 375 px, with the browser acting as a touch phone, the shading rules were off, a tap at the far right of a row opened its card, and the table fitted in every look. In a wide window, the row under the mouse was shaded. Scrolling with a finger can only be checked on a real phone.
+- All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
+- Updated Specification 1.61, Architecture 1.39 (decision 64), Test Plan 2.49 (J-11, new J-15), the changelog and the Expense Flow version.

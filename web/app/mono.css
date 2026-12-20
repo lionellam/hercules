@@ -97,11 +97,9 @@ html:root[data-mono] .tick { box-shadow: 0 0 0 1.5px var(--bg); border-radius: 0
 html:root[data-mono] .cat.open { background: transparent; border: 1px solid var(--m-box); border-radius: 10px; }
 /* Log's open category looks like Summary's, at its own padding (1.25.1). The outline is an inset line, so nothing moves by a pixel as it opens */
 html:root[data-mono] .log-category[data-expanded="true"] { background: transparent; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--m-box); }
-/* Daily figures: this font is wide, so the arrow sits in the card's side margin, and the columns always keep a gap */
-html:root[data-mono] .daily-panel { margin-right: -10px; }
+/* Daily figures: this font is wide, so the columns always keep a gap */
 html:root[data-mono] .daily tr > :first-child { width: 11ch; } /* "Sat, 19 Dec" on one line */
 html:root[data-mono] .daily tr > * + * { padding-left: 6px; }
-html:root[data-mono] .daily .day-go { width: 10px; padding-left: 0; }
 html:root[data-mono] .cat.open .track { background: var(--m-track); }
 html:root[data-mono] .cat.open .tick { box-shadow: 0 0 0 1.5px var(--bg); }
 html:root[data-mono] .tip { background: var(--bg); border-color: var(--text); border-radius: 8px; box-shadow: none; }
