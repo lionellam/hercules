@@ -178,7 +178,8 @@ html:root[data-glass] .input-wrap { background: var(--g-input); border: 1px soli
 html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
 html:root[data-glass] .search-field:focus-within { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
 /* History's filters (1.29.0): the date field is glass, as the search field; the date chip is tinted blue */
-html:root[data-glass] .filter-panel input { padding: 4px 14px; background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .filter-panel { --date-pad: 14px; }
+html:root[data-glass] .filter-panel input { background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
 html:root[data-glass] .filter-panel input:focus { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
 html:root[data-glass] .history-date-chip { border-radius: 999px; padding: 4px 9px; color: var(--g-tint); background: var(--g-tint-soft); }
 

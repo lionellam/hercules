@@ -6,6 +6,7 @@ import { dayLabel, dayMonth, isRealDate, monthKey, monthLabel, monthRange, shift
 import type { Category, Expense } from "@/lib/types";
 import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
+import { CalendarIcon } from "../review-card";
 import { LoadFailed } from "../load-failed";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 
@@ -23,7 +24,7 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
   const [query, setQuery] = useState("");
   const [date, setDate] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
-  // The date under Filters, which filters nothing until Show: a date field reports a change at each digit typed, and an iPhone
+  // The date under Filters, which filters nothing until the Filter button: a date field reports a change at each digit typed, and an iPhone
   // fills in today as soon as an empty one opens
   const [draftDate, setDraftDate] = useState("");
   const filtersButton = useRef<HTMLButtonElement>(null);
@@ -124,8 +125,12 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
               <form onSubmit={showDate}>
                 <label htmlFor="history-date">Date</label>
                 <div>
-                  <input id="history-date" type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)} />
-                  <button className="btn btn-primary" disabled={!isRealDate(draftDate)}>Show</button>
+                  <span className={draftDate ? "date-box" : "date-box no-date"}>
+                    <input id="history-date" type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)} />
+                    <span className="date-hint" aria-hidden="true">Choose a date</span>
+                    <CalendarIcon />
+                  </span>
+                  <button className="btn btn-primary" disabled={!isRealDate(draftDate)}>Filter</button>
                 </div>
               </form>
             </div>

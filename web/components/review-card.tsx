@@ -44,7 +44,7 @@ export function useFocusedField() {
   return { focused, track };
 }
 
-const CalendarIcon = () => (
+export const CalendarIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
     <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />

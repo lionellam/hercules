@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.29.1 — 20 December 2026
+
+**Improved**
+
+- On History, the date field under **Filters** says **Choose a date** when it's empty, instead of being blank on an iPhone, and has a calendar icon like the one on the edit card. Its button is now called **Filter**.
+
+**Fixed**
+
+- The shadow around that button is no longer cut off.
+
+---
+
 ## 1.29.0 — 20 December 2026
 
 **Changed**

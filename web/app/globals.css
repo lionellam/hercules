@@ -156,19 +156,41 @@ textarea::placeholder { color: var(--muted); }
 .filter-toggle svg { flex: none; width: 17px; height: 17px; color: var(--muted); }
 .filter-toggle .filter-caret { width: 15px; height: 15px; margin-left: auto; transition: transform 220ms ease; }
 .filter-toggle[aria-expanded="true"] .filter-caret { transform: rotate(180deg); }
-/* Hidden as well as shut, so the keyboard skips what's inside */
-.filter-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 220ms ease, margin-top 220ms ease, visibility 220ms; }
-.filter-panel.open { grid-template-rows: 1fr; margin-top: 6px; visibility: visible; }
-/* Reaches a little past the fields, so hiding the overflow doesn't cut off their focus outline */
-.filter-panel-inner { min-height: 0; overflow: hidden; margin: 0 -3px; padding: 0 3px; }
+/* Hidden as well as shut, so the keyboard skips what's inside. While sliding it's cut off along its lower edge only, with room
+   left around the open panel for the button's shadow (1.29.1) */
+.filter-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; clip-path: inset(0 -16px 0);
+                transition: grid-template-rows 220ms ease, margin-top 220ms ease, clip-path 220ms ease, visibility 220ms; --date-pad: 10px; }
+.filter-panel.open { grid-template-rows: 1fr; margin-top: 6px; visibility: visible; clip-path: inset(0 -16px -16px); }
+.filter-panel-inner { min-height: 0; }
 .filter-panel label { display: block; padding-top: 10px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
 .filter-panel form > div { display: flex; gap: 8px; padding-bottom: 4px; }
-.filter-panel input { flex: 1; width: 0; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
-                      background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 10px; }
+.date-box { position: relative; flex: 1; min-width: 0; display: flex; }
+.filter-panel input { width: 100%; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+                      background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 40px 4px var(--date-pad); }
 .filter-panel input:focus { outline: none; box-shadow: 0 0 0 2px var(--text); } /* as the search field's */
 /* Safari's own look for a date field ignores these and centres the date */
 .filter-panel input { -webkit-appearance: none; appearance: none; }
 .filter-panel input::-webkit-date-and-time-value { text-align: left; }
+/* The app's own calendar icon, as on the review and edit cards: Safari draws none. In Chrome its own lies over it, unseen, to be clicked */
+.date-box svg { position: absolute; right: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; color: var(--muted); pointer-events: none; }
+.filter-panel input::-webkit-calendar-picker-indicator { position: absolute; inset: 0 0 0 auto; width: 40px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+/* The hint in an empty field, which iPhones leave blank, in place of what other browsers write there */
+.date-hint { display: none; position: absolute; left: calc(var(--date-pad) + 1px); top: 0; bottom: 0; align-items: center; font-size: 16px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.date-box.no-date .date-hint { display: flex; }
+.date-box.no-date input { color: transparent; }
+.date-box.no-date input::-webkit-datetime-edit { opacity: 0; }
+/* With a mouse or trackpad, clicking into the field shows the browser's own day, month and year, to type over */
+@media (hover: hover) and (pointer: fine) {
+  .date-box.no-date input:focus { color: var(--text); }
+  .date-box.no-date input:focus::-webkit-datetime-edit { opacity: 1; }
+  .date-box.no-date input:focus ~ .date-hint { display: none; }
+}
+/* Firefox draws its own calendar icon and has no rule to hide it, so there its own icon and empty date are kept */
+@supports (-moz-appearance: none) {
+  .filter-panel input { padding-right: 10px; }
+  .date-box svg, .date-box.no-date .date-hint { display: none; }
+  .date-box.no-date input { color: var(--text); }
+}
 .filter-panel .btn { flex: none; }
 @media (prefers-reduced-motion: reduce) { .filter-panel, .filter-toggle .filter-caret { transition: none; } }
 .search-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 16px; }

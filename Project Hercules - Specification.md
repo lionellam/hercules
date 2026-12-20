@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.70 · Draft
+Version 1.71 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -180,6 +180,7 @@ Produced with AI Assistance (Claude Code)
 | 1.68 | 2026-12-20 | Lionel Lam | Section 4.3 adds a date filter to History search, applied with a Show button (1.28.0) |
 | 1.69 | 2026-12-20 | Lionel Lam | Sections 4.3, 4.11 to 4.13, 4.18 and 4.19: History's date cards and date chip match the classic theme and each experimental theme (1.28.1) |
 | 1.70 | 2026-12-20 | Lionel Lam | Sections 4, 4.3, 4.11 to 4.13, 4.18 and 4.19: History's date filter moves into a Filters row that opens below the search field (1.29.0) |
+| 1.71 | 2026-12-20 | Lionel Lam | Section 4.3: the empty date field says **Choose a date** and has the app's calendar icon, and its button is named **Filter** (1.29.1) |
 
 ---
 
@@ -319,12 +320,12 @@ History has a search field below its month control, in the section fixed at the 
 - **As you type:** the list is filtered with each keystroke, keeping the grouping by day. Matching text is highlighted.
 - **What matches:** each word typed must appear, in any order and regardless of capitals, in the expense's merchant, original typed text, category, remarks or amount (for example "14.20").
 - **Filters:** a **Filters** row sits below the search field, with an arrow at its right. Tapping it slides open the filter options and moves the list down, so nothing is covered; tapping it again closes them. With the device's Reduce Motion setting on, they open and close without the slide. The options stay open while the search field is typed in.
-- **Filtering by date:** the one option for now is **Date**, a date field with a **Show** button. Tapping the field opens the device's own date picker, and a date can also be typed. It accepts dates in the supported expense range (2000–2099). When a date is already applied, the field opens with that date in it.
-- **Showing a date:** nothing changes while a date is being chosen or typed, and **Show** can't be tapped until the date is complete. After tapping **Show**, or pressing Enter in the date field, the options close, History changes its month heading to the selected month and year, and the date shows as a chip inside the search field, for example **14 Mar 2025**. Results must match that exact date and every word in the field. With no words, all expenses on that date appear.
+- **Filtering by date:** the one option for now is **Date**, a date field with a **Filter** button. Tapping the field opens the device's own date picker, and a date can also be typed. It accepts dates in the supported expense range (2000–2099). An empty field says **Choose a date** in grey, with the same calendar icon as the review and edit cards at its right. On a computer, clicking into it shows the browser's own day, month and year to type over. Firefox shows its own empty date and icon instead. When a date is already applied, the field opens with that date in it.
+- **Showing a date:** nothing changes while a date is being chosen or typed, and **Filter** can't be tapped until the date is complete. After tapping **Filter**, or pressing Enter in the date field, the options close, History changes its month heading to the selected month and year, and the date shows as a chip inside the search field, for example **14 Mar 2025**. Results must match that exact date and every word in the field. With no words, all expenses on that date appear.
 - **Results line:** above the list, the number of matching expenses and their total in the default currency ("3 results", "$52.80").
 - **No matches:** "No search results", with the selected date when filtering by date and the search text when present.
 - **Look:** the **Filters** row is plain text with a small icon, with no box of its own. The date field looks like the search field, with the same focus outline. The date chip is the text colour in reverse (white on black in light, black on white in dark). Each experimental theme draws the field and the chip in its own style (Sections 4.11 to 4.13, 4.18 and 4.19).
-- **Clearing:** one **×** appears in the search field when there is text or a date. It clears both, closes the options and keeps the displayed month. Escape in the search field does the same. Using a month arrow or leaving History clears the search too. Closing the options without tapping **Show**, with the **Filters** row or Escape in the date field, leaves the current search in place.
+- **Clearing:** one **×** appears in the search field when there is text or a date. It clears both, closes the options and keeps the displayed month. Escape in the search field does the same. Using a month arrow or leaving History clears the search too. Closing the options without tapping **Filter**, with the **Filters** row or Escape in the date field, leaves the current search in place.
 
 Matching happens on the device. Choosing a date in another month uses the usual month load if needed.
 
