@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.51 · Draft
+Version 2.52 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -162,6 +162,7 @@ Produced with AI Assistance (Claude Code)
 | 2.49 | 2026-12-20 | Lionel Lam | J-11: no arrow to tap, and the tapped row is shaded while its card is open; new J-15: scrolling past the days on a phone (1.27.1) |
 | 2.50 | 2026-12-20 | Lionel Lam | J-11: the tapped row lights up only briefly (1.27.2) |
 | 2.51 | 2026-12-20 | Lionel Lam | J-11: a hint and underlined dates in Daily figures (1.27.3) |
+| 2.52 | 2026-12-20 | Lionel Lam | J-11: the hint and underlined dates are described before the card, so each sentence is clear about which it means |
 
 ---
 
@@ -411,7 +412,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-07 | Over-pace chart | Open the category from I-02 | The line, shading and today's dot are amber, matching its bar |
 | J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the daily table, reopen it, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. The category name, amount, budget bar and pace note ease into and out of their expanded position with the chart, with no jump after closing. The **Daily figures** label stays in place while its table slides beneath it; after the chart has fully closed and is reopened, the daily table starts closed. The chart still shows its tooltip by touch, pointer and arrow keys |
 | J-09 | Rapid taps and category switches **[Developer]** | In the local app with two budgeted categories, use browser automation to double tap the same category 13 times, with intervals from 0 to 220 ms. Then switch between the two categories at seven points during opening or closing. Repeat once with **Daily figures** open before the chart starts closing | After each sequence settles, the chart state matches the last tap. A closed chart has no highlighted category row, no more than one chart is open, and **Daily figures** is closed when a chart opens after a category switch or a completed close |
-| J-11 | A day's expenses | At phone width, save three `[TEST]` expenses in a budgeted category dated yesterday (or today, on the 1st), one of them without a merchant. Open its chart on Summary, then **Daily figures**, and tap that day's row: once on the date, once on an amount and once at the far right, closing the card each time | Each tap slides a card up from the bottom. A hint above the rows explains how to see that day’s expenses. Every date is underlined and the figures remain easy to read. Its heading is bold, with the category and then the date. It lists that category's expenses on that date, with the merchant (or what was typed, if there's no merchant) and the amount. The total matches **Spent** in the row. The tapped row lights up for a moment as the card opens, then fades |
+| J-11 | A day's expenses | At phone width, save three `[TEST]` expenses in a budgeted category dated yesterday (or today, on the 1st), one of them without a merchant. Open its chart on Summary, then **Daily figures**, and tap that day's row: once on the date, once on an amount and once at the far right, closing the card each time | A hint above the rows explains how to see that day’s expenses. Every date is underlined and the figures remain easy to read. Each tap slides a card up from the bottom. The card's heading is bold, with the category and then the date. It lists that category's expenses on that date, with the merchant (or what was typed, if there's no merchant) and the amount. The total matches **Spent** in the row. The tapped row lights up for a moment as the card opens, then fades |
 | J-12 | Only one expense that day | Open a day with a single expense | The card lists it, with no total |
 | J-13 | Closing the card | Close the card with **Close**, then open it again and tap outside it. In a **wide window** with a keyboard, open it again and press **Escape** | It closes each time, with the chart and **Daily figures** still open behind it. In the wide window the card is in the middle of the screen |
 | J-14 | The card in every look **[Developer]** | Repeat J-11 in Classic Light and Dark and in each experimental theme. Include a day with at least 15 expenses, and a category with a long name | The heading is bold and easy to read, nothing is cut off, and the long list scrolls inside the card, with **Close** always in view |

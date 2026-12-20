@@ -5285,3 +5285,5 @@ Last updated: 20 December 2026
 - Automatic approval review rejected a demo allow-list check because it would load protected database settings. Stopped the local database started for this check. Used an isolated browser page with the actual BurnUp and DayCard components and synthetic expenses. Signed-in and physical-device checks remain pending.
 - At 375 px the sample row fit its container with the date underlined in Classic and all five experimental themes. Checked the wide caption, the empty state, opening from the far-right amount, the three-item total, keyboard activation, Escape and focus return.
 - Updated Specification 1.63, Architecture 1.41, Test Plan 2.51, changelog and Expense Flow version. The Application Screens drawing shows Daily figures collapsed.
+- **Confirmed (20 December 2026):** After deployment, the owner verified the Daily figures hint and underlined dates on their device.
+- Claude reviewed 1.27.3 and found nothing to fix in the app. In Test Plan J-11, the sentences about the hint had split the card's description, so they now come first (Test Plan 2.52).
