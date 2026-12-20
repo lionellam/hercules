@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.59 · Draft
+Version 2.60 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -170,6 +170,7 @@ Produced with AI Assistance (Claude Code)
 | 2.57 | 2026-12-20 | Lionel Lam | New M-96: History's date filter in every look (1.28.1) |
 | 2.58 | 2026-12-20 | Lionel Lam | G-14 to G-18 and M-96 follow the Filters row; new G-19: opening Filters partway down the list (1.29.0) |
 | 2.59 | 2026-12-20 | Lionel Lam | G-14, G-15, G-17 and M-96 reworded for the **Filter** button; new G-20: the empty date field (1.29.1) |
+| 2.60 | 2026-12-20 | Lionel Lam | Integrity check: F-04 includes the **Filters** row (1.29.0) |
 
 ---
 
@@ -346,7 +347,7 @@ After Parse, the review card opens in a sheet over the Log screen. Its save butt
 | F-01 | Month list | Open **History** | This month's expenses, newest first, grouped under day headings such as "Sun, 8 Nov" |
 | F-02 | Earlier months | Tap **‹** | The previous month's expenses load. **›** returns towards this month and is dimmed on the current month |
 | F-03 | Empty month | Go back to a month with no expenses | "No expenses in [month].", naming the month shown, for example "No expenses in October." |
-| F-04 | Pinned top | Scroll a long month | The heading, month switcher and search field stay at the top |
+| F-04 | Pinned top | Scroll a long month | The heading, month switcher, search field and **Filters** row stay at the top |
 
 ### G. Searching History
 

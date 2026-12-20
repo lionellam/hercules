@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.71 · Draft
+Version 1.72 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -181,6 +181,7 @@ Produced with AI Assistance (Claude Code)
 | 1.69 | 2026-12-20 | Lionel Lam | Sections 4.3, 4.11 to 4.13, 4.18 and 4.19: History's date cards and date chip match the classic theme and each experimental theme (1.28.1) |
 | 1.70 | 2026-12-20 | Lionel Lam | Sections 4, 4.3, 4.11 to 4.13, 4.18 and 4.19: History's date filter moves into a Filters row that opens below the search field (1.29.0) |
 | 1.71 | 2026-12-20 | Lionel Lam | Section 4.3: the empty date field says **Choose a date** and has the app's calendar icon, and its button is named **Filter** (1.29.1) |
+| 1.72 | 2026-12-20 | Lionel Lam | Integrity check: Section 4.3 says another month loads when filtering by a date, not when choosing one |
 
 ---
 
@@ -327,7 +328,7 @@ History has a search field below its month control, in the section fixed at the 
 - **Look:** the **Filters** row is plain text with a small icon, with no box of its own. The date field looks like the search field, with the same focus outline. The date chip is the text colour in reverse (white on black in light, black on white in dark). Each experimental theme draws the field and the chip in its own style (Sections 4.11 to 4.13, 4.18 and 4.19).
 - **Clearing:** one **×** appears in the search field when there is text or a date. It clears both, closes the options and keeps the displayed month. Escape in the search field does the same. Using a month arrow or leaving History clears the search too. Closing the options without tapping **Filter**, with the **Filters** row or Escape in the date field, leaves the current search in place.
 
-Matching happens on the device. Choosing a date in another month uses the usual month load if needed.
+Matching happens on the device. Filtering by a date in another month uses the usual month load if needed.
 
 ### 4.4 Settings
 

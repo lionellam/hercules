@@ -1,7 +1,7 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.27 · Draft
+Version 0.28 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -37,6 +37,7 @@ Produced with AI Assistance (Claude Code)
 | 0.25 | 2026-12-19 | Lionel Lam | Accuracy review: inviting someone takes two steps, the allow-list and Google Cloud's test users; the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Budget Tracking is split by screen |
 | 0.26 | 2026-12-20 | Lionel Lam | Integrity check: Budget Tracking's Summary line includes Daily figures and tapping a day to list its expenses (1.27.0) |
 | 0.27 | 2026-12-20 | Lionel Lam | History can jump to an exact date and combine it with a text search (1.28.0) |
+| 0.28 | 2026-12-20 | Lionel Lam | Integrity check: Phase 3 says History can be searched by month or by date (1.28.0) |
 
 ---
 
@@ -107,7 +108,7 @@ Python CLI with natural language parsing working end-to-end via a local model (P
 Google sign-in with allow-list; Log screen with inline confirmation card (*since 1.3.0, a sheet over the Log screen*); History (month-by-month, with edit and soft delete); Summary (current and previous month). Installable as a PWA. One-off import of existing CLI data.
 - **Phase 3 — Budgets & Queries (partly delivered)**
 Budgets by category, and ways to ask about spending.
-  - **Delivered early, November–December 2026:** a monthly budget per category and the total of those budgets, spending pace on Summary, searching History by month, daily budgets on the Log screen, and the experimental Daily Budget Alerts
+  - **Delivered early, November–December 2026:** a monthly budget per category and the total of those budgets, spending pace on Summary, searching History by month or by date, daily budgets on the Log screen, and the experimental Daily Budget Alerts
   - **Still to do:** budget history (only the current amount is kept, so past months aren't compared with a budget), and asking about spending in plain language
 - **Phase 4 — Polish (partly delivered)**
 Allow-list administration, and other refinements based on use.

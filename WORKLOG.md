@@ -5460,3 +5460,14 @@ Last updated: 20 December 2026
 - Updated the changelog, Specification 4.3, Architecture decision 32, Test Plan G-14, G-15, G-17, M-96 and new G-20, Application Screens 4.4 and 4.5, the same two pictures and the button's name in the user guide, and the Expense Flow version.
 - Checked on the demo account in Chrome's engine in all six looks, and the field alone in Safari's engine on a Mac. Not tested in Firefox. No expenses were created.
 - Confirmed by the owner on their iPhone (20 December 2026): the **Choose a date** text, the calendar icon, the date picker opening from the field and the icon, and the **Filter** button's shadow.
+
+## 20 December 2026 — Document integrity check after the date filter
+
+- Checked the documents against each other and against version 1.29.1, after the date filter work (1.28.0 to 1.29.1). Found four small wording slips, all from that work, and fixed them with the owner's go-ahead:
+  - **User guide:** "search box" is now "search field", as in the "Filtering by date" steps below it.
+  - **Test Plan F-04:** the **Filters** row also stays at the top when the list scrolls.
+  - **Specification 4.3:** another month loads when filtering by a date, not when choosing one.
+  - **Project Plan, Phase 3:** History can be searched by month or by date.
+- **Application Screens, section 4:** the check missed at first that its introduction left out the date filter. The owner replaced it with their own wording, close to the user guide's introduction to History.
+- The release tags for 1.27.6 to 1.29.1 are plain tags, not the kind with a message that `CLAUDE.md` asks for, as are 26 older ones. They mark the right versions, so they were left alone; the next release goes back to the fuller kind.
+- The user guide's pictures still match Application Screens. Documents only; the app stays on 1.29.1.
