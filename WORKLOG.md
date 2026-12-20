@@ -5495,3 +5495,23 @@ Last updated: 20 December 2026
   - The code copied into both programs is now shared, in `Sources/HerculesCore`.
 - Checked with the window's own code: four notes one after another, the currency and amount rules, and three labelled expenses saved to the local demo account, then removed (259 demo expenses before and after). The window's look was checked in light and dark. Clicking and typing in the open window was not tested.
 - The model is still uneven: it found Toast Box as the merchant in some runs and left it blank in others, and it missed Grab each time. Comparing it with the current parser on a set of sample notes comes next. No web code or live data was changed.
+
+## 20 December 2026 — Apple's on-device model compared with the current parser
+
+- With the owner's go-ahead, ran 25 made-up notes three times each through the Mac prototype's parser (Apple's on-device model with the prototype's checks) and the web app's parser (`claude-haiku-5-5`, using its own code). Both had the same 14 standard categories, SGD as the default currency and 20 December 2026 as today. The owner saw the notes and expected answers before the run. They are saved in `prototypes/native-mac/evaluation/sample-notes.json`.
+
+| Correct, out of 75 | Claude | Apple's model |
+|---|---|---|
+| Amount | 75 | 69 |
+| Currency | 75 | 75 |
+| Date | 75 | 66 |
+| Merchant | 73 | 45 |
+| Category | 75 | 51 |
+| Everything right | 73 | 25 |
+| Median time per note | 0.9 s | 1.3 s |
+
+- **Claude's only misses:** the merchant left blank for "iCloud storage", twice.
+- **Apple's model, wrong with no warning in all three runs:** "dinner 7.30pm jumbo 96 with parents" gave 7.30, which the prototype's amount check lets through because the number is in the note; "last Friday" gave a Monday; "on 3 Dec" and "last night" gave today. Merchants such as Toast Box, Ya Kun and Watsons were always left blank, and NTUC, Grab and SP Group always went under the wrong category.
+- **What worked for Apple's model:** the currency was always right, with the prototype's check helping. Three other missed amounts were left blank with a warning.
+- **Limits:** Claude wrote the notes and expected answers, and the set is small. The prompt for Apple's model is shorter and has no worked examples, so a better one would probably help.
+- **Suggested to the owner:** keep Claude for parsing, in a Mac app too. Whether to go on with the Mac app is still the owner's decision. Nothing was saved to any database. The Claude half used about 109,000 tokens.

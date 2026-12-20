@@ -67,3 +67,8 @@ Compare the amount, currency, date, merchant and category with the expected
 values for sample notes. Include relative and explicit dates, abbreviated
 merchant names, foreign currency, omitted amounts and multiple amounts.
 Record response times and corrections separately from save verification.
+
+The 25 made-up notes used on 20 December 2026, with the answers accepted as
+correct, are in [evaluation/sample-notes.json](evaluation/sample-notes.json).
+Out of 75 answers (each note three times), the web app's Claude parser got every
+detail right in 73 and Apple's on-device model in 25. The worklog has the details.
