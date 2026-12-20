@@ -5262,6 +5262,7 @@ Last updated: 20 December 2026
 - Tried on the local demo account with six test expenses. At 375 px, with the browser acting as a touch phone, the shading rules were off, a tap at the far right of a row opened its card, and the table fitted in every look. In a wide window, the row under the mouse was shaded. Scrolling with a finger can only be checked on a real phone.
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
 - Updated Specification 1.61, Architecture 1.39 (decision 64), Test Plan 2.49 (J-11, new J-15), the changelog and the Expense Flow version.
+- **Confirmed (20 December 2026):** after the deploy, the owner checked on their iPhone that the days under **Daily figures** no longer light up while scrolling, and that the arrows are gone.
 
 ## 20 December 2026 — Daily figures: a brief highlight on the tapped day (1.27.2)
 
@@ -5270,3 +5271,4 @@ Last updated: 20 December 2026
 - Tried on the local demo account with three test expenses, with the browser acting as a 375 px touch phone: the highlight showed and cleared on each of three taps, including the same day twice, with the card still open. Seen in Classic Dark; also confirmed in Mono. Scrolling with a finger can only be checked on a real phone.
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
 - Updated Specification 1.62, Architecture 1.40 (decision 64), Test Plan 2.50 (J-11), the changelog and the Expense Flow version.
+- **Confirmed (20 December 2026):** after the deploy, the owner checked on their iPhone that a tapped day lights up only briefly as its card opens.
