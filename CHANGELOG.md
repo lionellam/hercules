@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.3 — 20 December 2026
+
+**Improved**
+
+- In **Summary → Daily figures**, a short hint and underlined dates show that you can open any row to see the day’s expenses for that category.
+
+---
+
 ## 1.27.2 — 20 December 2026
 
 **Changed**

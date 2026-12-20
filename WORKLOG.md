@@ -5272,3 +5272,16 @@ Last updated: 20 December 2026
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
 - Updated Specification 1.62, Architecture 1.40 (decision 64), Test Plan 2.50 (J-11), the changelog and the Expense Flow version.
 - **Confirmed (20 December 2026):** after the deploy, the owner checked on their iPhone that a tapped day lights up only briefly as its card opens.
+
+## 20 December 2026 — Making Daily figures rows easier to discover
+
+- The owner wanted a clearer way to show that each row opens the day’s expenses. The interactive mock in `design/summary-daily-figures-row-cues.html` compares the current table with a short hint, underlined dates, and both together. Recommended both so the action is explained and each date carries a cue after the hint scrolls away. The owner chose option C.
+- Checked all four states. At a 375 px browser width the table fitted its container in all six dark themes. Selecting 26.50 opened Wednesday’s three purchases with the matching total. Selecting Friday’s date in the wide layout opened a centred card with one purchase. Tested locally with sample data.
+
+## 20 December 2026 — Daily figures hint and underlined dates (1.27.3)
+
+- Option C adds a visible caption to the spending table and underlines the date buttons. The caption uses “Tap” on phones and “Select” on wider screens with a fine pointer. The empty state still shows only the existing message.
+- All 31 tests, TypeScript and the production build passed. ESLint reported the existing warning in web/lib/client.ts.
+- Automatic approval review rejected a demo allow-list check because it would load protected database settings. Stopped the local database started for this check. Used an isolated browser page with the actual BurnUp and DayCard components and synthetic expenses. Signed-in and physical-device checks remain pending.
+- At 375 px the sample row fit its container with the date underlined in Classic and all five experimental themes. Checked the wide caption, the empty state, opening from the far-right amount, the three-item total, keyboard activation, Escape and focus return.
+- Updated Specification 1.63, Architecture 1.41, Test Plan 2.51, changelog and Expense Flow version. The Application Screens drawing shows Daily figures collapsed.

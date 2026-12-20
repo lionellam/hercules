@@ -180,6 +180,10 @@ export function BurnUp({ row, budget, month, day, days, onDay }: { row: PaceRow;
           <div className="daily-panel-inner">
             {spendDays.length ? (
               <table>
+                <caption>
+                  <span className="day-tap">Tap</span><span className="day-select">Select</span>{" "}
+                  a row to see that day’s expenses.
+                </caption>
                 <thead>
                   <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr>
                 </thead>
