@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.25 · Draft
-Last Reviewed: 19 December 2026
+Version 0.26 · Draft
+Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -35,6 +35,7 @@ Produced with AI Assistance (Claude Code)
 | 0.23 | 2026-12-16 | Lionel Lam | The Experimental features line names Log Screen Tabs too (1.23.0) |
 | 0.24 | 2026-12-19 | Lionel Lam | Integrity check: Budget Tracking includes the total of the monthly budgets (1.26.0) and tapping a category on the Log screen to list today's expenses in it (1.25.0) |
 | 0.25 | 2026-12-19 | Lionel Lam | Accuracy review: inviting someone takes two steps, the allow-list and Google Cloud's test users; the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Budget Tracking is split by screen |
+| 0.26 | 2026-12-20 | Lionel Lam | Integrity check: Budget Tracking's Summary line includes Daily figures and tapping a day to list its expenses (1.27.0) |
 
 ---
 
@@ -86,7 +87,7 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **History & Summary** — month-by-month list of expenses with a search for the month shown, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
 - **Budget Tracking** — an optional monthly budget for each category, and tracking against it:
   - **Categories & budgets** (in Settings) — set or change any budget, and see the total of them all; a category without one can also be given a budget from Summary or Log
-  - **Summary** — the current month's spending against each budget, with spending pace: a marker for the amount expected by today, a note, and a burn-up chart for each budgeted category
+  - **Summary** — the current month's spending against each budget, with spending pace: a marker for the amount expected by today, a note, and a burn-up chart for each budgeted category; under the chart, Daily figures lists each day's spending, and tapping a day lists that day's expenses in the category
   - **Log** — Today by category measures today's spending in each budgeted category against a daily budget; tapping any category lists today's expenses in it
   - **Daily Budget Alerts** (experimental) — an alert when a category nears or goes over its daily budget, or goes over its monthly budget
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings

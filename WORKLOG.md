@@ -5331,3 +5331,12 @@ Last updated: 20 December 2026
 - The rest of the owner's wording is unchanged, apart from the "Updated" date and the sentence the steps replace. The changes to category switching (1.27.4 to 1.27.6) need no instructions. Checked at phone and wider widths, with the drawings in light and dark.
 - Guide pictures should be copies of Application Screens drawings, so with the owner's approval both were added there as 5.5 (Daily figures open) and 5.6 (a day's expenses), with their styles. Each guide copy names its source, and all the guide's drawings match theirs.
 - Drawing 5.2 now shows $145.00 spent by 4 November ($78.33 over pace) in place of $120.00, to agree with the table in 5.5. Its marker moved onto 4 November's point on the line, as in the app.
+
+## 20 December 2026 — Document integrity check after 1.27.6: three fixes
+
+- Checked the documents against the app after 1.26.2 to 1.27.6: version headers, the app version, changelog and tags, the user guide's 16 pictures against Application Screens, the seven public pages against the repository, README links and test numbers. All 31 tests passed. The owner reviewed each fix before it was made.
+  1. **Project Plan 0.26:** Budget Tracking's Summary line includes Daily figures and tapping a day to list its expenses (1.27.0).
+  2. **Specification 1.67:** Section 4.16 mentions the card of a day's expenses and points to Section 4.1.
+  3. **Architecture 1.45:** decision 31 lists the four shared pieces added since 15 December: today's budget bars, the Log Screen Tabs, the failed-load message and the card of a day's expenses.
+- Also, in drawing 5.1 and its user guide copy, the Food & Dining line now rises to $145.00 on 4 November and stays flat on 5 November, to agree with drawings 5.2 and 5.5.
+- Documents and drawings only: the app stays on 1.27.6.

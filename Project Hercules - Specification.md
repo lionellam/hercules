@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.66 · Draft
+Version 1.67 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -176,6 +176,7 @@ Produced with AI Assistance (Claude Code)
 | 1.64 | 2026-12-20 | Lionel Lam | Section 4.1 keeps an opening chart below the Summary header (1.27.4) |
 | 1.65 | 2026-12-20 | Lionel Lam | Section 4.1 describes the smoother Summary slide and Section 4.9 clarifies Log timing (1.27.5) |
 | 1.66 | 2026-12-20 | Lionel Lam | Section 4.1: a category partly behind the header when tapped eases into view (1.27.6) |
+| 1.67 | 2026-12-20 | Lionel Lam | Integrity check: Section 4.16 mentions the card of a day's expenses opened from Daily figures (1.27.0) |
 
 ---
 
@@ -693,7 +694,7 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 
 ### 4.16 History and Summary
 
-**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table. Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
+**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table; tapping a day in the table opens a card of that category's expenses on that date (Section 4.1). Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
 
 **Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field sits below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
 
