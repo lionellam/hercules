@@ -5347,3 +5347,9 @@ Last updated: 20 December 2026
 - Most edits name things more plainly: screens are called screens ("the **Log** screen"), and buttons are called buttons ("the **Parse** button"). Others say more: what counts towards totals and budgets, how the daily budget is worked out, what "about $X/day" means, how to set a budget from Summary, and what the Monthly budget total adds up.
 - "See what you bought on a day" is now "See what you spent on a day". Several picture captions were reworded. The drawings, layout and links are unchanged.
 - User guide only: the app stays on 1.27.6.
+
+## 20 December 2026 — Application Screens: seven captions match the user guide
+
+- The owner reworded ten drawing captions in the user guide. After reviewing a list of them, they approved using the new wording on Application Screens for seven: 2.4, 3.3, 3.4, 4.1, 5.5, 5.6 and 6.1.
+- Drawings 2.2, 2.9 and 7.1 keep their own captions on Application Screens for now. The owner will review these separately.
+- Captions only: the drawings are unchanged and the app stays on 1.27.6.
