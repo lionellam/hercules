@@ -5294,4 +5294,17 @@ Last updated: 20 December 2026
 - The owner approved correcting only the overlap during the slide. Summary measures the selected category against the header, stops on user input and uses the window edge when the header scrolls away. This avoids repositioning every selection or adding a second animation.
 - Updated Specification 1.64, Architecture 1.42 (decision 65), Test Plan 2.53 (J-16), changelog and Expense Flow version.
 - All 31 tests, TypeScript and production build passed. ESLint reported the known warning in web/lib/client.ts. In Chromium, tested the Summary component with synthetic expenses in 20 combinations covering Classic light and dark, all five experimental themes at phone width, Glass at tablet, wide and short landscape sizes, with normal and reduced motion. Checked quick switches, unaffected visible selections and wheel interruption. The initial frame probe ran before the scroll adjustment. Measuring after the frame callbacks with ResizeObserver showed the selected category clear of the header in all 20 cases.
-- Verified the demo session on a temporary in-memory local database. In the full app at phone width, touchscreen taps with Daily figures closed and open left the selected category 0.5 pixels below the pane. Opened and closed a day card. Removed demo access and test expenses, verified zero test rows and stopped the temporary servers. Physical device verification pending.
+- Verified the demo session on a temporary in-memory local database. In the full app at phone width, touchscreen taps with Daily figures closed and open left the selected category 0.5 pixels below the pane. Opened and closed a day card. Removed demo access and test expenses, verified zero test rows and stopped the temporary servers.
+- **Confirmed (20 December 2026):** The owner verified on device that switching categories keeps the chart below the Summary header.
+
+## 20 December 2026 — Smoother Summary category switching proposal
+
+- After confirming the header fix on device, the owner reported a jolt as the previous chart closes. Prepared `design/summary-chart-scroll-mockup.html` for review. The proposed switch spreads the scroll correction across the closing slide and eases to a stop over 340 ms.
+- Compared both motions in Chromium at phone width with Daily figures open and closed. With the table open, the current simulation covered nearly all 120 pixels in three frames. The proposal eased through the full slide and kept the category clear of the header. Mock only.
+
+## 20 December 2026 — Smoother Summary category switching (1.27.5)
+
+- The owner approved the smoother mock. The chart, category padding and arrow ease together over 340 ms. The page compensates for the part of the collapse that would take the category behind the header, following the measured slide progress. Daily figures and Log keep their own timing.
+- Updated Specification 1.65, Architecture 1.43, Test Plan 2.54, changelog and Expense Flow version.
+- All 31 tests, TypeScript and production build passed. ESLint reported the known warning in web/lib/client.ts. Chromium passed 20 combinations of normal and reduced motion across Classic light and dark and all five experimental themes at phone width, plus Glass at tablet, wide and short landscape sizes. Checked rapid switching, manual wheel interruption and opening with plenty of space.
+- Verified the local demo session using a temporary in-memory database. At phone width, with Daily figures closed and open, the selected row moved gradually from about 90 pixels below the header to half a pixel below it. Opened and closed the day card. Removed demo access and test expenses, verified zero test rows and stopped both temporary servers. Device verification of this motion is pending.

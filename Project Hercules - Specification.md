@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.64 · Draft
+Version 1.65 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -174,6 +174,7 @@ Produced with AI Assistance (Claude Code)
 | 1.62 | 2026-12-20 | Lionel Lam | Section 4.1: a tapped day lights up only briefly (1.27.2) |
 | 1.63 | 2026-12-20 | Lionel Lam | Section 4.1: a hint and underlined dates in Daily figures (1.27.3) |
 | 1.64 | 2026-12-20 | Lionel Lam | Section 4.1 keeps an opening chart below the Summary header (1.27.4) |
+| 1.65 | 2026-12-20 | Lionel Lam | Section 4.1 describes the smoother Summary slide and Section 4.9 clarifies Log timing (1.27.5) |
 
 ---
 
@@ -224,9 +225,9 @@ It is the reference for what the app should do. The Architecture describes how i
 
 Applies to each category that has a monthly budget and spending in the current month. The previous month shows no pace.
 
-Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. As the chart opens, the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 220 ms, with no final jump. The **Daily figures** disclosure stays nested under the chart and starts closed when the chart is opened. Its label remains in place while the table slides vertically open or closed beneath it over 220 ms, without a fade; content below the table follows its movement. The table column headings are bold to distinguish them from the daily values. Closing the chart while the table is open resets the disclosure, so it starts closed when the chart is reopened. When the device requests reduced motion, the chart, category padding and Daily figures table change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
+Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 340 ms vertical slide with cubic-bezier(.35, 0, .25, 1) easing, without a fade. As the chart opens, the arrow rotates and the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 340 ms, with no final jump. The **Daily figures** disclosure stays nested under the chart and starts closed when the chart is opened. Its label remains in place while the table slides vertically open or closed beneath it over 220 ms, without a fade; content below the table follows its movement. The table column headings are bold to distinguish them from the daily values. Closing the chart while the table is open resets the disclosure, so it starts closed when the chart is reopened. When the device requests reduced motion, the chart, category padding and Daily figures table change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
 
-When a category opens, its top edge must stay at or below the bottom of the pinned Summary header throughout the slide, even if a chart with **Daily figures** open closes above it. Adjust the scroll position only as much as needed to keep that edge visible. Leave the page in place when the category is clear of the header. Let the person scroll freely, including during the slide. On short screens where the header scrolls away, use the top of the window as the limit.
+When a category opens, its top edge must stay at or below the bottom of the pinned Summary header throughout the slide, even if a chart with **Daily figures** open closes above it. If the closing chart would pull the selected category behind the header, spread the necessary scroll adjustment over the whole slide so the category slows to a stop at the header. Leave the page in place when the category is clear of the header. Let the person scroll freely, including during the slide. On short screens where the header scrolls away, use the top of the window as the limit.
 
 **A day's expenses:** each day under **Daily figures** can be tapped anywhere along its row. Each date is underlined. Above a populated table, show “Tap a row to see that day’s expenses.” Use “Select” in place of “Tap” on wider screens with a mouse or trackpad. The hint stays inside the sliding panel. With a mouse or trackpad, the row under the pointer is lightly shaded; on a touch screen rows don't light up while scrolling. On every device, a tapped row lights up for a moment (half a second) as its card opens, then fades. The rows have 7 px of padding above and below, so they're easier to tap. Tapping one opens a card, for viewing only:
 
@@ -418,7 +419,7 @@ Hercules's picture is a sailing ship drawn in fine lines, with stars above it an
 
 Below the Today list, **Today by category** lists each category with spending today, largest first, with its number of expenses and the amount. It counts the default currency only (Section 4.6) and is hidden on a day with no spending. The heading shows no total; that's **Spent today**. With the experimental Log Screen Tabs on, it has its own tab at every width (Section 4.20). Each budgeted category's bar shows today's spending against **today's budget** for that category, so the bars answer "how am I doing today?" rather than showing each category's share of today's spending.
 
-Tap a category’s heading or budget bar to show today’s expenses in that category and the default currency. Each line shows the merchant and amount; an expense with no merchant shows the text originally typed instead. A small arrow at the right of each category's heading points down when its list is closed and up when it's open. Opening another category closes the current one. Tapping the open category collapses it. The list and category padding ease together over 220 ms, as on Summary. Reduced motion makes the change immediate. The budget setup control remains available separately.
+Tap a category’s heading or budget bar to show today’s expenses in that category and the default currency. Each line shows the merchant and amount; an expense with no merchant shows the text originally typed instead. A small arrow at the right of each category's heading points down when its list is closed and up when it's open. Opening another category closes the current one. Tapping the open category collapses it. The list and category padding ease together over 220 ms on Log. Reduced motion makes the change immediate. The budget setup control remains available separately.
 
 **Today's budget**
 

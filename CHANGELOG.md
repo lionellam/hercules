@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.5 — 20 December 2026
+
+**Improved**
+
+- When you switch categories on Summary, the next category eases into place below the header as the previous chart closes.
+
+---
+
 ## 1.27.4 — 20 December 2026
 
 **Fixed**

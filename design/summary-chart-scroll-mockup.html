@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-classic-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary · Switching categories</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f7f5;
+  --bg: #ffffff; --surface: #ffffff; --text: #18181b; --muted: #71717a;
+  --line: #e7e7e4; --soft: #f4f4f5; --track: #c8c8c8; --bar: #18181b;
+  --accent: #18181b; --accent-text: #ffffff; --warn: #d97706; --warn-text: #b45309;
+}
+:root[data-classic-theme="dark"] {
+  color-scheme: dark;
+  --page: #101113;
+  --bg: #18181b; --surface: #18181b; --text: #f4f4f5; --muted: #a1a1aa;
+  --line: #27272a; --soft: #27272a; --track: #555558; --bar: #f4f4f5;
+  --accent: #f4f4f5; --accent-text: #18181b; --warn: #f59e0b; --warn-text: #fbbf24;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button { font: inherit; }
+main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 54px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.12; letter-spacing: -.035em; }
+.intro { max-width: 780px; margin-top: 10px; color: var(--muted); }
+.intro strong { color: var(--text); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 20px 0 28px; }
+.theme-control { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 13px; }
+.theme-control span { margin-right: 2px; }
+.theme-control button, .sync-toggle { min-height: 34px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); cursor: pointer; }
+.theme-control button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.sync-toggle { border-color: var(--line); background: var(--soft); font-size: 13px; font-weight: 600; }
+.theme-control button:focus-visible, .sync-toggle:focus-visible, .category-toggle:focus-visible, .daily summary:focus-visible { outline: 3px solid #4b9fff; outline-offset: 3px; }
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.example { min-width: 0; }
+.example-heading { margin-bottom: 12px; }
+.example-heading h2 { font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
+.example-heading p { margin-top: 5px; min-height: 44px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.viewport-label { margin-bottom: 7px; color: var(--muted); font-size: 11px; text-align: center; }
+
+/* Each frame follows the mobile app's 480px maximum width and 20px screen gutters. */
+.app-frame { width: min(100%, 440px); height: 780px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); background: var(--bg); color: var(--text); box-shadow: 0 7px 24px rgba(0,0,0,.12); }
+.app { display: flex; width: 100%; height: 100%; flex-direction: column; }
+.screen { display: flex; min-height: 0; flex: 1; flex-direction: column; overflow: auto; padding: 0 20px 24px; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.pinned-top { position: sticky; top: 0; z-index: 1; flex-shrink: 0; margin: 0 -20px; padding: 32px 20px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.pinned-top h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+.seg { display: flex; margin-top: 18px; padding: 3px; border-radius: 12px; background: var(--soft); }
+.seg span { display: grid; height: 34px; flex: 1; place-items: center; border-radius: 10px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.seg .on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.total { margin-top: 16px; }
+.total-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.big { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.csv { display: inline-flex; height: 36px; flex-shrink: 0; align-items: center; gap: 6px; margin-bottom: 6px; padding: 0 13px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 600; }
+.csv svg { width: 16px; height: 16px; }
+.dayline { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.dayline b { color: var(--text); font-weight: 600; }
+.columns { min-width: 0; }
+.cat { margin-top: 18px; }
+.cat-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 14px; }
+.cat-top strong { flex-shrink: 0; }
+.cat-top .count { margin-left: 6px; color: var(--muted); font-size: 12px; }
+.cat-amt { display: flex; flex-shrink: 0; align-items: baseline; gap: 4px; white-space: nowrap; }
+.cat-amt .of { color: var(--muted); font-weight: 400; }
+.chev { width: 14px; height: 14px; flex-shrink: 0; align-self: center; margin-left: 2px; color: var(--muted); transition: transform 220ms ease; }
+.category-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.category-toggle { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.meter { position: relative; }
+.track { height: 6px; overflow: hidden; border-radius: 3px; background: var(--track); }
+.fill { height: 100%; border-radius: 3px; background: var(--bar); }
+.tick { position: absolute; top: -3px; width: 2px; height: 12px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 1.5px var(--bg); transform: translateX(-1px); }
+.cat.open { margin-right: -12px; margin-left: -12px; padding: 12px 12px 10px; border-radius: 14px; background: var(--soft); }
+.cat.open .tick { box-shadow: 0 0 0 1.5px var(--soft); }
+.pace { display: flex; align-items: center; gap: 5px; margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.pace b { color: var(--text); font-weight: 600; }
+.pace.warn svg, .pace.warn b { color: var(--warn-text); }
+.chart { position: relative; margin-top: 12px; }
+.cat.open .chart { margin-right: -12px; margin-left: -12px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cat-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+.cat-accordion.open { grid-template-rows: 1fr; }
+.cat-accordion-inner { min-height: 0; overflow: hidden; }
+
+.eased .cat { transition: padding-top 220ms ease, padding-bottom 220ms ease; }
+.daily { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+.daily summary { cursor: pointer; }
+.daily table { width: 100%; margin-top: 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.daily th, .daily td { padding: 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
+.daily th:first-child, .daily td:first-child { text-align: left; }
+.daily td { color: var(--text); }
+.cat + .cat { margin-top: 18px; }
+.tabs { display: flex; flex: none; justify-content: space-around; padding: 8px 0 10px; border-top: 1px solid var(--line); background: var(--surface); }
+.tabs button { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted); font-size: 11px; font-weight: 500; }
+.tabs button.on { color: var(--text); }
+.tabs svg { width: 22px; height: 22px; }
+.mock-note { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 850px) { .examples { grid-template-columns: 1fr; } .example { width: min(100%, 520px); margin: 0 auto; } .example-heading p { min-height: 0; } }
+@media (max-width: 480px) { main { width: calc(100% - 24px); padding-top: 24px; } .controls { margin-bottom: 22px; } .app-frame { height: min(780px, 78vh); min-height: 640px; } .pinned-top { padding-top: 24px; } .cat-top { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+main { width:min(100%,470px); padding:16px 12px }
+h3 { margin:0 }
+h1 { font-size:21px }
+.controls { margin:12px 0; gap:8px; justify-content:space-between }
+.controls button { font-size:13px; padding:6px 10px }
+.app-frame {height:clamp(510px,calc(100dvh - 152px),780px);border-radius:18px}
+.screen { overflow-anchor:none;overscroll-behavior:contain }
+.columns {flex:none}
+.cat {margin-inline:-12px;padding-inline:12px;border-radius:14px}
+.cat-accordion-inner {margin-inline:-12px;padding-inline:12px}
+.cat.open .chart { margin-inline:-9px }
+.cat-top {font-size:14px}
+.daily th {font-weight:700}
+.daily td:first-child {text-decoration:underline}
+.daily summary {padding:5px 0}
+.new .cat, .new .cat-accordion, .new .chev {transition-duration:340ms;transition-timing-function:cubic-bezier(.35,0,.25,1)}
+.reset * { transition:none!important }
+#replay { background:#12614e;color:white;border:0 }
+.intro {font-size:13px;margin-top:4px}
+label {font-size:13px;color:var(--muted)}
+</style></head><body>
+<main>
+<h1>Switching categories</h1>
+<p class="intro">Tap Transport or replay the switch to compare the motion.</p>
+<div class="controls"><div class="theme-control"><button id="current" aria-pressed="false">Current</button><button id="smooth" aria-pressed="true">Smoother</button></div>
+<button class="sync-toggle" id="replay">↻ Replay</button></div>
+<div class="app-frame eased new"><div class="app"><section class="screen"><header class="pinned-top">
+              <h3>Summary</h3>
+              <div class="seg"><span class="on">December</span><span>November</span></div>
+              <div class="total">
+                <div class="total-row">
+                  <div><div class="sub">Spent so far this month</div><div class="big">$2,400.00</div></div>
+                  <span class="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</span>
+                </div>
+                <div class="dayline"><b>Day 20 of 31</b> · Sun, 20 Dec</div>
+              </div>
+            </header>
+            <div class="columns"></div></section><nav class="tabs" aria-label="Main navigation">
+            <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log</button>
+            <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
+            <button class="on" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg>Summary</button>
+            <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0 .3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+          </nav></div></div>
+<div class="controls"><label><input type="checkbox" id="long"> Start with Daily figures open</label><label><input type="checkbox" id="dark"> Dark</label></div>
+</main>
+<script>
+const $=s=>document.querySelector(s), frame=$('.app-frame'), screenBox=$('.screen')
+const names=['Rent','Groceries','Shopping','Food & Dining','Transport','Utilities','Books','Sports','Travel','Household','Other','Fees']
+const money=n=>n.toFixed(2)
+$('.columns').innerHTML=names.map((name,i)=>{
+ const price=18-i,total=price*16,delta=total-300*20/31
+ const color=delta>15?'var(--warn)':'var(--bar)'
+ const note=Math.abs(delta)<=15?'On pace':'$'+money(Math.abs(delta))+(delta>0?' over':' under')+' pace'
+ const days=Array.from({length:16},(_,j)=>j+1)
+ const y=d=>170-140*d*price/300
+ const path='M6 170'+days.map(d=>' H'+(6+11*d)+' V'+y(d)).join('')+' H226'
+ return `<div class="cat"><button class="category-toggle" aria-expanded="false">
+ <div class="cat-top"><span>${name}<span class="count">16</span></span><span class="cat-amt"><strong>${money(total)}</strong><span class="of">of 300.00</span><svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></span></div>
+ <div class="meter"><div class="track"><div class="fill" style="background:${color};width:${total/3}%"></div></div><i class="tick" style="left:64.52%"></i></div>
+ <div class="pace ${delta>15?'warn':''}"><span><b>${delta>15?'⚠ ':''}${note}</b> · $${money(300-total)} left, about $${money((300-total)/11)}/day</span></div></button>
+ <div class="cat-accordion" inert><div class="cat-accordion-inner"><div class="chart">
+ <svg viewBox="0 0 359 190" font-size="11" fill="var(--muted)">
+ <path d="M6 30H347M6 170H347M226 16V170" stroke="currentColor" opacity=".35"/>
+ <path d="M6 170L347 30" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <path d="${path}V170Z" fill="${color}" opacity=".08"/><path d="${path}" stroke="${color}" fill="none" stroke-width="2"/>
+ <circle cx="226" cy="${y(16)}" r="4.5" stroke="var(--bg)" stroke-width="2" fill="${color}"/>
+ <text x="226" y="12" text-anchor="middle">Today</text><text x="347" y="24" text-anchor="end">Budget 300</text>
+ <text x="236" y="${y(16)-6}" font-weight="600" fill="var(--text)">$${money(total)}</text>
+ <text x="8" y="186">1 Dec</text><text x="110" y="186">10</text><text x="220" y="186">20</text><text x="338" y="186">31</text></svg></div>
+ <details class="daily"><summary>Daily figures</summary><table><thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead><tbody>${days.map(d=>`<tr><td>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d%7]}, ${d} Dec</td><td>${money(price)}</td><td>${money(price*d)}</td><td>${money(300*d/31)}</td></tr>`).join('')}</tbody></table></details>
+ </div></div></div>`
+}).join('')
+const rows=[...document.querySelectorAll('.cat')]
+const topOf=row=>row.getBoundingClientRect().top-$('.pinned-top').getBoundingClientRect().bottom
+let pending,animation
+function stop(){clearTimeout(pending);cancelAnimationFrame(animation)}
+function select(target){
+ rows.forEach(row=>{
+ const active=row===target
+ row.classList.toggle('open',active)
+ row.querySelector('button').setAttribute('aria-expanded',active)
+ const slide=row.querySelector('.cat-accordion')
+ slide.inert=!active
+ slide.classList.toggle('open',active)
+ })
+}
+function switchTo(target){
+ stop()
+ if(target.classList.contains('open')){select(null);return}
+ const initial=topOf(target), origin=screenBox.scrollTop
+ const above=rows.slice(0,rows.indexOf(target))
+ const heightToLose=above.reduce((sum,r)=>sum+r.offsetHeight-r.querySelector('button').offsetHeight,0)
+ const travel=Math.max(0,Math.min(initial,heightToLose))
+ const start=performance.now()
+ if(!target.querySelector('.cat-accordion').offsetHeight)target.querySelector('details').open=false
+ select(target)
+ function move(){
+  const gap=topOf(target)
+  const lost=initial-gap+origin-screenBox.scrollTop
+  const progress=heightToLose?Math.max(0,Math.min(1,lost/heightToLose)):1
+  const limit=frame.classList.contains('new')?Math.max(0,initial-travel*progress):0
+  if(gap<limit)screenBox.scrollTop-=Math.ceil(limit-gap)
+  if(performance.now()-start<400)animation=requestAnimationFrame(move)
+ }
+ move()
+}
+function reset(play){
+ stop()
+ frame.classList.add('reset')
+ rows.forEach((r,i)=>r.querySelector('details').open=i===3 && $('#long').checked)
+ select(rows[3])
+ screenBox.scrollTop+=topOf(rows[4])-120
+ frame.classList.remove('reset')
+ if(play)pending=setTimeout(()=>switchTo(rows[4]),450)
+}
+rows.forEach(row=>row.querySelector('button').onclick=()=>switchTo(row))
+for(const event of ['wheel','pointerdown','touchstart','keydown'])screenBox.addEventListener(event,stop,{passive:true})
+for(const name of ['smooth','current'])$('#'+name).onclick=()=>{
+ frame.classList.toggle('new',name==='smooth')
+ for(const key of ['smooth','current'])$('#'+key).setAttribute('aria-pressed',key===name)
+ reset(true)
+}
+$('#replay').onclick=()=>reset(true)
+$('#long').onchange=()=>reset(false)
+$('#dark').onchange=e=>document.documentElement.dataset.classicTheme=e.target.checked?'dark':'light'
+reset(false)
+</script></body></html>

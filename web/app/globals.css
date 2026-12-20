@@ -217,7 +217,10 @@ textarea::placeholder { color: var(--muted); }
 .csv-button svg { width: 16px; height: 16px; }
 .cat { margin-top: 18px; }
 /* Summary only: category header padding eases with its chart; Log also uses .cat rows */
-.summary-screen .cat { transition: padding-top 220ms ease, padding-bottom 220ms ease; }
+.summary-screen { --chart-slide: 340ms cubic-bezier(.35, 0, .25, 1); }
+.summary-screen .cat-toggle .chev { transition: transform var(--chart-slide); }
+.summary-screen .cat-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.summary-screen .cat { transition: padding-top var(--chart-slide), padding-bottom var(--chart-slide); }
 .cat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
 .cat-top strong { flex-shrink: 0; }
 .cat-top .of { color: var(--muted); font-weight: 400; }
@@ -290,11 +293,12 @@ textarea::placeholder { color: var(--muted); }
 /* The chart runs to the edges of the open category, past its padding */
 .cat.open .chart { margin-left: -12px; margin-right: -12px; }
 .cat-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+.summary-screen .cat-accordion { transition: grid-template-rows var(--chart-slide); }
 .cat-accordion.open { grid-template-rows: 1fr; }
 .cat-accordion[aria-hidden="true"] { pointer-events: none; }
 /* Reaches the open category's edges, so hiding the overflow doesn't cut off the chart, which runs past the padding */
 .cat-accordion-inner { min-height: 0; overflow: hidden; margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
-@media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat, .daily-panel, .daily-caret { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat-accordion, .summary-screen .cat-toggle .chev, .summary-screen .cat, .daily-panel, .daily-caret { transition: none; } }
 /* Today's Log disclosures use the Summary slide without changing the shared budget bars. */
 .log-category {
   margin-inline: -8px;

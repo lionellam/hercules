@@ -163,6 +163,18 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     const category = selectedCategory.current;
     if (open === null || !pane || !category) return;
     const pinned = getComputedStyle(pane).position === "sticky";
+    const headerBottom = () => pinned ? pane.getBoundingClientRect().bottom : 0;
+    const startTop = category.getBoundingClientRect().top;
+    const startGap = Math.max(0, startTop - headerBottom());
+    const startY = startTop + window.scrollY;
+    // Rapid switches can leave several panels closing above the selected row.
+    // Only the toggle will remain once each chart and its padding have collapsed.
+    let collapse = 0;
+    for (let row = category.previousElementSibling; row; row = row.previousElementSibling) {
+      if (!row.querySelector('.cat-accordion[aria-hidden="true"]')) continue;
+      const toggle = row.querySelector(".cat-toggle");
+      if (toggle) collapse += row.getBoundingClientRect().height - toggle.getBoundingClientRect().height;
+    }
     let frame = 0;
     const input = new AbortController();
     function stop() {
@@ -170,8 +182,12 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       input.abort();
     }
     const keepVisible = () => {
-      const limit = pinned ? pane.getBoundingClientRect().bottom : 0;
-      const overlap = limit - category.getBoundingClientRect().top;
+      const top = category.getBoundingClientRect().top;
+      // Track the actual slide independently of scrolling. Spread the correction
+      // over the slide so the row decelerates as it reaches the header.
+      const lost = startY - (top + window.scrollY);
+      const remaining = collapse > startGap ? Math.max(0, 1 - lost / collapse) : 0;
+      const overlap = headerBottom() + startGap * remaining - top;
       if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
       if (category.isConnected && category.parentElement?.querySelector('.cat-accordion[aria-hidden="true"]')) {
         frame = requestAnimationFrame(keepVisible);
@@ -299,7 +315,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                     {budget != null && <span className="of">of {fmt(budget)}</span>}
                     {pace && (
                       <svg className="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={isOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
+                        <path d="M6 9l6 6 6-6" />
                       </svg>
                     )}
                   </span>
