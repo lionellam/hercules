@@ -5251,3 +5251,4 @@ Last updated: 20 December 2026
 - Amounts in the tens of thousands fit at 375 px in every look. Amounts in the millions can still run past the edge of the table on narrow phones.
 - All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
 - Updated Specification 1.60, Architecture 1.38, Test Plan 2.48 (J-11 to J-14), the changelog and the Expense Flow version. Application Screens shows **Daily figures** closed, so its drawing still applies. The user guide doesn't mention the card yet; that's for the owner to decide.
+- **Confirmed (20 December 2026):** after the deploy, the owner checked on their iPhone that tapping a day under **Daily figures** opens the card of that day's expenses.
