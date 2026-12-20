@@ -5450,6 +5450,7 @@ Last updated: 20 December 2026
 - Opening **Filters** partway down the list hid about two rows at first, because the browser held the list still. Fixed, and added to the Test Plan as G-19.
 - Updated the changelog, Specification 4, 4.3, 4.11 to 4.13, 4.18 and 4.19, Architecture decisions 32 and 50, Test Plan G-14 to G-19 and M-96, Application Screens 3.4 and 4.1 to 4.6, and the Expense Flow version. In the user guide, the "Filtering by date" wording, one caption and seven History pictures were updated; the owner reviewed the wording first.
 - Checked in the app on the demo account in all six looks, at phone width, and in a short and a wide window. No expenses were created.
+- Confirmed by the owner on their iPhone (20 December 2026): the Filters row, the date chip and filtering by a date, checked together with 1.29.1.
 
 ## 20 December 2026 — The date field under Filters (1.29.1)
 
@@ -5458,3 +5459,4 @@ Last updated: 20 December 2026
 - Safari on iPhone leaves an empty date field blank and draws no icon, which Chrome hid in testing. The app now draws both itself, with the icon from the review and edit cards.
 - Updated the changelog, Specification 4.3, Architecture decision 32, Test Plan G-14, G-15, G-17, M-96 and new G-20, Application Screens 4.4 and 4.5, the same two pictures and the button's name in the user guide, and the Expense Flow version.
 - Checked on the demo account in Chrome's engine in all six looks, and the field alone in Safari's engine on a Mac. Not tested in Firefox. No expenses were created.
+- Confirmed by the owner on their iPhone (20 December 2026): the **Choose a date** text, the calendar icon, the date picker opening from the field and the icon, and the **Filter** button's shadow.
