@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { expensesUrl, fmt, hasFailed, summaryUrl, useCached, type ApiCache } from "@/lib/client";
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
 import { cents, isOverPace, paceRows, type PaceRow } from "@/lib/pace";
@@ -37,6 +37,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const money = useMoney();
   const [offset, setOffset] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
+  const header = useRef<HTMLDivElement>(null);
+  const selectedCategory = useRef<HTMLDivElement>(null);
   // The category whose Edit category card is open over Summary
   const [editing, setEditing] = useState<Category | null>(null);
   // The day tapped under Daily figures, whose expenses show in a card (Architecture decision 64)
@@ -154,6 +156,36 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     });
   }
 
+  // A closing chart above the selection can pull it behind the pinned header.
+  // Follow the slide only until the old chart is gone or the person starts scrolling.
+  useLayoutEffect(() => {
+    const pane = header.current;
+    const category = selectedCategory.current;
+    if (open === null || !pane || !category) return;
+    const pinned = getComputedStyle(pane).position === "sticky";
+    let frame = 0;
+    const input = new AbortController();
+    function stop() {
+      cancelAnimationFrame(frame);
+      input.abort();
+    }
+    const keepVisible = () => {
+      const limit = pinned ? pane.getBoundingClientRect().bottom : 0;
+      const overlap = limit - category.getBoundingClientRect().top;
+      if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
+      if (category.isConnected && category.parentElement?.querySelector('.cat-accordion[aria-hidden="true"]')) {
+        frame = requestAnimationFrame(keepVisible);
+      } else {
+        stop();
+      }
+    };
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { passive: true, signal: input.signal });
+    }
+    keepVisible();
+    return stop;
+  }, [open]);
+
   // Give a newly mounted panel one paint at its closed height before expanding it.
   useEffect(() => {
     if (open === null || !mountedCharts.has(open) || expandedCharts.has(open)) return;
@@ -202,7 +234,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
 
   return (
     <section className="screen pinned-screen summary-screen">
-      <div className="pinned-top">
+      <div className="pinned-top" ref={header}>
         <h1>Summary</h1>
         <div className="seg">
           <button className={offset === 0 ? "on" : ""} onClick={() => showMonth(0)}>{monthLabel(monthKey(0), { month: "long" })}</button>
@@ -287,6 +319,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
             return pace && budget != null ? (
               <div
                 className={chartMounted ? "cat open" : "cat"}
+                ref={isOpen ? selectedCategory : null}
                 key={pace.id}
                 style={chartMounted && !isOpen ? { paddingTop: 0, paddingBottom: 0 } : undefined}
               >

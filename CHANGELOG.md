@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.4 — 20 December 2026
+
+**Fixed**
+
+- On Summary, switching categories keeps the newly opened chart and its category heading clear of the top pane, even when Daily figures was open above it.
+
+---
+
 ## 1.27.3 — 20 December 2026
 
 **Improved**

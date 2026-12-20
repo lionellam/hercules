@@ -5287,3 +5287,11 @@ Last updated: 20 December 2026
 - Updated Specification 1.63, Architecture 1.41, Test Plan 2.51, changelog and Expense Flow version. The Application Screens drawing shows Daily figures collapsed.
 - **Confirmed (20 December 2026):** After deployment, the owner verified the Daily figures hint and underlined dates on their device.
 - Claude reviewed 1.27.3 and found nothing to fix in the app. In Test Plan J-11, the sentences about the hint had split the card's description, so they now come first (Test Plan 2.52).
+
+## 20 December 2026 — Keep Summary charts below the top pane (1.27.4)
+
+- Reproduced a lower category moving behind the pinned header as the previous chart closed. In the isolated Glass screen, the new chart started 135 pixels behind the header, or 406 with a 16-day table open above it.
+- The owner approved correcting only the overlap during the slide. Summary measures the selected category against the header, stops on user input and uses the window edge when the header scrolls away. This avoids repositioning every selection or adding a second animation.
+- Updated Specification 1.64, Architecture 1.42 (decision 65), Test Plan 2.53 (J-16), changelog and Expense Flow version.
+- All 31 tests, TypeScript and production build passed. ESLint reported the known warning in web/lib/client.ts. In Chromium, tested the Summary component with synthetic expenses in 20 combinations covering Classic light and dark, all five experimental themes at phone width, Glass at tablet, wide and short landscape sizes, with normal and reduced motion. Checked quick switches, unaffected visible selections and wheel interruption. The initial frame probe ran before the scroll adjustment. Measuring after the frame callbacks with ResizeObserver showed the selected category clear of the header in all 20 cases.
+- Verified the demo session on a temporary in-memory local database. In the full app at phone width, touchscreen taps with Daily figures closed and open left the selected category 0.5 pixels below the pane. Opened and closed a day card. Removed demo access and test expenses, verified zero test rows and stopped the temporary servers. Physical device verification pending.
