@@ -5323,3 +5323,11 @@ Last updated: 20 December 2026
 - All 31 tests, TypeScript and the production build passed; ESLint reported the known warning in web/lib/client.ts. On the demo account at phone width, in one theme, the largest step fell from 40 pixels to 7. Switching with Daily figures open and closed, quick switching, stopping by scrolling, reduced motion (simulated) and opening with room to spare all behaved as described. Test expenses were removed and the local servers stopped.
 - In the User Guide review mock, put back the owner's longer passage on the daily budget and "about $X/day". The live guide is unchanged.
 - **Confirmed (20 December 2026):** The owner verified on their iPhone that a category partly behind the Summary header eases into view when tapped (1.27.6).
+
+## 20 December 2026 — User guide: seeing a day's expenses
+
+- The owner asked for a mock of the user guide that reflects the recent app changes, based on the live guide rather than the v2 mock. Prepared `design/user-guide-day-card-mockup.html`, then applied it to the live guide file with the owner's approval.
+- Under "Reading your spending pace", a new part, "See what you bought on a day", gives the steps for opening **Daily figures** and a day's card (1.27.0 to 1.27.3), explains the table's columns and says to edit from History. Two new drawings show the table and the card; their amounts add up to the $210.00 shown for Food & Dining elsewhere in the guide.
+- The rest of the owner's wording is unchanged, apart from the "Updated" date and the sentence the steps replace. The changes to category switching (1.27.4 to 1.27.6) need no instructions. Checked at phone and wider widths, with the drawings in light and dark.
+- Guide pictures should be copies of Application Screens drawings, so with the owner's approval both were added there as 5.5 (Daily figures open) and 5.6 (a day's expenses), with their styles. Each guide copy names its source, and all the guide's drawings match theirs.
+- Drawing 5.2 now shows $145.00 spent by 4 November ($78.33 over pace) in place of $120.00, to agree with the table in 5.5. Its marker moved onto 4 November's point on the line, as in the app.
