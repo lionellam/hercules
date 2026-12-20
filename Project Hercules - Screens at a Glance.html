@@ -353,10 +353,10 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 .m .msearch .q { flex: 1; }
 .m .msearch .q.ph { color: var(--m-muted); }
 .m .msearch .mx { position: static; }
-.m .msearch .date-chip { color: var(--m-good); background: color-mix(in srgb, var(--m-good) 14%, var(--m-bg)); padding: 3px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.m .msearch .date-chip { color: var(--m-bg); background: var(--m-text); padding: 3px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; white-space: nowrap; }
 .m .mdate-focus { outline: 2px solid var(--m-text); }
 .m .mdate-card { position: absolute; z-index: 1; left: 14px; right: 14px; top: calc(100% - 7px); padding: 9px; display: flex; align-items: center; gap: 8px; background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 10px; box-shadow: 0 5px 15px #0002; font-size: 12px; font-weight: 600; }
-.m .mdate-card svg { width: 16px; height: 16px; color: var(--m-good); }
+.m .mdate-card > svg { box-sizing: content-box; width: 14px; height: 14px; padding: 5px; border-radius: 7px; color: var(--m-text); background: var(--m-soft); }
 .m .mdate-card i { margin-left: auto; color: var(--m-muted); font-style: normal; }
 .m .mdate-pick { display: block; }
 .m .mdate-pick > div { display: flex; gap: 7px; margin-top: 5px; }

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.68 · Draft
+Version 1.69 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -178,6 +178,7 @@ Produced with AI Assistance (Claude Code)
 | 1.66 | 2026-12-20 | Lionel Lam | Section 4.1: a category partly behind the header when tapped eases into view (1.27.6) |
 | 1.67 | 2026-12-20 | Lionel Lam | Integrity check: Section 4.16 mentions the card of a day's expenses opened from Daily figures (1.27.0) |
 | 1.68 | 2026-12-20 | Lionel Lam | Section 4.3 adds a date filter to History search, applied with a Show button (1.28.0) |
+| 1.69 | 2026-12-20 | Lionel Lam | Sections 4.3, 4.11 to 4.13, 4.18 and 4.19: History's date cards and date chip match the classic theme and each experimental theme (1.28.1) |
 
 ---
 
@@ -320,6 +321,7 @@ History has a search field below its month control, in the section fixed at the 
 - **Showing a date:** nothing changes while a date is being chosen or typed, and **Show** can’t be tapped until the date is complete. After tapping **Show**, or pressing Enter in the date field, History changes its month heading to the selected month and year and shows a **Filter by [date]** chip inside the search field. Results must match that exact date and every word in the field. With no words, all expenses on that date appear.
 - **Results line:** above the list, the number of matching expenses and their total in the default currency ("3 results", "$52.80").
 - **No matches:** "No search results", with the selected date when filtering by date and the search text when present.
+- **Look:** the calendar icon sits on a grey tile, the date chip is the text colour in reverse (white on black in light, black on white in dark), and the date field's focus outline matches the search field's. Each experimental theme draws them in its own style (Sections 4.11 to 4.13, 4.18 and 4.19).
 - **Clearing:** the **×** appears when there is text or a date. It clears both and keeps the displayed month. Escape in the search field also clears both. Using a month arrow or leaving History clears the search. Closing the date card without tapping **Show** leaves the current search in place.
 
 Matching happens on the device. Choosing a date in another month uses the usual month load if needed.
@@ -535,6 +537,7 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 | Selected segment | A sky-blue gel pill with navy text, like the main buttons: the month on Summary, the Appearance choice |
 | Budget bars | Rounded gel bars with still diagonal stripes, a fine darker edge and a shine along their whole length, to their rounded ends, in the same soft gel colours as the buttons: blue; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Text boxes | White, inset, with a thin grey border: the Log box, History's search (rounded), and the fields on the cards |
+| History's date filter | **Filter by date** is a light grey gel button, like the month arrows, with a round blue gel icon. The date card is a glossy panel with an inset white field, and the date chip a small blue gel pill |
 | Cards that slide up and confirmations | Glossy panels with a soft top shine; on the review and edit cards, the details sit in an inset white box |
 | Switches | Sky-blue gel when on, like the main buttons; grey inset when off |
 | Tab bar | A glossy light-grey bar; the current tab in blue. On tablets and computers it spans the whole window, with the tabs staying over the centred column |
@@ -573,6 +576,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 | Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |
 | Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track raised from its card like a glass bar, with a bright edge, a highlight along its top, a faint shade along its bottom and a soft shadow below; in light the track is a faint grey-blue and the chosen option solid white, so it stands out as clearly as in dark, with its shadow kept close under it so it looks centred on the track: the month on Summary, the Appearance choice |
 | Text boxes | Glass, with the same fine outline as the buttons: the Log box (a stronger, more solid glass, so typing stays readable), History's search (rounded), the fields on the cards, and the expense in a delete confirmation |
+| History's date filter | Both cards are frosted glass with the list blurred behind them, with a blue icon and a glass date field. The date chip is a pale blue pill |
 | Budget bars | Rounded bars on a glass track, in blue, with a soft glow; amber over today's budget and red over budget, as without the theme. Summary's pace marker sits on top |
 | Cards that slide up | Floating glass sheets, inset from the screen edges, with rounded corners |
 | Confirmations | On a phone, a floating glass card at the bottom of the screen, inset from the edges with rounded corners, sliding up as in the classic theme; on tablets and computers, a glass dialog in the middle, as in the classic theme. This applies to every confirmation (deleting an expense, discarding changes or edits, retiring a category, signing out, switching the default currency) |
@@ -591,7 +595,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 - **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
 - **Only one theme at a time:** switching Glass Theme on switches the Glossy, Mono, Redmond and Brushed Metal themes off, and switching any of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
 - **How see-through:** the cards are about 40% solid (42% in dark), the top band, tab bar and undo bar about a third, and the Log box about half, so the backdrop's colours show through them. The cards that slide up and confirmations stay more solid, about three quarters, so the forms in them stay easy to read.
-- **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
+- **Blur only where it floats:** the frosted blur is used on the top band, History's date cards, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
 - **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is still solid enough, and the blur strong enough, that text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
 - **With the switch off,** the app looks exactly as it does without the feature.
@@ -616,6 +620,7 @@ With **Mono Theme** turned on, the app is displayed in white on pure black, with
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |
 | Selected segment | Summary's months and Appearance alike, as without the theme: outlined segments sharing the full width, with a grey line between; the chosen one solid white with black text, the others in grey |
 | Text boxes | Outlined in grey, with no fill: the Log box and History's search. The fields on the cards are rows divided by grey lines |
+| History's date filter | Both cards are black with a thin white outline and no shadow, and the calendar icon has a grey outline. The date chip is solid white with black text |
 | Budget bars | Segmented bars of small blocks: white for what's spent, dark grey for what's left, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a white tick |
 | Notes | "Daily budget exceeded" in amber and "Monthly budget exceeded" in red, as without the theme. The "Budget not set" pill is outlined in grey |
 | Search matches | Shown in reverse: black text on a white block |
@@ -737,6 +742,7 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 | Content | Grouped in group boxes: a thin etched line around each group, with the group's heading sitting on the top line. These are Log and Summary's columns, the Settings groups, the currency list and the experimental features list. On History, each day is one box, with the day in bold at the top, in searches too. A panel with nothing in it isn't drawn (Section 4.17) |
 | Buttons | Square grey buttons with a raised edge, which look pressed in while tapped. The main button (**Parse**, **Save expense**, **Save**, **Add category** and the like) has an extra black outline. **Delete**, **Retire**, **Delete expense** and **Sign out** have red text. A button that can't be used has greyed, engraved text |
 | Text boxes | White, with a sunken edge: the Log box, History's search, and the fields on the cards, whose text is aligned left. On the expense card, the Category, Merchant, Date and Remarks boxes line up and are the same length. Their pencils and calendar are outside the boxes |
+| History's date filter | Both cards are raised grey windows with square corners, and the date field is sunken. The date chip takes the title bar's colour: navy in light, purple in dark |
 | Selected segment | Summary's months are tabs, like a settings window's tabs, with the chosen month raised in front. Appearance is a row of round radio buttons. On the Currency page, the chosen currency is selected, white on navy (purple in dark). With Log Screen Tabs on, the Log screen's **Expenses** and **By category** tabs are raised in the same style, with an 8-pixel gap below **Spent today** |
 | Budget bars | Block progress bars: small navy blocks (cyan in dark) in a sunken white track, amber when over today's budget and red when over the monthly budget, as without the theme. Summary's pace marker is a black line across the bar |
 | Notes and tooltips | Summary's chart tooltip and the "Not included" bubble are pale yellow with a black edge, like the period's tooltips, and the "Budget not set" pill matches them; in dark, all three are black with a white edge |
@@ -782,6 +788,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons in the Log box and History's search are small round steel buttons; those on the cards stay grey |
 | Selected segment | A slot milled into the metal, with the chosen option as a raised chrome pill: the month on Summary, the Appearance choice |
 | Text boxes | Recessed wells: the Log box, History's search and the amount on the cards. The other fields on the cards sit on a solid raised plate, like the content's, in rows parted by engraved lines, flat on the card with no shadow under them |
+| History's date filter | Both cards are raised plates, with a chrome disc behind the calendar icon and a recessed date field. The date chip is a steel pill |
 | Budget bars | A groove milled into the metal with a glowing anodised fill, bright along its middle: blue, amber over today's budget and red over budget, as without the theme. Summary's pace marker is a small steel pin standing in the groove |
 | "Budget not set" | A small brass plate |
 | Settings icons | Small steel tiles |

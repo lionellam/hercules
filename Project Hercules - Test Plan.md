@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.56 · Draft
+Version 2.57 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -167,6 +167,7 @@ Produced with AI Assistance (Claude Code)
 | 2.54 | 2026-12-20 | Lionel Lam | J-09 and J-16 cover rapid switches and a gradual stop under the header (1.27.5) |
 | 2.55 | 2026-12-20 | Lionel Lam | J-16 covers tapping a category partly behind the header (1.27.6) |
 | 2.56 | 2026-12-20 | Lionel Lam | G-14 to G-18 cover date filtering, the Show button, clearing and dismissal (1.28.0) |
+| 2.57 | 2026-12-20 | Lionel Lam | New M-96: History's date filter in every look (1.28.1) |
 
 ---
 
@@ -494,6 +495,7 @@ Before starting, make `zz-test-pets` with a budget of 50 and log a `[TEST]` expe
 | M-92 | Expenses already showing stay | With today's and this month's expenses showing, turn on airplane mode and switch between Log, History and Summary | The expenses and totals stay on each screen, with no "Couldn't load" message |
 | M-93 | Categories can't be loaded **[Developer]** | Locally, make the categories route return an error and reload. Look at Settings, then **Categories & budgets**; repeat in each theme. Then put the route back and tap **Try again** | The Settings row says "Couldn't load". The page says "Couldn't load your categories" in the middle, with "The ones you've saved are safe. Check your connection and try again." and a **Try again** button, with no box round it. After **Try again**, the categories show, and the Settings row counts them |
 | M-94 | Summary chart and daily table motion in every look **[Developer]** | With a budgeted category on this month's Summary, open and close its chart and its **Daily figures** table at phone width and in a wide window. Repeat in Classic Light and Dark, Glossy, Glass Light and Dark, Mono, Redmond Light and Dark, and Brushed Metal Light and Dark. In developer tools, emulate `prefers-reduced-motion: reduce` and open and close both panels again | In each look, the chart and daily table slide open and closed without clipping or overlap. The category name, amount, budget bar and pace note ease with the chart and return to their original position without a jump. The **Daily figures** label stays in place as the table moves beneath it, and content below follows the table. The table headings are bold and easy to distinguish from the daily values. Theme colours, surfaces and padding remain intact, and the category list still scrolls. With reduced motion emulated, the chart, category shift and table change state without transitions |
+| M-96 | History's date filter in every look | On History, tap the search field, tap **Filter by date**, choose a day with expenses and tap **Show**. Do this in the classic theme in **Light** and **Dark**, then with **Glossy Theme**, **Glass Theme** (light and dark), **Mono Theme**, **Redmond Theme** (light and dark) and **Brushed Metal Theme** (light and dark) on | In every look, both cards and the date chip match the rest of the theme, with no green, and their text is easy to read over the list behind them. Nothing changes size or place when the date field is tapped |
 | M-10 | Loading screen | Switch **Loading Screen** on (Settings → Experimental features), then reload the app | A white screen with the ship picture and "Hercules" below it shows, with no "Loading…" line before it. It fades out to the Log screen with Today, **Spent today** and **Today by category** already filled in, without grey placeholders. The Settings row counts it as on |
 | M-11 | Not on tabs or months | With it on, switch between all four tabs, and change month on Summary and History | The loading screen doesn't show. A month not yet loaded shows the grey placeholders (M-07) |
 | M-12 | Quick load | With it on, reload the local app a few times | The loading screen shows for at least half a second each time, then fades; it never just flickers |

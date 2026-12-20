@@ -146,18 +146,19 @@ textarea::placeholder { color: var(--muted); }
 .search-clear { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: none; cursor: pointer; flex-shrink: 0; }
 .search-clear span { width: 20px; height: 20px; border-radius: 50%; background: var(--muted); color: var(--bg); display: grid; place-items: center; font-size: 14px; line-height: 1; font-weight: 700; }
 .history-date-chip { flex: none; white-space: nowrap; border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600;
-                     color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+                     color: var(--bg); background: var(--text); }
 .history-date-card { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 2; border: 1px solid var(--line); border-radius: 12px;
                      background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 9px 12px; }
 .history-date-action { display: flex; width: 100%; align-items: center; gap: 11px; min-height: 48px;
                        font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
 .history-date-action svg { flex: none; box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 9px;
-                           color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+                           color: var(--text); background: var(--soft); }
 .history-date-action span { margin-left: auto; color: var(--muted); font-size: 21px; line-height: 1; }
 .history-date-picker label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
 .history-date-picker div { display: flex; gap: 8px; }
 .history-date-picker input { flex: 1; width: 0; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
                              background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 10px; }
+.history-date-picker input:focus { outline: none; box-shadow: 0 0 0 2px var(--text); } /* as the search field's */
 /* Safari's own look for a date field ignores these and centres the date */
 .history-date-picker input { -webkit-appearance: none; appearance: none; }
 .history-date-picker input::-webkit-date-and-time-value { text-align: left; }

@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.28.1 — 20 December 2026
+
+**Improved**
+
+- On History, **Filter by date**, its date card and the date shown in the search field now match each theme. In the classic theme they are black, white and grey instead of green.
+
+---
+
 ## 1.28.0 — 20 December 2026
 
 **Added**
