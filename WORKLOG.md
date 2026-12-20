@@ -5288,6 +5288,11 @@ Last updated: 20 December 2026
 - **Confirmed (20 December 2026):** After deployment, the owner verified the Daily figures hint and underlined dates on their device.
 - Claude reviewed 1.27.3 and found nothing to fix in the app. In Test Plan J-11, the sentences about the hint had split the card's description, so they now come first (Test Plan 2.52).
 
+## 20 December 2026 — Current User Guide review mock
+
+- Prepared `design/user-guide-daily-figures-mockup.html` for review. Explained how to open a day’s purchases from Summary, read the four columns and find an expense to edit. Shortened the budget comparison and the instructions for Log and History.
+- Checked Daily figures against the app code, compared the contents, headings and 14 illustrations with the current guide, checked internal links and opened the mock locally at the new instructions. Both guide versions remain unchanged.
+
 ## 20 December 2026 — Keep Summary charts below the top pane (1.27.4)
 
 - Reproduced a lower category moving behind the pinned header as the previous chart closed. In the isolated Glass screen, the new chart started 135 pixels behind the header, or 406 with a 16-day table open above it.
@@ -5307,4 +5312,13 @@ Last updated: 20 December 2026
 - The owner approved the smoother mock. The chart, category padding and arrow ease together over 340 ms. The page compensates for the part of the collapse that would take the category behind the header, following the measured slide progress. Daily figures and Log keep their own timing.
 - Updated Specification 1.65, Architecture 1.43, Test Plan 2.54, changelog and Expense Flow version.
 - All 31 tests, TypeScript and production build passed. ESLint reported the known warning in web/lib/client.ts. Chromium passed 20 combinations of normal and reduced motion across Classic light and dark and all five experimental themes at phone width, plus Glass at tablet, wide and short landscape sizes. Checked rapid switching, manual wheel interruption and opening with plenty of space.
-- Verified the local demo session using a temporary in-memory database. At phone width, with Daily figures closed and open, the selected row moved gradually from about 90 pixels below the header to half a pixel below it. Opened and closed the day card. Removed demo access and test expenses, verified zero test rows and stopped both temporary servers. Device verification of this motion is pending.
+- Verified the local demo session using a temporary in-memory database. At phone width, with Daily figures closed and open, the selected row moved gradually from about 90 pixels below the header to half a pixel below it. Opened and closed the day card. Removed demo access and test expenses, verified zero test rows and stopped both temporary servers.
+- **Confirmed (20 December 2026):** The owner verified on device that switching categories on Summary feels smoother.
+
+## 20 December 2026 — Review of 1.27.4 and 1.27.5, and easing a partly hidden category into view (1.27.6)
+
+- Claude reviewed Codex's 1.27.4 and 1.27.5. Switching categories kept the opened one clear of the header and eased to a stop. One jump remained: tapping a category already partly behind the header moved the page in one step (40 pixels in the test), even with no other chart open.
+- That movement now eases over 340 ms. It is timed on its own, because there may be no closing chart to follow. Scrolling by hand stops it, and with reduced motion the page moves at once.
+- Added the missing colon to the title of Architecture decision 65. Updated Specification 1.66, Architecture 1.44, Test Plan 2.55 (J-16), changelog and Expense Flow version.
+- All 31 tests, TypeScript and the production build passed; ESLint reported the known warning in web/lib/client.ts. On the demo account at phone width, in one theme, the largest step fell from 40 pixels to 7. Switching with Daily figures open and closed, quick switching, stopping by scrolling, reduced motion (simulated) and opening with room to spare all behaved as described. Test expenses were removed and the local servers stopped.
+- In the User Guide review mock, put back the owner's longer passage on the daily budget and "about $X/day". The live guide is unchanged.

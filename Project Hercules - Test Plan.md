@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.54 · Draft
+Version 2.55 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -165,6 +165,7 @@ Produced with AI Assistance (Claude Code)
 | 2.52 | 2026-12-20 | Lionel Lam | J-11: the hint and underlined dates are described before the card, so each sentence is clear about which it means |
 | 2.53 | 2026-12-20 | Lionel Lam | J-16 covers switching Summary charts below the pinned header (1.27.4) |
 | 2.54 | 2026-12-20 | Lionel Lam | J-09 and J-16 cover rapid switches and a gradual stop under the header (1.27.5) |
+| 2.55 | 2026-12-20 | Lionel Lam | J-16 covers tapping a category partly behind the header (1.27.6) |
 
 ---
 
@@ -419,7 +420,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-13 | Closing the card | Close the card with **Close**, then open it again and tap outside it. In a **wide window** with a keyboard, open it again and press **Escape** | It closes each time, with the chart and **Daily figures** still open behind it. In the wide window the card is in the middle of the screen |
 | J-14 | The card in every look **[Developer]** | Repeat J-11 in Classic Light and Dark and in each experimental theme. Include a day with at least 15 expenses, and a category with a long name | The heading is bold and easy to read, nothing is cut off, and the long list scrolls inside the card, with **Close** always in view |
 | J-15 | Scrolling past the days | On a phone, open **Daily figures** in a category with several days of spending, and scroll the screen with a finger on the rows | The screen scrolls, no row lights up, and no card opens |
-| J-16 | Switching charts below the header **[Phone]** | Open a chart, scroll until the next category is just below the Summary header, then tap it. Repeat with a long **Daily figures** table open above it, switch quickly, then try a category with plenty of room above it. Repeat with reduced motion and at tablet width and in a wide window. | The selected category name, bar and start of the chart stay clear of the header as the previous chart closes. When needed, the page moves with the closing chart and the new category slows gently to a stop below the header. There is no sudden jump or second scroll. A category with room above it opens without moving the page. Scrolling by hand works during and after the slide. |
+| J-16 | Switching charts below the header **[Phone]** | Open a chart, scroll until the next category is just below the Summary header, then tap it. Repeat with a long **Daily figures** table open above it, switch quickly, then try a category with plenty of room above it. Close all charts, scroll until a category is partly behind the header and tap the part you can see. Repeat with reduced motion and at tablet width and in a wide window. | The selected category name, bar and start of the chart stay clear of the header as the previous chart closes. When needed, the page moves with the closing chart and the new category slows gently to a stop below the header. There is no sudden jump or second scroll. A category with room above it opens without moving the page. One that starts partly behind the header eases into view; with reduced motion it moves at once. Scrolling by hand works during and after the slide. |
 
 ### K. Categories and Budgets
 

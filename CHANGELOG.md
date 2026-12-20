@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.6 — 20 December 2026
+
+**Improved**
+
+- On Summary, a category that is partly behind the header when you tap it now eases into view instead of jumping.
+
+---
+
 ## 1.27.5 — 20 December 2026
 
 **Improved**

@@ -33,6 +33,9 @@ const preparedFiles = new Map<string, File>();
 const preparing = new Set<string>();
 const MAX_PREPARED = 6;
 
+// How long a category partly behind the header takes to move clear of it; matches --chart-slide in globals.css
+const REVEAL_MS = 340;
+
 export default function SummaryScreen({ cache, categories, online, onChanged }: { cache: ApiCache; categories: Category[]; online: boolean; onChanged: () => void }) {
   const money = useMoney();
   const [offset, setOffset] = useState(0);
@@ -156,7 +159,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     });
   }
 
-  // A closing chart above the selection can pull it behind the pinned header.
+  // A closing chart above the selection can pull it behind the pinned header, or it may be partly behind when tapped.
   // Follow the slide only until the old chart is gone or the person starts scrolling.
   useLayoutEffect(() => {
     const pane = header.current;
@@ -165,7 +168,10 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
     const pinned = getComputedStyle(pane).position === "sticky";
     const headerBottom = () => pinned ? pane.getBoundingClientRect().bottom : 0;
     const startTop = category.getBoundingClientRect().top;
-    const startGap = Math.max(0, startTop - headerBottom());
+    // Negative when the category is already partly behind the header
+    const startGap = startTop - headerBottom();
+    const startTime = performance.now();
+    const revealMs = startGap < 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? REVEAL_MS : 0;
     const startY = startTop + window.scrollY;
     // Rapid switches can leave several panels closing above the selected row.
     // Only the toggle will remain once each chart and its padding have collapsed.
@@ -186,10 +192,12 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       // Track the actual slide independently of scrolling. Spread the correction
       // over the slide so the row decelerates as it reaches the header.
       const lost = startY - (top + window.scrollY);
-      const remaining = collapse > startGap ? Math.max(0, 1 - lost / collapse) : 0;
+      const revealLeft = revealMs ? Math.max(0, 1 - (performance.now() - startTime) / revealMs) : 0;
+      // A category partly behind the header eases out by time, as there may be no closing chart to follow
+      const remaining = startGap < 0 ? revealLeft ** 3 : collapse > startGap ? Math.max(0, 1 - lost / collapse) : 0;
       const overlap = headerBottom() + startGap * remaining - top;
       if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
-      if (category.isConnected && category.parentElement?.querySelector('.cat-accordion[aria-hidden="true"]')) {
+      if (category.isConnected && (revealLeft > 0 || category.parentElement?.querySelector('.cat-accordion[aria-hidden="true"]'))) {
         frame = requestAnimationFrame(keepVisible);
       } else {
         stop();
