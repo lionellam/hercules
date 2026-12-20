@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.67 · Draft
+Version 1.68 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -177,6 +177,7 @@ Produced with AI Assistance (Claude Code)
 | 1.65 | 2026-12-20 | Lionel Lam | Section 4.1 describes the smoother Summary slide and Section 4.9 clarifies Log timing (1.27.5) |
 | 1.66 | 2026-12-20 | Lionel Lam | Section 4.1: a category partly behind the header when tapped eases into view (1.27.6) |
 | 1.67 | 2026-12-20 | Lionel Lam | Integrity check: Section 4.16 mentions the card of a day's expenses opened from Daily figures (1.27.0) |
+| 1.68 | 2026-12-20 | Lionel Lam | Section 4.3 adds a date filter to History search, applied with a Show button (1.28.0) |
 
 ---
 
@@ -311,15 +312,17 @@ On a phone without a keyboard nothing changes.
 
 ### 4.3 Searching History
 
-History has a search field below its month control, in the section fixed at the top. It searches only the month selected.
+History has a search field below its month control, in the section fixed at the top. It searches the month shown. A date filter can jump to a different month and year.
 
 - **As you type:** the list is filtered with each keystroke, keeping the grouping by day. Matching text is highlighted.
 - **What matches:** each word typed must appear, in any order and regardless of capitals, in the expense's merchant, original typed text, category, remarks or amount (for example "14.20").
-- **Results line:** above the list, the number of matching expenses and their total ("3 results", "$52.80").
-- **No matches:** "No search results", with a line naming the month and the search text.
-- **Clearing:** an "×" button at the right of the field appears once there is text, and clears it; on a keyboard, Escape in the field does the same. Changing the month and leaving History also clear the search.
+- **Filter by date:** focusing the search field opens a card directly beneath it with a **Filter by date** button. Tapping it replaces that card with one holding a date field and a **Show** button, and opens the device’s own date picker. The field accepts dates in the supported expense range (2000–2099). If a browser cannot open the picker directly, the date field can still be tapped or typed into. Typing in the search field closes the card, so it doesn’t cover the results line; tapping the field brings it back.
+- **Showing a date:** nothing changes while a date is being chosen or typed, and **Show** can’t be tapped until the date is complete. After tapping **Show**, or pressing Enter in the date field, History changes its month heading to the selected month and year and shows a **Filter by [date]** chip inside the search field. Results must match that exact date and every word in the field. With no words, all expenses on that date appear.
+- **Results line:** above the list, the number of matching expenses and their total in the default currency ("3 results", "$52.80").
+- **No matches:** "No search results", with the selected date when filtering by date and the search text when present.
+- **Clearing:** the **×** appears when there is text or a date. It clears both and keeps the displayed month. Escape in the search field also clears both. Using a month arrow or leaving History clears the search. Closing the date card without tapping **Show** leaves the current search in place.
 
-The month's expenses are already loaded on the device, so searching needs no server request.
+Matching happens on the device. Choosing a date in another month uses the usual month load if needed.
 
 ### 4.4 Settings
 

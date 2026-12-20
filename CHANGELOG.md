@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.28.0 — 20 December 2026
+
+**Added**
+
+- On History, tap the search field, tap **Filter by date**, choose a date and tap **Show** to jump straight to that day. Type words to narrow its expenses, or tap **×** to see the full month.
+
+---
+
 ## 1.27.6 — 20 December 2026
 
 **Improved**

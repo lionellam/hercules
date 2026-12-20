@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules · History date filter</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f3f4f2;
+    --surface: #fff;
+    --text: #18181b;
+    --muted: #71717a;
+    --soft: #f4f4f5;
+    --line: #e5e5e7;
+    --accent: #176647;
+    --accent-soft: #e6f2eb;
+    --highlight: #fde68a;
+    --shadow: 0 8px 24px rgb(0 0 0 / .14);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #111214;
+    --surface: #18181b;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --soft: #27272a;
+    --line: #35353a;
+    --accent: #85d8ac;
+    --accent-soft: #23372e;
+    --highlight: #713f12;
+    --shadow: 0 8px 24px rgb(0 0 0 / .35);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+  main { width: min(1120px, 100%); margin: auto; padding: 26px clamp(16px, 3vw, 32px) 48px; }
+  button, input, select { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  button:disabled { opacity: .35; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .page-head strong { font-size: 14px; }
+  .theme-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .theme-switch button { border: 0; background: none; border-radius: 8px; padding: 5px 11px; font-size: 13px; }
+  .theme-switch [aria-pressed="true"] { background: var(--soft); font-weight: 650; }
+  h1 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; line-height: 1.1; margin: 26px 0 10px; }
+  .intro { max-width: 64ch; margin: 0; color: var(--muted); }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 298px), 1fr)); gap: 32px 20px; margin-top: 26px; }
+  .state { min-width: 0; }
+  .state h2 { font-size: 18px; margin: 0 0 6px; }
+  .state > p { color: var(--muted); min-height: 3.2em; margin: 0 0 13px; font-size: 14px; }
+  .phone { display: flex; flex-direction: column; width: 100%; max-width: 350px; height: 560px; border: 1px solid var(--line); border-radius: 27px; background: var(--surface); box-shadow: var(--shadow); }
+  .top { flex: none; padding: 24px 16px 14px; border-bottom: 1px solid var(--line); }
+  .top h3 { font-size: 28px; letter-spacing: -.025em; line-height: 1.15; margin: 0; }
+  .month-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+  .month-switch button, .month-arrow { flex: none; width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--soft); font-size: 19px; }
+  .search-area { position: relative; margin-top: 12px; }
+  .search { display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 4px 0 11px; background: var(--soft); border-radius: 12px; }
+  .search:focus-within, .search-area:has(.date-action:not([hidden])) .search { box-shadow: 0 0 0 2px var(--text); }
+  .search > svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
+  .search input[type="text"] { width: 0; flex: 1; min-width: 32px; border: 0; background: none; outline: none; font-size: 16px; padding: 0; }
+  .search input::placeholder { color: var(--muted); }
+  .chip { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 7px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 650; }
+  .clear { display: grid; place-items: center; border: 0; background: none; width: 36px; height: 38px; flex: none; }
+  .clear span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); color: var(--surface); font-weight: 750; line-height: 1; }
+  .popover { position: absolute; inset: calc(100% + 7px) 0 auto; z-index: 2; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+  .date-action { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 12px; border: 0; text-align: left; }
+  .calendar-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+  .calendar-icon svg { width: 19px; height: 19px; }
+  .chevron { margin-left: auto; color: var(--muted); font-size: 19px; }
+  .native-control { padding: 12px; }
+  .native-control label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .native-control input { display: block; width: 100%; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); padding: 4px 8px; }
+  .list { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 10px; }
+  .count, .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .count { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+  .count b, .item strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .day { margin: 17px 0 4px; color: var(--muted); font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
+  .item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .item small { display: block; color: var(--muted); }
+  .empty { margin: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .empty b { display: block; color: var(--text); }
+  mark { background: var(--highlight); color: inherit; border-radius: 3px; }
+  .tabbar { display: flex; justify-content: space-around; align-items: center; flex: none; height: 54px; border-top: 1px solid var(--line); border-radius: 0 0 27px 27px; font-size: 11px; color: var(--muted); }
+  .tabbar b { color: var(--text); }
+  .calendar-card { padding: 13px 12px 12px; }
+  .calendar-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 8px; }
+  .calendar-heading select, .calendar-heading input { min-width: 0; height: 34px; border: 1px solid var(--line); background: var(--soft); border-radius: 8px; font-size: 13px; font-weight: 600; padding-inline: 4px; }
+  .calendar-heading select { flex: 1; }
+  .calendar-heading input { width: 61px; }
+  .week, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+  .week { color: var(--muted); font-size: 11px; padding-bottom: 4px; }
+  .days button { min-width: 0; min-height: 35px; padding: 0; border: 0; border-radius: 8px; background: none; font-size: 13px; }
+  .days button:hover, .days [aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+  .calendar-note { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
+  @media (max-width: 650px) {
+    .states { grid-template-columns: 1fr; }
+    .state > p { min-height: 0; }
+    .phone { margin-inline: auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <strong>Hercules</strong>
+    <div class="theme-switch" role="group" aria-label="Preview theme">
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </header>
+  <h1>Filter History by date</h1>
+  <p class="intro">Start from History search and pick any date. Try <strong>14 March 2025</strong> to see how the month heading, date chip, and results change with “grab” still in the search field.</p>
+  <div class="states">
+    <section class="state" aria-labelledby="native-heading">
+      <h2 id="native-heading">Native picker</h2>
+      <p>Tap <strong>Filter by date</strong>. If your browser shows a date field, tap its calendar icon or enter the date directly.</p>
+      <div class="phone" id="native-demo">
+        <div class="top">
+          <h3>History</h3>
+          <div class="month-switch">
+            <button type="button" data-step="-1" aria-label="Previous History month">‹</button>
+            <strong class="history-month">November 2026</strong>
+            <button type="button" data-step="1" aria-label="Next History month" disabled>›</button>
+          </div>
+          <div class="search-area">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <span class="chip" hidden></span>
+              <input id="query" type="text" value="grab" placeholder="Search expenses" aria-label="Search expenses" autocomplete="off" enterkeyhint="search">
+              <button class="clear" type="button" aria-label="Clear search"><span aria-hidden="true">×</span></button>
+            </div>
+            <button class="popover date-action" type="button" aria-controls="native-control">
+              <span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2M8 17h2"/></svg></span>
+              <strong>Filter by date</strong><span class="chevron" aria-hidden="true">›</span>
+            </button>
+            <div class="popover native-control" id="native-control" hidden>
+              <label for="native-date">Date</label>
+              <input id="native-date" type="date" max="9999-12-31">
+            </div>
+          </div>
+        </div>
+        <div class="list" aria-live="polite"></div>
+        <div class="tabbar" aria-hidden="true"><span>Log</span><b>History</b><span>Summary</span><span>Settings</span></div>
+      </div>
+    </section>
+    <section class="state" aria-labelledby="calendar-heading">
+      <h2 id="calendar-heading">Calendar with month and year shortcuts</h2>
+      <p>If the native picker makes older dates hard to reach, try this calendar. Tap the month or edit the year, then choose a day.</p>
+      <div class="phone" id="calendar-demo">
+        <div class="top">
+          <h3>History</h3>
+          <div class="month-switch"><span></span><strong class="history-month">November 2026</strong><span></span></div>
+          <div class="search-area">
+            <div class="search"><span class="chip" hidden></span><span class="calendar-query">grab</span></div>
+            <div class="popover calendar-card">
+              <div class="calendar-heading">
+                <button class="month-arrow" type="button" data-step="-1" aria-label="Previous calendar month">‹</button>
+                <select id="calendar-month" aria-label="Calendar month"></select>
+                <input id="calendar-year" type="number" min="1" max="9999" step="1" value="2025" aria-label="Calendar year">
+                <button class="month-arrow" type="button" data-step="1" aria-label="Next calendar month">›</button>
+              </div>
+              <div class="week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div class="days"></div>
+              <p class="calendar-note">Choose a day to apply the filter.</p>
+            </div>
+          </div>
+        </div>
+        <div class="list" aria-hidden="true"></div>
+        <div class="tabbar" aria-hidden="true"><span>Log</span><b>History</b><span>Summary</span><span>Settings</span></div>
+      </div>
+    </section>
+    <section class="state" aria-labelledby="result-heading">
+      <h2 id="result-heading">Filtered History</h2>
+      <p>History jumps to the date’s month. The chip and search words apply together. <strong>×</strong> clears both and leaves you in that month.</p>
+      <div class="phone" id="result-demo">
+        <div class="top">
+          <h3>History</h3>
+          <div class="month-switch">
+            <button type="button" data-step="-1" aria-label="Previous month in results">‹</button>
+            <strong class="history-month">March 2025</strong>
+            <button type="button" data-step="1" aria-label="Next month in results">›</button>
+          </div>
+          <div class="search-area">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <span class="chip"></span>
+              <input type="text" value="grab" placeholder="Search expenses" aria-label="Search filtered expenses" autocomplete="off" enterkeyhint="search">
+              <button class="clear" type="button" aria-label="Clear filtered search"><span aria-hidden="true">×</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="list" aria-live="polite"></div>
+        <div class="tabbar" aria-hidden="true"><span>Log</span><b>History</b><span>Summary</span><span>Settings</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const themeButtons = document.querySelectorAll('.theme-switch button');
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const button of themeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+  }
+}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+for (const button of themeButtons) {
+  button.addEventListener('click', () => setTheme(button.dataset.theme));
+}
+
+const sampleExpenses = [
+  ['2026-11-08', 'Grab', 'Transport', 26.40],
+  ['2026-11-08', 'Toast Box', 'Food & Dining', 7.80],
+  ['2026-11-06', 'Grab', 'Transport', 18.90],
+  ['2026-11-02', 'Grab', 'Transport', 7.50],
+  ['2025-03-14', 'Grab', 'Transport', 18.60],
+  ['2025-03-14', 'GrabFood', 'Food & Dining', 15.90],
+  ['2025-03-14', 'FairPrice', 'Groceries', 26.10],
+  ['2025-03-12', 'MRT', 'Transport', 2.10],
+];
+const demoMonth = '2026-11';
+const exampleDate = '2025-03-14';
+const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const pad = (number) => String(number).padStart(2, '0');
+const monthKey = (year, month) => `${String(year).padStart(4, '0')}-${pad(month)}`;
+const readDate = (date) => new Date(`${date}T00:00:00Z`);
+
+function fillList(list, { month, date, query }) {
+  list.replaceChildren();
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const isSearching = Boolean(date || words.length);
+  const matches = sampleExpenses.filter(([day, merchant, category, amount]) =>
+    day.startsWith(`${month}-`) && (!date || date === day) &&
+    words.every((word) => `${merchant} ${category} ${amount.toFixed(2)}`.toLowerCase().includes(word))
+  );
+  if (!matches.length) {
+    const message = document.createElement('p');
+    message.className = 'empty';
+    const title = document.createElement('b');
+    title.textContent = isSearching ? 'No search results' : 'No expenses this month';
+    message.append(title);
+    if (date) message.append(`No matching sample expenses on ${dateFormat.format(readDate(date))}.`);
+    list.append(message);
+    return;
+  }
+  if (isSearching) {
+    const count = document.createElement('p');
+    const total = document.createElement('b');
+    count.className = 'count';
+    total.textContent = `$${matches.reduce((sum, expense) => sum + expense[3], 0).toFixed(2)}`;
+    count.append(`${matches.length} ${matches.length === 1 ? 'result' : 'results'}`, total);
+    list.append(count);
+  }
+  let previousDay;
+  for (const [day, merchant, category, amount] of matches) {
+    if (day !== previousDay) {
+      const heading = document.createElement('div');
+      heading.className = 'day';
+      heading.textContent = dayFormat.format(readDate(day));
+      list.append(heading);
+      previousDay = day;
+    }
+    const row = document.createElement('div');
+    const description = document.createElement('div');
+    const categoryLabel = document.createElement('small');
+    const price = document.createElement('strong');
+    const match = words.find((word) => merchant.toLowerCase().includes(word));
+    row.className = 'item';
+    if (match) {
+      const start = merchant.toLowerCase().indexOf(match);
+      const highlighted = document.createElement('mark');
+      highlighted.textContent = merchant.slice(start, start + match.length);
+      description.append(merchant.slice(0, start), highlighted, merchant.slice(start + match.length));
+    } else {
+      description.textContent = merchant;
+    }
+    categoryLabel.textContent = category;
+    price.textContent = amount.toFixed(2);
+    description.append(categoryLabel);
+    row.append(description, price);
+    list.append(row);
+  }
+}
+
+function moveMonth(key, step) {
+  const date = readDate(`${key}-01`);
+  date.setUTCMonth(date.getUTCMonth() + step);
+  return monthKey(date.getUTCFullYear(), date.getUTCMonth() + 1);
+}
+
+function connectHistory(phone, initialDate = '') {
+  const query = phone.querySelector('input[type="text"]');
+  const clear = phone.querySelector('.clear');
+  const chip = phone.querySelector('.chip');
+  const heading = phone.querySelector('.history-month');
+  const list = phone.querySelector('.list');
+  const next = phone.querySelector('[data-step="1"]');
+  const previous = phone.querySelector('[data-step="-1"]');
+  let month = initialDate ? initialDate.slice(0, initialDate.lastIndexOf('-')) : demoMonth;
+  let date = initialDate;
+
+  function render() {
+    heading.textContent = monthFormat.format(readDate(`${month}-01`));
+    chip.hidden = !date;
+    chip.textContent = date ? `Filter by ${dateFormat.format(readDate(date))}` : '';
+    chip.title = chip.textContent;
+    clear.hidden = !date && !query.value;
+    previous.disabled = month === '0001-01';
+    next.disabled = readDate(`${month}-01`) >= readDate(`${demoMonth}-01`);
+    fillList(list, { month, date, query: query.value });
+  }
+  function clearSearch() {
+    date = '';
+    query.value = '';
+    render();
+  }
+  clear.addEventListener('click', clearSearch);
+  query.addEventListener('input', render);
+  query.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') clearSearch();
+  });
+  for (const button of [previous, next]) {
+    button.addEventListener('click', () => {
+      month = moveMonth(month, Number(button.dataset.step));
+      clearSearch();
+    });
+  }
+  render();
+  return {
+    apply(selectedDate, searchWords = query.value) {
+      date = selectedDate;
+      month = date.slice(0, date.lastIndexOf('-'));
+      query.value = searchWords;
+      render();
+    },
+    get date() { return date; },
+    get query() { return query.value; },
+  };
+}
+
+const nativeDemo = document.querySelector('#native-demo');
+const nativeHistory = connectHistory(nativeDemo);
+const resultHistory = connectHistory(document.querySelector('#result-demo'), exampleDate);
+const searchArea = nativeDemo.querySelector('.search-area');
+const search = searchArea.querySelector('input[type="text"]');
+const dateAction = searchArea.querySelector('.date-action');
+const nativeControl = document.querySelector('#native-control');
+const nativeDate = document.querySelector('#native-date');
+
+function closeDateControls() {
+  dateAction.hidden = true;
+  nativeControl.hidden = true;
+}
+search.addEventListener('focus', () => {
+  nativeControl.hidden = true;
+  dateAction.hidden = false;
+});
+search.addEventListener('click', () => {
+  if (nativeControl.hidden) dateAction.hidden = false;
+});
+searchArea.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !searchArea.contains(event.relatedTarget)) closeDateControls();
+});
+searchArea.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeDateControls();
+});
+document.addEventListener('pointerdown', (event) => {
+  if (!searchArea.contains(event.target)) closeDateControls();
+});
+
+dateAction.addEventListener('click', () => {
+  nativeDate.value = nativeHistory.date;
+  nativeControl.hidden = false;
+  dateAction.hidden = true;
+  nativeDate.focus({ preventScroll: true });
+  // The input stays visible so browsers without showPicker can open it directly.
+  if (typeof nativeDate.showPicker === 'function') {
+    try {
+      nativeDate.showPicker();
+    } catch {
+      // The native input can still be used directly.
+    }
+  }
+});
+nativeDate.addEventListener('change', () => {
+  if (!nativeDate.value || !nativeDate.validity.valid) return;
+  nativeHistory.apply(nativeDate.value);
+  resultHistory.apply(nativeDate.value, nativeHistory.query);
+  closeDateControls();
+});
+
+const calendarDemo = document.querySelector('#calendar-demo');
+const calendarMonth = document.querySelector('#calendar-month');
+const calendarYear = document.querySelector('#calendar-year');
+const calendarDays = calendarDemo.querySelector('.days');
+let selectedExample = '';
+let calendarKey = '2025-03';
+for (let month = 1; month <= 12; month++) {
+  const label = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' })
+    .format(readDate(`2025-${pad(month)}-01`));
+  calendarMonth.add(new Option(label, month));
+}
+function renderCalendar() {
+  const [year, month] = calendarKey.split('-').map(Number);
+  calendarMonth.value = month;
+  calendarYear.value = year;
+  const first = readDate(`${calendarKey}-01`);
+  const last = new Date(first);
+  last.setUTCMonth(month, 0);
+  calendarDays.replaceChildren();
+  for (let leading = 0; leading < first.getUTCDay(); leading++) {
+    calendarDays.append(document.createElement('span'));
+  }
+  for (let day = 1; day <= last.getUTCDate(); day++) {
+    const value = `${calendarKey}-${pad(day)}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.date = value;
+    button.textContent = day;
+    button.setAttribute('aria-label', dateFormat.format(readDate(value)));
+    button.setAttribute('aria-pressed', String(value === selectedExample));
+    calendarDays.append(button);
+  }
+  calendarDemo.querySelector('[data-step="-1"]').disabled = calendarKey === '0001-01';
+  calendarDemo.querySelector('[data-step="1"]').disabled = calendarKey === '9999-12';
+}
+function updateCalendarMonth() {
+  if (!calendarYear.value || !calendarYear.validity.valid) return;
+  calendarKey = monthKey(calendarYear.valueAsNumber, Number(calendarMonth.value));
+  renderCalendar();
+}
+calendarMonth.addEventListener('change', updateCalendarMonth);
+calendarYear.addEventListener('change', updateCalendarMonth);
+for (const arrow of calendarDemo.querySelectorAll('.month-arrow')) {
+  arrow.addEventListener('click', () => {
+    calendarKey = moveMonth(calendarKey, Number(arrow.dataset.step));
+    renderCalendar();
+  });
+}
+calendarDays.addEventListener('click', (event) => {
+  const day = event.target.closest('button[data-date]');
+  if (!day) return;
+  selectedExample = day.dataset.date;
+  for (const button of calendarDays.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === day));
+  }
+  resultHistory.apply(selectedExample, nativeHistory.query);
+  document.querySelector('#result-heading').scrollIntoView({ block: 'nearest' });
+});
+fillList(calendarDemo.querySelector('.list'), { month: demoMonth, date: '', query: 'grab' });
+renderCalendar();
+</script>
+</body>
+</html>

@@ -5348,11 +5348,32 @@ Last updated: 20 December 2026
 - "See what you bought on a day" is now "See what you spent on a day". Several picture captions were reworded. The drawings, layout and links are unchanged.
 - User guide only: the app stays on 1.27.6.
 
+## 20 December 2026 — User Guide v2 brought up to date
+
+- Updated `design/user-guide-v2-mockup.html` using the current published guide as the source, while keeping v2's task-first, manual-style structure.
+- Added the current Summary day drill-down: open **Daily figures**, select a day, review the category's expenses and total, then return with **Close**. Clarified that the card is view-only and edits happen in **History**.
+- Added a direct link to this task in both the guide contents rail and the topic picker.
+- Copied the phone drawings for Application Screens 5.5 and 5.6 into v2, with `data-screen` links and captions for the guide. Added the live guide's rule for amounts written with a dollar sign and set both v2 update dates to 20 December 2026.
+- Static comparison confirmed the two new phone drawings match Application Screens 5.5 and 5.6. `git diff --check` passed. The in-app browser blocked loading the local draft, so a visual preview in that pane was not available; no workaround was attempted. No app tests were run for this documents-only change.
+
 ## 20 December 2026 — Application Screens: seven captions match the user guide
 
 - The owner reworded ten drawing captions in the user guide. After reviewing a list of them, they approved using the new wording on Application Screens for seven: 2.4, 3.3, 3.4, 4.1, 5.5, 5.6 and 6.1.
 - Drawings 2.2, 2.9 and 7.1 keep their own captions on Application Screens for now. The owner will review these separately.
 - Captions only: the drawings are unchanged and the app stays on 1.27.6.
+
+## 20 December 2026 — User Guide v2 names interface controls
+
+- The owner asked for the v2 manual to name the app screens and the controls a reader can use, following the current live guide's wording.
+- Clarified the **Log**, **History**, **Summary**, **Settings**, **Currency** and **Categories & budgets** screens, and identified controls by their visible roles: buttons, tabs, fields, rows, selectors, switches, and the **Set a budget for…** link. Added steps where the same action is on more than one screen.
+- Kept the existing v2 sections and drawings. The live guide and app were not changed.
+- Reviewed the rewritten instructions against the current live guide and the app's visible control labels. No app tests were run for this documents-only copy edit.
+
+## 20 December 2026 — Removed context labels from User Guide v2
+
+- At the owner's request, removed the small context labels above the chapter headings throughout `design/user-guide-v2-mockup.html` (for example, **Log** and **Getting started**). The chapter headings, instructions, drawings and navigation remain.
+- Removed the label-specific CSS. The published guide and app were not changed.
+- Checked all 14 guide sections, confirmed no context labels remain, checked internal references, and ran `git diff --check`. No app tests were run for this documents-only change.
 
 ## 20 December 2026 — Captions for drawings 2.2, 2.9 and 7.1
 
@@ -5361,3 +5382,52 @@ Last updated: 20 December 2026
   - **2.9:** both pages use the guide's wording plus a sentence on comparing spending with each daily budget.
   - **7.1:** both pages use the guide's wording plus a sentence on the Monthly budget total.
 - Captions only: the drawings are unchanged and the app stays on 1.27.6.
+
+## 20 December 2026 — User Guide v2 follows the current guide baseline
+
+- Used the current `Project Hercules - How Hercules Works.html` as the reference for the v2 mock. Kept the live guide unchanged and retained the v2 manual format, illustrations and explicit UI-control names.
+- Reordered the v2 topics to follow the baseline's flow: set up; record and describe an expense; daily budgets; edit/delete; history; Summary and export; spending pace and daily details; Settings; category budgets; troubleshooting.
+- Updated the opening to explain Hercules in plain language. Added the baseline's guidance on writing an expense note, omitted dates, currency handling, reverse-chronological History, Undo timing, setting a budget from Summary, when spending-pace messages apply, and the Settings app-version detail.
+- Clarified that only default-currency expenses count toward totals and budgets on the Log, Summary and Categories & budgets screens, and that changing the default currency does not change past saved expenses. Clarified that the Monthly budget total includes active (not retired) categories with a budget, in the default currency.
+- Checked the v2 chapter order, navigation links and internal references; all 14 topics are present and `git diff --check` passed. No app tests were run for this documents-only update.
+
+## 20 December 2026 — User Guide v2 captions follow Application Screens
+
+- Updated the V2 mock's figure captions to match the corresponding Application Screens captions for drawings 2.4, 2.9, 3.1, 4.2, 5.1, 5.5, 5.6, 6.1 and 7.1, including the bold title and bold control name where shown.
+- The drawings and Application Screens page were not changed. This keeps the captions in the manual consistent with the source illustrations.
+- Compared the caption text for all nine drawing IDs and ran `git diff --check`. No app tests were run for this documentation-only change.
+
+## 20 December 2026 — Centered the paired guide illustrations
+
+- During a visual review of the V2 mock, the Summary daily-detail drawings (Application Screens 5.5 and 5.6) were aligned to the left edge of their full-width section, leaving uneven empty space beside them on narrow screens.
+- Centered the two-drawing group so the pair is balanced on wide screens and its single-column layout is centered on narrow screens. Other illustrations were already centered and needed no layout change.
+- Checked the revised local preview at a narrow viewport and ran `git diff --check`. No app tests were run for this mock-only layout adjustment.
+
+## 20 December 2026 — History date-filter mock
+
+- Created `design/history-date-filter-mockups.html` for the owner's requested History search date filter, using the current History screen's light and dark styling and the existing search interaction.
+- The mock shows focus with a **Filter by date** card under the field, a date picker for the displayed month, and a selected-date chip alongside an existing text query. It shows the existing **×** clearing both the query and date filter, and assumes month changes continue to clear search as they do today.
+- This is a mock only; no app code or application documentation changed. Reviewed it in the browser at phone width; no app tests were run.
+
+## 20 December 2026 — History date filter can jump to any month
+
+- Revised the prototype after the owner asked to pick dates outside the month shown. The action now reads **Filter by date** without naming a month. Picking a date sets the History heading to that month and year and keeps the existing search words alongside the date chip.
+- Added the browser’s native date control and a calendar alternative with direct month and year controls. The **×** clears the chip and search words together and leaves History on the selected month.
+- In the preview pane, checked changing the calendar month and year, selecting a day, and clearing the resulting filter. The native date field appeared in the preview pane. The system picker’s appearance on a phone was not checked.
+
+## 20 December 2026 — History search by date (1.28.0)
+
+- The owner chose the native picker after reviewing the two mock options. Focusing History search shows **Filter by date**. Choosing a date opens its month, preserves the search words and shows a date chip. **×** clears both filters within the displayed month.
+- Updated Specification 1.68, Architecture 1.46 (decision 32), Test Plan 2.56, Project Plan 0.27, the current User Guide and Application Screens 4.4–4.5. The feature uses the existing month request and the existing supported expense date range of 2000–2099.
+- All 31 automated tests passed. TypeScript and the production build passed. ESLint passed with the existing navigation warning in `web/lib/client.ts`.
+- In a verified demo session on an isolated local database, entered a March 2025 date from December 2026 with a query already typed. Confirmed the month jump, date-only and combined results, text highlights, the default currency total and separate foreign currency amount, the date-specific empty message, the clear button, picker dismissal, month arrows and leaving History. Checked the light phone-width popup and the dark wide layout. The physical phone’s system picker still needs a device check.
+- Removed all five labelled demo expenses, confirmed none remained, revoked the temporary demo invite, reset the theme, signed out and stopped the isolated app and database.
+
+### Show button, and fixes before release (1.28.0)
+
+- A review before release found that the date filter applied a date too early. Typing over a date on a computer applied it at the first digit. Safari's published code also shows that an iPhone fills in today's date as soon as an empty picker opens, which would have been taken as the choice. The second point comes from reading the code and was not seen on a phone.
+- The owner approved `design/history-date-show-button-mockup.html`. The date card now has a **Show** button beside the date field, and History doesn't change until it is tapped or Enter is pressed. Typing in the search field closes the **Filter by date** card, which had covered the results line. In the Redmond theme the cards have square corners and raised edges.
+- Testing also found that the **›** button opened "Invalid Date" with a failed load, because the next month was passed on as a full date. Fixed. Both arrows were checked within a year and across the new year.
+- Updated the changelog, Specification 4.3, Architecture decision 32 and the user guide's steps. Test Plan G-14, G-16 and G-17 were revised and G-18 added. Application Screens 4.4 now shows the card before anything is typed, 4.5 is a new drawing of the date card, and the date chip drawing moved to 4.6. The guide uses the same three.
+- Checked on the demo account at phone and computer widths: showing a date by button and by Enter, typing over a date, Escape, **×**, both arrows and typing after a date was applied. Checked the date card in the classic theme and all five experimental themes. All 31 tests, the type check and the production build passed; the code check gave only its usual warning. No expenses were created.
+- Still to check on an iPhone: opening the picker, choosing a date and tapping **Show**, and closing the picker without choosing.

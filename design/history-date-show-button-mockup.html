@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules · History date card with a Show button</title>
+<style>
+/* Mockup for the fixes to 1.28.0's date filter: a Show button on the date card, and the Filter by date card closing while
+   you type. Colours and sizes are the app's own (web/app/globals.css and redmond.css). */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { color-scheme: light; --page: #f3f4f2; --ink: #18181b; --ink-2: #5b5b64; --rule: #dcdcdf; --card: #fff; }
+:root.dark { color-scheme: dark; --page: #0f1012; --ink: #f4f4f5; --ink-2: #a1a1aa; --rule: #35353a; --card: #1c1c20; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { width: min(1440px, 100%); margin: auto; padding: 24px clamp(16px, 3vw, 36px) 64px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
+.switch button { border: 0; background: none; color: inherit; font: inherit; font-size: 14px; border-radius: 9px; padding: 5px 12px; cursor: pointer; }
+.switch [aria-pressed="true"] { background: var(--page); font-weight: 650; }
+h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 22px 0 10px; }
+h2 { font-size: 24px; letter-spacing: -.02em; margin: 48px 0 6px; }
+.note { max-width: 70ch; margin: 0 0 8px; color: var(--ink-2); }
+ul.note { padding-left: 20px; }
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 22px; margin-top: 20px; }
+.row.two { grid-template-columns: repeat(auto-fit, minmax(300px, 350px)); gap: 32px 48px; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-top: 12px; max-width: 345px; font-size: 14.5px; color: var(--ink-2); }
+figcaption b { color: var(--ink); }
+
+/* The app, classic theme */
+.app { --bg: #fff; --text: #18181b; --muted: #71717a; --soft: #f4f4f5; --line: #e4e4e7; --accent: #18181b; --accent-text: #fff; --good: #15803d; --hl: #fde68a;
+  width: 100%; max-width: 345px; height: 520px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 26px; font-family: Inter, system-ui, sans-serif; line-height: 1.35; }
+.dark .app { --bg: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --soft: #27272a; --line: #3f3f46; --accent: #f4f4f5; --accent-text: #18181b; --good: #4ade80; --hl: #713f12; }
+.app button, .app input { font: inherit; color: inherit; }
+.app button { cursor: pointer; }
+.top { padding: 22px 16px 14px; border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+.top h3 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.months { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 15px; }
+.months button { width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--soft); font-size: 16px; }
+.months button:disabled { opacity: .35; cursor: default; }
+.area { position: relative; margin-top: 12px; }
+.search { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 4px 0 12px; border-radius: 12px; background: var(--soft); }
+.search.focus, .search:focus-within { box-shadow: 0 0 0 2px var(--text); }
+.search svg { width: 17px; height: 17px; flex: none; color: var(--muted); }
+.search input { flex: 1; width: 0; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; }
+.search input::placeholder { color: var(--muted); }
+.chip { flex: none; white-space: nowrap; border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600; color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.clear { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; flex: none; }
+.clear span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--muted); color: var(--bg); font-size: 14px; line-height: 1; font-weight: 700; }
+.pop { position: absolute; inset: calc(100% + 6px) 0 auto; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 9px 12px; }
+.action { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 48px; font-size: 15px !important; font-weight: 600 !important; text-align: left; }
+.action svg { box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 9px; color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.action span { margin-left: auto; color: var(--muted); font-size: 21px; line-height: 1; }
+.picker label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+.picker div { display: flex; gap: 8px; }
+.picker input { flex: 1; min-width: 0; width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 16px !important; padding: 4px 10px; }
+.show { flex: none; height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-text) !important; font-size: 15px !important; font-weight: 600 !important; }
+.show:disabled { opacity: .35; cursor: default; }
+.list { flex: 1; overflow: auto; padding: 0 16px 12px; }
+.count { display: flex; justify-content: space-between; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.count b { color: var(--text); }
+.day { margin: 18px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.item small { display: block; font-size: 13px; color: var(--muted); }
+.item strong { font-variant-numeric: tabular-nums; }
+mark { background: var(--hl); color: inherit; border-radius: 3px; }
+.none { text-align: center; padding: 36px 8px 0; font-size: 14px; color: var(--muted); }
+.none b { display: block; color: var(--text); font-size: 16px; }
+
+/* The app, Redmond theme: square corners, bevels, no soft shadow. Dark is its high-contrast black */
+.app.rd { --bg: #c0c0c0; --text: #000; --muted: #404040; --soft: #c0c0c0; --line: #808080; --accent: #c0c0c0; --accent-text: #000; --good: #006400; --hl: #ffff80;
+  --hi: #fff; --lt: #dfdfdf; --sh: #808080; --dk: #0a0a0a; --field: #fff; --t1: #000080; --t2: #1084d0; --emboss: #fff;
+  border-radius: 0; border: 0; font-family: Tahoma, Verdana, sans-serif; box-shadow: var(--window); padding: 3px; }
+.dark .app.rd { --bg: #000; --text: #fff; --muted: #c0c0c0; --soft: #000; --line: #808080; --accent: #000; --accent-text: #fff; --good: #0f0; --hl: #800080;
+  --hi: #fff; --lt: #808080; --sh: #808080; --dk: #fff; --field: #000; --t1: #800080; --t2: #800080; --emboss: transparent; }
+.app.rd { --raised: inset -1px -1px var(--dk), inset 1px 1px var(--hi), inset -2px -2px var(--sh), inset 2px 2px var(--lt);
+  --sunken: inset -1px -1px var(--hi), inset 1px 1px var(--sh), inset -2px -2px var(--lt), inset 2px 2px var(--dk);
+  --default: inset 0 0 0 1px var(--dk), inset -2px -2px var(--dk), inset 2px 2px var(--hi), inset -3px -3px var(--sh), inset 3px 3px var(--lt);
+  --window: inset -1px -1px var(--dk), inset 1px 1px var(--lt), inset -2px -2px var(--sh), inset 2px 2px var(--hi); }
+.rd .top { padding: 0 13px 12px; border: 0; }
+.rd .top h3 { display: flex; align-items: center; gap: 6px; margin: 0 -13px 14px; padding: 5px 8px; font-size: 15px; letter-spacing: 0; color: #fff; background: linear-gradient(90deg, var(--t1), var(--t2)); }
+.rd .top h3::before { content: ""; width: 16px; height: 16px; background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAACV0lEQVR42rWRS08TcRTFf9N2GFraKViKSCECPpAgkKgkaHRrMK4kbl36GfgIrvwKJq7camJQSFQMECwBBPrgUSgWCtgXpQxtp522fxdGg2ITNp7Vvcm5J+ecC/8Tc/M+cXLfWAmIvzmmasdLvjWRzx4SXPQKgMjqjFBthVM8SzWB6P4BYX+Qyx4H069fiOO9DaRG19kFpFyCm30erLKByOscxWKYJZ0zRfBOjIl6ReN6fzutHhVFHNMzNISrs4vw7Kio6iC0sipkKU8xF6dUgcCHd9htJsrJKPvzEzSpCqVY5rSD6c8zYurTpLBaihzHQtRYysjOFvyBKNGdFJLTzezoe8JrOxwnE3z9+Oa3C+nXEFhaFqZKhXgkiFpbpFg242l3U2NVOAguUCjBwVGRXGyXzrsP6L79UPqjg57+PmlqfAxncxuptCAVT5Da/U5m08duaJvDQh2Kq4NzvfdobOv4d4lPR0akrcACuewhJcnGt604Wvk8muymoaObtJbHPznOl9G31d+oupp4+fwZbqeVC80qe0E7eWElHPKxHVxFlQVSucSpDk5i+PEjsTfn5U5vK5eaZIqlMnaHjQoWVqMZnAP3GRx+QjqjIb1aXhTxQhYtX8K7sE69q4HWhloiPj+KrHAUjaBgcGSYESaZwwIUrSoW1cnAxRYsSgnqJQsZXeNqm5vddIZg0qDS3oWmF0hkFQzdQKvo2G215PQMDksd5qJEaiv5M8Li2qbImgTrepq1SJz5lSi6lsfhsFODmdh2EpejFiOjUTYq3LpxjcErrXjcDfwAC7wUPItyZckAAAAASUVORK5CYII="); image-rendering: pixelated; }
+.rd .months button { border-radius: 0; box-shadow: var(--raised); }
+.rd .months button:disabled { opacity: 1; color: var(--sh); text-shadow: 1px 1px var(--emboss); }
+.rd .search { border-radius: 0; background: var(--field); box-shadow: var(--sunken) !important; }
+.rd .chip { border-radius: 0; background: var(--bg); border: 1px solid var(--line); }
+.rd .clear span { border-radius: 0; background: var(--bg); color: var(--text); box-shadow: var(--raised); }
+.rd .pop { border: 0; border-radius: 0; box-shadow: var(--window); padding: 11px 13px; }
+.rd .action svg { border-radius: 0; padding: 4px; color: var(--text); background: none; }
+.rd .action span { color: var(--text); }
+.rd .picker input { border: 0; border-radius: 0; background: var(--field); box-shadow: var(--sunken); height: 40px; outline: none; }
+.rd .show { border-radius: 0; height: 40px; box-shadow: var(--default); font-weight: 700 !important; }
+.rd .show:active:not(:disabled) { box-shadow: var(--sunken); }
+.rd .show:disabled { opacity: 1; color: var(--sh) !important; text-shadow: 1px 1px var(--emboss); box-shadow: var(--raised); }
+.rd .list { padding: 0 13px 12px; }
+.rd .day { text-transform: none; letter-spacing: 0; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.still { pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><strong>Hercules · Mockup</strong>
+    <div class="switch" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
+  </div>
+  <h1>History date card with a Show button</h1>
+  <p class="note">What changes from the version built in 1.28.0:</p>
+  <ul class="note">
+    <li><b>Show button:</b> History stays as it is until you tap <b>Show</b> (or press Enter). Picking or typing a date no longer closes the card partway, and an iPhone filling in today's date no longer counts as your choice.</li>
+    <li><b>Typing closes the Filter by date card,</b> so it doesn't cover the number of results and their total. Tap the field to bring it back.</li>
+    <li><b>Redmond theme:</b> the cards get square corners and raised edges, without the soft shadow.</li>
+  </ul>
+
+  <h2>Try it</h2>
+  <p class="note">Tap the search field, then <b>Filter by date</b>. There are sample expenses on 5, 6 and 7 November 2026 and 14 March 2025. Then tap the field again and change the date by typing over it.</p>
+  <div class="row two" id="try"></div>
+
+  <h2>Classic theme, step by step</h2>
+  <div class="row" data-steps=""></div>
+  <h2>Redmond theme, step by step</h2>
+  <div class="row" data-steps="rd"></div>
+</main>
+<script>
+const DATA = [
+  ["2026-11-07", "Toast Box", "Food & Dining", 30], ["2026-11-07", "MRT", "Transport", 2.1],
+  ["2026-11-06", "Golden Village", "Entertainment", 80], ["2026-11-06", "Grab", "Transport", 18.9],
+  ["2026-11-05", "Polyclinic", "Health & Medical", 45], ["2026-11-05", "Grab", "Transport", 7.5],
+  ["2025-03-14", "Grab", "Transport", 18.6], ["2025-03-14", "GrabFood", "Food & Dining", 15.9], ["2025-03-11", "FairPrice", "Groceries", 42.3],
+];
+const NOW = "2026-11";
+const at = (iso) => new Date(iso + "T00:00:00");
+const monthName = (m) => at(m + "-01").toLocaleDateString("en-SG", { month: "long", year: "numeric" });
+const long = (d) => at(d).toLocaleDateString("en-SG", { day: "numeric", month: "short" }) + " " + d.slice(0, 4);
+const dayName = (d) => at(d).toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" });
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const good = (d) => /^20\d{2}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(at(d).getTime());
+
+function app(theme, start = {}) {
+  const s = { month: NOW, query: "", date: "", card: null, draft: "", focus: false, ...start };
+  const el = document.createElement("div");
+  el.className = "app " + theme;
+  el.innerHTML = `<div class="top"><h3>History</h3>
+    <div class="months"><button type="button" class="prev" aria-label="Previous month">‹</button><strong></strong><button type="button" class="next" aria-label="Next month">›</button></div>
+    <div class="area"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span class="chip"></span><input type="text" autocomplete="off" aria-label="Search expenses"><button type="button" class="clear" aria-label="Clear search"><span aria-hidden="true">×</span></button></div>
+      <button type="button" class="pop action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2M8 17h2"/></svg>Filter by date<span aria-hidden="true">›</span></button>
+      <div class="pop picker"><label>Date</label><div><input type="date" min="2000-01-01" max="2099-12-31" aria-label="Date"><button type="button" class="show">Show</button></div></div>
+    </div></div><div class="list"></div>`;
+  const $ = (q) => el.querySelector(q);
+  const text = $(".search input"), date = $(".picker input"), show = $(".show");
+  text.value = s.query; date.value = s.draft;
+  function draw() {
+    $(".months strong").textContent = monthName(s.month);
+    $(".next").disabled = s.month >= NOW;
+    $(".search").classList.toggle("focus", s.focus);
+    $(".chip").hidden = !s.date; $(".chip").textContent = s.date ? "Filter by " + long(s.date) : "";
+    text.placeholder = s.date ? "" : "Search expenses";
+    $(".clear").hidden = !(s.query || s.date);
+    $(".action").hidden = s.card !== "action"; $(".picker").hidden = s.card !== "picker";
+    show.disabled = !good(date.value);
+    const words = s.query.trim().toLowerCase().split(/\s+/).filter(Boolean), on = words.length || s.date;
+    const rows = DATA.filter(([d, m, c]) => d.startsWith(s.month) && (!s.date || d === s.date) && words.every((w) => (m + " " + c).toLowerCase().includes(w)));
+    const mark = (v) => words.length ? esc(v).replace(new RegExp("(" + words.map((w) => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"), "<mark>$1</mark>") : esc(v);
+    let last = "";
+    $(".list").innerHTML = !rows.length
+      ? `<div class="none"><b>${on ? "No search results" : ""}</b>${on ? (s.date ? (words.length ? `Nothing on ${long(s.date)} matches “${esc(s.query.trim())}”.` : `No expenses on ${long(s.date)}.`) : `Nothing in ${monthName(s.month)} matches “${esc(s.query.trim())}”.`) : `No expenses in ${monthName(s.month)}.`}</div>`
+      : (on ? `<p class="count"><span>${rows.length} ${rows.length === 1 ? "result" : "results"}</span><b>$${rows.reduce((a, r) => a + r[3], 0).toFixed(2)}</b></p>` : "") +
+        rows.map(([d, m, c, a]) => { const h = d === last ? "" : `<div class="day">${dayName(d)}</div>`; last = d; return `${h}<div class="item"><div>${mark(m)}<small>${mark(c)}</small></div><strong>${a.toFixed(2)}</strong></div>`; }).join("");
+  }
+  const clear = () => { s.query = text.value = ""; s.date = ""; s.card = null; draw(); };
+  const apply = () => { if (!good(date.value)) return; s.date = date.value; s.month = s.date.slice(0, 7); s.card = null; date.blur(); draw(); };
+  const step = (n) => { const [y, m] = s.month.split("-").map(Number); const t = y * 12 + m - 1 + n; s.month = Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"); clear(); };
+  $(".prev").onclick = () => step(-1); $(".next").onclick = () => step(1);
+  text.onclick = () => { s.card = "action"; draw(); };
+  text.oninput = () => { s.query = text.value; s.card = null; draw(); };
+  text.onkeydown = (e) => { if (e.key === "Escape") clear(); };
+  $(".clear").onclick = clear;
+  $(".action").onclick = () => { s.card = "picker"; date.value = s.date; draw(); date.focus({ preventScroll: true }); try { date.showPicker(); } catch {} };
+  date.oninput = draw;
+  $(".picker").onkeydown = (e) => { if (e.key === "Enter" && e.target === date) { e.preventDefault(); apply(); } if (e.key === "Escape") { s.card = null; draw(); } };
+  show.onclick = apply;
+  document.addEventListener("pointerdown", (e) => { if (s.card && !el.classList.contains("still") && !$(".area").contains(e.target)) { s.card = null; draw(); } });
+  draw();
+  return el;
+}
+
+function figure(node, caption) {
+  const f = document.createElement("figure"), c = document.createElement("figcaption");
+  c.innerHTML = caption; f.append(node, c); return f;
+}
+document.getElementById("try").append(figure(app(""), "<b>Classic.</b> Working example."), figure(app("rd"), "<b>Redmond.</b> Working example."));
+const STEPS = [
+  [{ card: "action", focus: true }, "<b>1. Tap the search field.</b> The Filter by date card opens, as it does now."],
+  [{ query: "grab", focus: true }, "<b>2. Or start typing.</b> The card closes, so the number of results and their total can be seen."],
+  [{ card: "picker", draft: "2025-03-14", query: "grab" }, "<b>3. Choose or type a date.</b> History behind the card doesn't change yet. The Show button is grey until there is a full date."],
+  [{ date: "2025-03-14", month: "2025-03", query: "grab" }, "<b>4. Tap Show.</b> History opens that month, with only that day's matching expenses."],
+];
+for (const row of document.querySelectorAll("[data-steps]")) for (const [state, caption] of STEPS) {
+  const a = app(row.dataset.steps, state); a.classList.add("still"); a.inert = true; row.append(figure(a, caption));
+}
+for (const b of document.querySelectorAll("[data-mode]")) b.onclick = () => {
+  document.documentElement.classList.toggle("dark", b.dataset.mode === "dark");
+  for (const o of document.querySelectorAll("[data-mode]")) o.setAttribute("aria-pressed", o === b);
+};
+</script>
+</body>
+</html>

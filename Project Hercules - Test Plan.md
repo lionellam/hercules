@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.55 · Draft
+Version 2.56 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -166,6 +166,7 @@ Produced with AI Assistance (Claude Code)
 | 2.53 | 2026-12-20 | Lionel Lam | J-16 covers switching Summary charts below the pinned header (1.27.4) |
 | 2.54 | 2026-12-20 | Lionel Lam | J-09 and J-16 cover rapid switches and a gradual stop under the header (1.27.5) |
 | 2.55 | 2026-12-20 | Lionel Lam | J-16 covers tapping a category partly behind the header (1.27.6) |
+| 2.56 | 2026-12-20 | Lionel Lam | G-14 to G-18 cover date filtering, the Show button, clearing and dismissal (1.28.0) |
 
 ---
 
@@ -363,6 +364,11 @@ Use a month with several expenses, such as one filled with sample data.
 | G-11 | Changing month clears it | Type `grab`, then tap **‹** | The previous month opens with an empty search field and its full list |
 | G-12 | Leaving History clears it | Type `grab`, switch to Log, then back to History | The field is empty and the full list shows |
 | G-13 | Searching doesn't change data | Run any searches, then check Summary | Totals are unchanged |
+| G-14 | Date picker and month jump **[Phone] [Claude]** | Focus **Search expenses**, tap **Filter by date**, and choose a day with expenses in another month and year. Then tap **Show**. Check phone width and a wide window | The card sits below the field, with a date field and a **Show** button. The list doesn't change until **Show** is tapped. Then the heading shows the date's month and year, the date chip is readable inside search, and only that day's expenses and their count and total appear |
+| G-15 | Combine date and text **[Claude]** | Type part of a merchant name, then pick a date with a matching expense and a different merchant. Replace the text with an unmatched word | The first results match the day and the word, with matching words highlighted. The unmatched search shows **No search results** and names the selected date and word |
+| G-16 | Clear date and text **[Claude]** | Apply a date and search word. Tap **×**. Repeat and use a month arrow | **×** empties the field and shows the full selected month. The arrow opens the adjacent month with an empty field. Try both arrows |
+| G-17 | Dismiss date picker **[Phone] [Claude]** | Apply a date, tap **Filter by date** again, choose another day, then tap outside the card without tapping **Show**. On a phone, also open the picker with no date applied and close it without choosing. Try Classic light and dark | The earlier date and search words stay applied. Closing the phone's picker filters nothing by itself. The chip and popup text are readable in both appearances |
+| G-18 | Type over a date (computer) **[Claude]** | Apply a date. Tap **Filter by date** again, type a different full date over it, then press Enter | The card stays open and the list stays the same while you type. Enter shows the new date |
 
 ### H. Summary
 

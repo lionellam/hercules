@@ -353,6 +353,15 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 .m .msearch .q { flex: 1; }
 .m .msearch .q.ph { color: var(--m-muted); }
 .m .msearch .mx { position: static; }
+.m .msearch .date-chip { color: var(--m-good); background: color-mix(in srgb, var(--m-good) 14%, var(--m-bg)); padding: 3px 6px; border-radius: 6px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.m .mdate-focus { outline: 2px solid var(--m-text); }
+.m .mdate-card { position: absolute; z-index: 1; left: 14px; right: 14px; top: calc(100% - 7px); padding: 9px; display: flex; align-items: center; gap: 8px; background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 10px; box-shadow: 0 5px 15px #0002; font-size: 12px; font-weight: 600; }
+.m .mdate-card svg { width: 16px; height: 16px; color: var(--m-good); }
+.m .mdate-card i { margin-left: auto; color: var(--m-muted); font-style: normal; }
+.m .mdate-pick { display: block; }
+.m .mdate-pick > div { display: flex; gap: 7px; margin-top: 5px; }
+.m .mdate-pick .f { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 9px; border: 1px solid var(--m-line); border-radius: 8px; background: var(--m-soft); font-size: 12.5px; font-weight: 400; }
+.m .mdate-pick .f svg { color: var(--m-text); width: 14px; height: 14px; }
 .m .mcount { display: flex; justify-content: space-between; color: var(--m-muted); font-size: 11.5px; margin-top: 12px; }
 .m .mcount b { color: var(--m-text); font-variant-numeric: tabular-nums; }
 .m mark { background: var(--m-hl); color: inherit; border-radius: 3px; padding: 0 1px; }
@@ -856,6 +865,61 @@ html.wv-lock { overflow: hidden; }
         <div class="tabs" data-on="history"></div>
       </div></div>
       <figcaption><span class="no">4.3</span><b>No search results.</b> Hercules lets you know when nothing in the selected month matches your search.</figcaption>
+    </figure>
+    <figure id="s4-4">
+      <div class="phone"><div class="m">
+        <div class="top" style="position:relative">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
+          <div class="msearch mdate-focus"><svg><use href="#i-search"/></svg><span>Search expenses</span></div>
+          <div class="mdate-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2M8 17h2"/></svg><span>Filter by date</span><i>›</i></div>
+        </div>
+        <div class="body">
+          <div class="day">SUN, 8 NOV</div>
+          <div class="item"><div><div class="nm">Grab</div><div class="c">Transport</div></div><div class="a">26.40</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm">Golden Village</div><div class="c">Entertainment</div></div><div class="a">80.00</div></div>
+          <div class="item"><div><div class="nm">Grab</div><div class="c">Transport</div></div><div class="a">18.90</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+      <figcaption><span class="no">4.4</span><b>Open the date picker.</b> Tap the search field, then tap the <b>Filter by date</b> button.</figcaption>
+    </figure>
+    <figure id="s4-5">
+      <div class="phone"><div class="m">
+        <div class="top" style="position:relative">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span>Search expenses</span></div>
+          <div class="mdate-card mdate-pick"><span>Date</span><div><span class="f">14/03/2025<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span><span class="btn">Show</span></div></div>
+        </div>
+        <div class="body">
+          <div class="day">SUN, 8 NOV</div>
+          <div class="item"><div><div class="nm">Grab</div><div class="c">Transport</div></div><div class="a">26.40</div></div>
+          <div class="day">FRI, 6 NOV</div>
+          <div class="item"><div><div class="nm">Golden Village</div><div class="c">Entertainment</div></div><div class="a">80.00</div></div>
+          <div class="item"><div><div class="nm">Grab</div><div class="c">Transport</div></div><div class="a">18.90</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+      <figcaption><span class="no">4.5</span><b>Choose a date.</b> Pick a day or type it in, then tap the <b>Show</b> button.</figcaption>
+    </figure>
+    <figure id="s4-6">
+      <div class="phone"><div class="m">
+        <div class="top">
+          <h5>History</h5>
+          <div class="month"><i>‹</i><span>March 2025</span><i>›</i></div>
+          <div class="msearch"><svg><use href="#i-search"/></svg><span class="date-chip">Filter by 14 Mar 2025</span><span class="q">grab</span><span class="mx">×</span></div>
+        </div>
+        <div class="body">
+          <div class="mcount"><span>2 results</span><b>$34.50</b></div>
+          <div class="day">FRI, 14 MAR</div>
+          <div class="item"><div><div class="nm"><mark>Grab</mark></div><div class="c">Transport</div></div><div class="a">18.60</div></div>
+          <div class="item"><div><div class="nm"><mark>Grab</mark>Food</div><div class="c">Food &amp; Dining</div></div><div class="a">15.90</div></div>
+        </div>
+        <div class="tabs" data-on="history"></div>
+      </div></div>
+      <figcaption><span class="no">4.6</span><b>Find expenses from a day.</b> The date chip and any search words filter the results together. Tap the <b>×</b> button to clear both.</figcaption>
     </figure>
   </div>
 

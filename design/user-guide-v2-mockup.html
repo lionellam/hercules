@@ -273,7 +273,7 @@ html { scroll-padding-top: 22px }
 .topbar { padding-bottom:20px; border-bottom:1px solid var(--rule); margin-bottom:32px }
 .layout { display:grid; grid-template-columns:218px minmax(0,1fr); gap:clamp(32px,5vw,72px) }
 .index { position:sticky; top:22px; align-self:start; max-height:calc(100vh - 44px); overflow:auto }
-.kicker,.location { font:500 12px/1.5 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 10px }
+.kicker { font:500 12px/1.5 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 10px }
 .index a { display:block; color:var(--ink-2); text-decoration:none; font-size:16px; padding:7px 10px; border-radius:8px }
 .index a[aria-current],.index a:hover { background:var(--accent-soft); color:var(--accent); font-weight:600 }
 .index .kicker { margin:15px 10px 10px }
@@ -287,7 +287,7 @@ h1 { margin-bottom:14px; letter-spacing:-.04em }
 .wide .copy { max-width:66ch }
 .copy h2 { margin:0 0 18px; font-size:clamp(28px,3vw,36px); line-height:1.12; letter-spacing:-.025em }
 .copy h3 { margin:24px 0 6px; font-size:21px; line-height:1.25 }
-.copy p:not(.location) { margin:0 0 14px }
+.copy p { margin:0 0 14px }
 .copy ol { padding:0; list-style:none; counter-reset:step; margin:18px 0 }
 .copy li { counter-increment:step; padding-left:38px; position:relative; margin-bottom:16px }
 .copy li:before { content:counter(step); position:absolute; left:0; top:1px; width:26px; line-height:26px; text-align:center; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:15px }
@@ -297,6 +297,7 @@ h1 { margin-bottom:14px; letter-spacing:-.04em }
 .copy summary { font-weight:600; cursor:pointer; color:var(--accent) }
 .copy details[open] summary { margin-bottom:10px }
 figure { margin:0; width:min(300px,100%); justify-self:center }
+.figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,300px)); gap:24px; align-items:start; justify-content:center; margin:24px 0 }
 figcaption { font-size:15px; line-height:1.4; text-align:center; color:var(--ink-2); margin-top:14px }
 footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; font-size:15px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px }
 @media(max-width:1040px){
@@ -307,6 +308,7 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
 }
 @media(max-width:720px){
  .chapter { grid-template-columns:minmax(0,1fr); margin-top:26px; padding-top:26px; gap:18px }
+ .figure-pair { grid-template-columns:minmax(0,300px) }
  .book { padding-top:16px } .intro { font-size:17px } .copy { font-size:16px }
  .theme-switch button { padding-inline:9px } .topbar { gap:4px; padding-bottom:14px }
 }
@@ -340,21 +342,29 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
 </svg>
 <div class="book" id="top">    <div class="topbar"><a class="home-link" href="https://lionellam.github.io/hercules/">← Hercules home</a><div class="theme-switch" role="group" aria-label="Light or dark page"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div></div>
 <div class="layout">
-<nav class="index" aria-label="Guide contents"><p class="kicker">In this guide</p><a href="#record">Record an expense</a><a href="#start">Sign in &amp; get started</a><a href="#today">Check today’s spending</a><a href="#find">Find an expense</a><a href="#edit">Edit or delete</a><a href="#budgets">Set monthly budgets</a><a href="#categories">Manage categories</a><a href="#summary">Read your Summary</a><a href="#pace">Budget messages</a><a href="#currency">Use other currencies</a><a href="#export">Download a CSV</a><a href="#settings">Appearance &amp; account</a><a href="#help">Troubleshooting</a><small>Updated 19 December 2026</small></nav>
-<label class="jump">Go to<select aria-label="Jump to a topic"><option value="top">Choose a topic</option><option value="record">Record an expense</option><option value="start">Sign in &amp; get started</option><option value="today">Check today’s spending</option><option value="find">Find an expense</option><option value="edit">Edit or delete</option><option value="budgets">Set monthly budgets</option><option value="categories">Manage categories</option><option value="summary">Read your Summary</option><option value="pace">Budget messages</option><option value="currency">Use other currencies</option><option value="export">Download a CSV</option><option value="settings">Appearance &amp; account</option><option value="help">Troubleshooting</option></select></label>
+<nav class="index" aria-label="Guide contents"><p class="kicker">In this guide</p><a href="#start">Set up Hercules on your phone</a><a href="#record">Record an expense</a><a href="#writing">Describe expenses in your own words</a><a href="#today">Check today’s spending</a><a href="#edit">Edit or delete</a><a href="#find">Find an expense</a><a href="#summary">Read your Summary</a><a href="#export">Download a CSV</a><a href="#pace">Budget messages</a><a href="#summary-days">See what you spent on a day</a><a href="#settings">Appearance &amp; account</a><a href="#budgets">Set monthly budgets</a><a href="#categories">Manage categories</a><a href="#help">Troubleshooting</a><small>Updated 20 December 2026</small></nav>
+<label class="jump">Go to<select aria-label="Jump to a topic"><option value="top">Choose a topic</option><option value="start">Set up Hercules on your phone</option><option value="record">Record an expense</option><option value="writing">Describe expenses in your own words</option><option value="today">Check today’s spending</option><option value="edit">Edit or delete</option><option value="find">Find an expense</option><option value="summary">Read your Summary</option><option value="export">Download a CSV</option><option value="pace">Budget messages</option><option value="summary-days">See what you spent on a day</option><option value="settings">Appearance &amp; account</option><option value="budgets">Set monthly budgets</option><option value="categories">Manage categories</option><option value="help">Troubleshooting</option></select></label>
 <main><header class="mast"><p class="kicker">Version 2 &nbsp; · &nbsp; Preview</p>
 <h1>Hercules User Guide</h1>
-<p class="intro">New to Hercules? <a href="#start">Sign in and set up your phone</a>, or follow the steps below to record your first purchase.</p></header>
-<section class="chapter" id="record"><div class="copy"><p class="location">Log</p><h2>Record an expense</h2>
+<p class="intro">Hercules helps you keep track of spending. Describe a purchase in your own words, review the details it suggests, then save it. Set monthly budgets and check how your spending is going. <a href="#start">Start by setting up Hercules on your phone.</a></p></header>
+<section class="chapter wide" id="start"><div class="copy"><h2>Set up Hercules on your phone</h2>
+<p>Open the Hercules web app. On the sign-in screen, tap the <b>Sign in with Google</b> button and choose the account you were invited to use. If you need an invitation, contact the app owner.</p>
+<h3>Add a home screen shortcut</h3>
+<p><b>iPhone</b> · Open Hercules in Safari. Tap the <b>Share</b> button, then choose <b>Add to Home Screen</b>.</p>
+<p><b>Android</b> · In Chrome, tap the <b>three-dot menu</b>. Choose <b>Add to Home screen</b> or <b>Install app</b>.</p>
+<h3>Before your first purchase</h3>
+<p>On the <b>Settings</b> screen, tap the <b>Currency</b> row and check that it matches the one you usually spend in. You can follow <a href="#record">the Record an expense steps</a> right away and <a href="#budgets">set budgets</a> later.</p>
+</div></section><section class="chapter" id="record"><div class="copy"><h2>Record an expense</h2>
 <ol>
-<li>Open <b>Log</b> and type one purchase. Include the amount and what you bought.</li>
-<li>Tap <b>Parse</b>. Hercules uses AI to fill in the details. You can still change everything before saving.</li>
-<li>Check the amount, currency, category and date. Tap any field to correct it. You can also add a merchant or a note under <b>Remarks</b>.</li>
-<li>Tap <b>Save expense</b>. To leave without saving, tap <b>Discard</b>.</li>
+<li>Open the <b>Log</b> screen and type one purchase in the expense field. Include the amount and what you bought.</li>
+<li>Tap the <b>Parse</b> button. Hercules uses AI to fill in the details. You can still change everything before saving.</li>
+<li>On the review card, check the amount, the <b>Currency</b> selector, and the <b>Category</b>, <b>Merchant</b>, <b>Date</b> and <b>Remarks</b> fields. Tap a field or the selector to change it. To add a note, type it in <b>Remarks</b>.</li>
+<li>Tap the <b>Save expense</b> button. To leave without saving, tap the <b>Discard</b> button.</li>
 </ol>
-<div class="note"><b>Example · Lunch</b><br>Type “Lunch at Ya Kun for $4.50”. Check that the amount is 4.50 and the category is Food &amp; Dining. If you paid in Singapore dollars, look for SGD beside the amount.</div>
+<p>Saved expenses appear on the <b>Log</b>, <b>History</b> and <b>Summary</b> screens.</p>
+<div class="note"><b>Example · Lunch</b><br>In the <b>Log</b> screen’s expense field, type “Lunch at Ya Kun for $4.50”. On the review card, check that the amount is 4.50, the category is Food &amp; Dining and the currency selector shows SGD.</div>
 <h3>Recording an earlier purchase?</h3>
-<p>Hercules uses today’s date unless you give it another one. Try “Taxi 18 yesterday”. After saving, look in <a href="#find">History</a> under the date of the ride.</p>
+<p>Hercules uses today’s date unless you give it another one. Try “Taxi 18 yesterday”. After saving, look on the <a href="#find">History</a> screen under the date of the ride.</p>
 </div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="2.4"><div class="m">
         <div class="fade">
           <div class="top">
@@ -375,16 +385,19 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
           <div class="m-save">Save expense</div>
           <div class="m-cancel">Discard</div>
         </div>
-      </div></div></div><figcaption>Check the suggested details here. The purchase is saved only when you tap Save expense.</figcaption></figure></section><section class="chapter wide" id="start"><div class="copy"><p class="location">Getting started</p><h2>Set up Hercules on your phone</h2>
-<p>Open the Hercules web app and tap <b>Sign in with Google</b>. Choose the account you were invited to use. If you need an invitation, contact the app owner.</p>
-<h3>Add a home screen shortcut</h3>
-<p><b>iPhone</b> · Open Hercules in Safari. Tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>
-<p><b>Android</b> · In Chrome, open the three-dot menu. Choose <b>Add to Home screen</b> or <b>Install app</b>.</p>
-<h3>Before your first purchase</h3>
-<p>In <b>Settings</b>, check that <b>Currency</b> matches the one you usually spend in. You can <a href="#record">start recording expenses</a> right away and <a href="#budgets">set budgets</a> later.</p>
-</div></section><section class="chapter" id="today"><div class="copy"><p class="location">Log</p><h2>What have I spent today?</h2>
-<p>Look at <b>Spent today</b> for your total in your default currency. To see what went into it, look under <b>Today by category</b> on Log. If you have tabs, choose <b>By category</b>.</p>
-<p>Tap a category bar to see the individual purchases and amounts. Tap it again to close it. Opening a different category closes the first one.</p>
+      </div></div></div><figcaption><b>Review before saving.</b> Check the details and make any necessary edits before saving the expense.</figcaption></figure></section><section class="chapter wide" id="writing"><div class="copy"><h2>Describe expenses in your own words</h2>
+<p>Write a short note just as you would describe it to another person. Include the amount and, where useful, the merchant name and date of the purchase.</p>
+<h3>Include a date</h3>
+<p>If you leave out the date, Hercules uses today’s date. You can describe an earlier purchase with a date such as “yesterday”, “last Friday” or “3 November”.</p>
+<h3>Record a purchase in another currency</h3>
+<p>If you leave out the currency, Hercules uses your default. A dollar amount such as “$25.50” uses your default if it is a dollar currency; otherwise, Hercules reads it as US dollars. To record a purchase abroad, include the currency in your note, such as “Lunch EUR 12”. Tap the <b>Parse</b> button, then check the currency selector beside the amount on the review card. Tap the selector to choose a different currency before saving.</p>
+<div class="note"><b>How currencies are counted</b><br>Hercules keeps each expense in the currency you recorded and does not convert amounts. Only expenses in your default currency count towards totals and budgets on the <b>Log</b>, <b>Summary</b> and <b>Categories &amp; budgets</b> screens. You can still find expenses in other currencies on the <b>History</b> screen. Changing your default currency does not change past saved expenses.</div>
+<h3>Change your default currency</h3>
+<p>On the <b>Settings</b> screen, tap the <b>Currency</b> row. On the <b>Currency</b> screen, tap the button showing the currency code and name you want, such as <b>SGD · Singapore dollar</b>. Check the confirmation card, then tap its <b>Switch to [currency]</b> button.</p>
+<p>Hercules doesn’t convert amounts. A budget of 500 stays at 500 in the new currency. Review your <a href="#budgets">monthly budgets</a> after switching.</p>
+</div></section><section class="chapter" id="today"><div class="copy"><h2>What have I spent today?</h2>
+<p>On the <b>Log</b> screen, read the total beside <b>Spent today</b>. Scroll to the <b>Today by category</b> section to see what went into it. If the Log Screen Tabs feature is on, tap the <b>By category</b> tab first.</p>
+<p>Tap a category row or its budget bar to open that category’s expense list. Tap the same row again to close it. Opening a different category row closes the first one.</p>
 <h3>Read a daily budget bar</h3>
 <p>The first amount is what you’ve spent today. The amount after <b>of</b> is today’s share of the category budget.</p>
 <div class="note"><b>How does tomorrow’s budget change?</b><br>If you start the day with $300 left and 10 days to go, including today, your daily budget is $30. Spend $48 today and tomorrow’s share becomes $28, assuming no more purchases today.</div>
@@ -405,14 +418,37 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
           <div class="cat"><div class="cat-top"><span>Transport<span class="n">1</span></span><span><strong>2.10</strong> <span class="of">of 5.00</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="track"><div class="fill" style="width:42%"></div></div><div class="pace dl"><b>Daily budget</b> · $2.90 left</div></div>
         </div>
         <div class="tabs" data-on="log"></div>
-      </div></div></div><figcaption>The small number beside a category tells you how many purchases it contains today.</figcaption></figure></section><section class="chapter" id="find"><div class="copy"><p class="location">History</p><h2>Find an expense by month</h2>
-<ol><li>Open <b>History</b>. Use the arrows beside the month to choose when you made the purchase.</li>
-<li>Type a merchant, category, amount or part of a note into the search box. Hercules also checks the words you originally typed.</li>
-<li>Tap a result to see the details. Tap <b>×</b> in the search box to see the full month again.</li></ol>
+      </div></div></div><figcaption><b>See today’s spending by expense category.</b> Compare what you’ve spent with each daily budget. Tap a category to view the details of your spending for the day.</figcaption></figure></section><section class="chapter" id="edit"><div class="copy"><h2>Correct a saved expense</h2>
+<ol><li>On the <b>History</b> screen or in today’s expense list on the <b>Log</b> screen, tap the expense row. If you’re on the <b>By category</b> tab, tap the <b>Expenses</b> tab first.</li>
+<li>On the edit card, tap the field you want to change. For example, tap the <b>Category</b> field to move the expense to a different budget.</li>
+<li>Tap the <b>Save</b> button. If you changed the date, look for the expense on its new date on the <b>History</b> screen.</li></ol>
+<h3>Remove a duplicate</h3>
+<p>On the <b>History</b> screen or in today’s expense list on the <b>Log</b> screen, open the expense row you want to remove. If Log Screen Tabs are on and the <b>By category</b> tab is selected, tap the <b>Expenses</b> tab first. Check the merchant, amount and date, then tap the <b>Delete</b> button. In the confirmation card, tap the <b>Delete expense</b> button.</p>
+<div class="note"><b>Deleted the wrong one?</b><br>A notification with an <b>Undo</b> button appears for about five seconds after deletion. Tap the button during that time to restore the expense.</div>
+</div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="3.1"><div class="m">
+        <div class="fade">
+          <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="card-t">EDIT EXPENSE</div>
+          <div class="m-raw">“saizeriya dinner 35”</div>
+          <div class="amt"><span class="pick">SGD ▾</span><b>35.00</b></div>
+          <div class="field"><span>Category</span><span>Food &amp; Dining<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Merchant</span><span>Saizeriya<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="field"><span>Date</span><span>06/11/2026<svg class="ico"><use href="#i-cal"/></svg></span></div>
+          <div class="field"><span>Remarks</span><span>Dinner with Mum<svg class="ico"><use href="#i-pen"/></svg></span></div>
+          <div class="acts"><span class="btn red">Delete</span><span class="r"><span class="btn ghost">Cancel</span><span class="btn">Save</span></span></div>
+        </div>
+      </div></div></div><figcaption><b>Keep your records accurate.</b> Open any expense to update its details, add remarks or remove the record.</figcaption></figure></section><section class="chapter" id="find"><div class="copy"><h2>Find an expense by month</h2>
+<p>The <b>History</b> screen lists expenses from most recent to oldest, grouped by day and month.</p>
+<ol><li>Open the <b>History</b> screen. Tap the <b>Previous month (‹)</b> or <b>Next month (›)</b> button beside the month name to find when you made the purchase.</li>
+<li>Type a merchant, category, amount or part of a note into the <b>Search expenses</b> field. Hercules also checks the words you originally typed.</li>
+<li>Tap an expense row to see its details. Tap the <b>× (Clear search)</b> button in the search field to see the full month again.</li></ol>
 <div class="note"><b>Too many results?</b><br>Try “Grab 26.40” to narrow the list to entries containing both “Grab” and “26.40”. You can type the words in any order.</div>
 <h3>How much did I spend there?</h3>
-<p>Search for the merchant. The amount beside the result count adds up matching expenses in your <a href="#currency">default currency</a>.</p>
-<p>Search covers one month at a time. Changing the month clears the search, so enter the words again for the next month.</p>
+<p>On the <b>History</b> screen, type the merchant in the <b>Search expenses</b> field. The amount beside the result count adds up matching expenses in your <a href="#writing">default currency</a>.</p>
+<p>Search covers one month at a time. Tap a month-arrow button to change the month; this clears the search, so enter the words again for the next month.</p>
 </div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="4.2"><div class="m">
         <div class="top">
           <h5>History</h5>
@@ -429,68 +465,14 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
           <div class="item"><div><div class="nm"><mark>Grab</mark></div><div class="c">Transport</div></div><div class="a">7.50</div></div>
         </div>
         <div class="tabs" data-on="history"></div>
-      </div></div></div><figcaption>Searching for “grab” in November finds three expenses totalling $52.80.</figcaption></figure></section><section class="chapter" id="edit"><div class="copy"><p class="location">Log · History</p><h2>Correct a saved expense</h2>
-<ol><li>Tap the purchase in <b>History</b> or in today’s expense list on <b>Log</b>. If you’re on <b>By category</b>, switch to <b>Expenses</b> first.</li>
-<li>Tap the field you want to change. For example, choose a new category to move the expense to a different budget.</li>
-<li>Tap <b>Save</b>. If you changed the date, look for the expense on its new date in History.</li></ol>
-<h3>Remove a duplicate</h3>
-<p>Open the entry you want to remove. Check the merchant, amount and date, then tap <b>Delete</b> and confirm with <b>Delete expense</b>.</p>
-<div class="note"><b>Deleted the wrong one?</b><br>Tap <b>Undo</b> straight away. It appears only briefly after you delete an expense.</div>
-</div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="3.1"><div class="m">
-        <div class="fade">
-          <div class="top flat"><h5>History</h5><div class="month"><i>‹</i><span>November 2026</span><i style="opacity:.35">›</i></div></div>
-        </div>
-        <div class="scrim"></div>
-        <div class="m-sheet">
-          <div class="card-t">EDIT EXPENSE</div>
-          <div class="m-raw">“saizeriya dinner 35”</div>
-          <div class="amt"><span class="pick">SGD ▾</span><b>35.00</b></div>
-          <div class="field"><span>Category</span><span>Food &amp; Dining<svg class="ico"><use href="#i-pen"/></svg></span></div>
-          <div class="field"><span>Merchant</span><span>Saizeriya<svg class="ico"><use href="#i-pen"/></svg></span></div>
-          <div class="field"><span>Date</span><span>06/11/2026<svg class="ico"><use href="#i-cal"/></svg></span></div>
-          <div class="field"><span>Remarks</span><span>Dinner with Mum<svg class="ico"><use href="#i-pen"/></svg></span></div>
-          <div class="acts"><span class="btn red">Delete</span><span class="r"><span class="btn ghost">Cancel</span><span class="btn">Save</span></span></div>
-        </div>
-      </div></div></div><figcaption>Use the amount and date to tell similar purchases apart before making a change.</figcaption></figure></section><section class="chapter" id="budgets"><div class="copy"><p class="location">Settings · Categories &amp; budgets</p><h2>Set a monthly budget</h2>
-<ol><li>Open <b>Settings</b> and choose <b>Categories &amp; budgets</b>.</li>
-<li>Tap a category, or choose <b>Add category</b> and give it a name.</li>
-<li>Enter the amount for the whole month and tap <b>Save</b>. Leave the amount blank to track spending without a budget.</li></ol>
-<h3>How much have I budgeted in total?</h3>
-<p>Look beside <b>Add category</b>. The <b>Monthly budget total</b> adds up only active categories with a budget. It shows what you’ve planned for the month, before any spending.</p>
-<div class="note"><b>Shortcut from Log or Summary</b><br>Tap <b>Budget not set for this category</b>, then the link to set a budget. Enter an amount and tap <b>Save</b>.</div>
-<h3>Remove a budget</h3>
-<p>Open the category, clear the amount and tap <b>Save</b>. You can still use the category.</p>
-</div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="7.1"><div class="m">
-        <div class="top">
-          <div class="back">‹ Settings</div>
-          <h5>Categories &amp; budgets</h5>
-          <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
-          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
-        </div>
-        <div class="body">
-          <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>
-          <div class="cat-row"><span>Transport</span><span class="set">150.00</span></div>
-          <div class="cat-row"><span>Groceries</span><span class="set">400.00</span></div>
-          <div class="cat-row"><span>Entertainment</span><span class="set">100.00</span></div>
-          <div class="cat-row"><span>Utilities</span><span>No budget</span></div>
-          <div class="cat-row"><span>Health &amp; Medical</span><span>No budget</span></div>
-          <div class="cat-row"><span>Rent</span><span class="set">2,000.00</span></div>
-          <div class="cat-row"><span>Other</span><span>No budget</span></div>
-          <div class="mretired"><span>RETIRED (1)</span><span>SHOW</span></div>
-        </div>
-        <div class="tabs" data-on="settings"></div>
-      </div></div></div><figcaption>The total includes only categories with an amount. Utilities and Other have no budget here.</figcaption></figure></section><section class="chapter wide" id="categories"><div class="copy"><p class="location">Settings · Categories &amp; budgets</p><h2>Keep your categories organised</h2>
-<p><b>Rename a category</b> by tapping its name, changing it and tapping <b>Save</b>. The new name also appears on past expenses.</p>
-<p><b>Stop using a category</b> by opening it and tapping <b>Retire</b>, then <b>Retire category</b>. Past expenses keep their category. It disappears from the choices for new expenses.</p>
-<p><b>Bring it back</b> by opening <b>Retired</b> and tapping <b>Restore</b> beside its name.</p>
-<p>Hercules uses <b>Other</b> when it can’t match a purchase to a category. You can choose another category when you review the expense. Other can’t be renamed or retired.</p>
-</div></section><section class="chapter" id="summary"><div class="copy"><p class="location">Summary</p><h2>Am I on track this month?</h2>
-<p>Open <b>Summary</b> to see your spending so far. Choose the previous month to compare totals. Switch back to this month for budget bars and daily figures.</p>
+      </div></div></div><figcaption><b>Find expenses quickly.</b> Search within the selected month and see the combined value of matching transactions.</figcaption></figure></section><section class="chapter" id="summary"><div class="copy"><h2>Am I on track this month?</h2>
+<p>Open the <b>Summary</b> screen to see your spending so far. Use the month tabs at the top to compare this month with the previous month. Select the current month tab to see budget bars and daily figures.</p>
 <p>The filled part of each bar shows how much of your budget you’ve used. The vertical mark shows how far you are through the month.</p>
 <p>To see which categories account for most of your spending, scroll to the pie chart below the list. Each slice shows a category’s share of the month’s spending.</p>
+<p>To set a budget for a category without one, tap its <b>Budget not set for this category</b> button, then tap the <b>Set a budget for…</b> link in the tooltip. You can also manage budgets under <b>Settings</b> → <b>Categories &amp; budgets</b>.</p>
 <h3>Check a particular day</h3>
-<ol><li>Tap a category with a budget. The solid line shows spending so far. The dashed line shows how spending would build up if you spent evenly.</li>
-<li>Touch or drag across the chart to inspect a day. For exact amounts, open <b>Daily figures</b>.</li></ol>
+<ol><li>Tap a budgeted category row on the <b>Summary</b> screen to open its chart. The solid line shows spending so far. The dashed line shows how spending would build up if you spent evenly.</li>
+<li>Touch or drag across the chart to inspect a day. For exact amounts, tap the <b>Daily figures</b> button below the chart.</li></ol>
 <p><b>Spent</b> covers that day alone. <b>Running total</b> adds up everything from the start of the month through that day. Compare it with <b>Expected</b> to see whether you’re ahead of pace.</p>
 <div class="note"><b>Reading the example</b><br>By 7 November, spending on Food &amp; Dining is $210. At an even pace it would be $116.67. That’s $93.33 over pace, with $290 still available for the month.</div>
 </div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="5.1"><div class="m">
@@ -523,31 +505,93 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
           </div>
         </div>
         <div class="tabs" data-on="summary"></div>
-      </div></div></div><figcaption>The Food &amp; Dining chart compares actual spending with a $500 monthly budget.</figcaption></figure></section><section class="chapter wide" id="pace"><div class="copy"><p class="location">Summary · Quick reference</p><h2>What do the budget messages mean?</h2>
+      </div></div></div><figcaption><b>Your monthly spending at a glance.</b> See total expenditure, category budgets and remaining daily allowances. Select a category to explore its spending pace, or export the month's expenses to <b>CSV</b>.</figcaption></figure></section><section class="chapter wide" id="export"><div class="copy"><h2>Download a month of expenses</h2>
+<ol><li>Open the <b>Summary</b> screen and tap the tab labelled with the current month or the previous month.</li><li>Tap the <b>CSV</b> button beside the total. If your iPhone opens the share menu, choose the <b>Save to Files</b> option and pick a folder.</li><li>Open the downloaded file in a spreadsheet. Check the currency column before adding amounts together.</li></ol>
+<p>The file includes the selected month’s expenses in all currencies. Searching on the <b>History</b> screen doesn’t narrow the download.</p>
+</div></section><section class="chapter wide" id="pace"><div class="copy"><h2>What do the budget messages mean?</h2>
 <p><b>On pace</b> means your spending is close to what you’d expect by today if you spread the budget evenly. <b>Under pace</b> means you’ve spent less than expected.</p>
 <p><b>Over pace</b> means you’ve spent more than expected by today, but you still have money left in the monthly budget. A large purchase early in the month can cause this.</p>
 <p><b>Budget used</b> means you’ve spent exactly the monthly amount. <b>Over budget by</b> tells you how much you’ve spent beyond it.</p>
-<h3>Why is the daily amount different on Log?</h3>
-<p><b>Log</b> shows the share you started today with. <b>Summary</b> spreads what’s left across the days after today. On the last day of the month, it shows what’s left for today. <a href="#today">See a worked example</a>.</p>
-</div></section><section class="chapter wide" id="currency"><div class="copy"><p class="location">Settings · Currency</p><h2>Record a purchase in another currency</h2>
-<p>If you leave out the currency, Hercules uses your default. To record a purchase abroad, include the currency in your note, such as “Lunch EUR 12”. After you tap <b>Parse</b>, check the currency beside the amount. Tap it to choose a different one before saving.</p>
-<div class="note"><b>Why didn’t my total change?</b><br>Hercules keeps each expense in its original currency. Only expenses in your default currency count towards spending totals and budgets. You can still find the others in <b>History</b>.</div>
-<h3>Change your default currency</h3>
-<p>Open <b>Settings</b>, tap <b>Currency</b> and choose a currency. Check the message, then confirm the switch.</p>
-<p>Hercules doesn’t convert amounts. A budget of 500 stays at 500 in the new currency. Review your <a href="#budgets">monthly budgets</a> after switching.</p>
-</div></section><section class="chapter wide" id="export"><div class="copy"><p class="location">Summary</p><h2>Download a month of expenses</h2>
-<ol><li>Open <b>Summary</b> and select this month or last month.</li><li>Tap <b>CSV</b> beside the total. If your iPhone opens the share menu, choose <b>Save to Files</b> and pick a folder.</li><li>Open the downloaded file in a spreadsheet. Check the currency column before adding amounts together.</li></ol>
-<p>The file includes the selected month’s expenses in all currencies. A search in History doesn’t narrow the download.</p>
-</div></section><section class="chapter" id="settings"><div class="copy"><p class="location">Settings</p><h2>Make Hercules easier to use</h2>
+<h3>Why is the daily amount different on the Log screen?</h3>
+<p>The <b>Log</b> screen shows the share you started today with. The <b>Summary</b> screen spreads what’s left across the days after today. On the last day of the month, it shows what’s left for today. Follow the <a href="#today">See a worked example</a> link.</p>
+<p>Spending pace applies to categories with a monthly budget and counts expenses in your default currency. It is a guide to your progress, not a prediction of future spending.</p>
+</div></section><section class="chapter wide" id="summary-days"><div class="copy"><h2>See what you spent on a day</h2>
+<p>On the <b>Summary</b> screen, select the current month tab, then tap a budgeted category row to open its chart. Tap the <b>Daily figures</b> button below the chart. The table lists the days you spent in that category.</p>
+<p>Tap a day row in the table to see each expense in that category and its amount. If there is more than one, the card also shows a total. Tap the <b>Close</b> button to return to the table.</p>
+<p>The card is for viewing only. To edit or delete an expense, open its row on the <b>History</b> screen.</p>
+</div><div class="figure-pair"><figure>
+        <div class="phone cut" data-screen="5.5"><div class="m">
+        <div class="top" style="position:relative;z-index:1;background:var(--m-bg)">
+          <h5>Summary</h5>
+          <div class="seg"><span class="on">November</span><span>October</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
+        </div>
+        <div class="body" style="position:relative">
+          <div class="cat open" style="margin-top:-118px"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
+            <div class="chart"><svg viewBox="0 0 359 200" role="img" aria-label="Burn-up chart: $210 spent by 7 November against $116.67 expected">
+              <line x1="6" x2="353" y1="176" y2="176" stroke="var(--m-muted)" stroke-opacity=".5"/>
+              <line x1="6" x2="353" y1="36.7" y2="36.7" stroke="var(--m-muted)" stroke-opacity=".35"/>
+              <text x="353" y="31.7" text-anchor="end" font-size="10.5" fill="var(--m-muted)">Budget 500</text>
+              <line x1="6" y1="176" x2="353" y2="36.7" stroke="var(--m-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="87" x2="87" y1="16" y2="176" stroke="var(--m-muted)" stroke-opacity=".7"/>
+              <text x="87" y="13" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">Today</text>
+              <path d="M6 176 L17.6 176 L17.6 170.8 L29.1 170.8 L29.1 161.9 L40.7 161.9 L40.7 155 L52.3 155 L52.3 135.6 L75.4 135.6 L75.4 125.9 L87 125.9 L87 117.5 L87 176 Z" fill="var(--m-warn)" fill-opacity=".09"/>
+              <path d="M6 176 L17.6 176 L17.6 170.8 L29.1 170.8 L29.1 161.9 L40.7 161.9 L40.7 155 L52.3 155 L52.3 135.6 L75.4 135.6 L75.4 125.9 L87 125.9 L87 117.5" fill="none" stroke="var(--m-warn)" stroke-width="2" stroke-linejoin="round"/>
+              <text x="13.6" y="192" text-anchor="start" font-size="10.5" fill="var(--m-muted)">1 Nov</text>
+              <text x="121.7" y="192" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">10</text>
+              <text x="237.3" y="192" text-anchor="middle" font-size="10.5" fill="var(--m-muted)">20</text>
+              <text x="353" y="192" text-anchor="end" font-size="10.5" fill="var(--m-muted)">30</text>
+              <circle cx="87" cy="117.5" r="4.5" fill="var(--m-warn)" stroke="var(--m-soft)" stroke-width="2"/>
+              <text x="96" y="110.5" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--m-text)">$210.00</text>
+            </svg></div>
+            <div class="daily open"><i class="caret"></i>Daily figures
+              <table><caption>Tap a row to see that day’s expenses.</caption>
+                <thead><tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr></thead>
+                <tbody>
+                <tr><td><u>Sun, 1 Nov</u></td><td>18.50</td><td>18.50</td><td>16.67</td></tr>
+                <tr><td><u>Mon, 2 Nov</u></td><td>32.00</td><td>50.50</td><td>33.33</td></tr>
+                <tr><td><u>Tue, 3 Nov</u></td><td>25.00</td><td>75.50</td><td>50.00</td></tr>
+                <tr><td><u>Wed, 4 Nov</u></td><td>69.50</td><td>145.00</td><td>66.67</td></tr>
+                <tr><td><u>Fri, 6 Nov</u></td><td>35.00</td><td>180.00</td><td>100.00</td></tr>
+                <tr><td><u>Sat, 7 Nov</u></td><td>30.00</td><td>210.00</td><td>116.67</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" data-on="summary" style="position:relative;z-index:1"></div>
+      </div></div>
+        <figcaption><b>Daily breakdown by category.</b> See your daily spending for each expense category. Tap on each line item to view the details of your spending specific to that day.</figcaption>
+      </figure><figure>
+        <div class="phone cut" data-screen="5.6"><div class="m">
+        <div class="fade">
+        <div class="top">
+          <h5>Summary</h5>
+          <div class="seg"><span class="on">November</span><span>October</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
+        </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="m-sheet">
+          <div class="day-t">Food &amp; Dining · Wed, 4 Nov</div>
+          <div class="day-row"><span>Ya Kun</span><b>4.50</b></div>
+          <div class="day-row"><span>Din Tai Fung</span><b>65.00</b></div>
+          <div class="day-row sum"><span>Total</span><span>69.50</span></div>
+          <div class="day-close">Close</div>
+        </div>
+      </div></div>
+        <figcaption><b>See your daily spend.</b> This card lists each expense in that category on the day that you selected in the daily breakdown table.</figcaption>
+      </figure></div></section><section class="chapter" id="settings"><div class="copy"><h2>Make Hercules easier to use</h2>
 <h3>Choose a light or dark screen</h3>
-<p>Under <b>Appearance</b>, select <b>Light</b> or <b>Dark</b>. Choose <b>System</b> to follow your device.</p>
+<p>On the <b>Settings</b> screen, under <b>Appearance</b>, tap the <b>Light</b> or <b>Dark</b> button. Tap the <b>System</b> button to follow your device.</p>
 <h3>Try optional features</h3>
-<p>Open <b>Experimental features</b>. Turn a switch on to try a feature and off to return to your previous setup.</p>
-<p><b>Log Screen Tabs</b> separates today’s <b>Expenses</b> and <b>By category</b> lists so you can switch between them.</p>
-<p><b>Daily Budget Alerts</b> warns you when spending in a category approaches or exceeds today’s share.</p>
-<p><b>Intelligent Merchant Selection</b> helps Hercules recognise merchants from this month and last month. You can also try different themes or turn on the loading screen.</p>
+<p>On the <b>Settings</b> screen, tap the <b>Experimental features</b> row. On that screen, use the switch beside a feature name to turn the feature on or off.</p>
+<p>The <b>Log Screen Tabs</b> switch separates today’s expenses into the <b>Expenses</b> and <b>By category</b> tabs. The <b>Daily Budget Alerts</b> switch turns on alerts when category spending approaches or exceeds today’s share.</p>
+<p>The <b>Intelligent Merchant Selection</b> switch helps Hercules recognise merchants from this month and last month. The theme and loading-screen switches turn those options on or off.</p>
 <h3>Sign out</h3>
-<p>Check the account under <b>Signed in</b>. Tap <b>Sign out</b>, then <b>Sign out</b> again to confirm.</p>
+<p>On the <b>Settings</b> screen, check the account under <b>Signed in</b>. Tap the <b>Sign out</b> button. On the confirmation card, tap the <b>Sign out</b> button again.</p>
+<p>The app version appears at the bottom of the <b>Settings</b> screen. Include it when reporting a problem.</p>
 </div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="6.1"><div class="m">
         <div class="top"><h5>Settings</h5></div>
         <div class="body">
@@ -564,14 +608,47 @@ footer { border-top:1px solid var(--rule); padding-top:24px; margin-top:38px; fo
           <div class="ver">Version X.Y.Z (abc1234)<br>Last updated DD Mon YYYY, HH:MM</div>
         </div>
         <div class="tabs" data-on="settings"></div>
-      </div></div></div><figcaption>Settings brings together your spending preferences, appearance and account.</figcaption></figure></section><section class="chapter wide" id="help"><div class="copy"><p class="location">Help</p><h2>When something looks wrong</h2>
-<details><summary>I saved an expense but can’t see it on Log</summary>Check <b>History</b> for the purchase date. An expense dated yesterday appears under yesterday. If the date is wrong, tap the expense, change the date and tap <b>Save</b>.</details>
-<details><summary>Search found nothing</summary>Check the month first. Try just one word from the original note, or the amount without a currency symbol. Each extra word narrows the results.</details>
-<details><summary>I can’t open a category chart</summary>On <b>Summary</b>, select the current month. A chart needs a budget. If you see <b>Budget not set for this category</b>, tap it to <a href="#budgets">set one</a>.</details>
-<details><summary>Hercules can’t read my note</summary>Check your connection and try one purchase with a clear amount, such as “Groceries 32.50”. Tap <b>Parse</b> again. You can correct any suggested details before saving.</details>
-<details><summary>I’m unsure whether a purchase was saved</summary>Check your connection, then look in <b>History</b> for the amount on the purchase date before entering it again. If you find two copies, <a href="#edit">remove the duplicate</a>.</details>
+      </div></div></div><figcaption><b>Make Hercules your own.</b> Manage your categories and budgets, choose your default currency and appearance, and turn on experimental features.</figcaption></figure></section><section class="chapter" id="budgets"><div class="copy"><h2>Set a monthly budget</h2>
+<ol><li>On the <b>Settings</b> screen, tap the <b>Categories &amp; budgets</b> row.</li>
+<li>On the <b>Categories &amp; budgets</b> screen, tap a category row to edit it, or tap the <b>Add category</b> button and enter a name in the <b>Name</b> field.</li>
+<li>In the <b>Monthly budget</b> field on the category card, enter the amount for the whole month and tap the <b>Save</b> button. Leave the amount blank to track spending without a budget.</li></ol>
+<h3>How much have I budgeted in total?</h3>
+<p>On the <b>Categories &amp; budgets</b> screen, look beside the <b>Add category</b> button. The <b>Monthly budget total</b> adds up only active categories with a budget. Active means the category is not retired. The total is shown in your default currency and tells you what you’ve planned for the month, before any spending.</p>
+<div class="note"><b>Shortcut from Log or Summary</b><br>On the <b>Log</b> or <b>Summary</b> screen, tap the <b>Budget not set for this category</b> button. In the tooltip, tap the <b>Set a budget for…</b> link. On the category card, enter an amount in the <b>Monthly budget</b> field and tap the <b>Save</b> button.</div>
+<h3>Remove a budget</h3>
+<p>On the <b>Categories &amp; budgets</b> screen, tap the category row. On its edit card, clear the <b>Monthly budget</b> field and tap the <b>Save</b> button. You can still use the category.</p>
+</div><figure aria-label="Example screen"><div aria-hidden="true"><div class="phone" data-screen="7.1"><div class="m">
+        <div class="top">
+          <div class="back">‹ Settings</div>
+          <h5>Categories &amp; budgets</h5>
+          <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
+          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
+        </div>
+        <div class="body">
+          <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>
+          <div class="cat-row"><span>Transport</span><span class="set">150.00</span></div>
+          <div class="cat-row"><span>Groceries</span><span class="set">400.00</span></div>
+          <div class="cat-row"><span>Entertainment</span><span class="set">100.00</span></div>
+          <div class="cat-row"><span>Utilities</span><span>No budget</span></div>
+          <div class="cat-row"><span>Health &amp; Medical</span><span>No budget</span></div>
+          <div class="cat-row"><span>Rent</span><span class="set">2,000.00</span></div>
+          <div class="cat-row"><span>Other</span><span>No budget</span></div>
+          <div class="mretired"><span>RETIRED (1)</span><span>SHOW</span></div>
+        </div>
+        <div class="tabs" data-on="settings"></div>
+      </div></div></div><figcaption><b>Organise spending your way.</b> Configure your budgets and add new categories as needed. The <b>Monthly budget total</b> shows how much you’ve budgeted overall.</figcaption></figure></section><section class="chapter wide" id="categories"><div class="copy"><h2>Keep your categories organised</h2>
+<p>On the <b>Categories &amp; budgets</b> screen, tap the category row. On its edit card, change the <b>Name</b> field and tap the <b>Save</b> button. The new name also appears on past expenses.</p>
+<p><b>Stop using a category</b> by opening its row on the <b>Categories &amp; budgets</b> screen and tapping the <b>Retire</b> button. In the confirmation card, tap the <b>Retire category</b> button. Past expenses keep their category. It disappears from the choices for new expenses.</p>
+<p><b>Bring it back</b> by tapping the <b>Retired</b> section row to expand it, then tapping the <b>Restore</b> button beside the category.</p>
+<p>Hercules uses <b>Other</b> when it can’t match a purchase to a category. On the review card, tap the <b>Category</b> field to choose another category. Other can’t be renamed or retired.</p>
+</div></section><section class="chapter wide" id="help"><div class="copy"><h2>When something looks wrong</h2>
+<details><summary>I saved an expense but can’t see it on Log</summary>Check the <b>History</b> screen for the purchase date. An expense dated yesterday appears under yesterday. If the date is wrong, tap the expense row, change the <b>Date</b> field and tap the <b>Save</b> button.</details>
+<details><summary>Search found nothing</summary>On the <b>History</b> screen, check the selected month first. In the <b>Search expenses</b> field, try just one word from the original note or the amount without a currency symbol. Each extra word narrows the results.</details>
+<details><summary>I can’t open a category chart</summary>On the <b>Summary</b> screen, tap the current-month tab. A chart needs a budget. If you see the <b>Budget not set for this category</b> button, tap it, then tap the <b>Set a budget for…</b> link in its tooltip.</details>
+<details><summary>Hercules can’t read my note</summary>Check your connection and try one purchase with a clear amount, such as “Groceries 32.50”. Tap the <b>Parse</b> button again. You can correct any suggested details on the review card before saving.</details>
+<details><summary>I’m unsure whether a purchase was saved</summary>Check your connection, then look on the <b>History</b> screen for the amount on the purchase date before entering it again. If you find two copies, follow the <a href="#edit">remove the duplicate</a> link.</details>
 </div></section>
-<footer><span>Hercules User Guide · Updated 19 December 2026</span><a href="#top">Back to top ↑</a></footer></main></div></div>
+<footer><span>Hercules User Guide · Updated 20 December 2026</span><a href="#top">Back to top ↑</a></footer></main></div></div>
 <script>
 const jump = document.querySelector('.jump select');
 const chapters = [...document.querySelectorAll('.chapter')];

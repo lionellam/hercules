@@ -137,13 +137,31 @@ textarea::placeholder { color: var(--muted); }
 .month-switch button:disabled { opacity: .35; cursor: default; }
 .month-switch strong { font-size: 15px; }
 /* History search (Specification 4.3) */
-.search-field { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: var(--soft); border-radius: 12px; height: 42px; padding: 0 4px 0 12px; }
+.history-search { position: relative; margin-top: 12px; }
+.search-field { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 12px; height: 42px; padding: 0 4px 0 12px; }
 .search-field:focus-within { box-shadow: 0 0 0 2px var(--text); }
 .search-field svg { width: 17px; height: 17px; color: var(--muted); flex-shrink: 0; }
 .search-field input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-size: 16px; color: var(--text); }
 .search-field input::placeholder { color: var(--muted); }
 .search-clear { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: none; cursor: pointer; flex-shrink: 0; }
 .search-clear span { width: 20px; height: 20px; border-radius: 50%; background: var(--muted); color: var(--bg); display: grid; place-items: center; font-size: 14px; line-height: 1; font-weight: 700; }
+.history-date-chip { flex: none; white-space: nowrap; border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600;
+                     color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.history-date-card { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 2; border: 1px solid var(--line); border-radius: 12px;
+                     background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 9px 12px; }
+.history-date-action { display: flex; width: 100%; align-items: center; gap: 11px; min-height: 48px;
+                       font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.history-date-action svg { flex: none; box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 9px;
+                           color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.history-date-action span { margin-left: auto; color: var(--muted); font-size: 21px; line-height: 1; }
+.history-date-picker label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+.history-date-picker div { display: flex; gap: 8px; }
+.history-date-picker input { flex: 1; width: 0; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+                             background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 10px; }
+/* Safari's own look for a date field ignores these and centres the date */
+.history-date-picker input { -webkit-appearance: none; appearance: none; }
+.history-date-picker input::-webkit-date-and-time-value { text-align: left; }
+.history-date-picker .btn { flex: none; }
 .search-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 16px; }
 .search-count b { color: var(--text); font-variant-numeric: tabular-nums; }
 .no-results { text-align: center; padding: 48px 12px 0; }
