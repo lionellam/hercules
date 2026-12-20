@@ -5322,3 +5322,4 @@ Last updated: 20 December 2026
 - Added the missing colon to the title of Architecture decision 65. Updated Specification 1.66, Architecture 1.44, Test Plan 2.55 (J-16), changelog and Expense Flow version.
 - All 31 tests, TypeScript and the production build passed; ESLint reported the known warning in web/lib/client.ts. On the demo account at phone width, in one theme, the largest step fell from 40 pixels to 7. Switching with Daily figures open and closed, quick switching, stopping by scrolling, reduced motion (simulated) and opening with room to spare all behaved as described. Test expenses were removed and the local servers stopped.
 - In the User Guide review mock, put back the owner's longer passage on the daily budget and "about $X/day". The live guide is unchanged.
+- **Confirmed (20 December 2026):** The owner verified on their iPhone that a category partly behind the Summary header eases into view when tapped (1.27.6).
