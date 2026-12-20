@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.59 · Draft
+Version 1.60 · Draft
 Last Reviewed: 19 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -169,6 +169,7 @@ Produced with AI Assistance (Claude Code)
 | 1.57 | 2026-12-19 | Lionel Lam | Section 4.1: align Daily figures table sizing with Today by category expense rows (1.26.2) |
 | 1.58 | 2026-12-19 | Lionel Lam | Section 4.1: amounts in Daily figures never split across lines; a table too wide for the screen scrolls sideways (1.26.3) |
 | 1.59 | 2026-12-19 | Lionel Lam | Section 4.1: Daily figures back to its smaller text and closer rows; the changes of 1.57 and 1.58 are undone (1.26.4) |
+| 1.60 | 2026-12-20 | Lionel Lam | Sections 4.1 and 4.2: tapping a day under Daily figures opens a card of that category's expenses on that date (1.27.0) |
 
 ---
 
@@ -221,6 +222,13 @@ Applies to each category that has a monthly budget and spending in the current m
 
 Each budgeted category's chart opens below its bar when tapped and closes when tapped again; only one chart is open at a time. Opening and closing uses a 220 ms vertical slide, without a fade. As the chart opens, the category name, amount, budget bar and pace note ease into the open card with it; as it closes, they ease back to their original position over the same 220 ms, with no final jump. The **Daily figures** disclosure stays nested under the chart and starts closed when the chart is opened. Its label remains in place while the table slides vertically open or closed beneath it over 220 ms, without a fade; content below the table follows its movement. The table column headings are bold to distinguish them from the daily values. Closing the chart while the table is open resets the disclosure, so it starts closed when the chart is reopened. When the device requests reduced motion, the chart, category padding and Daily figures table change state without animation. The same motion applies in every theme while the theme's own colours, padding and surfaces remain in place.
 
+**A day's expenses:** each day under **Daily figures** can be tapped anywhere along its row, and has a small arrow ("›") at its end. The rows have 7 px of padding above and below, so they're easier to tap. Tapping one opens a card, for viewing only:
+
+- **Heading:** the category's name, then the date as it shows in the table, in bold: "Food & Dining · Wed, 4 Nov".
+- **List:** that category's expenses on that date in the default currency, laid out as the open categories on Log's Today by category: the merchant (or the typed text when there's no merchant) and the amount. A long list scrolls inside the card.
+- **Total:** below the list, matching the row's **Spent**. It isn't shown when there's only one expense.
+- **Closing:** **Close**, tapping outside the card or pressing Escape. Summary stays as it was, with the chart and table still open.
+
 **Expected by today** = budget × today's day of the month ÷ days in the month. Today counts as a full day, so on the last day the expected amount equals the budget. The day is taken from the device's local date. The marker on the bar sits at this amount.
 
 **The bars' unfilled part** is a mid grey, in light and dark, so where the budget ends shows clearly, including in an opened category's box (since 1.17.3). It's the same grey as under Today by category on the Log screen and in the alert (Sections 4.9 and 4.14). With a theme on, the theme's own track is used.
@@ -270,7 +278,7 @@ Tapping elsewhere closes the bubble. Tapping the link closes it and slides up th
 
 Confirmations are shown in the app's own confirmation sheet, which appears at the bottom of the open screen (a centred dialog on wider screens), rather than the phone's or browser's built-in prompt. The main action is on top and the way back underneath; tapping outside the sheet counts as the way back. Routine actions (saving, restoring, adding a category, changing a budget) don't ask.
 
-**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, pressing Escape, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review card, the edit cards (expenses and categories) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
+**Movement:** on a phone (narrower than 768 pixels), a sheet slides up from the bottom edge and eases to a stop as the darkened background fades in, in 0.3 seconds; when it closes, however it closes (a button, tapping outside, pressing Escape, saving or deleting), it slides back down as the background fades out, in 0.2 seconds. On wider screens the centred dialog fades in while growing from 97% to full size, and reverses when it closes. This applies to the review card, the edit cards (expenses and categories), the card of a day's expenses (Section 4.1) and every confirmation sheet; a confirmation opening over another sheet moves on its own, and closing both at once moves both. When the device's Reduce Motion setting is on, sheets only fade, without sliding or growing.
 
 | Action | Confirmation | Afterwards |
 |---|---|---|
@@ -286,6 +294,7 @@ A card with no changes closes straight away, and Discard on an unchanged review 
 **The Escape key** (on a computer, or a tablet with a keyboard) does what tapping outside does, on whichever card or confirmation is on top:
 
 - **On a card** (the review card, an expense's edit card, a category's card): it closes the card if nothing was changed, and asks first, with the confirmation in the table above, if something was.
+- **On the card of a day's expenses** (Section 4.1): it closes the card.
 - **On a confirmation:** it is the way back (**Cancel**, **Keep editing** or **Keep reviewing**), returning to the card underneath, or to the screen for a confirmation on its own (**Sign out?**, **Switch to *code*?**).
 - **One layer at a time:** each press acts only on what is on top. While a confirmation is working (after its main button is tapped), Escape waits, as tapping outside does. When a list or date picker is open on a card, Escape closes the picker first.
 

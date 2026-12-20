@@ -55,7 +55,7 @@ export function PaceNote({ total, budget, day, days }: { total: number; budget: 
 }
 
 // Running total against the budget spread evenly over the month
-export function BurnUp({ row, budget, month, day, days }: { row: PaceRow; budget: number; month: string; day: number; days: number }) {
+export function BurnUp({ row, budget, month, day, days, onDay }: { row: PaceRow; budget: number; month: string; day: number; days: number; onDay: (day: number) => void }) {
   const money = useMoney();
   const [hover, setHover] = useState<number | null>(null);
   const [dailyOpen, setDailyOpen] = useState(false);
@@ -179,15 +179,19 @@ export function BurnUp({ row, budget, month, day, days }: { row: PaceRow; budget
             {spendDays.length ? (
               <table>
                 <thead>
-                  <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr>
+                  <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th><th aria-hidden="true" /></tr>
                 </thead>
                 <tbody>
                   {spendDays.map((d) => (
-                    <tr key={d}>
-                      <td>{shortDay(month, d)}</td>
+                    // The whole row opens the day's card (Architecture decision 64); the button is for keyboards and screen readers
+                    <tr key={d} onClick={() => onDay(d)}>
+                      <td>
+                        <button type="button" className="day-open" aria-haspopup="dialog">{shortDay(month, d)}</button>
+                      </td>
                       <td>{fmt(row.daily[d] / 100)}</td>
                       <td>{fmt(cum[d])}</td>
                       <td>{fmt(expectedBy(budget, d, days))}</td>
+                      <td className="day-go" aria-hidden="true">›</td>
                     </tr>
                   ))}
                 </tbody>

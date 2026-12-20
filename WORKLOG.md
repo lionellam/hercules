@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 19 December 2026
+Last updated: 20 December 2026
 ```
 
 ---
@@ -5234,3 +5234,20 @@ Last updated: 19 December 2026
 - Released as a new version, so 1.26.2 and 1.26.3 stay in the history. The mock in `design/summary-daily-figures-row-size-mockup.html` is kept as a record.
 - Updated Specification 1.59, Architecture 1.37 (decision 62), Test Plan 2.47 (J-05 restored, J-10 removed), the changelog and the Expense Flow version.
 - **Confirmed (19 December 2026):** after the deploy, the owner checked on their iPhone that **Daily figures** on Summary is back to its smaller text and closer rows.
+
+## 20 December 2026 — Daily figures: a card of each day's expenses (1.27.0)
+
+- The owner asked to tap a day under **Daily figures** on Summary and see what was spent in that category on that date. A mock came first (`design/summary-daily-figures-day-card-mockups.html`). From its options, the owner chose a small arrow at the end of each row (over an underlined date), a total under the list (over no total) and roomier rows with the same text size (over the closer rows of 1.26.4).
+- The card has a bold heading with the category and date, the expenses laid out as on Log's Today by category, and the total. It's for viewing only. It slides up on phones, is centred in wider windows, and closes with **Close**, a tap outside or Escape. It uses the expenses Summary already holds, so nothing more is fetched (Architecture decision 64).
+- Tried on the local demo account with 23 test expenses:
+  - A tap on the date, an amount or the arrow opens one card. The total matched **Spent** (26.50), and a US dollar expense on the same day was left out, as in the table. A day with one expense showed no total.
+  - All three ways of closing left the chart and table open, and the keyboard focus returned to the day.
+  - With 18 expenses, the list scrolled inside the card with **Close** in view.
+  - Looked at the card in Classic Dark, Glossy, Glass Dark, Mono, Redmond Dark and Brushed Metal at 375 px, and in Classic Dark in a wide window. Classic Light and Redmond Light cards were seen only in the mock, and Glass Light not at all. Not tested on a real phone.
+- Found and fixed while testing:
+  - Opening the card put a white outline on **Close**. The card itself now takes the focus.
+  - A long list's scroll bar touched the amounts.
+  - In Mono, whose letters are wide, the arrow pushed a date and its amount together. The arrow now sits in the card's side margin there, and the columns keep a gap. At 320 px wide, Mono's dates wrap onto two lines.
+- Amounts in the tens of thousands fit at 375 px in every look. Amounts in the millions can still run past the edge of the table on narrow phones.
+- All 31 tests, TypeScript and the production build passed; ESLint gave only its known warning. Removed the test expenses and category, and signed the test browser out.
+- Updated Specification 1.60, Architecture 1.38, Test Plan 2.48 (J-11 to J-14), the changelog and the Expense Flow version. Application Screens shows **Daily figures** closed, so its drawing still applies. The user guide doesn't mention the card yet; that's for the owner to decide.

@@ -5,6 +5,7 @@ import { expensesUrl, fmt, hasFailed, summaryUrl, useCached, type ApiCache } fro
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
 import { cents, isOverPace, paceRows, type PaceRow } from "@/lib/pace";
 import type { Category, Expense, SummaryRow } from "@/lib/types";
+import { DayCard } from "../day-card";
 import { BurnUp, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
@@ -38,6 +39,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const [open, setOpen] = useState<number | null>(null);
   // The category whose Edit category card is open over Summary
   const [editing, setEditing] = useState<Category | null>(null);
+  // The day tapped under Daily figures, whose expenses show in a card (Architecture decision 64)
+  const [openDay, setOpenDay] = useState<{ id: number; category: string; date: string } | null>(null);
   const [downloadNote, setDownloadNote] = useState("");
   const shareMode = useSyncExternalStore(noSubscribe, sharesFiles, () => false);
   const month = monthKey(offset);
@@ -298,7 +301,14 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                     onTransitionEnd={(event) => finishChartClose(pace.id, event)}
                   >
                     <div className="cat-accordion-inner">
-                      <BurnUp row={pace} budget={budget} month={monthKey(0)} day={day} days={days} />
+                      <BurnUp
+                        row={pace}
+                        budget={budget}
+                        month={monthKey(0)}
+                        day={day}
+                        days={days}
+                        onDay={(d) => setOpenDay({ id: pace.id, category: pace.category, date: `${monthKey(0)}-${String(d).padStart(2, "0")}` })}
+                      />
                     </div>
                   </div>
                 )}
@@ -319,6 +329,14 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       {failed && <LoadFailed online={online} onRetry={cache.retryFailed} />}
       {rows?.length === 0 && <p className="sub empty">No expenses in {monthLabel(month, { month: "long" })}.</p>}
       {editing && <CategorySheet category={editing} retired={[]} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />}
+      {openDay && (
+        <DayCard
+          category={openDay.category}
+          date={openDay.date}
+          expenses={(homeExpenses ?? []).filter((e) => e.category_id === openDay.id && e.date === openDay.date)}
+          onClose={() => setOpenDay(null)}
+        />
+      )}
       {downloadNote && (
         <div className="undo-bar" role="status">
           <span>{downloadNote}</span>

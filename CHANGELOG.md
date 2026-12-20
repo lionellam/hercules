@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.27.0 — 20 December 2026
+
+**Added**
+
+- On Summary, tap a day under **Daily figures** to see what you spent in that category on that date: each expense and the total, in a card. The rows have a little more room, so they’re easier to tap.
+
+---
+
 ## 1.26.4 — 19 December 2026
 
 **Changed**
