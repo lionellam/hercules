@@ -5340,3 +5340,10 @@ Last updated: 20 December 2026
   3. **Architecture 1.45:** decision 31 lists the four shared pieces added since 15 December: today's budget bars, the Log Screen Tabs, the failed-load message and the card of a day's expenses.
 - Also, in drawing 5.1 and its user guide copy, the Food & Dining line now rises to $145.00 on 4 November and stays flat on 5 November, to agree with drawings 5.2 and 5.5.
 - Documents and drawings only: the app stays on 1.27.6.
+
+## 20 December 2026 — User guide: the owner's wording edits
+
+- The owner reviewed and edited the user guide in a Claude Doc copy, which started word for word the same as the live page. Their edits were carried into the guide file exactly as written, and a comparison found no other difference in the wording. Three phrases were then adjusted with the owner's approval: spending pace ("ahead of, at or behind"), the "Budget not set for this category" label, and what the Monthly budget total adds up.
+- Most edits name things more plainly: screens are called screens ("the **Log** screen"), and buttons are called buttons ("the **Parse** button"). Others say more: what counts towards totals and budgets, how the daily budget is worked out, what "about $X/day" means, how to set a budget from Summary, and what the Monthly budget total adds up.
+- "See what you bought on a day" is now "See what you spent on a day". Several picture captions were reworded. The drawings, layout and links are unchanged.
+- User guide only: the app stays on 1.27.6.
