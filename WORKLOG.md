@@ -5471,3 +5471,27 @@ Last updated: 20 December 2026
 - **Application Screens, section 4:** the check missed at first that its introduction left out the date filter. The owner replaced it with their own wording, close to the user guide's introduction to History.
 - The release tags for 1.27.6 to 1.29.1 are plain tags, not the kind with a message that `CLAUDE.md` asks for, as are 26 older ones. They mark the right versions, so they were left alone; the next release goes back to the fuller kind.
 - The user guide's pictures still match Application Screens. Documents only; the app stays on 1.29.1.
+
+## 20 December 2026 — Native Mac Log feasibility prototype
+
+- The owner chose to explore a Mac companion that uses the existing Hercules account and storage, with Apple Intelligence for parsing. Added a Swift command-line prototype and a proposed two-pane Log window in `design/native-mac-log-prototype.html` for visual review before implementing SwiftUI.
+- Built with the macOS SDK. Apple's on-device model parsed a sample lunch note on this Mac. The demo client confirmed the local demo account, saved one labelled expense through the existing API, and the same expense appeared in browser History with the expected amount, merchant, category and date. The model inferred “Lunch” as an extra remark.
+- On a second sample, the model initially interpreted USD 18.90 as USD 1,890 and missed the Grab merchant. Clarified the prompt and added a check that withholds an amount that lacks matching evidence in the note. The direct check rejected 1890 for that note and covered ordinary decimals and comma grouping. The model returned 18.90 on retry but still needed a merchant correction. The prototype keeps manual entry and review available.
+- Removed the labelled expense and confirmed no test rows remained. Removed the demo invite, signed out and stopped the isolated app and database. The SwiftUI window, a larger parser comparison and desktop authentication for the hosted app remain follow-up work.
+
+## 20 December 2026 — SwiftUI Mac Log prototype
+
+- Built the approved two-pane Log window as a separate Swift package target. It supports on-device parsing, editable review fields, manual entry and saving labelled expenses through the isolated local demo connection.
+- The Swift package builds with the macOS command-line SDK. The earlier command-line prototype was checked end to end against an isolated demo account. The SwiftUI window has not yet been visually inspected or checked end to end because the computer-use interface could not select the unbundled executable. No production account or web code was changed.
+
+## 20 December 2026 — Fixes to the Mac Log prototype
+
+- Claude reviewed Codex's Mac window and Terminal program, and fixed these with the owner's go-ahead:
+  - **Currency:** the window kept the currency of the expense before, so "lunch at Toast Box 12.50 yesterday" after a USD note came out as USD 12.50. Every expense now starts from the default, and a currency named in the note is used even when the model misses it ("grab home usd 18.90").
+  - **Saving:** an expense with an empty merchant or remarks was refused by the API, because empty fields were left out instead of sent as null. The earlier end-to-end check had both filled in. A refused save now says that nothing was saved.
+  - **Opening:** macOS treated the window's program as a background one, which is probably why it couldn't be selected. It now opens as a normal app.
+  - **Edited:** every expense from the window was marked edited. It now follows the web app's rule.
+  - **Two prices in one note** leave the amount blank, with a warning. The date and category go back to their usual start after a save. The window says why **Save expense** is greyed out. In the Terminal program, `-` clears a suggestion.
+  - The code copied into both programs is now shared, in `Sources/HerculesCore`.
+- Checked with the window's own code: four notes one after another, the currency and amount rules, and three labelled expenses saved to the local demo account, then removed (259 demo expenses before and after). The window's look was checked in light and dark. Clicking and typing in the open window was not tested.
+- The model is still uneven: it found Toast Box as the merchant in some runs and left it blank in others, and it missed Grab each time. Comparing it with the current parser on a set of sample notes comes next. No web code or live data was changed.

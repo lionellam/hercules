@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hercules for Mac · Log prototype</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#eef1ef, #121513);
+    --window: light-dark(#fff, #222624);
+    --toolbar: light-dark(#f5f6f5, #2b302d);
+    --ink: light-dark(#18201c, #f0f4f1);
+    --muted: light-dark(#59665f, #b5c0b9);
+    --line: light-dark(#d9e0db, #454d47);
+    --action: light-dark(#245c47, #a9ddc3);
+    --on-action: light-dark(#fff, #16291f);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1020px; margin: 0 auto; padding: clamp(24px, 6vw, 72px) 20px; }
+  h1 { letter-spacing: -.035em; font-size: clamp(28px, 5vw, 42px); margin: 0; }
+  .intro { color: var(--muted); margin: 6px 0 26px; }
+  .window { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--window); box-shadow: 0 20px 52px #101c1720; }
+  header { padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--toolbar); display: flex; align-items: center; gap: 15px; }
+  .controls { display: flex; gap: 7px; }
+  .controls span { width: 12px; height: 12px; border-radius: 50%; }
+  .controls span:nth-child(1) { background: #fd625b; }
+  .controls span:nth-child(2) { background: #f5ba32; }
+  .controls span:nth-child(3) { background: #2cc849; }
+  .account { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .panes { display: grid; grid-template-columns: 1fr 1.1fr; }
+  section { min-width: 0; padding: clamp(18px, 4vw, 34px); }
+  section + section { border-left: 1px solid var(--line); }
+  h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.02em; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input, select, textarea { width: 100%; padding: 8px 10px; min-height: 38px; font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: var(--window); }
+  textarea { min-height: 112px; resize: vertical; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fields { display: grid; gap: 12px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .actions { display: flex; gap: 8px; margin-top: 17px; flex-wrap: wrap; }
+  button { border: 1px solid var(--line); border-radius: 8px; background: var(--toolbar); color: var(--ink); padding: 8px 14px; font: inherit; }
+  .primary { background: var(--action); color: var(--on-action); border-color: transparent; }
+  footer { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  @media(max-width: 580px) {
+    .panes { grid-template-columns: 1fr; }
+    section + section { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+<main>
+  <h1>Hercules for Mac</h1>
+  <p class="intro">Log prototype · proposed window for review</p>
+  <div class="window">
+    <header>
+      <span class="controls" aria-hidden="true"><span></span><span></span><span></span></span>
+      <strong>Hercules</strong>
+      <span class="account">Demo account</span>
+    </header>
+    <div class="panes">
+      <section aria-labelledby="log">
+        <h2 id="log">Log an expense</h2>
+        <label>Expense note<textarea readonly>Lunch at Toast Box for SGD 12.50 yesterday</textarea></label>
+        <div class="actions"><button class="primary">Parse</button><button>Enter manually</button></div>
+        <p class="hint">Parsing runs on this Mac.</p>
+      </section>
+      <section aria-labelledby="review">
+        <h2 id="review">Review before saving</h2>
+        <div class="fields">
+          <div class="pair">
+            <label>Amount<input readonly value="12.50"></label>
+            <label>Currency<input readonly value="SGD"></label>
+          </div>
+          <label>Merchant<input readonly value="Toast Box"></label>
+          <label>Category<input readonly value="Food &amp; Dining"></label>
+          <label>Date<input readonly value="19 Dec 2026"></label>
+          <label>Remarks<input readonly placeholder="Optional"></label>
+        </div>
+        <div class="actions"><button class="primary">Save expense</button><button>Discard</button></div>
+      </section>
+    </div>
+  </div>
+  <footer><p>Saving sends the reviewed expense and its original note to the shared Hercules account. It then appears in web History.</p></footer>
+</main>
+</html>
