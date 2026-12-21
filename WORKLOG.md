@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 20 December 2026
+Last updated: 21 December 2026
 ```
 
 ---
@@ -5515,3 +5515,11 @@ Last updated: 20 December 2026
 - **What worked for Apple's model:** the currency was always right, with the prototype's check helping. Three other missed amounts were left blank with a warning.
 - **Limits:** Claude wrote the notes and expected answers, and the set is small. The prompt for Apple's model is shorter and has no worked examples, so a better one would probably help.
 - **Suggested to the owner:** keep Claude for parsing, in a Mac app too. Whether to go on with the Mac app is still the owner's decision. Nothing was saved to any database. The Claude half used about 109,000 tokens.
+
+## 21 December 2026 — 1.29.2: the Glass tab bar floats more
+
+- The owner asked for the Glass Theme's tab bar to have a little more shadow, so it floats. Mockups in `design/glass-tab-bar-shadow-mockups.html` showed today's shadow and three stronger ones in light and dark; the owner chose the middle one (B). Shadows barely show against the dark page, so a second set showed dark with today's top edge, a brighter one and a brightest one; the owner chose the brighter one.
+- The tab bar now has its own shadow, deeper and wider than the other floating surfaces', with a firmer one close under it. In dark, the highlight along its top inside is brighter and its outline lighter, lightest along the top. Only the Glass Theme's tab bar changed; the Undo bar and the cards that slide up keep their shadow.
+- Updated Specification 4.12, Architecture decision 50, Test Plan M-85, the changelog, Application Screens drawing 9.6 (the user guide has no copy of it) and the Expense Flow version.
+- Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. Checked on the demo account in Chrome's engine at phone size: Log and History in light and dark, where the tab bar's drawn shadow and edges matched the chosen values. With Glass off, the classic tab bar has no shadow, as before. Not checked in Safari's engine or on an iPhone. No expenses were created.
+- Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.

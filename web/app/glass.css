@@ -28,6 +28,10 @@ html:root[data-glass] {
      Its shadow stays close under it (1.22.1): a longer one darkened the gap below, so it looked lower than centre on the track */
   --g-seg-thumb: #fff; --g-seg-thumb-drop: 0 1px 2px rgba(30,40,70,.12), 0 1px 4px rgba(30,40,70,.1);
   --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(30,40,70,.08), 0 1px 2px rgba(30,40,70,.1), 0 3px 10px rgba(30,40,70,.08);
+  /* The tab bar's lift (1.29.2): a deeper, wider shadow than the other floating surfaces, and a firmer one close under it, so it
+     floats clearly over the content. Its top edge is as the other surfaces' in light, brighter in dark (below) */
+  --g-tab-drop: 0 14px 40px rgba(30,40,70,.26), 0 3px 10px rgba(30,40,70,.12);
+  --g-tab-hi: var(--g-hi); --g-tab-edge: var(--g-ctl-edge); --g-tab-top: var(--g-ctl-edge);
   --g-blur: blur(22px) saturate(180%);
 }
 /* Dark, as the Appearance setting chooses */
@@ -47,6 +51,11 @@ html:root[data-glass] {
     --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
     --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
     --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
+    /* In dark a shadow barely shows against the dark page, so the tab bar's top edge is lit brighter too (1.29.2): a stronger
+       highlight along its top inside, and a lighter outline, lightest along the top */
+    --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
+    --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 1px rgba(255,255,255,.06);
+    --g-tab-edge: rgba(255,255,255,.22); --g-tab-top: rgba(255,255,255,.3);
   }
 }
 html:root[data-glass][data-theme="dark"] {
@@ -64,6 +73,11 @@ html:root[data-glass][data-theme="dark"] {
   --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
   --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
   --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
+  /* In dark a shadow barely shows against the dark page, so the tab bar's top edge is lit brighter too (1.29.2): a stronger
+     highlight along its top inside, and a lighter outline, lightest along the top */
+  --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
+  --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 1px rgba(255,255,255,.06);
+  --g-tab-edge: rgba(255,255,255,.22); --g-tab-top: rgba(255,255,255,.3);
 }
 /* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
@@ -102,7 +116,8 @@ html:root[data-glass] body { overflow-x: clip; }
 html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);
   width: min(calc(100% - 28px), 452px); border-radius: 999px; padding: 6px; z-index: 6; }
 html:root[data-glass] .tabs button { padding: 6px 0; border-radius: 999px; }
-html:root[data-glass] .tabs { border-color: var(--g-ctl-edge); }
+/* The tab bar floats higher than the other floating surfaces (1.29.2): a deeper shadow, and in dark a brighter top edge */
+html:root[data-glass] .tabs { border-color: var(--g-tab-edge); border-top-color: var(--g-tab-top); box-shadow: var(--g-tab-hi), var(--g-tab-drop); }
 html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi), var(--g-thumb-drop); }
 html:root[data-glass] .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
 html:root[data-glass] .undo-bar { bottom: calc(env(safe-area-inset-bottom) + 86px); border-radius: 999px; color: var(--text); padding-left: 18px; }
