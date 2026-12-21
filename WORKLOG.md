@@ -5541,3 +5541,4 @@ Last updated: 21 December 2026
 - Updated Specification 4.12, Architecture decision 50, Test Plan M-85, the changelog and the Expense Flow version. Application Screens drawing 9.6 shows light only, so it doesn't change.
 - Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. On the demo account in Chrome's engine at phone size, the dark tab bar drew the 22% highlight, the 18% outline and the deeper shadow, and light's matched 1.29.3. Not checked in Safari's engine or on an iPhone. No expenses were created.
 - Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
+- **Confirmed (21 December 2026):** after the deploy, the owner checked on their phone that the dark Glass tab bar's rim is back to how it was before 1.29.2, with its deeper shadow kept.
