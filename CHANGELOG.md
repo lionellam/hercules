@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.29.3 — 21 December 2026
+
+**Improved**
+
+- In the Glass Theme in dark, the tab bar's bright top edge is softer, so it sits more quietly, as it does in light. Its shadow is unchanged.
+
+---
+
 ## 1.29.2 — 21 December 2026
 
 **Improved**

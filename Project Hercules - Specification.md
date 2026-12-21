@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.73 · Draft
+Version 1.74 · Draft
 Last Reviewed: 20 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -183,6 +183,7 @@ Produced with AI Assistance (Claude Code)
 | 1.71 | 2026-12-20 | Lionel Lam | Section 4.3: the empty date field says **Choose a date** and has the app's calendar icon, and its button is named **Filter** (1.29.1) |
 | 1.72 | 2026-12-20 | Lionel Lam | Integrity check: Section 4.3 says another month loads when filtering by a date, not when choosing one |
 | 1.73 | 2026-12-21 | Lionel Lam | Glass Theme: the tab bar has a deeper shadow, so it floats clearly over the content, and in dark a brighter top edge (Section 4.12) (1.29.2) |
+| 1.74 | 2026-12-21 | Lionel Lam | Glass Theme: in dark, the tab bar's brighter top edge is softer, closer to light's (Section 4.12) (1.29.3) |
 
 ---
 
@@ -574,7 +575,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 |---|---|
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
-| Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline and a deeper shadow than the other floating surfaces, so it clearly floats over the content; in dark, its top edge is lit a little brighter. The current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
+| Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline and a deeper shadow than the other floating surfaces, so it clearly floats over the content; in dark, its top edge is lit a little brighter, though kept soft so the bar looks much as it does in light. The current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
 | Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); each card has a soft shadow all round, in light and dark: Log's Today and Today by category, Summary's cards, the groups on Settings and Categories & budgets, and the Currency and Experimental features lists; on History, each day is a card with the same shadow. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |

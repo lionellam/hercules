@@ -52,10 +52,10 @@ html:root[data-glass] {
     --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
     --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
     /* In dark a shadow barely shows against the dark page, so the tab bar's top edge is lit brighter too (1.29.2): a stronger
-       highlight along its top inside, and a lighter outline, lightest along the top */
+       highlight along its top inside, and a lighter outline, lightest along the top; softened in 1.29.3, as it stood out too much next to light's quieter rim */
     --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
-    --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 1px rgba(255,255,255,.06);
-    --g-tab-edge: rgba(255,255,255,.22); --g-tab-top: rgba(255,255,255,.3);
+    --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.26), inset 0 -1px 1px rgba(255,255,255,.06);
+    --g-tab-edge: rgba(255,255,255,.19); --g-tab-top: rgba(255,255,255,.22);
   }
 }
 html:root[data-glass][data-theme="dark"] {
@@ -74,10 +74,10 @@ html:root[data-glass][data-theme="dark"] {
   --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
   --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
   /* In dark a shadow barely shows against the dark page, so the tab bar's top edge is lit brighter too (1.29.2): a stronger
-     highlight along its top inside, and a lighter outline, lightest along the top */
+     highlight along its top inside, and a lighter outline, lightest along the top; softened in 1.29.3, as it stood out too much next to light's quieter rim */
   --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
-  --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 1px rgba(255,255,255,.06);
-  --g-tab-edge: rgba(255,255,255,.22); --g-tab-top: rgba(255,255,255,.3);
+  --g-tab-hi: inset 0 1px 0 rgba(255,255,255,.26), inset 0 -1px 1px rgba(255,255,255,.06);
+  --g-tab-edge: rgba(255,255,255,.19); --g-tab-top: rgba(255,255,255,.22);
 }
 /* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {

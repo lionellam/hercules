@@ -5524,3 +5524,11 @@ Last updated: 21 December 2026
 - Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. Checked on the demo account in Chrome's engine at phone size: Log and History in light and dark, where the tab bar's drawn shadow and edges matched the chosen values. With Glass off, the classic tab bar has no shadow, as before. Not checked in Safari's engine or on an iPhone. No expenses were created.
 - Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
 - **Confirmed (21 December 2026):** after the deploy, the owner checked on their phone that the Glass Theme's tab bar floats with its deeper shadow, in light and dark, with the brighter top edge in dark.
+
+## 21 December 2026 — 1.29.3: a softer tab bar rim in dark Glass
+
+- On their phone, the owner found 1.29.2's brighter tab bar rim in dark Glass too jarring next to light, where the rim is as quiet as the other floating surfaces'. Mockups in `design/glass-tab-bar-rim-mockups.html` showed dark with today's rim, a little softer (A), softer (B) and the rim from before 1.29.2, with light beside them for comparison. I first suggested A; once the owner explained the reason, I suggested B, and the owner chose B.
+- In dark, the highlight inside the top edge is white at 26% (was 34%), the outline 19% (was 22%) and 22% along the top (was 30%). The deeper shadow from 1.29.2 is unchanged, and light is unchanged.
+- Updated Specification 4.12, Architecture decision 50, Test Plan M-85, the changelog and the Expense Flow version. Application Screens drawing 9.6 shows Glass in light only, so it doesn't change.
+- Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. On the demo account in Chrome's engine at phone size, the tab bar's drawn rim and shadow matched the chosen values in dark, and light's matched 1.29.2. Not checked in Safari's engine or on an iPhone. No expenses were created.
+- Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
