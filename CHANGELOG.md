@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.29.4 — 21 December 2026
+
+**Changed**
+
+- In the Glass Theme in dark, the tab bar no longer has a brighter top edge: its edge is the same as the other floating panels', as in light. It keeps the deeper shadow from 1.29.2.
+
+---
+
 ## 1.29.3 — 21 December 2026
 
 **Improved**

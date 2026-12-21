@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glass Theme · the dark tab bar with no bright rim</title>
+<style>
+  body { margin: 0; padding: 32px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; background: #e9eaee; color: #111; -webkit-font-smoothing: antialiased; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .lede { font-size: 14px; color: #555; max-width: 980px; margin: 0 0 22px; line-height: 1.55; }
+  .row { display: grid; grid-template-columns: repeat(4, 300px); gap: 18px; margin-bottom: 22px; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+  .cap span { font-weight: 400; color: #555; }
+
+  /* Glass Theme values, as in web/app/glass.css */
+  .light { --g-base: #f4f5f8; --text: #111; --muted: rgba(17,17,17,.6); --line: rgba(0,0,0,.08); --g-tint: #0a64e0;
+    --g-backdrop: radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
+                  radial-gradient(60% 40% at 30% 85%, #c9f2df 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #ffe7b8 0%, transparent 70%);
+    --g-float: rgba(255,255,255,.32); --g-card: rgba(255,255,255,.4); --g-thumb: rgba(255,255,255,.8); --g-edge: rgba(255,255,255,.7); --g-ctl-edge: rgba(30,40,70,.16);
+    --g-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.12);
+    --card-drop: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08);
+    --now: 0 8px 24px rgba(30,40,70,.13);
+    --a: 0 10px 30px rgba(30,40,70,.2), 0 2px 6px rgba(30,40,70,.08);
+    --b: 0 14px 40px rgba(30,40,70,.26), 0 3px 10px rgba(30,40,70,.12);
+    --c: 0 20px 52px -6px rgba(30,40,70,.34), 0 4px 12px rgba(30,40,70,.14); }
+  .dark { --g-base: #0d0e12; --text: #f2f2f4; --muted: rgba(242,242,244,.62); --line: rgba(255,255,255,.09); --g-tint: #6fb0ff;
+    --g-backdrop: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                  radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%);
+    --g-float: rgba(38,40,50,.34); --g-card: rgba(38,40,50,.42); --g-thumb: rgba(255,255,255,.18); --g-edge: rgba(255,255,255,.16); --g-ctl-edge: rgba(255,255,255,.18);
+    --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+    --card-drop: 0 4px 16px rgba(0,0,0,.4);
+    --now: 0 10px 28px rgba(0,0,0,.45);
+    --a: 0 12px 34px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35);
+    --b: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
+    --c: 0 22px 56px -6px rgba(0,0,0,.75), 0 4px 12px rgba(0,0,0,.5); }
+
+  /* The bottom of the Log screen, at its real size; the tab bar sits 44px up, as on an iPhone (10px above the home indicator area) */
+  .phone { position: relative; height: 380px; border-radius: 22px; overflow: hidden; background: var(--g-backdrop), var(--g-base); color: var(--text); font-size: 13px; }
+  .list { padding: 14px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--g-card); border: 1px solid var(--g-edge); border-radius: 16px; box-shadow: var(--g-hi), var(--card-drop); padding: 11px 14px; display: flex; justify-content: space-between; }
+  .card b { font-weight: 600; } .card small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .tabs { position: absolute; left: 50%; transform: translateX(-50%); bottom: 44px; width: calc(100% - 28px); display: flex; padding: 6px; border-radius: 999px;
+          -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); background: var(--g-float); border: 1px solid var(--g-ctl-edge); }
+  .tabs span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 999px; font-size: 10px; color: var(--muted); }
+  .tabs span.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi), var(--g-thumb-drop); }
+  .tabs svg { width: 20px; height: 20px; }
+  .now .tabs { box-shadow: var(--g-hi), var(--now); }
+  .a .tabs { box-shadow: var(--g-hi), var(--a); }
+  .b .tabs { box-shadow: var(--g-hi), var(--b); }
+  .c .tabs { box-shadow: var(--g-hi), var(--c); }
+  /* Dark only: shadow B, with a brighter top edge (a stronger highlight along the inside top, and a lighter outline) */
+  .e0 .tabs { box-shadow: var(--g-hi), var(--b); }
+  .e1 .tabs { box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 1px rgba(255,255,255,.06), var(--b); border-color: rgba(255,255,255,.22); border-top-color: rgba(255,255,255,.3); }
+  .e2 .tabs { box-shadow: inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 1px rgba(255,255,255,.08), var(--b); border-color: rgba(255,255,255,.26); border-top-color: rgba(255,255,255,.4); }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  .note { font-size: 13px; color: #444; max-width: 1240px; line-height: 1.6; padding-left: 18px; }
+  .note li { margin-bottom: 4px; }
+  /* Dark only, all with the 1.29.2 shadow: the tab bar's rim */
+  .n0 .tabs { box-shadow: inset 0 1px 0 rgba(255,255,255,.26), inset 0 -1px 1px rgba(255,255,255,.06), var(--b); border-color: rgba(255,255,255,.19); border-top-color: rgba(255,255,255,.22); }
+  .n1 .tabs { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06), var(--b); border-color: rgba(255,255,255,.18); }
+  .n2 .tabs { box-shadow: var(--b); border-color: rgba(255,255,255,.08); }
+  .n3 .tabs { box-shadow: var(--b); border-color: transparent; }
+  .row { grid-template-columns: repeat(5, 236px); }
+  .rl .tabs { box-shadow: var(--g-hi), var(--b); }
+</style>
+</head>
+<body>
+<h1>Glass Theme · the dark tab bar with no bright rim</h1>
+<p class="lede">The bottom of the Log screen in dark, with the list scrolled under the tab bar. All keep the deeper shadow from 1.29.2; only the tab bar's rim changes. Light, on the right, is as it is now: its tab bar has the same quiet rim as the other floating surfaces and stands out by its shadow.</p>
+<div class="row" id="rims"></div>
+<ul class="note">
+  <li><b>Now (1.29.3):</b> the softer bright rim: a highlight inside the top edge at 26% white, the outline 19%, 22% along the top.</li>
+  <li><b>A · Like the other surfaces:</b> the rim the Undo bar and the cards that slide up have: highlight 22%, outline 18% all round. This is how light treats its tab bar, and how dark looked before 1.29.2, with the deeper shadow kept.</li>
+  <li><b>B · No highlight, faint outline:</b> no line of light along the top, and only a faint outline (8%) so the bar's shape still shows. Only the shadow lifts it.</li>
+  <li><b>C · No rim at all:</b> no highlight and no outline: only the glass and its shadow.</li>
+</ul>
+<script>
+  const ic = {
+    log: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    sum: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    his: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+  };
+  const items = [['Lunch at hawker centre','Food','S$6.50'],['Grab to office','Transport','S$14.20'],['Coffee','Food','S$5.80'],['Groceries','Household','S$42.10'],['Movie tickets','Entertainment','S$27.00'],['Dinner','Food','S$18.40']];
+  const phone = (cls) => `<div class="phone ${cls}"><div class="list">${items.map(([a,c,p]) => `<div class="card"><div><b>${a}</b><small>${c}</small></div><b>${p}</b></div>`).join('')}</div>
+    <div class="tabs"><span class="on">${ic.log}Log</span><span>${ic.sum}Summary</span><span>${ic.his}History</span><span>${ic.set}Settings</span></div></div>`;
+  document.getElementById('rims').innerHTML = [['n0','Now','1.29.3'],['n1','A','Like the other surfaces'],['n2','B','No highlight, faint outline'],['n3','C','No rim at all']]
+    .map(([k,t,s]) => `<div><p class="cap">${t} <span>· ${s} · Dark</span></p><div class="dark">${phone(k)}</div></div>`).join('')
+    + `<div><p class="cap">Light <span>· as now, for comparison</span></p><div class="light">${phone('rl')}</div></div>`;
+</script>
+</body>
+</html>

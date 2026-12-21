@@ -5533,3 +5533,11 @@ Last updated: 21 December 2026
 - Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. On the demo account in Chrome's engine at phone size, the tab bar's drawn rim and shadow matched the chosen values in dark, and light's matched 1.29.2. Not checked in Safari's engine or on an iPhone. No expenses were created.
 - Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
 - **Confirmed (21 December 2026):** after the deploy, the owner checked on their phone that the dark Glass tab bar's rim is softer, closer to light's, with its shadow unchanged.
+
+## 21 December 2026 — 1.29.4: the dark Glass tab bar's rim back to before 1.29.2
+
+- The owner asked to try the dark tab bar without the bright rim, relying on its shadow as light does. Mockups in `design/glass-tab-bar-no-rim-mockups.html` showed 1.29.3's rim, the rim from before 1.29.2 (A, the same as the other floating surfaces), no highlight with a faint outline (B) and no rim (C), with light for comparison. The owner chose to go back to the rim from before 1.29.2, keeping the deeper shadow (A).
+- The dark tab bar's own highlight and outline are gone, so it takes the other floating surfaces' rim, as in light: the highlight inside the top edge white at 22%, the outline 18% all round. Its deeper shadow from 1.29.2 stays. Light is unchanged.
+- Updated Specification 4.12, Architecture decision 50, Test Plan M-85, the changelog and the Expense Flow version. Application Screens drawing 9.6 shows light only, so it doesn't change.
+- Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. On the demo account in Chrome's engine at phone size, the dark tab bar drew the 22% highlight, the 18% outline and the deeper shadow, and light's matched 1.29.3. Not checked in Safari's engine or on an iPhone. No expenses were created.
+- Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
