@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.0 — 22 December 2026
+
+**New**
+
+- **Interactive Spending Breakdown** (experimental, Settings → Experimental features): the pie chart on Summary becomes a doughnut you can tap. Choose a category, on the chart or in its list, to see how many expenses it has, the average and largest, the days you spent, and its three largest expenses. You can also open **Everything else** to see the categories inside it.
+
+---
+
 ## 1.30.2 — 22 December 2026
 
 **Changes**

@@ -48,6 +48,12 @@ const FEATURES = [
     name: "Expanded Category Details",
     description: "Open a category's chart and figures in a larger view.",
   },
+  // Architecture decision 68: Summary's pie chart as a doughnut that can be tapped (components/spend-breakdown.tsx)
+  {
+    id: "spend-breakdown",
+    name: "Interactive Spending Breakdown",
+    description: "Tap the spending chart for category details and largest expenses.",
+  },
 ] as const satisfies readonly Feature[];
 
 // Only the ids of listed features and themes, so a mistyped one, or a check left behind after a feature is removed, fails the

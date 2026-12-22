@@ -1,25 +1,19 @@
 "use client";
 
+import { groupRows, sharePercent } from "@/lib/spend-share";
 import type { SummaryRow } from "@/lib/types";
 import { useMoney } from "./currency";
 
-const MAX_SLICES = 6;
-
-// Expects rows sorted largest first; beyond six slices, the smallest are grouped so each stays readable
+// Expects rows sorted largest first
 export default function SpendPie({ rows }: { rows: SummaryRow[] }) {
   const money = useMoney();
   const total = rows.reduce((s, r) => s + r.total, 0);
-  const shown = rows.length > MAX_SLICES ? rows.slice(0, MAX_SLICES - 1) : rows;
-  const rest = rows.slice(shown.length);
+  const { shown, rest } = groupRows(rows);
   const slices = shown.map((r, i) => ({ name: r.category, total: r.total, color: `var(--pie-${i + 1})` }));
   if (rest.length) {
     slices.push({ name: `Everything else (${rest.length})`, total: rest.reduce((s, r) => s + r.total, 0), color: "var(--pie-rest)" });
   }
-  const percent = (value: number) => {
-    const p = (value / total) * 100;
-    if (p < 1) return "<1%";
-    return p > 99 && p < 100 ? ">99%" : `${Math.round(p)}%`;
-  };
+  const percent = (value: number) => sharePercent(value, total);
   const point = (fraction: number) => {
     const angle = 2 * Math.PI * fraction;
     return `${50 + 50 * Math.sin(angle)} ${50 - 50 * Math.cos(angle)}`;

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.68 · Draft
+Version 2.69 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -179,6 +179,7 @@ Produced with AI Assistance (Claude Code)
 | 2.66 | 2026-12-22 | Lionel Lam | New section W: the experimental Expanded Category Details (1.30.0) |
 | 2.67 | 2026-12-22 | Lionel Lam | W-04: the column headings look like the rest of the card (1.30.1) |
 | 2.68 | 2026-12-22 | Lionel Lam | J-12 and W-03: card headings show the year (1.30.2) |
+| 2.69 | 2026-12-22 | Lionel Lam | New Section X: the experimental Interactive Spending Breakdown (1.31.0) |
 
 ---
 
@@ -769,6 +770,29 @@ On the demo account, at tablet width or in a wide window, with **Expanded Catego
 | W-10 | Phones | With the switch on, open a budgeted category on a phone, upright and sideways | No **Expand** button; Summary looks and works as usual |
 | W-11 | Themes | Open the large card with each theme, in Light and Dark, and with Reduce Motion on | It looks like the theme's other cards, with every label readable. With Reduce Motion it only fades |
 | W-12 | Switched off | Switch it off and open a category on Summary | No **Expand** button. The category, chart and Daily figures look and work as in Section J |
+
+---
+
+### X. Interactive Spending Breakdown (Experimental)
+
+On the demo account with **Interactive Spending Breakdown** switched on (Settings → Experimental features). Use `[TEST]` expenses in more than six categories this month and in some last month, with at least three in one category and two or more in one of the small categories.
+
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| X-01 | The switch | Open Settings → Experimental features | **Interactive Spending Breakdown** ("Tap the spending chart for category details and largest expenses.") is listed after Expanded Category Details and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
+| X-02 | The doughnut | On Summary, look under **Share of spend** | A ring chart with the month's total in its centre, and under it one entry per slice with colour, name, amount and percentage. There are up to six, the last being "Everything else (n)" when there are more than six categories. The amounts add up to the total |
+| X-03 | Selecting | Tap a slice; tap another category's entry; tap that entry again; select one and press **Escape** | The chosen slice grows and the others fade, its entry is outlined and bold, and the centre shows its name, amount and share of the month. Only one is chosen at a time. A second tap, or Escape, clears it and the details go |
+| X-04 | Details | Select a category; check its figures against History for that month | Transactions, average, largest, days with spending (of the days so far this month) and up to three largest expenses, largest first with date, amount and share, all match. A category with one expense lists one |
+| X-05 | Future date | Save a `[TEST]` expense dated later this month in the selected category | It counts in the total and Transactions; Days with spending doesn't count it |
+| X-06 | Everything else | Select "Everything else"; tap **Explore constituent categories** | The details cover the whole group, naming the category of each large expense. Exploring shows a ring of just those categories, the group's total and share of the month in the centre, percentages of the group and the note that says so. The amounts add up to the group's total |
+| X-07 | Inside the group and back | Select a category inside; then tap **All spending** | Its centre shows its share of the group and of the month, and its details say "in Everything else". **All spending** returns to the whole month with "Everything else" selected |
+| X-08 | Last month | Switch to last month with something selected | Nothing is selected, and the chart, list and total are last month's. Days with spending is of the whole month |
+| X-09 | Offline | Without opening History first, go offline and switch to last month | The card says it couldn't load your expenses (or that you're offline), not an empty chart; back online it loads |
+| X-10 | Sizes | Look at phone width, tablet width (upright and sideways) and in a wide window, with long category names | Chart, list and details read clearly with nothing cut off. The details are below the list; on the wider sizes the card stays beside the categories |
+| X-11 | Keyboard and screen reader | Move through the card with **Tab** and press Enter on entries, Explore and All spending; try VoiceOver | Each can be reached and shows where focus is; a chosen entry is announced as pressed and the centre's words are read. Exploring puts focus on **All spending**, returning puts it on "Everything else" |
+| X-12 | Themes | Look at the card with each theme, in Light and Dark, and with Reduce Motion on | It suits the theme, everything is readable and the choice is clear. With Reduce Motion the change is immediate |
+| X-13 **[Phone]** | Touch | On a phone, tap slices and entries | Each tap selects or clears the one tapped, and the page doesn't jump |
+| X-14 | Switched off | Switch it off and look at Summary, this month and last | The pie chart and its list, as in H-08 |
 
 ---
 

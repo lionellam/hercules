@@ -8,6 +8,8 @@ import type { Category, Expense, SummaryRow } from "@/lib/types";
 import { DayCard } from "../day-card";
 import { BurnUp, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
+// Experiment: spend-breakdown
+import SpendBreakdown from "../spend-breakdown";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
 import { LoadFailed, NoFigure } from "../load-failed";
 import { SkeletonBar, SkeletonCategories, SlowNote } from "../loading";
@@ -55,6 +57,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const detailsOn = useExperiment("category-details");
   const detailsWindow = useDetailsWindow();
   const canExpand = detailsOn && detailsWindow;
+  // Experiment: spend-breakdown
+  const breakdownOn = useExperiment("spend-breakdown");
   const shareMode = useSyncExternalStore(noSubscribe, sharesFiles, () => false);
   const month = monthKey(offset);
   const isCurrent = offset === 0;
@@ -401,7 +405,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
         </div>
         {spentRows && spentRows.length > 0 && (
           <div>
-            <SpendPie rows={spentRows} />
+            {/* Experiment: spend-breakdown. The month as its key clears the selection on a change of month */}
+            {breakdownOn ? <SpendBreakdown key={month} cache={cache} month={month} online={online} /> : <SpendPie rows={spentRows} />}
           </div>
         )}
       </div>

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.79 · Draft
+Version 1.80 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -189,6 +189,7 @@ Produced with AI Assistance (Claude Code)
 | 1.77 | 2026-12-22 | Lionel Lam | New Section 4.21: the experimental Expanded Category Details, a large card for a category's chart and Daily figures on tablets and computers; listed in Section 4.7 (1.30.0) |
 | 1.78 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's column headings have no background of their own (1.30.1) |
 | 1.79 | 2026-12-22 | Lionel Lam | The day card and the large card show the year in their headings (1.30.2) |
+| 1.80 | 2026-12-22 | Lionel Lam | New Section 4.22: the experimental Interactive Spending Breakdown; Sections 4.7 and 4.16 mention it (1.31.0) |
 
 ---
 
@@ -418,6 +419,7 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen after every save or edit into a category that's at 75% of today's budget or more, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
   - **Log Screen Tabs** ("Show today's expenses and categories under separate tabs."): when on, the Log screen shows today's expenses or today by category, one at a time, under two tabs (Section 4.20). It takes effect straight away, and can be on with any theme.
   - **Expanded Category Details** ("Open a category's chart and figures in a larger view."): when on, on tablets and computers an open category on Summary has an **Expand** button that shows its chart and daily figures in a large card (Section 4.21). It takes effect straight away, and can be on with any theme.
+  - **Interactive Spending Breakdown** ("Tap the spending chart for category details and largest expenses."): when on, the pie chart on Summary is a doughnut chart that can be tapped for a category's details and largest expenses (Section 4.22). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
@@ -714,7 +716,7 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 
 ### 4.16 History and Summary
 
-**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table; tapping a day in the table opens a card of that category's expenses on that date (Section 4.1). Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)".
+**Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table; tapping a day in the table opens a card of that category's expenses on that date (Section 4.1). Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)". With **Interactive Spending Breakdown** turned on, this is a doughnut chart that can be tapped (Section 4.22).
 
 **Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field and a **Filters** row sit below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
 
@@ -859,6 +861,28 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 - **Keyboard and screen readers:** focus moves into the card, the page behind can't be reached while it's open, and on closing focus returns to **Expand**. The card is named by its heading.
 - **Movement:** it grows and fades in and out as the other cards do on wider screens (Section 4.2), and only fades with Reduce Motion on.
 - **Switched off:** there is no **Expand** button, and Summary looks and works as described elsewhere.
+
+### 4.22 Interactive Spending Breakdown (Experimental)
+
+With **Interactive Spending Breakdown** turned on, the pie chart under **Share of spend** on Summary becomes a doughnut chart that can be tapped, to go from the month's make-up to a category, its spending and its largest expenses. Everything stays on Summary. It doesn't depend on any other experimental feature.
+
+- **The chart:** one slice for each category shown, with the grouping, order and colours of the pie chart (Section 4.16): up to six slices, the smallest grouped as "Everything else" beyond six categories. Its centre reads "Total in [month]" with the month's total.
+- **The list:** under the chart, one entry per slice, with its colour, name, amount and percentage. The whole entry can be tapped. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
+- **Selecting:** tap a slice or its entry. The slice grows a little and the others fade; the entry is outlined and bold, with a larger colour mark; and the centre shows the name, amount and percentage of the month ("20% of December"). Only one is selected at a time. Tapping it again, or pressing Escape, clears it. With a pointer, a slice brightens and an entry is shaded on hover. Slices keep their angles.
+- **Details** (below the list), headed with the category and month:
+  - **Transactions:** how many expenses.
+  - **Average transaction:** their total divided by the number, to the cent.
+  - **Largest transaction**.
+  - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and the transactions, but not in the days.
+  - **Largest expenses:** up to three, largest first, each with its merchant (or the text typed, if it has none), date, amount, share of the category and a thin bar of that share. Equal amounts: the later date first, then the one logged later. For viewing only.
+- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories.
+- **Inside "Everything else":** the heading is **Everything else**, with **All spending** to go back and a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month, and its details are headed "… · in Everything else". **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
+- **Which figures:** all come from the month's saved expenses in the default currency (Section 4.6), the same ones for the chart, list and details, so they agree. Last month's expenses are loaded when last month is shown; meanwhile there is a placeholder, and if they can't be loaded, "Couldn't load your expenses" with **Try again** (Section 4.17).
+- **Changing month** or leaving Summary clears the selection.
+- **Size:** on every device the chart sits above the list, and the details below it. On a phone the details can start below the screen; the centre of the chart shows the amount and percentage at once. A large amount in the centre is drawn smaller to fit.
+- **Keyboard and screen readers:** the entries, **Explore constituent categories** and **All spending** are buttons; a selected entry is announced as pressed, and the new centre is read out. The slices are for pointing and touch only. Focus moves to **All spending** on exploring, and back to "Everything else" on return.
+- **Movement:** the other slices fade quickly; with Reduce Motion on, the change is immediate.
+- **Switched off:** Summary shows the pie chart of Section 4.16. The switch changes no saved data, total, budget or CSV file.
 
 ## 5. Data Model (Draft)
 
