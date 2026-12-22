@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.1 — 22 December 2026
+
+**Changes**
+
+- **Interactive Spending Breakdown** (experimental) now looks more like the rest of the app: its bars follow your theme, amounts in lists have no currency sign, the details slide open, and **All spending** sits below the list of categories.
+
+---
+
 ## 1.31.0 — 22 December 2026
 
 **New**

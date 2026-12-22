@@ -5615,3 +5615,15 @@ Last updated: 22 December 2026
 - **Not checked:** Safari, a real phone, VoiceOver, Reduce Motion, and going offline for real.
 - Clean-up: deleted the 21 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out as before, removed the saved switches, stopped the local app and database, and removed the temporary dev server setting (`.claude/launch.json`).
 - **Confirmed (22 December 2026):** after the deploy, the owner checked Interactive Spending Breakdown on their phone and confirmed it.
+
+## 22 December 2026 — 1.31.1: the spending breakdown, made consistent with the app
+
+- The owner asked where the new card differed from the rest of the app, then for mockups of the fixes, current beside proposed: `design/spend-breakdown-consistency-mockups.html`.
+- **Options and the owner's choices:** the proposal also replaced **← All spending** with a "‹ All spending" link and **Explore constituent categories** with a quiet row. The owner kept both buttons, and had **All spending** moved to the centre below the list. The rest was taken: the app's own budget bars (so each theme draws them), no currency sign on amounts in rows, "Expenses / Average / Largest", the chosen entry shaded like an open category with no outline, larger expense rows with dividers, a matching small heading, weekday dates, and details that slide open with bars that fill.
+- With the button now at the bottom, exploring puts keyboard focus on the first category instead.
+- Specification 1.81, Test Plan 2.70 (new X-15), changelog and the Expense Flow version. `CLAUDE.md` now lists this feature's code under Experimental features, which it had been missing.
+- The change is inside the card and its `.ib` styles, so the switched-off view is untouched: no other file of the app changed, and no rule outside `.ib` in the styles.
+- Tests: `npm test` 41 of 41 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded. On the demo account at phone width: selecting, switching without the details sliding again, exploring and back, focus in both directions; the chosen entry and bar in the classic look and all five themes, light and dark, with no sideways overflow of the page.
+- **Not checked:** Safari, a real phone, VoiceOver, Reduce Motion, and wide windows.
+- Clean-up: deleted the 13 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, stopped the local app and database, and removed the temporary dev server setting.
+

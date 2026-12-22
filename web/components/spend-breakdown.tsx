@@ -3,8 +3,8 @@
 // Experiment: spend-breakdown. Interactive Spending Breakdown (Specification 4.22, Architecture decision 68): Summary's Share
 // of spend as a doughnut and a list that can be tapped. Used only while its switch is on
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { expensesUrl, hasFailed, useCached, type ApiCache } from "@/lib/client";
-import { dayMonth, daysInMonth, localToday, monthKey, monthLabel } from "@/lib/dates";
+import { expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
+import { dayLabel, daysInMonth, localToday, monthKey, monthLabel } from "@/lib/dates";
 import { cents, paceRows } from "@/lib/pace";
 import { breakdown, REST_KEY, ringPath, sliceStats, type BreakdownSlice } from "@/lib/spend-breakdown";
 import { sharePercent } from "@/lib/spend-share";
@@ -19,7 +19,9 @@ const colour = (s: BreakdownSlice, i: number) =>
 
 export default function SpendBreakdown({ cache, month, online }: { cache: ApiCache; month: string; online: boolean }) {
   const format = useMoney();
+  // With its sign in the chart's centre and in words read out; rows show the number alone, as the app's lists do
   const money = (c: number) => format(c / 100);
+  const amount = (c: number) => fmt(c / 100);
   const home = useHomeCurrency();
   // This month's list is the one Summary already holds; last month's is loaded when shown
   const url = expensesUrl(month);
@@ -28,9 +30,9 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
   const [exploring, setExploring] = useState(false);
   // Read out only after the person has done something, not as the screen opens
   const [touched, setTouched] = useState(false);
-  const back = useRef<HTMLButtonElement>(null);
+  const firstEntry = useRef<HTMLButtonElement>(null);
   const restEntry = useRef<HTMLButtonElement>(null);
-  const focusNext = useRef<"back" | "rest" | null>(null);
+  const focusNext = useRef<"first" | "rest" | null>(null);
   const centre = useRef<HTMLDivElement>(null);
   const [spoken, setSpoken] = useState("");
 
@@ -51,7 +53,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
     setTouched(true);
     setExploring(true);
     setSelected(null);
-    focusNext.current = "back";
+    focusNext.current = "first";
   }
   function allSpending() {
     setTouched(true);
@@ -78,7 +80,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
   }, [escapable]);
 
   useEffect(() => {
-    const to = focusNext.current === "back" ? back.current : focusNext.current === "rest" ? restEntry.current : null;
+    const to = focusNext.current === "first" ? firstEntry.current : focusNext.current === "rest" ? restEntry.current : null;
     focusNext.current = null;
     to?.focus({ preventScroll: true });
   }, [inside]);
@@ -121,23 +123,24 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
           {slice.name} <span>· {name}{inside ? " · in Everything else" : ""}</span>
         </h3>
         <dl className="ib-stats">
-          <div><dt>Transactions</dt><dd>{stats.count}</dd></div>
-          <div><dt>Average transaction</dt><dd>{money(stats.average)}</dd></div>
-          <div><dt>Largest transaction</dt><dd>{money(stats.largest)}</dd></div>
+          <div><dt>Expenses</dt><dd>{stats.count}</dd></div>
+          <div><dt>Average</dt><dd>{amount(stats.average)}</dd></div>
+          <div><dt>Largest</dt><dd>{amount(stats.largest)}</dd></div>
           <div><dt>Days with spending</dt><dd>{stats.days} of {lastDay}</dd></div>
         </dl>
-        <p className="ib-top-h">LARGEST EXPENSES</p>
-        <ol className="ib-top">
+        <p className="recent-h ib-top-h">LARGEST EXPENSES</p>
+        <ol className="log-category-items ib-top">
           {stats.top.map((e) => (
             <li key={e.id}>
               <div className="row">
                 <span className="what">{e.merchant || e.raw_input}</span>
-                <strong>{money(cents(e.amount))}</strong>
+                <strong>{amount(cents(e.amount))}</strong>
               </div>
               <div className="meta">
-                {dayMonth(e.date)} · {sharePercent(cents(e.amount), stats.total)} of {slice.group ? `this group · ${e.category}` : "category"}
+                {dayLabel(e.date)} · {sharePercent(cents(e.amount), stats.total)} of {slice.group ? `this group · ${e.category}` : "category"}
               </div>
-              <div className="ib-bar" aria-hidden="true"><i style={{ width: `${(cents(e.amount) / stats.total) * 100}%` }} /></div>
+              {/* The app's own bar, so each theme draws it its way */}
+              <div className="track" aria-hidden="true"><div className="fill" style={{ width: `${(cents(e.amount) / stats.total) * 100}%` }} /></div>
             </li>
           ))}
         </ol>
@@ -160,12 +163,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
           )
         ) : (
           <>
-            {inside && (
-              <>
-                <button ref={back} type="button" className="btn btn-ghost ib-back" onClick={allSpending}>← All spending</button>
-                <p className="ib-note">Percentages here are of Everything else, not the whole month.</p>
-              </>
-            )}
+            {inside && <p className="ib-note">Percentages here are of Everything else, not the whole month.</p>}
             <div className="ib-chart">
               <svg viewBox="0 0 100 100" aria-hidden="true" className={current ? "has-sel" : undefined}>
                 {slices.map((s, i) => (
@@ -215,7 +213,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                   <button
                     type="button"
                     className="leg"
-                    ref={s.group ? restEntry : undefined}
+                    ref={s.group ? restEntry : inside && i === 0 ? firstEntry : undefined}
                     aria-pressed={s === current}
                     aria-label={`${s.name}, ${money(s.total)}, ${share(s)} of ${inside ? "Everything else" : name}${s.group ? `, ${s.ids.length} categories` : ""}`}
                     onClick={() => select(s.key)}
@@ -223,14 +221,24 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                     <span className="swatch" style={{ background: colour(s, i) }} />
                     <span className="txt">
                       <span className="name">{s.name}{s.group && ` (${s.ids.length})`}</span>
-                      <span className="amt">{money(s.total)}</span>
+                      <span className="amt">{amount(s.total)}</span>
                     </span>
                     <span className="pct">{share(s)}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            {current && details(current)}
+            {inside && (
+              <div className="ib-backrow">
+                <button type="button" className="btn btn-ghost ib-back" onClick={allSpending}>← All spending</button>
+              </div>
+            )}
+            {/* Slides open when first shown; choosing another swaps what's inside. Keyed by level, so each opens afresh */}
+            {current && (
+              <div className="ib-open" key={inside ? "inside" : "month"}>
+                <div>{details(current)}</div>
+              </div>
+            )}
           </>
         )}
         <p className="visually-hidden" role="status">{spoken}</p>

@@ -444,7 +444,14 @@ textarea::placeholder { color: var(--muted); }
 .pie.ib ul, .pie.ib ol { list-style: none; margin: 0; padding: 0; min-width: 0; }
 .pie.ib li { display: block; padding: 0; }
 .ib .leg { display: flex; align-items: center; column-gap: 8px; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.ib .leg[aria-pressed="true"] { background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--text); font-weight: 700; }
+.ib .leg[aria-pressed="true"] { font-weight: 700; }
+/* A chosen entry is shaded as an open category is, in each theme */
+.pie.ib .leg[aria-pressed="true"] { background: var(--soft); }
+html:root[data-glossy] .pie.ib .leg[aria-pressed="true"] { background: #f3f7fd; }
+html:root[data-glass] .pie.ib .leg[aria-pressed="true"] { background: var(--g-control); }
+html:root[data-mono] .pie.ib .leg[aria-pressed="true"] { background: transparent; box-shadow: inset 0 0 0 1px var(--m-box); }
+html:root[data-redmond] .pie.ib .leg[aria-pressed="true"] { background: var(--d-field); border-radius: 0; box-shadow: var(--d-sunken); }
+html:root[data-metal] .pie.ib .leg[aria-pressed="true"] { background: var(--m-open); box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
 @media (hover: hover) { .ib .leg:hover { background: var(--soft); } .ib path.slice:hover { filter: brightness(1.1); } }
 .pie.ib .leg .swatch { width: 10px; height: 10px; margin: 0 2px; border-radius: 3px; }
 .pie.ib .leg[aria-pressed="true"] .swatch { width: 14px; height: 14px; margin: 0; }
@@ -454,8 +461,13 @@ textarea::placeholder { color: var(--muted); }
 .pie.ib .leg .pct { flex: none; min-width: 38px; text-align: right; font-weight: 400; }
 .ib button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .pie.ib .btn { background: var(--soft); color: var(--text); }
+.ib-backrow { display: flex; justify-content: center; margin-top: 12px; }
 .pie.ib .ib-back { font-size: 13px; padding: 0 14px; }
 .ib-note { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+/* The details slide open, as a category does. The margins keep focus outlines from being cut off */
+.ib-open { display: grid; grid-template-rows: 1fr; animation: ib-open 220ms ease; }
+.ib-open > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+@keyframes ib-open { from { grid-template-rows: 0fr; } }
 .ib-panel { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; min-width: 0; }
 .pie.ib .ib-panel .btn-wide { margin-bottom: 12px; font-size: 14px; }
 .ib-panel h3 { font-size: 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
@@ -464,15 +476,16 @@ textarea::placeholder { color: var(--muted); }
 .ib-stats > div { min-width: 0; }
 .ib-stats dt { font-size: 12px; color: var(--muted); }
 .ib-stats dd { margin-top: 1px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ib-top-h { font-size: 12px; color: var(--muted); font-weight: 600; margin: 14px 0 2px; }
-.pie.ib .ib-top li { padding: 7px 0; font-size: 13px; }
+.pie.ib .ib-top-h { margin: 18px 0 4px; }
+.pie.ib .ib-top li { display: block; padding: 10px 0; font-size: 15px; }
 .ib-top .row { display: flex; justify-content: space-between; gap: 12px; }
 .ib-top .what { min-width: 0; overflow-wrap: anywhere; }
 .ib-top strong { flex: none; font-variant-numeric: tabular-nums; }
-.ib-top .meta { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-.ib-bar { height: 4px; border-radius: 2px; background: var(--track); margin-top: 4px; overflow: hidden; }
-.ib-bar i { display: block; height: 100%; background: var(--bar); }
-@media (prefers-reduced-motion: reduce) { .ib path.slice { transition: none; } }
+.ib-top .meta { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.ib-top .track { margin-top: 6px; }
+.ib-top .fill { animation: ib-fill .6s cubic-bezier(.22,.8,.3,1); }
+@keyframes ib-fill { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .ib path.slice { transition: none; } .ib-open, .ib-top .fill { animation: none; } }
 
 /* Tab bar */
 .tabs { position: sticky; bottom: 0; display: flex; border-top: 1px solid var(--line); padding: 8px 0 calc(env(safe-area-inset-bottom) + 10px); background: var(--surface); }
