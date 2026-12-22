@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.78 · Draft
+Version 1.79 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -188,6 +188,7 @@ Produced with AI Assistance (Claude Code)
 | 1.76 | 2026-12-22 | Lionel Lam | The Log screen's example text changes each time the app is opened, from a list of 12 (Section 4, step 1) (1.29.5) |
 | 1.77 | 2026-12-22 | Lionel Lam | New Section 4.21: the experimental Expanded Category Details, a large card for a category's chart and Daily figures on tablets and computers; listed in Section 4.7 (1.30.0) |
 | 1.78 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's column headings have no background of their own (1.30.1) |
+| 1.79 | 2026-12-22 | Lionel Lam | The day card and the large card show the year in their headings (1.30.2) |
 
 ---
 
@@ -244,7 +245,7 @@ When a category opens, its top edge must stay at or below the bottom of the pinn
 
 **A day's expenses:** each day under **Daily figures** can be tapped anywhere along its row. Each date is underlined. Above a populated table, show “Tap a row to see that day’s expenses.” Use “Select” in place of “Tap” on wider screens with a mouse or trackpad. The hint stays inside the sliding panel. With a mouse or trackpad, the row under the pointer is lightly shaded; on a touch screen rows don't light up while scrolling. On every device, a tapped row lights up for a moment (half a second) as its card opens, then fades. The rows have 7 px of padding above and below, so they're easier to tap. Tapping one opens a card, for viewing only:
 
-- **Heading:** the category's name, then the date as it shows in the table, in bold: "Food & Dining · Wed, 4 Nov".
+- **Heading:** the category's name, then the date as it shows in the table with its year, in bold: "Food & Dining · Wed, 4 Nov 2026".
 - **List:** that category's expenses on that date in the default currency, laid out as the open categories on Log's Today by category: the merchant (or the typed text when there's no merchant) and the amount. A long list scrolls inside the card.
 - **Total:** below the list, matching the row's **Spent**. It isn't shown when there's only one expense.
 - **Closing:** **Close**, tapping outside the card or pressing Escape. Summary stays as it was, with the chart and table still open.
@@ -847,7 +848,7 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 - **Where it shows:** only in windows at least 768 pixels wide and more than 500 pixels tall (tablets and computers, not phones, held upright or sideways). Only this month's categories with a budget have a chart, so only they have the button.
 - **Opening:** an **Expand** button, with an arrows mark, at the right of the open category's **Daily figures** line.
 - **The card:** in the middle of the screen over a darkened Summary, as wide as the window less 24 pixels each side (at most 1120 pixels) and as tall as the window less 24 pixels above and below (at most 820 pixels). In each theme it looks like the other cards.
-  - **Heading:** the category's name and the month ("Food & Dining · December"), with **Close**.
+  - **Heading:** the category's name, the month and the year ("Food & Dining · December 2026"), with **Close**.
   - **Figures:** "Spent so far" with the number of expenses, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
   - **Chart:** the same burn-up chart, drawn at the card's size, so its labels stay a normal reading size. Pointing at it, touching it and the arrow keys work as on Summary.
   - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll; their column headings stay in view, with the card showing through them as it does through the rows.

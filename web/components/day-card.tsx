@@ -14,7 +14,7 @@ export function DayCard({ category, date, expenses, onClose }: { category: strin
   const close = () => leave(onClose);
   useEscape(close, !leaving);
   const card = useRef<HTMLDivElement>(null);
-  const title = `${category} · ${dayLabel(date)}`;
+  const title = `${category} · ${dayLabel(date)} ${date.slice(0, 4)}`;
 
   // Keyboards and screen readers move into the card, then back to the day it was opened from. The card itself takes the
   // focus, not Close, so a tap doesn't put an outline on the button

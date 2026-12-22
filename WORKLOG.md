@@ -5593,3 +5593,12 @@ Last updated: 22 December 2026
 - Tests on the demo account in Chrome's engine: headings transparent and lined up with their columns in the classic look and all five themes, light and dark; checked at 1024 × 768, 768 × 501 (with a wide scroll bar forced on) and 768 × 1024; a date still opens that day's card. **Not checked:** Safari, which matters here as the fix relies on CSS subgrid, a real iPad, or a screen reader.
 - Clean-up: deleted the test expenses added for this, restored the browser's theme and feature settings, signed the demo account out and took it off the allow-list, and stopped the local app and database.
 - **Confirmed (22 December 2026):** after the deploy, the owner checked the column headings and confirmed the fix.
+
+## 22 December 2026 — 1.30.2: the year on the two card headings
+
+- The owner asked for the year on the headings of the large category card and the day's card. The day's card also opens from Summary with Expanded Category Details switched off, so the owner was asked, and chose to show the year wherever it opens. So this is a deliberate change to the switched-off view, limited to that heading. Dates in the rows and elsewhere are unchanged.
+- No separate mockup: it's a wording change the owner gave from a screenshot.
+- Specification 1.79, Test Plan 2.68, changelog, the Expense Flow version, and the day card drawing on Application Screens and its copy in the user guide.
+- Tests: `npm test` 33 of 33 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded. On the demo account: "Groceries · December 2026" and "Groceries · Wed, 9 Dec 2026" at 1024 × 768, and the day's card from ordinary Summary at phone width, its heading on one line. **Not checked:** the themes or Safari.
+- Clean-up: deleted the one test expense, switched the feature off, signed the demo account out and took it off the allow-list, and stopped the local app and database.
+- **Slip:** the user guide's "Updated" date wasn't moved when the guide changed in 1.30.0, or at first in this version. Corrected to 22 December 2026. Lesson: change the date in the same edit as the guide.

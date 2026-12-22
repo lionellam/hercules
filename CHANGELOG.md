@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.30.2 — 22 December 2026
+
+**Changes**
+
+- The card of a day's expenses, opened from **Daily figures** on Summary, now shows the year in its heading, and so does the large card in **Expanded Category Details** (experimental).
+
+---
+
 ## 1.30.1 — 22 December 2026
 
 **Fixes**

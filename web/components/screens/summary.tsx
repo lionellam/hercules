@@ -410,7 +410,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       {editing && <CategorySheet category={editing} retired={[]} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />}
       {/* Experiment: category-details. Before the day's card, which opens on top of it */}
       {canExpand && detailsRow && detailsRow.budget != null && (
-        <CategoryDetails title={`${detailsRow.category} · ${monthLabel(month, { month: "long" })}`} covered={openDay != null} onClose={() => setDetailsId(null)}>
+        <CategoryDetails title={`${detailsRow.category} · ${monthLabel(month)}`} covered={openDay != null} onClose={() => setDetailsId(null)}>
           <div className="details-figures">
             <div className="cat-top">
               <span>

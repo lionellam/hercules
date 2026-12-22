@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.67 · Draft
+Version 2.68 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -178,6 +178,7 @@ Produced with AI Assistance (Claude Code)
 | 2.65 | 2026-12-22 | Lionel Lam | New B-36: the Log box's example text changes with each launch (1.29.5) |
 | 2.66 | 2026-12-22 | Lionel Lam | New section W: the experimental Expanded Category Details (1.30.0) |
 | 2.67 | 2026-12-22 | Lionel Lam | W-04: the column headings look like the rest of the card (1.30.1) |
+| 2.68 | 2026-12-22 | Lionel Lam | J-12 and W-03: card headings show the year (1.30.2) |
 
 ---
 
@@ -436,7 +437,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | J-08 | Close and reopen | On this month's Summary with two budgeted categories, open one chart, open **Daily figures**, close the daily table, reopen it, close the chart, reopen it, then open the other category. After each chart is open, touch or drag across it, then use the arrow keys on a computer | Each chart slides open and closed below its own bar; only one chart is open at a time. The category name, amount, budget bar and pace note ease into and out of their expanded position with the chart, with no jump after closing. The **Daily figures** label stays in place while its table slides beneath it; after the chart has fully closed and is reopened, the daily table starts closed. The chart still shows its tooltip by touch, pointer and arrow keys |
 | J-09 | Rapid taps and category switches **[Developer]** | In the local app with two budgeted categories, use browser automation to double tap the same category 13 times, at intervals ranging from immediate to the end of the slide. Then switch between the two categories at seven points during opening or closing. Repeat once with **Daily figures** open before the chart starts closing | After each sequence settles, the chart state matches the last tap. A closed chart has no highlighted category row, no more than one chart is open, and **Daily figures** is closed when a chart opens after a category switch or a completed close |
 | J-11 | A day's expenses | At phone width, save three `[TEST]` expenses in a budgeted category dated yesterday (or today, on the 1st), one of them without a merchant. Open its chart on Summary, then **Daily figures**, and tap that day's row: once on the date, once on an amount and once at the far right, closing the card each time | A hint above the rows explains how to see that day’s expenses. Every date is underlined and the figures remain easy to read. Each tap slides a card up from the bottom. The card's heading is bold, with the category and then the date. It lists that category's expenses on that date, with the merchant (or what was typed, if there's no merchant) and the amount. The total matches **Spent** in the row. The tapped row lights up for a moment as the card opens, then fades |
-| J-12 | Only one expense that day | Open a day with a single expense | The card lists it, with no total |
+| J-12 | Only one expense that day | Open a day with a single expense | The card lists it, with no total. Its heading shows the category and the date with the year |
 | J-13 | Closing the card | Close the card with **Close**, then open it again and tap outside it. In a **wide window** with a keyboard, open it again and press **Escape** | It closes each time, with the chart and **Daily figures** still open behind it. In the wide window the card is in the middle of the screen |
 | J-14 | The card in every look **[Developer]** | Repeat J-11 in Classic Light and Dark and in each experimental theme. Include a day with at least 15 expenses, and a category with a long name | The heading is bold and easy to read, nothing is cut off, and the long list scrolls inside the card, with **Close** always in view |
 | J-15 | Scrolling past the days | On a phone, open **Daily figures** in a category with several days of spending, and scroll the screen with a finger on the rows | The screen scrolls, no row lights up, and no card opens |
@@ -758,7 +759,7 @@ On the demo account, at tablet width or in a wide window, with **Expanded Catego
 |---|---|---|---|
 | W-01 | The switch | Open Settings → Experimental features | **Expanded Category Details** ("Open a category's chart and figures in a larger view.") is listed after Log Screen Tabs and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
 | W-02 | The button | On Summary, open a budgeted category | **Expand** shows at the right of the **Daily figures** line. A category without a budget, and last month, have no button |
-| W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category and month, the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
+| W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category, month and year, the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
 | W-04 | Scrolling the figures | With more days than fit, scroll Daily figures | Only the figures scroll. The chart and the column headings stay in view, and the page behind doesn't move. The headings have the same background as the rest of the card, with no band behind them, in each theme, and line up with their columns |
 | W-05 | The chart | Point at or touch the chart, and use the arrow keys on it | The same day details as on Summary show |
 | W-06 | A day's expenses | Tap a day in the large card; close its card with **Close**, again by tapping outside, and again with **Escape** | The day's card opens on top. Each way closes only it, leaving the large card open |
