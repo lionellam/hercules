@@ -5663,3 +5663,13 @@ Last updated: 22 December 2026
 - **Not checked:** the sideways scroll bar was never reproduced, so only the owner's Safari can confirm it has gone.
 - Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.
 - **Confirmed (22 December 2026):** after the deploy, the owner confirmed the checklist: in Safari on a Mac with a mouse plugged in, the large card in Brushed Metal and Glass shows **Expected** in full, with headings in line and no sideways scroll bar; and **Explore constituent categories** is blue in Glass, there and on their phone.
+
+## 22 December 2026 — 1.31.4: a visible Explore button with no theme
+
+- The owner sent a screenshot: with no theme, **Explore constituent categories** had no outline and didn't look like a button. They asked for it to look like **Parse** and **CSV**. Mockup, now beside proposed: `design/classic-explore-button-mockup.html`.
+- **Cause:** its faint fill was about the same shade as the open "Everything else" entry behind it.
+- One style rule, only with no theme; **All spending** is unchanged. Specification 1.85, Test Plan 2.73 (X-12), changelog and the Expense Flow version. Architecture unchanged.
+- **Switched off, unchanged:** the rule applies only to the button inside the spending breakdown.
+- Tests: `npm test` 41 of 41 passed; `npx eslint .` only the known warning; `npm run build` compiled and type-checked, then stalled at "Collecting page data" on this Mac, in four tries, so it did not finish (cause not found). `npx tsc --noEmit` reported only duplicate types from the stray `.next/types/routes.d 2.ts`, and was clean with the duplicates left out. On the demo account in the built-in browser: with no theme, Light and Dark, the button's fill and text match **CSV**; all five themes look the same with the rule on or off.
+- **Not checked:** Safari and a real phone.
+- Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database. Moved the old `web/.next` folder aside while looking into the stalled build.

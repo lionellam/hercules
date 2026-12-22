@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.4 — 22 December 2026
+
+**Fixes**
+
+- **Interactive Spending Breakdown** (experimental): with no theme, **Explore constituent categories** is now a solid button, like **Parse** and **CSV**. It was hard to see as a button.
+
+---
+
 ## 1.31.3 — 22 December 2026
 
 **Fixes**

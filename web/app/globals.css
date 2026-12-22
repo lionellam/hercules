@@ -467,6 +467,9 @@ html:root[data-redmond] .pie.ib li.cat.open { margin: 4px -8px; padding: 0 8px 8
 .pie.ib .leg .pct { flex: none; min-width: 38px; text-align: right; font-weight: 400; }
 .ib button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .pie.ib .btn { background: var(--soft); color: var(--text); }
+/* With no theme, Explore constituent categories is solid like Parse and CSV: the faint fill vanished into the open entry
+   (1.31.4). Each theme draws its own */
+html:not([data-glass], [data-glossy], [data-mono], [data-redmond], [data-metal]) .pie.ib .ib-explore { background: var(--accent); color: var(--accent-text); }
 .ib-backrow { display: flex; justify-content: center; margin-top: 12px; }
 .pie.ib .ib-back { font-size: 13px; padding: 0 14px; }
 .ib-note { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }

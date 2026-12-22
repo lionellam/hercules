@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.84 · Draft
+Version 1.85 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -194,6 +194,7 @@ Produced with AI Assistance (Claude Code)
 | 1.82 | 2026-12-22 | Lionel Lam | Integrity check: the Settings row's example count, and "Expenses" for "transactions" in Section 4.22 |
 | 1.83 | 2026-12-22 | Lionel Lam | Section 4.22: the list opens as an accordion, with each category's details under its own entry (1.31.2) |
 | 1.84 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's headings and figures share fixed column proportions and never scroll sideways. Sections 4.12 and 4.22: **Explore constituent categories** is blue in the Glass Theme (1.31.3) |
+| 1.85 | 2026-12-22 | Lionel Lam | Section 4.22: with no theme, **Explore constituent categories** is solid, in the main buttons' colours (1.31.4) |
 
 ---
 
@@ -879,7 +880,7 @@ With **Interactive Spending Breakdown** turned on, the pie chart under **Share o
   - **Largest**.
   - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and in **Expenses**, but not in the days.
   - **Largest expenses:** up to three, largest first, in rows divided by lines, each with its merchant (or the text typed, if it has none), date with its weekday, amount, share of the category and a bar of that share, drawn as the theme's budget bars are. Amounts in the details have no currency sign. Equal amounts: the later date first, then the one logged later. For viewing only.
-- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories. In the Glass Theme it is blue, like the main buttons (Section 4.12).
+- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories. With no theme it is solid, in the main buttons' colours, like **CSV** (Section 4.5); in the Glass Theme it is blue, like the main buttons (Section 4.12).
 - **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month. **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
 - **Which figures:** all come from the month's saved expenses in the default currency (Section 4.6), the same ones for the chart, list and details, so they agree. Last month's expenses are loaded when last month is shown; meanwhile there is a placeholder, and if they can't be loaded, "Couldn't load your expenses" with **Try again** (Section 4.17).
 - **Changing month** or leaving Summary clears the selection.
