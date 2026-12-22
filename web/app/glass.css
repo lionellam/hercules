@@ -230,6 +230,3 @@ html:root[data-glass] :not(.field) + .field:not(:has(+ .field)) { border-radius:
 
 /* The yellow "Budget not set" pill, see-through */
 html:root[data-glass] .no-budget-line { background: color-mix(in srgb, var(--nudge-bg) 70%, transparent); }
-
-/* Experiment: category-details. The large card of a category (Specification 4.21) */
-html:root[data-glass] .details-daily th { background: light-dark(#fafbfc, #262832); }

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.66 · Draft
+Version 2.67 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -177,6 +177,7 @@ Produced with AI Assistance (Claude Code)
 | 2.64 | 2026-12-22 | Lionel Lam | Integrity check: M-67 and M-78 say what a tester sees when using Appearance and the switches |
 | 2.65 | 2026-12-22 | Lionel Lam | New B-36: the Log box's example text changes with each launch (1.29.5) |
 | 2.66 | 2026-12-22 | Lionel Lam | New section W: the experimental Expanded Category Details (1.30.0) |
+| 2.67 | 2026-12-22 | Lionel Lam | W-04: the column headings look like the rest of the card (1.30.1) |
 
 ---
 
@@ -758,7 +759,7 @@ On the demo account, at tablet width or in a wide window, with **Expanded Catego
 | W-01 | The switch | Open Settings → Experimental features | **Expanded Category Details** ("Open a category's chart and figures in a larger view.") is listed after Log Screen Tabs and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
 | W-02 | The button | On Summary, open a budgeted category | **Expand** shows at the right of the **Daily figures** line. A category without a budget, and last month, have no button |
 | W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category and month, the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
-| W-04 | Scrolling the figures | With more days than fit, scroll Daily figures | Only the figures scroll. The chart and the column headings stay in view, and the page behind doesn't move |
+| W-04 | Scrolling the figures | With more days than fit, scroll Daily figures | Only the figures scroll. The chart and the column headings stay in view, and the page behind doesn't move. The headings have the same background as the rest of the card, with no band behind them, in each theme, and line up with their columns |
 | W-05 | The chart | Point at or touch the chart, and use the arrow keys on it | The same day details as on Summary show |
 | W-06 | A day's expenses | Tap a day in the large card; close its card with **Close**, again by tapping outside, and again with **Escape** | The day's card opens on top. Each way closes only it, leaving the large card open |
 | W-07 | Closing | Note whether **Daily figures** is open on Summary, open the large card, and close it with **Close**, by tapping outside, and with **Escape** | It closes each time. The category is still open, and Daily figures is as it was |

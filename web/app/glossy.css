@@ -177,6 +177,3 @@ html:root[data-glossy] .budget-alert { background: linear-gradient(180deg, #fdfd
 
 /* The "!" mark's cut-out matches the white panels */
 html:root[data-glossy] .warn-mark span { color: #fff; }
-
-/* Experiment: category-details. The large card of a category (Specification 4.21) */
-html:root[data-glossy] .details-daily th { background: #f7f7f7; }

@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.30.1 — 22 December 2026
+
+**Fixes**
+
+- In **Expanded Category Details** (experimental), the column headings of Daily figures no longer sit on a band of a different colour. They now match the rest of the card in every theme.
+
+---
+
 ## 1.30.0 — 22 December 2026
 
 **New**

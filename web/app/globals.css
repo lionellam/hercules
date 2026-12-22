@@ -632,10 +632,16 @@ html:root:root .sheet.details-sheet { display: flex; flex-direction: column; wid
 .details-chart circle { stroke: var(--surface); }
 .daily.details-daily { display: flex; flex-direction: column; min-height: 0; margin: 0; font-size: 13.5px; }
 .details-daily h3 { flex: none; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-/* Only the figures scroll, under their headings */
-.details-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -10px; padding-right: 10px; }
-.details-daily table { margin-top: 0; }
-.details-daily th { position: sticky; top: 0; background: var(--surface); }
+/* Only the rows scroll. The headings are outside the scrolling part, so they need no background of their own and the card shows
+   through them in every theme. The grid and subgrid keep the headings and rows in the same columns. The right-hand space is
+   where a scroll bar goes; the headings leave it too, so they line up where scroll bars take up room */
+.details-scroll { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-right: -10px; }
+.details-daily table { flex: 1; display: grid; grid-template-columns: repeat(4, auto); grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; margin-top: 0; }
+.details-daily caption, .details-daily thead, .details-daily tbody, .details-daily tr { grid-column: 1 / -1; }
+.details-daily thead, .details-daily tbody, .details-daily tr { display: grid; grid-template-columns: subgrid; }
+.details-daily thead, .details-daily tbody { padding-right: 10px; scrollbar-gutter: stable; }
+.details-daily thead { overflow: hidden; }
+.details-daily tbody { align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 @container (min-width: 760px) {
   .details-grid { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); gap: 28px; }
   .details-grid .details-chart { height: 100%; max-height: 520px; }

@@ -117,30 +117,34 @@ export function BurnUp({ row, budget, month, day, days, onDay, large = false, ac
   const hv = hover == null ? null : { spent: cum[hover], expected: expectedBy(budget, hover, days) };
   const hoverDiff = hv ? hv.spent - hv.expected : 0;
   const spendDays = row.daily.map((v, d) => (v && d <= day ? d : 0)).filter(Boolean);
+  // Experiment: category-details. The large card lays the table out as a grid, which in some browsers loses its meaning to
+  // screen readers unless the roles are given. Summary's table has none
+  const role = (name: string) => (large ? name : undefined);
   const figures = spendDays.length ? (
-      <table>
+      <table role={role("table")}>
         <caption>
           <span className="day-tap">Tap</span><span className="day-select">Select</span>{" "}
           a row to see that day’s expenses.
         </caption>
-        <thead>
-          <tr><th>Day</th><th>Spent</th><th>Running total</th><th>Expected</th></tr>
+        <thead role={role("rowgroup")}>
+          <tr role={role("row")}>{["Day", "Spent", "Running total", "Expected"].map((h) => <th key={h} role={role("columnheader")}>{h}</th>)}</tr>
         </thead>
-        <tbody>
+        <tbody role={role("rowgroup")}>
           {spendDays.map((d) => (
             // The whole row opens the day's card (Architecture decision 64); the button is for keyboards and screen readers
             <tr
               key={d}
+              role={role("row")}
               className={d === tapped ? "tapped" : undefined}
               onClick={() => { setTapped(d); onDay(d); }}
               onAnimationEnd={() => setTapped(null)}
             >
-              <td>
+              <td role={role("cell")}>
                 <button type="button" className="day-open" aria-haspopup="dialog">{shortDay(month, d)}</button>
               </td>
-              <td>{fmt(row.daily[d] / 100)}</td>
-              <td>{fmt(cum[d])}</td>
-              <td>{fmt(expectedBy(budget, d, days))}</td>
+              <td role={role("cell")}>{fmt(row.daily[d] / 100)}</td>
+              <td role={role("cell")}>{fmt(cum[d])}</td>
+              <td role={role("cell")}>{fmt(expectedBy(budget, d, days))}</td>
             </tr>
           ))}
         </tbody>

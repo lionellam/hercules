@@ -297,4 +297,3 @@ html:root[data-redmond] .sheet.details-sheet { padding: 3px 3px 10px; }
 html:root[data-redmond] .details-head { padding: 3px 3px 3px 8px; color: #ffffff; background: linear-gradient(90deg, var(--d-t1), var(--d-t2)); }
 html:root[data-redmond] .details-head h2 { font-size: 14px; letter-spacing: 0; }
 html:root[data-redmond] .details-figures, html:root[data-redmond] .details-grid { padding-inline: 8px; }
-html:root[data-redmond] .details-daily th { background: var(--bg); }

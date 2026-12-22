@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.77 · Draft
+Version 1.78 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -187,6 +187,7 @@ Produced with AI Assistance (Claude Code)
 | 1.75 | 2026-12-21 | Lionel Lam | Glass Theme: in dark, the tab bar's rim is the same as the other floating surfaces', as in light; it keeps its deeper shadow (Section 4.12) (1.29.4) |
 | 1.76 | 2026-12-22 | Lionel Lam | The Log screen's example text changes each time the app is opened, from a list of 12 (Section 4, step 1) (1.29.5) |
 | 1.77 | 2026-12-22 | Lionel Lam | New Section 4.21: the experimental Expanded Category Details, a large card for a category's chart and Daily figures on tablets and computers; listed in Section 4.7 (1.30.0) |
+| 1.78 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's column headings have no background of their own (1.30.1) |
 
 ---
 
@@ -849,7 +850,7 @@ With **Expanded Category Details** turned on, an open category on Summary can be
   - **Heading:** the category's name and the month ("Food & Dining · December"), with **Close**.
   - **Figures:** "Spent so far" with the number of expenses, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
   - **Chart:** the same burn-up chart, drawn at the card's size, so its labels stay a normal reading size. Pointing at it, touching it and the arrow keys work as on Summary.
-  - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll; their column headings stay in view.
+  - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll; their column headings stay in view, with the card showing through them as it does through the rows.
 - **Layout:** when the card is at least 760 pixels wide inside, or the window is 640 pixels tall or less, the chart is on the left and the figures on the right. Otherwise the chart is above the figures.
 - **Closing:** **Close**, tapping outside the card or pressing Escape. Summary stays as it was, with the category open and **Daily figures** open or shut as before.
 - **A day's expenses:** tapping a day opens its card (Section 4.1) on top. Escape, **Close** or a tap outside closes that card first and leaves the large card open.
