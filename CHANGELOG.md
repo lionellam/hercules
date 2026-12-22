@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.6 — 23 December 2026
+
+**Changes**
+
+- **Interactive Spending Breakdown** (experimental): tapping a slice of the chart no longer moves the page down to the category's details. They still open in the list below.
+
+---
+
 ## 1.31.5 — 23 December 2026
 
 **Fixes**

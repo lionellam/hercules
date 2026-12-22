@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.74 · Draft
+Version 2.75 · Draft
 Last Reviewed: 23 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -185,6 +185,7 @@ Produced with AI Assistance (Claude Code)
 | 2.72 | 2026-12-22 | Lionel Lam | New W-13: the large card in Safari with always-visible scroll bars; X-12: **Explore constituent categories** is blue in Glass (1.31.3) |
 | 2.73 | 2026-12-22 | Lionel Lam | X-12: **Explore constituent categories** is solid with no theme (1.31.4) |
 | 2.74 | 2026-12-23 | Lionel Lam | New G-21: the date field on a computer, in Safari and Edge or Chrome (1.31.5) |
+| 2.75 | 2026-12-23 | Lionel Lam | X-13: tapping a slice leaves the page where it is (1.31.6) |
 
 ---
 
@@ -799,7 +800,7 @@ On the demo account with **Interactive Spending Breakdown** switched on (Setting
 | X-11 | Keyboard and screen reader | Move through the card with **Tab** and press Enter on entries, Explore and All spending; try VoiceOver | Each can be reached and shows where focus is; a chosen entry is announced as expanded and the centre's words are read. A shut entry's details can't be reached. Exploring puts focus on the first category, returning puts it on "Everything else" |
 | X-12 | Themes | Look at the card with each theme, in Light and Dark, and with Reduce Motion on | It suits the theme, everything is readable and the choice is clear. With no theme, **Explore constituent categories** is solid, like **CSV**: dark in Light, near-white in Dark. With Glass Theme it is blue, like **CSV**. With Reduce Motion the change is immediate |
 | X-15 | Movement and bars | Select a category, then another lower down, then clear it, in the classic look and a theme with its own bars (such as Redmond or Mono) | Details slide open and shut as a category does, one shutting as the next opens, and the bars fill in the theme's own bar style. With Reduce Motion nothing slides or fills |
-| X-13 **[Phone]** | Touch | On a phone, tap slices and entries | Each tap opens or shuts the one tapped. The page moves smoothly, and the opened entry is in view, never under the heading at the top |
+| X-13 **[Phone]** | Touch | On a phone, tap slices and entries | Each tap opens or shuts the one tapped. After a slice the page stays where it is, with the chart in view, and the entry is open below. After an entry the page moves smoothly, and the opened entry is in view, never under the heading at the top |
 | X-14 | Switched off | Switch it off and look at Summary, this month and last | The pie chart and its list, as in H-08 |
 
 ---

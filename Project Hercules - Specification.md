@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.86 · Draft
+Version 1.87 · Draft
 Last Reviewed: 23 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -196,6 +196,7 @@ Produced with AI Assistance (Claude Code)
 | 1.84 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's headings and figures share fixed column proportions and never scroll sideways. Sections 4.12 and 4.22: **Explore constituent categories** is blue in the Glass Theme (1.31.3) |
 | 1.85 | 2026-12-22 | Lionel Lam | Section 4.22: with no theme, **Explore constituent categories** is solid, in the main buttons' colours (1.31.4) |
 | 1.86 | 2026-12-23 | Lionel Lam | Section 4.3: on a computer, clicking anywhere in the date field opens the calendar, and the hint never lies over the date (1.31.5) |
+| 1.87 | 2026-12-23 | Lionel Lam | Section 4.22: tapping a slice no longer moves the page (1.31.6) |
 
 ---
 
@@ -887,7 +888,7 @@ With **Interactive Spending Breakdown** turned on, the pie chart under **Share o
 - **Changing month** or leaving Summary clears the selection.
 - **Size:** on every device the chart sits above the list. Opening an entry can take the chart out of view, above all on a phone; the entry keeps the amount and percentage. A large amount in the centre is drawn smaller to fit.
 - **Keyboard and screen readers:** the entries, **Explore constituent categories** and **All spending** are buttons; a selected entry is announced as expanded, and the new centre is read out. The slices are for pointing and touch only. Focus moves to the first category's entry on exploring, and back to "Everything else" on return.
-- **Movement:** the other slices fade quickly. An entry's details slide open and shut as a category does on Summary, one closing as the next opens, and their bars fill from empty. The page moves only as far as needed: the opening entry is never left under the heading at the top, and if its details run off the bottom, it moves up to show them, as far as the entry allows. With Reduce Motion on, every change is immediate.
+- **Movement:** the other slices fade quickly. An entry's details slide open and shut as a category does on Summary, one closing as the next opens, and their bars fill from empty. After a tap on a slice the page stays where it is, so the chart stays in view; the entry still opens below. After a tap on an entry the page moves only as far as needed: the opening entry is never left under the heading at the top, and if its details run off the bottom, it moves up to show them, as far as the entry allows. With Reduce Motion on, every change is immediate.
 - **Switched off:** Summary shows the pie chart of Section 4.16. The switch changes no saved data, total, budget or CSV file.
 
 ## 5. Data Model (Draft)

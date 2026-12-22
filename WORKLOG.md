@@ -5684,3 +5684,11 @@ Last updated: 22 December 2026
 - **Not checked:** the finished app in Safari, a real phone, Firefox, and the other themes.
 - Clean-up: took the demo account off the allow-list, signed the test browser out, and stopped the local app and database. No test data was added.
 - **Confirmed (23 December 2026):** after the deploy, the owner confirmed the checklist: in History's date filter, a click in the middle of the field opens the calendar in Edge; in Safari **Choose a date** doesn't lie over the date and a full date can be typed; **Filter** shows the chosen day, and the field works as before on their phone.
+
+## 23 December 2026 — 1.31.6: tapping a slice leaves the page still
+
+- The owner asked that tapping the pie chart no longer scroll down to the accordion. Built without a mockup, with the owner's go-ahead, as nothing looks different.
+- A tap on a slice still selects it and opens its entry, but the page doesn't move. A tap on an entry moves the page as before. Code in `web/components/spend-breakdown.tsx` only; the switched-off view is untouched. Specification 1.87 (Section 4.22), Test Plan 2.75 (X-13), changelog and the Expense Flow version. Architecture unchanged.
+- Tests: `npm test` 41 of 41 passed; `npx eslint .` only the known warning; `npx tsc` clean with the stray duplicates in `.next` left out. `npm run build` was not run, as the separate task looking into the local build stall was building in the same folder. On the demo account at phone width: four slice taps, and one with another category open, moved the page 0 pixels; an entry tap moved it to show the details.
+- **Not checked:** the production build here, Safari, a real phone and touch.
+- Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.

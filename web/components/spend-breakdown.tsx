@@ -102,17 +102,22 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
   const name = monthLabel(month, { month: "long" });
   const lastDay = month === monthKey(0) ? Number(localToday().slice(8)) : daysInMonth(month);
 
-  function select(key: string) {
+  // A tap on a slice leaves the page where it is, so the chart stays in view; a tap on an entry brings the entry into view
+  const stay = useRef(false);
+  function select(key: string, fromSlice = false) {
+    stay.current = fromSlice;
     setTouched(true);
     setSelected((s) => (s === key ? null : key));
   }
   function explore() {
+    stay.current = false;
     setTouched(true);
     setExploring(true);
     setSelected(null);
     focusNext.current = "first";
   }
   function allSpending() {
+    stay.current = false;
     setTouched(true);
     setExploring(false);
     setSelected(REST_KEY);
@@ -144,7 +149,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
 
   // Only after a tap or key press, not as a month's figures arrive
   useEffect(() => {
-    if (openEntry.current) return follow(openEntry.current);
+    if (openEntry.current && !stay.current) return follow(openEntry.current);
   }, [selected, inside]);
 
   // The amount in the middle is drawn smaller until it fits
@@ -233,7 +238,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                     fillRule="evenodd"
                     // The chosen slice reaches further out; its angle stays the same
                     d={ringPath(starts[i], starts[i] + s.total / total, s === current ? 49.5 : 45.5, 31)}
-                    onClick={() => select(s.key)}
+                    onClick={() => select(s.key, true)}
                   >
                     <title>{`${s.name}: ${money(s.total)} (${share(s)})`}</title>
                   </path>
