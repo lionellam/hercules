@@ -179,11 +179,12 @@ textarea::placeholder { color: var(--muted); }
 .date-box.no-date .date-hint { display: flex; }
 .date-box.no-date input { color: transparent; }
 .date-box.no-date input::-webkit-datetime-edit { opacity: 0; }
-/* With a mouse or trackpad, clicking into the field shows the browser's own day, month and year, to type over */
+/* With a mouse or trackpad, clicking into the field shows the browser's own day, month and year, to type over. The class is
+   set by the screen while the field is in use: Safari didn't apply :focus reliably with its calendar open (1.31.5) */
 @media (hover: hover) and (pointer: fine) {
-  .date-box.no-date input:focus { color: var(--text); }
-  .date-box.no-date input:focus::-webkit-datetime-edit { opacity: 1; }
-  .date-box.no-date input:focus ~ .date-hint { display: none; }
+  .date-box.no-date.editing input { color: var(--text); }
+  .date-box.no-date.editing input::-webkit-datetime-edit { opacity: 1; }
+  .date-box.no-date.editing .date-hint { display: none; }
 }
 /* Firefox draws its own calendar icon and has no rule to hide it, so there its own icon and empty date are kept */
 @supports (-moz-appearance: none) {

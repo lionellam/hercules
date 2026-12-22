@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.5 — 23 December 2026
+
+**Fixes**
+
+- History's date filter on a computer: clicking anywhere in the date field now opens the calendar (in Edge and Chrome only the icon did), and **Choose a date** no longer lies over the date in Safari.
+
+---
+
 ## 1.31.4 — 22 December 2026
 
 **Fixes**

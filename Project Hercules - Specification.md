@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.85 · Draft
-Last Reviewed: 22 December 2026
+Version 1.86 · Draft
+Last Reviewed: 23 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -195,6 +195,7 @@ Produced with AI Assistance (Claude Code)
 | 1.83 | 2026-12-22 | Lionel Lam | Section 4.22: the list opens as an accordion, with each category's details under its own entry (1.31.2) |
 | 1.84 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's headings and figures share fixed column proportions and never scroll sideways. Sections 4.12 and 4.22: **Explore constituent categories** is blue in the Glass Theme (1.31.3) |
 | 1.85 | 2026-12-22 | Lionel Lam | Section 4.22: with no theme, **Explore constituent categories** is solid, in the main buttons' colours (1.31.4) |
+| 1.86 | 2026-12-23 | Lionel Lam | Section 4.3: on a computer, clicking anywhere in the date field opens the calendar, and the hint never lies over the date (1.31.5) |
 
 ---
 
@@ -334,7 +335,7 @@ History has a search field below its month control, in the section fixed at the 
 - **As you type:** the list is filtered with each keystroke, keeping the grouping by day. Matching text is highlighted.
 - **What matches:** each word typed must appear, in any order and regardless of capitals, in the expense's merchant, original typed text, category, remarks or amount (for example "14.20").
 - **Filters:** a **Filters** row sits below the search field, with an arrow at its right. Tapping it slides open the filter options and moves the list down, so nothing is covered; tapping it again closes them. With the device's Reduce Motion setting on, they open and close without the slide. The options stay open while the search field is typed in.
-- **Filtering by date:** the one option for now is **Date**, a date field with a **Filter** button. Tapping the field opens the device's own date picker, and a date can also be typed. It accepts dates in the supported expense range (2000–2099). An empty field says **Choose a date** in grey, with the same calendar icon as the review and edit cards at its right. On a computer, clicking into it shows the browser's own day, month and year to type over. Firefox shows its own empty date and icon instead. When a date is already applied, the field opens with that date in it.
+- **Filtering by date:** the one option for now is **Date**, a date field with a **Filter** button. Tapping the field opens the device's own date picker, and a date can also be typed. It accepts dates in the supported expense range (2000–2099). An empty field says **Choose a date** in grey, with the same calendar icon as the review and edit cards at its right. On a computer, clicking anywhere in it opens the calendar, and while the field is in use the hint gives way to the browser's own day, month and year, to type over. Firefox shows its own empty date and icon instead. When a date is already applied, the field opens with that date in it.
 - **Showing a date:** nothing changes while a date is being chosen or typed, and **Filter** can't be tapped until the date is complete. After tapping **Filter**, or pressing Enter in the date field, the options close, History changes its month heading to the selected month and year, and the date shows as a chip inside the search field, for example **14 Mar 2025**. Results must match that exact date and every word in the field. With no words, all expenses on that date appear.
 - **Results line:** above the list, the number of matching expenses and their total in the default currency ("3 results", "$52.80").
 - **No matches:** "No search results", with the selected date when filtering by date and the search text when present.

@@ -1,0 +1,976 @@
+<!doctype html><html data-theme="dark" data-glass="on"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>History date field, test</title><style>:root {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --text: #18181b; --muted: #71717a;
+  --line: #e7e7e4; --accent: #18181b; --accent-text: #ffffff; --soft: #f4f4f5; --switch-off: #d4d4d8; --track: #c8c8c8; --sk: #ececee; --sk-hi: #f7f7f8;
+  --bar: #18181b; --good: #15803d; --bad: #b91c1c; --hl: #fde68a;
+  --nudge-bg: #fef3c7; --nudge-text: #854d0e; --warn: #d97706; --warn-text: #b45309;
+  --g-bg: #ffffff; --g-border: #747775; --g-text: #1f1f1f;
+  --pie-1: #2a78d6; --pie-2: #eb6834; --pie-3: #1baf7a; --pie-4: #eda100; --pie-5: #e87ba4; --pie-6: #008300; --pie-rest: #a1a1aa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #18181b; --surface: #18181b; --text: #f4f4f5; --muted: #a1a1aa;
+    --line: #27272a; --accent: #f4f4f5; --accent-text: #18181b; --soft: #27272a; --switch-off: #3f3f46; --track: #555558; --sk: #27272a; --sk-hi: #323236;
+    --bar: #f4f4f5; --good: #4ade80; --bad: #f87171; --hl: #713f12; --nudge-bg: #3b2f12; --nudge-text: #fcd34d; --warn: #f59e0b; --warn-text: #fbbf24;
+    --g-bg: #131314; --g-border: #8e918f; --g-text: #e3e3e3;
+    --pie-1: #3987e5; --pie-2: #d95926; --pie-3: #199e70; --pie-4: #c98500; --pie-5: #d55181; --pie-6: #008300; --pie-rest: #71717a;
+  }
+}
+/* Same dark values, for when the toggle overrides a light device setting */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #18181b; --surface: #18181b; --text: #f4f4f5; --muted: #a1a1aa;
+  --line: #27272a; --accent: #f4f4f5; --accent-text: #18181b; --soft: #27272a; --switch-off: #3f3f46; --track: #555558; --sk: #27272a; --sk-hi: #323236;
+  --bar: #f4f4f5; --good: #4ade80; --bad: #f87171; --hl: #713f12; --nudge-bg: #3b2f12; --nudge-text: #fcd34d; --warn: #f59e0b; --warn-text: #fbbf24;
+  --g-bg: #131314; --g-border: #8e918f; --g-text: #e3e3e3;
+  --pie-1: #3987e5; --pie-2: #d95926; --pie-3: #199e70; --pie-4: #c98500; --pie-5: #d55181; --pie-6: #008300; --pie-rest: #71717a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); }
+/* Where scroll bars are always visible (macOS set to show them always, or with a mouse plugged in), keep their space on every
+   screen, so the centred content and tab bar don't shift between screens that scroll and screens that don't (1.13.4).
+   No effect where scroll bars overlay the page (phones, iPads, most Macs). Older browsers always show the track instead */
+html { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+body { font-family: var(--font-inter), -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; }
+
+.app { position: relative; max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+.screen { flex: 1; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 32px) 20px 24px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* Sign in */
+.signin { justify-content: space-between; padding-bottom: calc(env(safe-area-inset-bottom) + 48px); min-height: 100dvh; }
+.brand { margin-top: 10vh; text-align: center; }
+.signin-art { display: block; width: 180px; height: 180px; border-radius: 28px; background: #ffffff; margin: 0 auto 18px; }
+.google-btn { width: 100%; height: 52px; border-radius: 14px; border: 1px solid var(--g-border); background: var(--g-bg); color: var(--g-text);
+              font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+.notice { color: var(--bad); font-size: 14px; text-align: center; margin-bottom: 16px; line-height: 1.5; }
+.dev-form { display: flex; gap: 8px; margin-top: 16px; }
+.dev-form input { flex: 1; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: var(--text); padding: 0 12px; font-size: 15px; }
+
+/* Log */
+.pinned-screen { padding-top: 0; }
+.pinned-top { position: sticky; top: 0; z-index: 1; flex-shrink: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+           margin: 0 -20px; padding: calc(env(safe-area-inset-top) + 32px) 20px 16px; }
+.greet { margin-bottom: 24px; }
+.input-wrap { background: var(--soft); border-radius: 16px; padding: 14px; position: relative; }
+.input-wrap textarea { padding-right: 30px; }
+/* Clears the Log box; shown only when there's text (Specification step 1) */
+.text-clear { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; display: grid; place-items: center; background: none; border: none; cursor: pointer; }
+.text-clear span { width: 22px; height: 22px; border-radius: 50%; background: var(--muted); color: var(--bg); display: grid; place-items: center; font-size: 15px; line-height: 1; font-weight: 700; }
+textarea { width: 100%; border: none; background: transparent; resize: none; font-size: 17px; color: var(--text); outline: none; height: 56px; }
+textarea::placeholder { color: var(--muted); }
+.today-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; color: var(--muted); font-size: 14px; }
+.today-total strong { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
+.row-end { display: flex; justify-content: flex-end; }
+.row-start { display: flex; margin-top: 16px; }
+.category-budget-actions { align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.category-budget-total { margin: 0 0 0 auto; max-width: 100%; text-align: right; line-height: 1.2; }
+.category-budget-total dt { color: var(--muted); font-size: 12px; }
+.category-budget-total dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.btn { height: 44px; padding: 0 20px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-danger { background: transparent; color: var(--bad); }
+.btn:disabled { opacity: .35; cursor: default; }
+.card { margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--surface); }
+.card-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.amount-field { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; }
+.amount-field span { color: var(--muted); font-size: 18px; }
+/* The currency beside the amount: a small button over the phone's own list (Specification 4.6) */
+.currency-pick { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; background: var(--soft); border-radius: 8px; padding: 4px 9px; align-self: center; }
+.amount-field .currency-pick span { color: var(--text); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.currency-pick select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; cursor: pointer; }
+.amount-field input { font-size: 34px; font-weight: 700; border: none; background: none; color: var(--text); width: 100%; outline: none; }
+.field { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; gap: 12px; }
+.field label { color: var(--muted); flex-shrink: 0; }
+.field input, .field select { border: none; background: none; text-align: right; font-size: 15px; font-weight: 500; color: var(--text); outline: none; min-width: 0; width: 100%; }
+.field select { text-align-last: right; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.raw { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-style: italic; }
+.actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+.actions .right { display: flex; gap: 8px; }
+/* Stacked buttons, as on the review card after Parse: the same 8px gap as a confirmation's (.confirm-actions), since 1.18.3 */
+.actions.stacked { flex-direction: column; align-items: stretch; gap: 8px; }
+.btn-wide { width: 100%; height: 48px; font-size: 16px; }
+.field-icon { display: grid; place-items: center; width: 18px; height: 18px; margin-left: -4px; color: var(--muted); flex-shrink: 0; cursor: pointer; }
+.field-icon svg { width: 16px; height: 16px; }
+/* Clears a typed field while it's being typed in (Architecture decision 38): drawn like the Log screen's clear button, with a finger-sized tap area */
+.field-clear { display: grid; place-items: center; width: 28px; height: 28px; margin: -5px -6px -5px -9px; padding: 0; border: none; background: none; cursor: pointer; flex-shrink: 0; }
+.field-clear span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 1; }
+.amount-field .field-clear { align-self: center; margin: 0 -5px 0 0; }
+.amount-field .field-clear span { width: 22px; height: 22px; font-size: 15px; }
+/* Safari on iPhone ignores text-align on date inputs; the browser's own date icon differs by device, so the app draws its own */
+.field input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 1.4em; cursor: pointer; }
+.field input[type="date"]::-webkit-date-and-time-value { text-align: right; margin: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+/* Safari on a Mac ignores both right alignments above and draws the date at the left of its box. With a mouse or trackpad, the box is
+   only as wide as the date and sits at the right (1.19.5). Phones keep the full-width box, which is easier to tap */
+@media (hover: hover) and (pointer: fine) {
+  .field input[type="date"] { width: auto; margin-left: auto; }
+}
+/* Firefox on a computer draws its own calendar at the end of the date box, beside the app's, and has no rule to hide it. So
+   the end of the box is clipped off, and the box moved right by the same space, which lines the date up with the values above
+   and below (1.19.6). Measured in Firefox 162; only Firefox knows -moz-appearance */
+@supports (-moz-appearance: none) {
+  @media (hover: hover) and (pointer: fine) {
+    .field input[type="date"] { clip-path: inset(0 22px 0 0); margin-right: -26px; }
+  }
+}
+.toast { margin-top: 12px; color: var(--good); font-size: 14px; font-weight: 500; text-align: center; }
+.error { margin-top: 12px; color: var(--bad); font-size: 14px; text-align: center; }
+.recent-h { margin-top: 28px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+
+/* Lists */
+.day { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 22px 0 6px; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
+        width: 100%; background: none; border-left: none; border-right: none; border-top: none; color: inherit; text-align: left; cursor: pointer; }
+.item > div:first-child { min-width: 0; flex: 1; margin-right: 12px; }
+.item .m { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .c { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.item .a { font-weight: 600; font-variant-numeric: tabular-nums; }
+.edited { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; margin-left: 6px; }
+.month-switch { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.month-switch button { background: var(--soft); border: none; width: 34px; height: 34px; border-radius: 10px; color: var(--text); font-size: 16px; cursor: pointer; }
+.month-switch button:disabled { opacity: .35; cursor: default; }
+.month-switch strong { font-size: 15px; }
+/* History search (Specification 4.3) */
+.history-search { margin-top: 12px; }
+.search-field { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 12px; height: 42px; padding: 0 4px 0 12px; }
+.search-field:focus-within { box-shadow: 0 0 0 2px var(--text); }
+.search-field svg { width: 17px; height: 17px; color: var(--muted); flex-shrink: 0; }
+.search-field input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-size: 16px; color: var(--text); }
+.search-field input::placeholder { color: var(--muted); }
+.search-clear { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: none; cursor: pointer; flex-shrink: 0; }
+.search-clear span { width: 20px; height: 20px; border-radius: 50%; background: var(--muted); color: var(--bg); display: grid; place-items: center; font-size: 14px; line-height: 1; font-weight: 700; }
+.history-date-chip { flex: none; white-space: nowrap; border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600;
+                     color: var(--bg); background: var(--text); }
+/* Filters (1.29.0): a row below the search field that opens and closes the filter options, sliding the list down */
+/* Partway down the list, some browsers would hold the list still as the filters open, and so cover part of it */
+.history-screen { overflow-anchor: none; }
+.filter-toggle { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; margin: 4px 0 -8px; padding: 0; border: none; background: none;
+                 color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.filter-toggle:focus-visible { outline-offset: 2px; border-radius: 8px; }
+.filter-toggle svg { flex: none; width: 17px; height: 17px; color: var(--muted); }
+.filter-toggle .filter-caret { width: 15px; height: 15px; margin-left: auto; transition: transform 220ms ease; }
+.filter-toggle[aria-expanded="true"] .filter-caret { transform: rotate(180deg); }
+/* Hidden as well as shut, so the keyboard skips what's inside. While sliding it's cut off along its lower edge only, with room
+   left around the open panel for the button's shadow (1.29.1) */
+.filter-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; clip-path: inset(0 -16px 0);
+                transition: grid-template-rows 220ms ease, margin-top 220ms ease, clip-path 220ms ease, visibility 220ms; --date-pad: 10px; }
+.filter-panel.open { grid-template-rows: 1fr; margin-top: 6px; visibility: visible; clip-path: inset(0 -16px -16px); }
+.filter-panel-inner { min-height: 0; }
+.filter-panel label { display: block; padding-top: 10px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.filter-panel form > div { display: flex; gap: 8px; padding-bottom: 4px; }
+.date-box { position: relative; flex: 1; min-width: 0; display: flex; }
+.filter-panel input { width: 100%; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+                      background: var(--soft); color: var(--text); font-size: 16px; padding: 4px 40px 4px var(--date-pad); }
+.filter-panel input:focus { outline: none; box-shadow: 0 0 0 2px var(--text); } /* as the search field's */
+/* Safari's own look for a date field ignores these and centres the date */
+.filter-panel input { -webkit-appearance: none; appearance: none; }
+.filter-panel input::-webkit-date-and-time-value { text-align: left; }
+/* The app's own calendar icon, as on the review and edit cards: Safari draws none. In Chrome its own lies over it, unseen, to be clicked */
+.date-box svg { position: absolute; right: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; color: var(--muted); pointer-events: none; }
+.filter-panel input::-webkit-calendar-picker-indicator { position: absolute; inset: 0 0 0 auto; width: 40px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+/* The hint in an empty field, which iPhones leave blank, in place of what other browsers write there */
+.date-hint { display: none; position: absolute; left: calc(var(--date-pad) + 1px); top: 0; bottom: 0; align-items: center; font-size: 16px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.date-box.no-date .date-hint { display: flex; }
+.date-box.no-date input { color: transparent; }
+.date-box.no-date input::-webkit-datetime-edit { opacity: 0; }
+/* With a mouse or trackpad, clicking into the field shows the browser's own day, month and year, to type over */
+@media (hover: hover) and (pointer: fine) {
+  .date-box.no-date input:focus { color: var(--text); }
+  .date-box.no-date input:focus::-webkit-datetime-edit { opacity: 1; }
+  .date-box.no-date input:focus ~ .date-hint { display: none; }
+}
+/* Firefox draws its own calendar icon and has no rule to hide it, so there its own icon and empty date are kept */
+@supports (-moz-appearance: none) {
+  .filter-panel input { padding-right: 10px; }
+  .date-box svg, .date-box.no-date .date-hint { display: none; }
+  .date-box.no-date input { color: var(--text); }
+}
+.filter-panel .btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .filter-panel, .filter-toggle .filter-caret { transition: none; } }
+.search-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 16px; }
+.search-count b { color: var(--text); font-variant-numeric: tabular-nums; }
+.no-results { text-align: center; padding: 48px 12px 0; }
+.no-results b { display: block; font-size: 16px; }
+.no-results span { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; }
+/* A failed load, with Try again (Specification 4.17); the themes restyle .btn-ghost as their own secondary button */
+.load-failed .btn { margin-top: 18px; background: var(--soft); color: var(--text); }
+.item mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
+.empty { margin-top: 24px; }
+/* Experiment: themes. Groups rows for the experimental Glossy Theme's panels (Architecture decision 49); with the theme off it adds no box at all */
+.panel-group { display: contents; }
+/* Settings (Specification 4.4) */
+.settings-h { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 24px 0 6px; }
+.settings-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; background: none; border: none; border-bottom: 1px solid var(--line);
+                color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.settings-row.static { cursor: default; }
+.settings-row.danger .t { color: var(--bad); }
+/* Sign out: centred in its full-width row, within reach of either thumb */
+.settings-row.center { justify-content: center; }
+.settings-row.center .settings-text { flex: none; align-items: center; }
+.settings-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+.settings-icon svg { width: 18px; height: 18px; }
+.settings-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.settings-text .t { font-weight: 500; font-size: 15px; }
+.settings-text .d { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+.settings-chev { color: var(--muted); font-size: 20px; }
+.settings-version { margin-top: auto; padding-top: 28px; color: var(--muted); font-size: 12.5px; text-align: center; line-height: 1.6; font-variant-numeric: tabular-nums; }
+/* Loading placeholders (Specification step 8): grey shapes with a soft shimmer, until a screen's data first arrives */
+.sk { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--sk) 0%, var(--sk-hi) 40%, var(--sk) 80%) 0 0 / 300% 100%;
+      animation: sk-shimmer 1.4s ease-in-out infinite; }
+@keyframes sk-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.sk-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.sk-l { display: flex; flex-direction: column; gap: 7px; }
+.sk-cat-top { align-items: center; }
+.sk-fill { border-radius: 3px; }
+.sk-big { margin-top: 6px; margin-bottom: 4px; }
+.today-total .sk { align-self: center; }
+.slow-note { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+/* Experimental features (Specification 4.7): one row per feature with a switch */
+.experiment-list { list-style: none; }
+.experiment-list li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.experiment-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.experiment-text .t { font-weight: 500; font-size: 15px; }
+.experiment-text .d { color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.4; }
+.switch { position: relative; width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--switch-off); flex-shrink: 0; margin-top: 2px; cursor: pointer; transition: background .2s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s; }
+.switch.on { background: var(--accent); }
+.switch.on::after { transform: translateX(18px); background: var(--accent-text); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+.back-link { background: none; border: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 500; padding: 4px 0; margin: -6px 0 6px; cursor: pointer; }
+.retired-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px 0 8px; background: none; border: none;
+                  border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+.item.retired { cursor: default; }
+.item.retired .m { color: var(--muted); }
+.btn-small { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 9px; background: var(--soft); color: var(--text); flex-shrink: 0; }
+.retired-note { font-size: 13px; margin-top: 10px; }
+
+/* Summary */
+.seg { display: flex; background: var(--soft); border-radius: 12px; padding: 3px; margin-top: 18px; }
+.seg button { flex: 1; height: 34px; border: none; background: none; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.total { margin-top: 16px; }
+.total .big { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* CSV download beside the month's total (Specification 4.5). Solid, in the main buttons' colours, but smaller (1.22.3) */
+.total-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.csv-button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; background: var(--accent); color: var(--accent-text);
+              font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-bottom: 6px; flex-shrink: 0; }
+.csv-button svg { width: 16px; height: 16px; }
+.cat { margin-top: 18px; }
+/* Summary only: category header padding eases with its chart; Log also uses .cat rows */
+.summary-screen { --chart-slide: 340ms cubic-bezier(.35, 0, .25, 1); }
+.summary-screen .cat-toggle .chev { transition: transform var(--chart-slide); }
+.summary-screen .cat-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.summary-screen .cat { transition: padding-top var(--chart-slide), padding-bottom var(--chart-slide); }
+.cat-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+.cat-top strong { flex-shrink: 0; }
+.cat-top .of { color: var(--muted); font-weight: 400; }
+.cat-top .n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+/* --track: the unfilled part of every budget bar, a mid grey so where a budget ends shows clearly (Architecture decision 55) */
+.track { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+/* The loading placeholders keep a pale track, so their shimmer doesn't sit in a dark groove */
+.track.sk-track { background: var(--soft); }
+.fill { height: 100%; background: var(--bar); border-radius: 3px; }
+.fill.over { background: var(--bad); }
+.fill.warn { background: var(--warn); }
+/* After a save, edit or delete: the fill grows or shrinks from the old length to the new. A bar crossing into "Daily budget
+   exceeded" turns amber once full, its note fading in then; a shrinking amber or red bar changes colour first (components/today-bar.tsx, TodayBar; Architecture decision 56). GROW_MS matches .6s */
+.fill.grow { transition: width .6s cubic-bezier(.22,.8,.3,1), background-color .2s ease; }
+.day-note.after-fill { animation: note-after-fill .2s ease-out .6s both; }
+@keyframes note-after-fill { from { opacity: 0; } }
+/* Experiment: budget-alerts */
+.budget-alert-ring circle.grow { transition: stroke-dasharray .6s cubic-bezier(.22,.8,.3,1); }
+@media (prefers-reduced-motion: reduce) { .fill.grow, .budget-alert-ring circle.grow { transition: none; } .day-note.after-fill { animation: none; } }
+/* Log's Today by category notes (Specification 4.9) */
+.day-note { margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.35; display: flex; align-items: center; gap: 6px; }
+/* The "!" before the note (1.10.1): a filled circle in the note's colour, with the "!" in the screen's background colour */
+.warn-mark { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.warn-mark span { color: var(--bg); font-size: 10px; font-weight: 800; line-height: 1; }
+.day-note.warn { color: var(--warn-text); }
+.day-note.over { color: var(--bad); }
+.dayline { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.dayline b { color: var(--text); font-weight: 600; }
+/* Spending in other currencies, left out of the total above it (Specification 4.6) */
+.not-included { position: relative; display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.today-total + .not-included { margin-top: 0; }
+/* The "?" is drawn small but keeps a finger-sized tap area */
+.ni-help { flex-shrink: 0; width: 28px; height: 28px; margin: -6px 0; padding: 0; display: grid; place-items: center; background: none; border: none; cursor: pointer; }
+.ni-help span { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.3px solid var(--muted); box-sizing: border-box;
+                color: var(--muted); font-size: 10.5px; font-weight: 700; line-height: 1; }
+.ni-help.on span { background: var(--text); border-color: var(--text); color: var(--bg); }
+.ni-tip { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; max-width: 250px; margin: 0; padding: 9px 12px; border-radius: 10px;
+          background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.4; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.ni-tip::before { content: ""; position: absolute; top: -5px; left: min(var(--arrow, 20px), calc(100% - 20px)); width: 10px; height: 10px; background: var(--text); transform: rotate(45deg); }
+/* A category without a budget, this month (Architecture decision 44): the line opens a bubble, styled like "Not included" */
+.no-budget { position: relative; margin-top: -3px; }
+/* A soft yellow pill, so the nudge stands out from the grey pace notes (Architecture decision 44) */
+.no-budget-line { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 3px 7px 3px 10px; border: none; border-radius: 999px;
+                  background: var(--nudge-bg); color: var(--nudge-text); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: left; }
+.no-budget-i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.3px solid currentColor; box-sizing: border-box;
+               font: italic 700 10.5px/1 Georgia, "Times New Roman", serif; color: inherit; }
+.no-budget-line.on .no-budget-i { background: var(--text); border-color: var(--text); color: var(--bg); }
+.no-budget .ni-tip { top: calc(100% + 4px); max-width: 270px; }
+.no-budget-link { display: block; margin-top: 8px; padding: 0; border: none; background: none; font: inherit; font-weight: 600; color: inherit;
+                  text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.cat.open { background: var(--soft); margin-left: -12px; margin-right: -12px; padding: 12px 12px 10px; border-radius: 14px; }
+.cat.open .track { background: var(--track); }
+.cat-toggle { display: block; width: 100%; padding: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cat-amt { display: flex; align-items: baseline; gap: 4px; flex-shrink: 0; }
+.cat-amt strong { font-variant-numeric: tabular-nums; }
+.chev { width: 14px; height: 14px; color: var(--muted); align-self: center; margin-left: 2px; }
+.meter { position: relative; }
+/* Where spending would be today if the budget were spent evenly through the month */
+.tick { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--text); border-radius: 1px; transform: translateX(-1px); box-shadow: 0 0 0 1.5px var(--bg); }
+.cat.open .tick { box-shadow: 0 0 0 1.5px var(--soft); }
+.pace { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; line-height: 1.35; }
+.pace b { color: var(--text); font-weight: 600; }
+.pace.bad, .pace.bad b { color: var(--bad); }
+/* Over pace: the mark and the bold words in amber, as Log's "Daily budget exceeded"; the amount left stays grey (1.22.0) */
+.pace.warn svg, .pace.warn b { color: var(--warn-text); }
+/* When the note wraps, the mark stays beside its first line */
+.pace.warn svg { align-self: flex-start; margin-top: 2px; }
+.pace svg { flex-shrink: 0; }
+.chart { position: relative; margin-top: 12px; }
+/* The chart runs to the edges of the open category, past its padding */
+.cat.open .chart { margin-left: -12px; margin-right: -12px; }
+.cat-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+.summary-screen .cat-accordion { transition: grid-template-rows var(--chart-slide); }
+.cat-accordion.open { grid-template-rows: 1fr; }
+.cat-accordion[aria-hidden="true"] { pointer-events: none; }
+/* Reaches the open category's edges, so hiding the overflow doesn't cut off the chart, which runs past the padding */
+.cat-accordion-inner { min-height: 0; overflow: hidden; margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+@media (prefers-reduced-motion: reduce) { .cat-accordion, .summary-screen .cat-accordion, .summary-screen .cat-toggle .chev, .summary-screen .cat, .daily-panel, .daily-caret { transition: none; } }
+/* Today's Log disclosures use the Summary slide without changing the shared budget bars. */
+.log-category {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 12px;
+  transition: padding-top 220ms ease, padding-bottom 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.log-category[data-expanded="true"] { padding-block: 10px; background: var(--soft); }
+.log-category .cat-top > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.log-category-caret { flex: none; transition: transform 220ms ease; }
+.log-category[data-expanded="true"] .log-category-caret { transform: rotate(180deg); }
+.log-category-inner { min-height: 0; overflow: hidden; }
+.log-category-items { list-style: none; margin: 8px 0 0; padding: 0; }
+.log-category-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.log-category-items li > span { min-width: 0; overflow-wrap: anywhere; }
+.log-category-items strong { flex: none; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .log-category, .log-category-caret { transition: none; } }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; outline-offset: 4px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+       padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; }
+.tip-day { font-weight: 600; margin-bottom: 2px; }
+.tip-k { color: var(--muted); }
+.tip b { font-variant-numeric: tabular-nums; }
+.daily { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.daily-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.daily-caret { width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor; transition: transform 220ms ease; }
+.daily-caret.open { transform: rotate(90deg); }
+.daily-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+.daily-panel.open { grid-template-rows: 1fr; }
+.daily-panel-inner { min-height: 0; overflow: hidden; }
+.daily table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.daily caption { text-align: left; padding: 2px 0 6px; line-height: 1.4; color: var(--muted); }
+.daily .day-select { display: none; }
+@media (min-width: 768px) and (pointer: fine) {
+  .daily .day-tap { display: none; }
+  .daily .day-select { display: inline; }
+}
+.daily th, .daily td { text-align: right; padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.daily th { font-weight: 700; }
+.daily th:first-child, .daily td:first-child { text-align: left; }
+.daily td { color: var(--text); }
+/* Each day opens a card of its expenses (Architecture decision 64). The 7px padding above makes the rows easier to tap */
+.daily tbody tr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Only with a mouse or trackpad: on a touch screen a row would light up as a finger scrolls past */
+@media (hover: hover) and (pointer: fine) {
+  .daily tbody tr:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+  .daily tbody tr:active { background: color-mix(in srgb, var(--text) 10%, transparent); }
+}
+/* A tapped day lights up briefly as its card opens, on every device: set by a completed tap, so never by scrolling */
+.daily tbody tr.tapped { animation: day-tapped .5s ease-out; }
+@keyframes day-tapped { 0%, 40% { background-color: color-mix(in srgb, var(--text) 10%, transparent); } 100% { background-color: transparent; } }
+.day-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.daily p { margin-top: 6px; }
+.pie { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.pie svg { flex: 0 0 116px; width: 116px; height: 116px; }
+.pie path { stroke: var(--surface); stroke-width: 1.5; }
+.pie ul { flex: 1; min-width: 0; list-style: none; }
+.pie li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+.pie .swatch { flex-shrink: 0; width: 10px; height: 10px; border-radius: 3px; }
+.pie .name { flex: 1; min-width: 0; line-height: 1.25; }
+.pie .pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Experiment: spend-breakdown. The doughnut, its list and a category's details (Specification 4.22). The classes start
+   with .pie.ib so the themes' pie rules still apply */
+.pie.ib { display: block; }
+.ib .ib-chart { position: relative; width: min(220px, 100%); aspect-ratio: 1; margin: 0 auto 14px; }
+.pie.ib svg { width: 100%; height: 100%; display: block; -webkit-tap-highlight-color: transparent; }
+.pie.ib .ib-chart .sk { width: 100%; height: 100%; border-radius: 50%; }
+/* The arrow is not the chart: the chart's sizes and slice edges must not reach it */
+.pie.ib .leg .chev { flex: none; width: 14px; height: 14px; filter: none; }
+.pie.ib .leg .chev path { stroke: currentColor; stroke-width: 2; }
+.ib .chev { transition: transform var(--chart-slide); }
+.ib .leg[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.ib path.slice { cursor: pointer; transition: opacity .18s ease; }
+.ib svg.has-sel path.slice:not(.on) { opacity: .32; }
+.ib-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 120px; max-height: 126px; overflow: hidden; text-align: center; pointer-events: none; line-height: 1.25; }
+.ib-centre .c-name { max-width: 108px; margin: 0 auto; font-size: 12px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.ib-centre .c-amt { font-size: 20px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ib-centre .c-sub { font-size: 11px; color: var(--muted); }
+.pie.ib ul, .pie.ib ol { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.pie.ib li { display: block; padding: 0; }
+.ib .leg { display: flex; align-items: center; column-gap: 8px; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.ib .leg[aria-expanded="true"] { font-weight: 700; }
+/* The open entry is a category's "cat open", so it and its details are shaded as an open category is, in each theme */
+.pie.ib li.cat { margin: 0; }
+.pie.ib li.cat.open { margin: 4px -12px; padding: 0 12px 10px; }
+html:root[data-redmond] .pie.ib li.cat.open { margin: 4px -8px; padding: 0 8px 8px; }
+/* On the shading, the dividers and the button need to stand apart from it */
+.pie.ib li.cat.open .ib-panel, .pie.ib li.cat.open .ib-top li { border-color: color-mix(in srgb, var(--text) 13%, transparent); }
+/* :where keeps this below the themes' button rules, so each theme's button stays its own */
+.pie.ib :where(.open) .btn { background: var(--surface); }
+@media (hover: hover) { .ib .leg[aria-expanded="false"]:hover { background: var(--soft); } .ib path.slice:hover { filter: brightness(1.1); } }
+.pie.ib .leg .swatch { width: 10px; height: 10px; margin: 0 2px; border-radius: 3px; }
+.pie.ib .leg[aria-expanded="true"] .swatch { width: 14px; height: 14px; margin: 0; }
+.ib .leg .txt { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.pie.ib .leg .name { flex: 1 1 104px; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.ib .leg .amt { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pie.ib .leg .pct { flex: none; min-width: 38px; text-align: right; font-weight: 400; }
+.ib button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.pie.ib .btn { background: var(--soft); color: var(--text); }
+/* With no theme, Explore constituent categories is solid like Parse and CSV: the faint fill vanished into the open entry
+   (1.31.4). Each theme draws its own */
+html:not([data-glass], [data-glossy], [data-mono], [data-redmond], [data-metal]) .pie.ib .ib-explore { background: var(--accent); color: var(--accent-text); }
+.ib-backrow { display: flex; justify-content: center; margin-top: 12px; }
+.pie.ib .ib-back { font-size: 13px; padding: 0 14px; }
+.ib-note { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+/* The details slide open and shut, as a category does. The margins keep focus outlines from being cut off */
+.ib-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--chart-slide); }
+.open > .ib-drawer { grid-template-rows: 1fr; }
+.ib-drawer > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+.ib-panel { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.pie.ib .ib-panel .btn-wide { margin-bottom: 12px; font-size: 14px; }
+.ib-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px 12px; }
+.ib-stats > div { min-width: 0; }
+.ib-stats dt { font-size: 12px; color: var(--muted); }
+.ib-stats dd { margin-top: 1px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pie.ib .ib-top-h { margin: 18px 0 4px; }
+.pie.ib .ib-top li { display: block; padding: 10px 0; font-size: 15px; }
+.ib-top .row { display: flex; justify-content: space-between; gap: 12px; }
+.ib-top .what { min-width: 0; overflow-wrap: anywhere; }
+.ib-top strong { flex: none; font-variant-numeric: tabular-nums; }
+.ib-top .meta { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.ib-top .track { margin-top: 6px; }
+.open .ib-top .fill { animation: ib-fill .6s cubic-bezier(.22,.8,.3,1); }
+@keyframes ib-fill { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .ib path.slice, .ib .chev, .ib-drawer { transition: none; } .open .ib-top .fill { animation: none; } }
+
+/* Tab bar */
+.tabs { position: sticky; bottom: 0; display: flex; border-top: 1px solid var(--line); padding: 8px 0 calc(env(safe-area-inset-bottom) + 10px); background: var(--surface); }
+.tabs button { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+               font-size: 11px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.tabs button.on { color: var(--text); }
+.tabs svg { width: 22px; height: 22px; }
+
+/* Edit card */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet { width: 100%; max-width: 480px; background: var(--surface); border-radius: 20px 20px 0 0; padding: 8px 16px calc(env(safe-area-inset-bottom) + 16px); }
+.sheet .card { margin-top: 8px; border: none; padding: 8px 4px; }
+/* A day's expenses, from Summary's Daily figures (Architecture decision 64). The list scrolls by itself when it's long */
+.card-title.day-title { margin-bottom: 4px; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-transform: none; color: var(--text); overflow-wrap: anywhere; }
+/* Reaches towards the card's edge, so a scroll bar doesn't touch the amounts */
+.day-card .log-category-items { max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; margin-right: -12px; padding-right: 12px; }
+.day-sheet { outline: none; }
+.day-card .log-category-items li, .day-total { padding: 10px 0; font-size: 15px; }
+.day-card .log-category-items li:first-child { border-top: 0; }
+.day-total { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; }
+.day-card .btn { background: var(--soft); color: var(--text); }
+/* Confirmation sheet, above any open edit card */
+.confirm-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.25); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.confirm-sheet { width: 100%; max-width: 480px; background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 20px);
+                 box-shadow: 0 -8px 30px rgba(0,0,0,.18); }
+/* Sheets slide up from the bottom and back down (Specification 4.2); only movement and fading are animated.
+   The closing time matches LEAVE_MS in components/confirm.tsx */
+@keyframes sheet-fade-in { from { opacity: 0; } }
+@keyframes sheet-fade-out { to { opacity: 0; } }
+@keyframes sheet-slide-up { from { transform: translateY(100%); } }
+@keyframes sheet-slide-down { to { transform: translateY(100%); } }
+@keyframes sheet-grow-in { from { opacity: 0; transform: scale(.97); } }
+@keyframes sheet-shrink-out { to { opacity: 0; transform: scale(.97); } }
+.sheet-backdrop, .confirm-backdrop { animation: sheet-fade-in .3s ease-out; }
+.sheet, .confirm-sheet { animation: sheet-slide-up .3s cubic-bezier(.32, .72, 0, 1); }
+.sheet-backdrop.leaving, .confirm-backdrop.leaving { animation: sheet-fade-out .2s ease-in forwards; pointer-events: none; }
+.leaving .sheet, .leaving .confirm-sheet { animation: sheet-slide-down .2s cubic-bezier(.4, 0, 1, 1) forwards; }
+.confirm-sheet h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.confirm-body { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.confirm-body p + p { margin-top: 10px; }
+.confirm-ref { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.confirm-ref > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.confirm-ref .c { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.confirm-ref b { font-variant-numeric: tabular-nums; }
+.confirm-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.confirm-actions .btn { width: 100%; }
+.btn-red { background: var(--bad); color: #fff; }
+:root[data-theme="dark"] .btn-red { color: #18181b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-red { color: #18181b; } }
+/* Undo bar, above the tab bar */
+.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 76px); z-index: 15;
+            width: calc(100% - 32px); max-width: 448px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            background: var(--accent); color: var(--accent-text); border-radius: 12px; padding: 4px 6px 4px 14px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.undo-bar span { padding: 8px 0; }
+.undo-bar button { background: none; border: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px 10px; cursor: pointer; }
+
+/* Experiment: budget-alerts. Daily Budget Alerts, experimental (Specification 4.14): a toast at the top of the screen, and the flash on the row it goes to.
+   Used only while its switch is on */
+.budget-alert-region { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px;
+                       z-index: 16; pointer-events: none; }
+/* The bar's unfilled part is the app's --track, as on Log and Summary (Architecture decision 55); each theme's own track rule still applies */
+.budget-alert { pointer-events: auto; display: flex; align-items: flex-start; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 16px;
+                box-shadow: 0 10px 30px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08); animation: alert-in .25s ease-out; }
+.budget-alert.leaving { animation: alert-out .2s ease-in forwards; }
+:root[data-theme="dark"] .budget-alert { background: #232326; border-color: #34343a; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .budget-alert { background: #232326; border-color: #34343a; box-shadow: 0 10px 30px rgba(0,0,0,.5); } }
+.budget-alert-go { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px 12px 14px; background: none; border: none;
+                   color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.budget-alert-text { flex: 1; min-width: 0; display: block; }
+.budget-alert-text .t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.budget-alert-text .d { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.budget-alert-text .track { margin-top: 8px; }
+.budget-alert-ring { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+.budget-alert-ring .bg { stroke: color-mix(in srgb, currentColor 20%, transparent); }
+.budget-alert-mark { flex-shrink: 0; margin-top: 1px; }
+.budget-alert-mark.warn { color: var(--warn); }
+.budget-alert-mark.over { color: var(--bad); }
+.budget-alert-mark .warn-mark { width: 22px; height: 22px; }
+.budget-alert-mark .warn-mark span { font-size: 13px; }
+.budget-alert-close { width: 40px; height: 40px; margin: 4px 4px 0 0; flex-shrink: 0; background: none; border: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+@keyframes alert-in { from { transform: translateY(calc(-100% - 20px)); opacity: 0; } }
+@keyframes alert-out { to { transform: translateY(calc(-100% - 20px)); opacity: 0; } }
+/* The row it goes to: a soft tint and outline that fade away over about a second */
+.budget-alert-flash { --flash-tint: color-mix(in srgb, #6366f1 13%, transparent); --flash-edge: color-mix(in srgb, #6366f1 45%, transparent);
+                      border-radius: 10px; outline: none; animation: alert-flash 1.2s ease-out; }
+@keyframes alert-flash {
+  0%, 30% { background: var(--flash-tint); box-shadow: 0 0 0 8px var(--flash-tint), 0 0 0 9.5px var(--flash-edge); }
+  100% { background: transparent; box-shadow: 0 0 0 8px transparent, 0 0 0 9.5px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .budget-alert { animation-name: alert-fade-in; }
+  .budget-alert.leaving { animation-name: alert-fade-out; }
+}
+@keyframes alert-fade-in { from { opacity: 0; } }
+@keyframes alert-fade-out { to { opacity: 0; } }
+
+.offline { background: var(--soft); color: var(--muted); font-size: 13px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 16px; }
+.loading { color: var(--muted); font-size: 14px; padding: 40px 20px; text-align: center; }
+
+/* Experiment: loading-screen. Experimental loading screen (Specification 4.10): white in both themes, shown only when the head script sets
+   data-splash. "Still loading..." fades in at 3 seconds, and it gives way by itself at 10 */
+.splash { display: none; }
+:root[data-splash] .splash { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 32px 60px; text-align: center; background: #ffffff; color: #18181b; animation: splash-out .3s ease 10s forwards; }
+:root[data-splash] .splash.leaving { animation: splash-out-now .3s ease forwards; }
+/* A 320-pixel copy of the sign-in picture on white, sharp at twice the size shown */
+.splash-art { width: 160px; height: 160px; border-radius: 28px; background: #ffffff url("/hercules-ship-320.jpg") center / cover no-repeat; }
+.splash-name { margin-top: 18px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.splash-still { margin-top: 14px; font-size: 13px; color: #71717a; opacity: 0; animation: splash-in .3s ease 3s forwards; }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes splash-out-now { to { opacity: 0; visibility: hidden; } }
+@keyframes splash-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-splash] .splash { animation-duration: .01s; }
+  :root[data-splash] .splash.leaving { animation-duration: .01s; }
+}
+
+/* Tablets and computers */
+/* Phones: Safari on iPhone zooms in when a field with text under 16px is tapped, and stays zoomed (Architecture decision 24) */
+@media (max-width: 767px) {
+  .field input, .field select, .dev-form input { font-size: 16px; }
+  /* Experimental features: each description keeps room for two lines, so the rows are even whether it wraps or not (wider, each
+     fits on one line); a longer one still shows in full. 2.8em is two lines at its line height of 1.4 */
+  .experiment-text .d { min-height: 2.8em; }
+}
+
+@media (min-width: 768px) {
+  .app { max-width: 820px; }
+  .screen { padding-left: 32px; padding-right: 32px; }
+  .pinned-top { margin: 0 -32px; padding-left: 32px; padding-right: 32px; }
+  .signin { width: 100%; max-width: 480px; align-self: center; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: start; }
+  .columns > div:only-child { grid-column: 1 / -1; }
+  .columns > div > :first-child { margin-top: 24px; }
+  .pie { flex-direction: column; align-items: stretch; }
+  .pie svg { flex-basis: 180px; width: 180px; height: 180px; align-self: center; }
+  .sheet-backdrop { align-items: center; }
+  .sheet { border-radius: 20px; padding-bottom: 16px; }
+  .confirm-backdrop { align-items: center; }
+  .confirm-sheet { border-radius: 20px; max-width: 400px; padding-bottom: 20px; }
+  /* The centred dialog fades in while growing slightly, rather than sliding */
+  .sheet, .confirm-sheet { animation-name: sheet-grow-in; }
+  .leaving .sheet, .leaving .confirm-sheet { animation: sheet-shrink-out .2s ease-in forwards; }
+}
+
+/* With Reduce Motion on, sheets only fade, with their background */
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .confirm-sheet, .leaving .sheet, .leaving .confirm-sheet { animation: none; }
+}
+
+/* Wider windows: iPad held sideways and small laptops, then larger laptops and desktops */
+@media (min-width: 1024px) {
+  .app { max-width: 920px; }
+}
+@media (min-width: 1280px) {
+  .app { max-width: 1000px; }
+}
+
+/* On short screens such as a phone held sideways, the fixed section would leave little room to scroll */
+@media (max-height: 500px) {
+  .pinned-top { position: static; }
+}
+
+/* The Currency page in Settings */
+.currency-list { list-style: none; padding: 0; margin: 4px 0 0; }
+.currency-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; background: none; border: none; border-bottom: 1px solid var(--line);
+                        font: inherit; font-size: 15px; color: var(--text); text-align: left; cursor: pointer; }
+.currency-list .code { width: 44px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.currency-list .nm { flex: 1; }
+.currency-list button.on .nm { font-weight: 600; }
+.currency-list .ck { font-weight: 700; }
+.currency-list button:disabled { cursor: default; opacity: .6; }
+
+/* Experiment: log-tabs. Use one full-width list at every size. The selectors
+   override themes that explicitly display their list panels. */
+.log-tabs { margin-top: 14px; }
+.columns.log-tabbed { display: block; }
+html:root .columns.log-tabbed.expenses > div:nth-child(2), html:root .columns.log-tabbed.categories > div:first-child { display: none; }
+html:root .columns.log-tabbed > div > .recent-h { display: none; }
+.log-tabbed > div > .recent-h + * { margin-top: 8px; }
+.log-tabbed > div > .recent-h + .cat { margin-top: 14px; }
+/* Redmond's group boxes leave room for a heading on their edge */
+html:root[data-redmond] .columns.log-tabbed > div { margin-top: 12px; }
+
+/* Experiment: category-details. Expanded Category Details, experimental (Specification 4.21): the Expand button, and the large
+   card with a category's chart and Daily figures. Used only while its switch is on, on tablets and computers */
+.daily-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.details-open { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin: -8px -6px -8px 0; padding: 0 8px; border: none; border-radius: 8px;
+  background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.details-open svg { width: 14px; height: 14px; }
+html:root:root .sheet.details-sheet { display: flex; flex-direction: column; width: calc(100% - 48px); max-width: 1120px; height: min(820px, calc(100dvh - 48px));
+  margin: 0; padding: 14px 20px 16px; outline: none; container-type: inline-size; }
+.details-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; }
+.details-head h2 { min-width: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.details-head .btn { flex: none; height: 36px; padding: 0 14px; background: var(--soft); color: var(--text); }
+.details-figures { flex: none; margin-top: 8px; }
+.details-figures .cat-top { font-size: 16px; }
+.details-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.details-grid .details-chart { height: clamp(220px, 34dvh, 360px); min-width: 0; margin: 0; }
+.chart.details-chart svg { height: 100%; }
+.details-chart circle { stroke: var(--surface); }
+.daily.details-daily { display: flex; flex-direction: column; min-height: 0; margin: 0; font-size: 13.5px; }
+.details-daily h3 { flex: none; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+/* Only the rows scroll. The headings are outside the scrolling part, so they need no background of their own and the card shows
+   through them in every theme. The headings and each row lay out their own columns, in the same fixed proportions: with one
+   shared grid (subgrid), Safari didn't allow for a scroll bar that takes up room, and cut the last heading off (1.31.3). The
+   right-hand space is where a scroll bar goes; the headings leave it too, so they line up */
+.details-scroll { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-right: -10px; }
+.details-daily table { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 0; }
+.details-daily caption, .details-daily thead, .details-daily tbody { display: block; }
+.details-daily caption, .details-daily thead { flex: none; }
+.details-daily tr { display: grid; grid-template-columns: var(--daily-columns, minmax(0, 10fr) minmax(0, 7.5fr) minmax(0, 13fr) minmax(0, 10.5fr)); align-items: end; }
+.details-daily td { white-space: nowrap; }
+.details-daily thead, .details-daily tbody { padding-right: 10px; scrollbar-gutter: stable; }
+.details-daily thead { overflow: hidden; }
+.details-daily tbody { min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+@container (min-width: 760px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); gap: 28px; }
+  .details-grid .details-chart { height: 100%; max-height: 520px; }
+}
+/* In a short window there isn't room for the figures under the chart, so they're side by side whatever the width */
+@media (max-height: 640px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); gap: 20px; }
+  .details-grid .details-chart { height: 100%; max-height: 520px; }
+}
+/* Experiment: glass-theme. The experimental Glass Theme (Specification 4.12, Architecture decision 50): frosted-glass surfaces floating over a
+   soft, colourful backdrop, in light or dark as Appearance sets. Every rule here applies only while data-glass is set on
+   the page's root element, which happens only with the Glass Theme switch on, so with it off none of this file applies.
+   The blur is used only on surfaces that float over content; the scrolling content's cards are see-through without it,
+   so scrolling stays smooth. */
+
+/* Light. How see-through the glass is (1.16.2): cards 40%, floating band and bars 32%, the Log box 50% (--g-input);
+   sheets and confirmations stay at --g-strong so their forms stay easy to read */
+html:root[data-glass] {
+  --line: rgba(0,0,0,.08); --soft: rgba(120,120,128,.12); --muted: rgba(17,17,17,.6);
+  --bar: #0a64e0; --accent: #0a64e0; --accent-text: #fff; --switch-off: rgba(120,120,128,.24);
+  --g-base: #f4f5f8;
+  --g-backdrop: radial-gradient(60% 40% at 15% 20%, #b9d7ff 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #ffd1e6 0%, transparent 70%),
+                radial-gradient(60% 40% at 30% 85%, #c9f2df 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #ffe7b8 0%, transparent 70%);
+  --g-tint: #0a64e0; --g-tint-soft: rgba(10,100,224,.16); --g-red: #d92d20;
+  --g-float: rgba(255,255,255,.32); --g-strong: rgba(255,255,255,.72); --g-card: rgba(255,255,255,.4); --g-control: rgba(255,255,255,.55);
+  --g-input: rgba(255,255,255,.5);
+  --g-edge: rgba(255,255,255,.7); --g-hi: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25);
+  --g-drop: 0 8px 24px rgba(30,40,70,.13); --g-thumb: rgba(255,255,255,.8); --g-scrim: rgba(10,14,30,.18);
+  /* The edge of buttons, text boxes and the tab bar, and the small shadow under buttons (1.20.8): grey-blue, as white vanished on
+     the pale glass; the cards' shadow, History's days' since 1.20.8 and every card's since 1.22.2 */
+  --g-ctl-edge: rgba(30,40,70,.16); --g-ctl-drop: 0 1px 3px rgba(30,40,70,.12); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.12);
+  --g-day-drop: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08);
+  /* The segment track, raised from its card (1.20.11): a bright edge, a highlight along its top inside edge, a faint shade along its
+     bottom and a soft shadow below */
+  --g-seg-edge: rgba(255,255,255,.75); --g-seg-bg: rgba(120,130,160,.14);
+  /* The chosen segment (1.20.12): solid white with a deeper shadow, on a faint grey-blue track, so it stands out in light.
+     Its shadow stays close under it (1.22.1): a longer one darkened the gap below, so it looked lower than centre on the track */
+  --g-seg-thumb: #fff; --g-seg-thumb-drop: 0 1px 2px rgba(30,40,70,.12), 0 1px 4px rgba(30,40,70,.1);
+  --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(30,40,70,.08), 0 1px 2px rgba(30,40,70,.1), 0 3px 10px rgba(30,40,70,.08);
+  /* The tab bar's lift (1.29.2): a deeper, wider shadow than the other floating surfaces, and a firmer one close under it, so it
+     floats clearly over the content. Its rim is the other surfaces', in light and dark */
+  --g-tab-drop: 0 14px 40px rgba(30,40,70,.26), 0 3px 10px rgba(30,40,70,.12);
+  --g-tab-hi: var(--g-hi); --g-tab-edge: var(--g-ctl-edge); --g-tab-top: var(--g-ctl-edge);
+  --g-blur: blur(22px) saturate(180%);
+}
+/* Dark, as the Appearance setting chooses */
+@media (prefers-color-scheme: dark) {
+  html:root[data-glass]:not([data-theme="light"]) {
+    --line: rgba(255,255,255,.09); --soft: rgba(255,255,255,.1); --muted: rgba(242,242,244,.62);
+    --bar: #6fb0ff; --accent: #6fb0ff; --accent-text: #0d0e12; --switch-off: rgba(120,120,128,.36);
+    --g-base: #0d0e12;
+    --g-backdrop: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                  radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%);
+    --g-tint: #6fb0ff; --g-tint-soft: rgba(111,176,255,.2); --g-red: #f87171;
+    --g-float: rgba(38,40,50,.34); --g-strong: rgba(44,46,58,.76); --g-card: rgba(38,40,50,.42); --g-control: rgba(255,255,255,.1);
+    --g-input: rgba(44,46,58,.55);
+    --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
+    --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+    --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+    --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
+    --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+    --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
+    /* The tab bar's deeper shadow in dark (1.29.2). Its rim is the same as the other floating surfaces', as in light: a brighter
+       rim was tried in 1.29.2 and softened in 1.29.3, then dropped in 1.29.4, as it stood out next to light */
+    --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
+  }
+}
+html:root[data-glass][data-theme="dark"] {
+  --line: rgba(255,255,255,.09); --soft: rgba(255,255,255,.1); --muted: rgba(242,242,244,.62);
+  --bar: #6fb0ff; --accent: #6fb0ff; --accent-text: #0d0e12; --switch-off: rgba(120,120,128,.36);
+  --g-base: #0d0e12;
+  --g-backdrop: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%);
+  --g-tint: #6fb0ff; --g-tint-soft: rgba(111,176,255,.2); --g-red: #f87171;
+  --g-float: rgba(38,40,50,.34); --g-strong: rgba(44,46,58,.76); --g-card: rgba(38,40,50,.42); --g-control: rgba(255,255,255,.1);
+  --g-input: rgba(44,46,58,.55);
+  --g-edge: rgba(255,255,255,.16); --g-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
+  --g-drop: 0 10px 28px rgba(0,0,0,.45); --g-thumb: rgba(255,255,255,.18); --g-scrim: rgba(0,0,0,.38);
+  --g-ctl-edge: rgba(255,255,255,.18); --g-ctl-drop: 0 1px 3px rgba(0,0,0,.4); --g-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+  --g-day-drop: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
+  --g-seg-edge: rgba(255,255,255,.12); --g-seg-bg: rgba(255,255,255,.08); --g-seg-thumb: rgba(255,255,255,.18); --g-seg-thumb-drop: 0 2px 8px rgba(0,0,0,.4);
+  --g-seg-lift: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4), 0 3px 10px rgba(0,0,0,.3);
+  /* The tab bar's deeper shadow in dark (1.29.2). Its rim is the same as the other floating surfaces', as in light: a brighter
+     rim was tried in 1.29.2 and softened in 1.29.3, then dropped in 1.29.4, as it stood out next to light */
+  --g-tab-drop: 0 16px 44px rgba(0,0,0,.65), 0 3px 10px rgba(0,0,0,.45);
+}
+/* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  html:root[data-glass] { --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-input: var(--bg); --g-blur: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root[data-glass] { --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-input: var(--bg); }
+}
+
+/* The backdrop: a fixed layer behind the app (Safari on iPhone ignores fixed page backgrounds) */
+html:root[data-glass] { background: var(--g-base); }
+html:root[data-glass] body { background: transparent; }
+html:root[data-glass] body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
+
+/* Floating surfaces: frosted glass */
+html:root[data-glass] .pinned-top,
+html:root[data-glass] .tabs,
+html:root[data-glass] .undo-bar,
+html:root[data-glass] .sheet,
+html:root[data-glass] .confirm-sheet {
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  background: var(--g-float); border: 1px solid var(--g-edge); box-shadow: var(--g-hi), var(--g-drop);
+}
+
+/* The top of each screen: a full-width frosted band, flush with the top and sides as in the normal look (1.13.1), with a fine
+   line and a soft shadow along its bottom edge. The content scrolls under it. Its size and padding are the normal look's */
+html:root[data-glass] .pinned-top { border: none; border-bottom: 1px solid var(--g-edge); border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.12);
+  /* The band spans the whole window at every size, while its contents stay lined up with the centred column below
+     (1.13.2): it reaches out to the window's edges, and pads back in by the same amount */
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+/* No sideways scrolling from the band reaching the window's edges, where a scrollbar takes up width */
+html:root[data-glass] body { overflow-x: clip; }
+
+/* The tab bar floats as a capsule above the bottom of the screen; the screens get room below so nothing stays hidden */
+html:root[data-glass] .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 10px);
+  width: min(calc(100% - 28px), 452px); border-radius: 999px; padding: 6px; z-index: 6; }
+html:root[data-glass] .tabs button { padding: 6px 0; border-radius: 999px; }
+/* The tab bar floats higher than the other floating surfaces (1.29.2): a deeper shadow; its rim is theirs */
+html:root[data-glass] .tabs { border-color: var(--g-tab-edge); border-top-color: var(--g-tab-top); box-shadow: var(--g-tab-hi), var(--g-tab-drop); }
+html:root[data-glass] .tabs button.on { color: var(--g-tint); background: var(--g-thumb); box-shadow: var(--g-hi), var(--g-thumb-drop); }
+html:root[data-glass] .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+html:root[data-glass] .undo-bar { bottom: calc(env(safe-area-inset-bottom) + 86px); border-radius: 999px; color: var(--text); padding-left: 18px; }
+html:root[data-glass] .undo-bar button { color: var(--g-tint); }
+/* Experiment: budget-alerts. Daily Budget Alerts (Specification 4.14): a frosted card, like the other floating surfaces */
+html:root[data-glass] .budget-alert { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  background: var(--g-strong); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), var(--g-drop); }
+
+/* Content cards: see-through, no blur; History's day shadow, with its light and dark values (1.22.2) */
+html:root[data-glass] .columns > div,
+html:root[data-glass] .panel-group,
+html:root[data-glass] .currency-list,
+html:root[data-glass] .experiment-list {
+  display: block; background: var(--g-card); border: 1px solid var(--g-edge); border-radius: 22px; box-shadow: var(--g-hi), var(--g-day-drop);
+  padding: 2px 14px 10px; margin-top: 12px;
+}
+/* A column with nothing in it isn't drawn: Summary's categories column is empty in a month with no expenses (1.15.2) */
+html:root[data-glass] .columns > div:empty { display: none; }
+html:root[data-glass] .columns > div > .recent-h:first-child,
+html:root[data-glass] .columns > div > .cat:first-child,
+html:root[data-glass] .columns > div > .pie:first-child { margin-top: 10px; }
+html:root[data-glass] .panel-group > .settings-h:first-child { margin-top: 10px; }
+/* :not(.seg): Appearance's outline keeps its bottom edge (1.16.5) */
+html:root[data-glass] .panel-group > :last-child:not(.seg),
+html:root[data-glass] .columns > div > .item:last-child,
+html:root[data-glass] .currency-list li:last-child button,
+html:root[data-glass] .experiment-list li:last-child { border-bottom: none; }
+html:root[data-glass] .currency-list, html:root[data-glass] .experiment-list { padding-bottom: 2px; }
+html:root[data-glass] .settings-version { padding-top: 20px; }
+
+/* History: each day a card, drawn from its rows (h-row). (:has can't be nested, so the day's end is tested two ways) */
+html:root[data-glass] .h-row { position: relative; background: var(--g-card); border-left: 1px solid var(--g-edge); border-right: 1px solid var(--g-edge); padding: 0 14px; }
+/* The day's shadow all round (1.20.8): each row draws its slice of it behind itself, 32 pixels taller above and below and clipped to
+   the row, except above the day's first row and below its last, so the slices join into one shadow (as metal.css, 1.20.6) */
+html:root[data-glass] .h-row::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -1px; right: -1px; top: -32px; bottom: -32px;
+  border-radius: 22px; box-shadow: var(--g-day-drop); clip-path: inset(32px -40px 32px -40px); }
+html:root[data-glass] .h-row:has(> .day)::before { top: -1px; clip-path: inset(-40px -40px 32px -40px); }
+html:root[data-glass] .h-row:is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { bottom: -1px; clip-path: inset(32px -40px -40px -40px); }
+html:root[data-glass] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row)))::before { clip-path: none; }
+html:root[data-glass] .h-row:has(> .day) { border-top: 1px solid var(--g-edge); border-radius: 22px 22px 0 0; margin-top: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+html:root[data-glass] .h-row:has(> .day) > .day { margin-top: 10px; }
+html:root[data-glass] .h-row:has(+ .h-row > .day),
+html:root[data-glass] .h-row:not(:has(~ .h-row)) { border-bottom: 1px solid var(--g-edge); border-radius: 0 0 22px 22px; padding-bottom: 4px; box-shadow: inset 0 -1px 1px rgba(255,255,255,.25); }
+html:root[data-glass] .h-row:has(> .day):is(:has(+ .h-row > .day), :not(:has(~ .h-row))) { border-radius: 22px; }
+html:root[data-glass] .h-row:has(+ .h-row > .day) .item,
+html:root[data-glass] .h-row:not(:has(~ .h-row)) .item { border-bottom: none; }
+
+/* Buttons: solid capsules for the main and red actions, glass for the rest */
+html:root[data-glass] .btn-primary { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+html:root[data-glass] .btn-red { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.3);
+  background: linear-gradient(180deg, rgba(240,80,70,.96), rgba(200,35,25,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(200,35,25,.3); }
+html:root[data-glass] .btn-ghost,
+html:root[data-glass] .btn-danger,
+html:root[data-glass] .btn-small,
+html:root[data-glass] .month-switch button {
+  background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop);
+}
+/* CSV: the blue of the main buttons (1.20.8) */
+html:root[data-glass] .csv-button { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+html:root[data-glass] .btn-ghost { color: var(--text); }
+/* Experiment: spend-breakdown. Explore constituent categories: the blue of the main buttons (1.31.3) */
+html:root[data-glass] .pie.ib .ib-explore { color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+html:root[data-glass] .btn-danger { color: var(--g-red); }
+html:root[data-glass] .month-switch button { border-radius: 50%; }
+
+/* Segments: a glass track raised from the card, with a lit, raised thumb on it */
+html:root[data-glass] .seg { border-radius: 999px; background: var(--g-seg-bg); border: 1px solid var(--g-seg-edge); box-shadow: var(--g-seg-lift); }
+html:root[data-glass] .seg button { border-radius: 999px; }
+html:root[data-glass] .seg button.on { background: var(--g-seg-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), var(--g-seg-thumb-drop); }
+
+/* Text boxes: glass, the Log box more solid so typing stays readable */
+html:root[data-glass] .input-wrap { background: var(--g-input); border: 1px solid var(--g-ctl-edge); border-radius: 22px; box-shadow: var(--g-hi); }
+html:root[data-glass] .search-field { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .search-field:focus-within { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
+/* History's filters (1.29.0): the date field is glass, as the search field; the date chip is tinted blue */
+html:root[data-glass] .filter-panel { --date-pad: 14px; }
+html:root[data-glass] .filter-panel input { background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi); }
+html:root[data-glass] .filter-panel input:focus { box-shadow: var(--g-hi), 0 0 0 3px var(--g-tint-soft); }
+html:root[data-glass] .history-date-chip { border-radius: 999px; padding: 4px 9px; color: var(--g-tint); background: var(--g-tint-soft); }
+
+/* Budget bars: a glass track and a softly glowing fill */
+html:root[data-glass] .track { height: 9px; border-radius: 999px; background: var(--soft); box-shadow: inset 0 1px 2px rgba(0,0,0,.1); }
+html:root[data-glass] .fill { border-radius: 999px; background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%); box-shadow: 0 0 10px var(--g-tint-soft); }
+html:root[data-glass] .tick { top: -3px; height: 15px; width: 3px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+html:root[data-glass] .cat.open { background: var(--g-control); }
+/* Log's open category looks like Summary's, at its own padding (1.25.1) */
+html:root[data-glass] .log-category[data-expanded="true"] { background: var(--g-control); border-radius: 14px; }
+html:root[data-glass] .cat.open .track { background: var(--soft); }
+
+/* Settings icons, switches and the currency pick */
+html:root[data-glass] .settings-icon { background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-ctl-drop); }
+html:root[data-glass] .switch { width: 50px; height: 30px; border-radius: 999px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+html:root[data-glass] .switch.on { background: var(--g-tint); }
+html:root[data-glass] .switch::after,
+html:root[data-glass] .switch.on::after { top: 2px; left: 2px; width: 26px; height: 26px; background: rgba(255,255,255,.96); box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 #fff; }
+html:root[data-glass] .switch.on::after { transform: translateX(20px); }
+html:root[data-glass] .currency-pick { background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop); }
+
+/* Cards that slide up, and confirmations: floating sheets inset from the edges. On a phone, confirmations sit at the bottom and
+   slide up, as in the normal look; on tablets and computers they're in the middle, as in the normal look (1.13.5) */
+html:root[data-glass] .sheet-backdrop, html:root[data-glass] .confirm-backdrop { background: var(--g-scrim); }
+html:root[data-glass] .sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  border-radius: 34px; padding: 10px 16px 16px; }
+html:root[data-glass] .sheet .card { background: transparent; }
+html:root[data-glass] .confirm-sheet { background: var(--g-strong); width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  border-radius: 30px; padding: 22px 20px 18px; }
+@media (min-width: 768px) { html:root[data-glass] .confirm-sheet { width: calc(100% - 36px); margin-bottom: 0; } }
+html:root[data-glass] .confirm-ref { background: var(--g-control); border-color: var(--g-ctl-edge); border-radius: 16px; }
+/* The details on a card in a glass box: the first field of a run opens it, the last closes it */
+html:root[data-glass] .field { background: var(--g-control); border-left: 1px solid var(--g-ctl-edge); border-right: 1px solid var(--g-ctl-edge); padding-left: 14px; padding-right: 14px; }
+html:root[data-glass] :not(.field) + .field { border-top: 1px solid var(--g-ctl-edge); border-radius: 18px 18px 0 0; }
+html:root[data-glass] .field:not(:has(+ .field)) { border-bottom: 1px solid var(--g-ctl-edge); border-radius: 0 0 18px 18px; }
+html:root[data-glass] :not(.field) + .field:not(:has(+ .field)) { border-radius: 18px; }
+
+/* The yellow "Budget not set" pill, see-through */
+html:root[data-glass] .no-budget-line { background: color-mix(in srgb, var(--nudge-bg) 70%, transparent); }
+
+:root{--font-inter:-apple-system}
+
+/* Proposed: once the field is in use, the hint goes and the day, month and year show */
+@media (hover: hover) and (pointer: fine) {
+  .date-box.no-date.editing input { color: var(--text); }
+  .date-box.no-date.editing input::-webkit-datetime-edit { opacity: 1; }
+  .date-box.no-date.editing .date-hint { display: none; }
+}
+
+body{padding:24px;max-width:680px;margin:0 auto} h2{font-size:15px;margin:28px 0 0}</style><body><p>Click the middle of each field, then close the calendar without choosing.</p><h2>Now (1.31.4)</h2><div class="filter-panel open"><div class="filter-panel-inner"><form onsubmit="return false"><label for="old">Date</label><div><span class="date-box no-date"><input id="old" type="date" min="2000-01-01" max="2099-12-31"><span class="date-hint">Choose a date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><button class="btn btn-primary" disabled>Filter</button></div></form></div></div><div style="height:280px"></div><h2>Proposed</h2><div class="filter-panel open"><div class="filter-panel-inner"><form onsubmit="return false"><label for="new">Date</label><div><span class="date-box no-date"><input id="new" type="date" min="2000-01-01" max="2099-12-31"><span class="date-hint">Choose a date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><button class="btn btn-primary" disabled>Filter</button></div></form></div></div><div style="height:300px"></div><script>
+const mac = navigator.vendor.startsWith("Apple") && navigator.maxTouchPoints === 0;
+for (const i of document.querySelectorAll("input")) {
+  const box = i.parentElement, fix = i.id === "new";
+  i.addEventListener("input", () => { box.classList.toggle("no-date", !i.value); box.nextElementSibling.disabled = !i.value; });
+  if (!fix) continue;
+  i.addEventListener("focus", () => box.classList.add("editing"));
+  i.addEventListener("blur", () => box.classList.remove("editing"));
+  i.addEventListener("click", () => { if (mac) i.focus(); try { i.showPicker(); } catch { i.focus(); } });
+  if (mac) i.addEventListener("change", () => i.blur());
+}</script>

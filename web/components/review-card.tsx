@@ -52,7 +52,7 @@ export const CalendarIcon = () => (
 );
 
 // Safari on a Mac, or an app installed from it: an Apple browser with no touch screen, so not an iPhone or iPad (Architecture decision 38)
-const isMacSafari = () => navigator.vendor.startsWith("Apple") && navigator.maxTouchPoints === 0;
+export const isMacSafari = () => navigator.vendor.startsWith("Apple") && navigator.maxTouchPoints === 0;
 
 export type Fields = {
   amount: number | null;

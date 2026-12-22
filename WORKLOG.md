@@ -5674,3 +5674,12 @@ Last updated: 22 December 2026
 - **Not checked:** Safari and a real phone.
 - Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database. Moved the old `web/.next` folder aside while looking into the stalled build.
 - **Confirmed (23 December 2026):** after the deploy, the owner confirmed the checklist: with no theme, **Explore constituent categories** is solid like **CSV** in Light and Dark, and still opens the smaller categories.
+
+## 23 December 2026 — 1.31.5: History's date field on a computer
+
+- The owner sent two faults in History's date filter: in Edge, clicking the empty field didn't open the calendar; in Safari, **Choose a date** lay over the date while the calendar was open. Test page, the field then beside the fix: `design/history-date-field-test.html`; the owner tried it in both browsers and said both work.
+- **Causes:** only the calendar icon opened the picker in Edge and Chrome, as the field lacked what the review card does. In Safari the hint relied on `:focus`; that it wasn't applied there with the calendar open is a likely explanation, not reproduced here.
+- The screen now opens the calendar on a click anywhere in the field and marks the field as in use, which the styles read. Specification 1.86 (Section 4.3), Test Plan 2.74 (new G-21), changelog and the Expense Flow version. Architecture unchanged.
+- Tests: `npm test` 41 of 41 passed; `npx eslint .` only the known warning; `npx tsc` clean with the stray duplicates in `.next` left out. `npm run build` compiled and type-checked, then stalled at "Collecting page data" again, with no local app or database running. On the demo account in the built-in browser, wide window, classic dark: a click in the middle of the field asked for the calendar and hid the hint; leaving the empty field brought it back; a date filtered History.
+- **Not checked:** the finished app in Safari, a real phone, Firefox, and the other themes.
+- Clean-up: took the demo account off the allow-list, signed the test browser out, and stopped the local app and database. No test data was added.

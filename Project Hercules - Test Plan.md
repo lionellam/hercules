@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.73 · Draft
-Last Reviewed: 22 December 2026
+Version 2.74 · Draft
+Last Reviewed: 23 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -184,6 +184,7 @@ Produced with AI Assistance (Claude Code)
 | 2.71 | 2026-12-22 | Lionel Lam | X-03, X-06, X-07, X-10, X-11, X-13 and X-15: the list opens as an accordion (1.31.2) |
 | 2.72 | 2026-12-22 | Lionel Lam | New W-13: the large card in Safari with always-visible scroll bars; X-12: **Explore constituent categories** is blue in Glass (1.31.3) |
 | 2.73 | 2026-12-22 | Lionel Lam | X-12: **Explore constituent categories** is solid with no theme (1.31.4) |
+| 2.74 | 2026-12-23 | Lionel Lam | New G-21: the date field on a computer, in Safari and Edge or Chrome (1.31.5) |
 
 ---
 
@@ -389,6 +390,7 @@ Use a month with several expenses, such as one filled with sample data.
 | G-18 | Type over a date (computer) **[Claude]** | Apply a date. Open **Filters** again, type a different full date over it, then press Enter. Open **Filters** once more, click into the date field and press Escape | The filters stay open and the list stays the same while you type. Enter shows the new date. Escape closes the filters and keeps the date applied |
 | G-19 | Open Filters partway down the list **[Phone] [Claude]** | On a month with many expenses, scroll partway down, then tap **Filters** to open it, and again to close it | The list slides down below the open filters, with no expense hidden behind them, and slides back when they close |
 | G-20 | Empty date field **[Phone] [Claude]** | With no date applied, tap **Filters**. On a phone, choose a date, then close and reopen **Filters** without tapping **Filter**. On a computer, click into the field, then click elsewhere | The empty field says **Choose a date** in grey, with a calendar icon at its right, and **Filter** can't be tapped. Choosing a date replaces the hint. Reopening **Filters** shows the hint again. On a computer, the day, month and year show while the cursor is in the field, and the hint comes back afterwards (Firefox keeps its own empty date and icon) |
+| G-21 | Date field on a computer | With no date applied, tap **Filters** and click the middle of the date field, away from the icon. Close the calendar without choosing, then click elsewhere; open it again and choose a day; type a full date. Do this in Safari on a Mac and in Edge or Chrome | The calendar opens from anywhere in the field. **Choose a date** never shows over the day, month and year, and returns when an empty field is left. A chosen or typed date stays in the field and **Filter** can be pressed |
 
 ### H. Summary
 

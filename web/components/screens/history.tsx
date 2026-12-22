@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { dayLabel, dayMonth, isRealDate, monthKey, monthLabel, monthRange, shiftDays } from "@/lib/dates";
 import type { Category, Expense } from "@/lib/types";
 import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { NotIncluded, useHomeCurrency, useMoney } from "../currency";
-import { CalendarIcon } from "../review-card";
+import { CalendarIcon, isMacSafari } from "../review-card";
 import { LoadFailed } from "../load-failed";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 
@@ -28,6 +28,8 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
   // fills in today as soon as an empty one opens
   const [draftDate, setDraftDate] = useState("");
   const filtersButton = useRef<HTMLButtonElement>(null);
+  const dateInput = useRef<HTMLInputElement>(null);
+  const [editingDate, setEditingDate] = useState(false);
   const currentMonth = monthKey(0);
   const month = browsedMonth ?? currentMonth;
   const monthName = monthLabel(month);
@@ -39,6 +41,26 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
     ? rows?.filter((e) => (!date || e.date === date) && matches(e, words))
     : rows;
   const selectedDate = date ? `${dayMonth(date)} ${date.slice(0, 4)}` : "";
+
+  // As on the review card: Safari on a Mac leaves its calendar open after a day is chosen, until the field loses the cursor
+  useEffect(() => {
+    const el = dateInput.current;
+    if (!el || !isMacSafari()) return;
+    const close = () => el.blur();
+    el.addEventListener("change", close);
+    return () => el.removeEventListener("change", close);
+  }, []);
+
+  // Clicking anywhere in the date field opens the calendar: Edge and Chrome otherwise open it only from the icon
+  function openDatePicker() {
+    // Without the cursor in the field, Safari on a Mac has nothing to close the calendar by
+    if (isMacSafari()) dateInput.current?.focus();
+    try {
+      dateInput.current?.showPicker();
+    } catch {
+      dateInput.current?.focus();
+    }
+  }
 
   function clearSearch() {
     setQuery("");
@@ -125,8 +147,9 @@ export default function HistoryScreen({ categories, online, cache, onChanged }: 
               <form onSubmit={showDate}>
                 <label htmlFor="history-date">Date</label>
                 <div>
-                  <span className={draftDate ? "date-box" : "date-box no-date"}>
-                    <input id="history-date" type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)} />
+                  <span className={`date-box${draftDate ? "" : " no-date"}${editingDate ? " editing" : ""}`}>
+                    <input id="history-date" type="date" min="2000-01-01" max="2099-12-31" value={draftDate} onChange={(e) => setDraftDate(e.target.value)}
+                      ref={dateInput} onClick={openDatePicker} onFocus={() => setEditingDate(true)} onBlur={() => setEditingDate(false)} />
                     <span className="date-hint" aria-hidden="true">Choose a date</span>
                     <CalendarIcon />
                   </span>
