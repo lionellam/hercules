@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.29.5 — 22 December 2026
+
+**Improved**
+
+- The example in the empty box on **Log** changes each time you open the app. There are 12, showing different ways to type an expense, such as another currency or a past date.
+
+---
+
 ## 1.29.4 — 21 December 2026
 
 **Changed**

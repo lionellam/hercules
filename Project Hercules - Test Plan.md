@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.64 · Draft
+Version 2.65 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -175,6 +175,7 @@ Produced with AI Assistance (Claude Code)
 | 2.62 | 2026-12-21 | Lionel Lam | M-85: in dark, the tab bar's top edge doesn't stand out more than in light (1.29.3) |
 | 2.63 | 2026-12-21 | Lionel Lam | M-85: the tab bar's rim looks like the Undo bar's, in light and dark (1.29.4) |
 | 2.64 | 2026-12-22 | Lionel Lam | Integrity check: M-67 and M-78 say what a tester sees when using Appearance and the switches |
+| 2.65 | 2026-12-22 | Lionel Lam | New B-36: the Log box's example text changes with each launch (1.29.5) |
 
 ---
 
@@ -290,6 +291,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-33 | Nothing logged today | On a day with nothing logged, open **Log**; then log a `[TEST]` expense | With nothing logged: below **Spent today** $0.00 there is only "Nothing logged yet today." in grey, with no **TODAY** heading. After saving: the **TODAY** heading and the expense under it |
 | B-34 | Expand today’s categories | On Log with entries today across two categories and more than one currency, open one category from its bar and then open the other. Tap it again. Also try a category without a budget, and one with an expense that has no merchant. | The open category lists only today’s expenses in the default currency, with a merchant and amount on each line; an expense with no merchant shows the text you typed instead. Opening the second closes the first. Tapping again closes the second. The budget help opens separately. |
 | B-35 | Category motion **[Developer]** | At phone width and in a wide window, switch categories in each theme with Log Screen Tabs off and on. Tap rapidly. Test reduced motion and keyboard activation. | The item list slides and the header offset moves smoothly, with legible text and amounts. The final open category follows the last activation. Reduced motion changes the state immediately. Closed items are hidden from assistive technology. In each theme, the open category has the same background, corners and edge as an open one on Summary. |
+| B-36 | Example text | With the box empty on **Log**, note the grey example. Switch to another tab and back; type something, then clear it. Then close the app completely and open it again (on a computer, reload the page), at least 12 times | The box shows an example starting "e.g.", which stays the same while the app is open. Each fresh opening shows the next one in the list in the Specification (Section 4, step 1), starting again after the 12th. Each reads in full, with nothing cut off |
 
 ### C. The Review Card
 

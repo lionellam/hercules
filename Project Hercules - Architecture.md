@@ -1,8 +1,8 @@
 # Project Hercules — Architecture
 
 ```
-Version 1.52 · Draft
-Last Reviewed: 21 December 2026
+Version 1.53 · Draft
+Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -162,6 +162,7 @@ Produced with AI Assistance (Claude Code)
 | 1.50 | 2026-12-21 | Lionel Lam | Decision 50: a deeper shadow under the Glass tab bar, and a brighter top edge in dark (1.29.2) |
 | 1.51 | 2026-12-21 | Lionel Lam | Decision 50: the dark tab bar's top edge softened (1.29.3) |
 | 1.52 | 2026-12-21 | Lionel Lam | Decision 50: the dark tab bar's rim back to the other surfaces', with the deeper shadow kept (1.29.4) |
+| 1.53 | 2026-12-22 | Lionel Lam | New decision 66: the Log screen's example text changes with each launch (1.29.5) |
 
 ---
 
@@ -304,6 +305,7 @@ Decisions are numbered in the order they were made and grouped here by topic, so
 | 63 | **Monthly budget total on Categories & budgets (1.26.0):** sum the existing active category budgets on the client in cents. Format the sum with the current default currency code and the same numeric format as individual budgets. Render it when the active list is available. | Uses the category list the person is looking at, so the total follows existing refreshes after edits, retirement and restoration. Adding in cents preserves the stored precision. The fixed header has room beside **Add category**, with a fallback below it at narrow widths. Mockup: `design/categories-monthly-budget-mockup.html`. |
 | 64 | **A day's expenses from Daily figures (1.27.0):** tapping a day opens `web/components/day-card.tsx`, rendered by the Summary screen itself, outside the sliding chart panel, which would cut it off. It lists the expenses of this month that Summary already holds, filtered by category and date, so it needs no request and always agrees with the table. It reuses the app's card (`.sheet`), its movement and its Escape handling. Since 1.27.3, a visible table caption explains the action and the date button is underlined. The owner chose option C in `design/summary-daily-figures-row-cues.html` so each date still signals the action when the caption scrolls away. The whole row takes the tap; a button on the date gives keyboards and screen readers the same action, and focus returns to it when the card closes. For viewing only: editing stays on Log and History | The owner wanted to see what was spent in a category on a given date. An underlined date instead of the arrow, a list without a total, and the closer rows were considered; the owner chose the arrow, the total and roomier rows. In 1.27.1, after using it on a phone, the owner had the arrow removed for now, and the shading for a pointed-at or pressed row kept to devices with a mouse or trackpad, because rows lit up while scrolling. A tapped row lights up briefly on every device (since 1.27.2; in 1.27.1 it stayed shaded until its card closed): a completed tap sets it, which scrolling never does. Mockup: `design/summary-daily-figures-day-card-mockups.html` |
 | 65 | **Summary chart position (1.27.4):** When opening a category, measure its top against the bottom of the pinned header before paint and on each frame while another chart closes. From 1.27.5, measure how much height the closing panels above the selection will lose, including their padding. Spread any predicted overlap across the actual collapse progress so the category eases to a stop. From 1.27.6, a category already partly behind the header when tapped eases clear of it over 340 ms, timed on its own because there may be no closing chart to follow; with reduced motion it moves at once. See `design/summary-chart-scroll-mockup.html`. Stop on user input, selection change or leaving Summary. | Closing a chart above the selection can move it behind the header. Measuring the actual positions accommodates different themes, a long Daily figures table and reduced motion without a second scroll animation. |
+| 66 | **A new example in the Log box each launch (1.29.5):** the 12 examples are a list in `web/lib/examples.ts`. The device saves the position of the one last shown (`hercules-example` in local storage) and shows the next, choosing once per page load and keeping it in memory, so switching tabs doesn't change it. With storage unavailable, the first example shows. The server draws the box without an example, and the device fills it in | The owner asked for variety. The examples also show the different ways an expense can be typed. In order rather than at random, so the same one never shows twice running. No experimental switch, as the change is small. Public drawings keep the first example. Mockup: `design/log-example-text-mockup.html` |
 
 ## 4. Framing
 

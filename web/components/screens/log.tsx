@@ -11,6 +11,7 @@ import { EditSheet, ExpenseRow } from "../expense-sheet";
 import { LoadFailed, NoFigure } from "../load-failed";
 import { SkeletonBar, SkeletonRows, SlowNote } from "../loading";
 import ReviewCard, { type Fields } from "../review-card";
+import { useExampleText } from "../example-text";
 import { useExperiment } from "../experiments";
 import { LOG_TABS_ID, LogTabs, useLogView } from "../log-tabs";
 import { BudgetNotSet } from "../budget-not-set";
@@ -139,6 +140,7 @@ export default function LogScreen({
   // The Edit category card, opened from a "Budget not set" line under Today by category (Specification 4.9)
   const [budgeting, setBudgeting] = useState<Category | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  const example = useExampleText();
   const todayKey = localToday();
   const monthRows = useCached<Expense[]>(cache, expensesUrl(todayKey.slice(0, 7)));
   // Couldn't be loaded, which isn't the same as nothing logged (Specification 4.17)
@@ -239,7 +241,7 @@ export default function LogScreen({
               e.currentTarget.blur();
               parse();
             }}
-            placeholder="e.g. Lunch at LJS for $4.50 yesterday"
+            placeholder={example}
             maxLength={500}
             aria-label="Expense to log"
           />
