@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.71 · Draft
+Version 2.72 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -182,6 +182,7 @@ Produced with AI Assistance (Claude Code)
 | 2.69 | 2026-12-22 | Lionel Lam | New Section X: the experimental Interactive Spending Breakdown (1.31.0) |
 | 2.70 | 2026-12-22 | Lionel Lam | X-02 to X-07, X-11 and X-12: amounts, wording, the chosen entry, expense rows, movement and **All spending** below the list; new X-15 (1.31.1) |
 | 2.71 | 2026-12-22 | Lionel Lam | X-03, X-06, X-07, X-10, X-11, X-13 and X-15: the list opens as an accordion (1.31.2) |
+| 2.72 | 2026-12-22 | Lionel Lam | New W-13: the large card in Safari with always-visible scroll bars; X-12: **Explore constituent categories** is blue in Glass (1.31.3) |
 
 ---
 
@@ -771,6 +772,7 @@ On the demo account, at tablet width or in a wide window, with **Expanded Catego
 | W-09 | A smaller window | With the card open, narrow the window to phone width, or turn a tablet or phone so it no longer fits; then widen it again | The card closes and Summary shows with the category still open. It doesn't reopen |
 | W-10 | Phones | With the switch on, open a budgeted category on a phone, upright and sideways | No **Expand** button; Summary looks and works as usual |
 | W-11 | Themes | Open the large card with each theme, in Light and Dark, and with Reduce Motion on | It looks like the theme's other cards, with every label readable. With Reduce Motion it only fades |
+| W-13 | Always-visible scroll bars, Safari | On a Mac, set System Settings → Appearance → **Show scroll bars** to **Always**. In Safari, in a wide window, open the large card for a category with a few days of spending, one with more days than fit and one with a day of 10,000.00 or more, with no theme and with each theme | Every column heading shows in full, **Expected** included, and lines up with its figures. There is no sideways scroll bar; one for scrolling up and down shows only when there are more days than fit |
 | W-12 | Switched off | Switch it off and open a category on Summary | No **Expand** button. The category, chart and Daily figures look and work as in Section J |
 
 ---
@@ -792,7 +794,7 @@ On the demo account with **Interactive Spending Breakdown** switched on (Setting
 | X-09 | Offline | Without opening History first, go offline and switch to last month | The card says it couldn't load your expenses (or that you're offline), not an empty chart; back online it loads |
 | X-10 | Sizes | Look at phone width, tablet width (upright and sideways) and in a wide window, with long category names | Chart, list and details read clearly with nothing cut off. The details are under the chosen entry; on the wider sizes the card stays beside the categories |
 | X-11 | Keyboard and screen reader | Move through the card with **Tab** and press Enter on entries, Explore and All spending; try VoiceOver | Each can be reached and shows where focus is; a chosen entry is announced as expanded and the centre's words are read. A shut entry's details can't be reached. Exploring puts focus on the first category, returning puts it on "Everything else" |
-| X-12 | Themes | Look at the card with each theme, in Light and Dark, and with Reduce Motion on | It suits the theme, everything is readable and the choice is clear. With Reduce Motion the change is immediate |
+| X-12 | Themes | Look at the card with each theme, in Light and Dark, and with Reduce Motion on | It suits the theme, everything is readable and the choice is clear. With Glass Theme, **Explore constituent categories** is blue, like **CSV**. With Reduce Motion the change is immediate |
 | X-15 | Movement and bars | Select a category, then another lower down, then clear it, in the classic look and a theme with its own bars (such as Redmond or Mono) | Details slide open and shut as a category does, one shutting as the next opens, and the bars fill in the theme's own bar style. With Reduce Motion nothing slides or fills |
 | X-13 **[Phone]** | Touch | On a phone, tap slices and entries | Each tap opens or shuts the one tapped. The page moves smoothly, and the opened entry is in view, never under the heading at the top |
 | X-14 | Switched off | Switch it off and look at Summary, this month and last | The pie chart and its list, as in H-08 |

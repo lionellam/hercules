@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.3 — 22 December 2026
+
+**Fixes**
+
+- **Expanded Category Details** (experimental): in Safari on a Mac with a mouse plugged in, the **Expected** column is no longer cut off, the headings line up with their figures, and the table doesn't scroll sideways.
+
+**Changes**
+
+- **Interactive Spending Breakdown** (experimental): with the Glass Theme on, **Explore constituent categories** is blue, like **Parse** and **CSV**.
+
+---
+
 ## 1.31.2 — 22 December 2026
 
 **Changes**

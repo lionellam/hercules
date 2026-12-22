@@ -120,8 +120,15 @@ export function BurnUp({ row, budget, month, day, days, onDay, large = false, ac
   // Experiment: category-details. The large card lays the table out as a grid, which in some browsers loses its meaning to
   // screen readers unless the roles are given. Summary's table has none
   const role = (name: string) => (large ? name : undefined);
+  // The large card's columns have fixed proportions (app/globals.css). With a figure of 10,000.00 or more, they follow the
+  // length of each column's longest figure instead, and a long heading may wrap
+  const longest = [row.daily.map((v) => v / 100), cum, spendDays.map((d) => expectedBy(budget, d, days))]
+    .map((column) => Math.max(...column.map((v) => fmt(v).length)));
+  const columns = large && Math.max(...longest) >= 9
+    ? ({ "--daily-columns": [10, ...longest].map((n) => `minmax(0, ${n + 1}fr)`).join(" ") } as React.CSSProperties)
+    : undefined;
   const figures = spendDays.length ? (
-      <table role={role("table")}>
+      <table role={role("table")} style={columns}>
         <caption>
           <span className="day-tap">Tap</span><span className="day-select">Select</span>{" "}
           a row to see that day’s expenses.

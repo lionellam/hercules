@@ -179,7 +179,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
     return (
       <div className="ib-panel">
         {slice.group && (
-          <button type="button" className="btn btn-ghost btn-wide" onClick={explore}>Explore constituent categories</button>
+          <button type="button" className="btn btn-ghost btn-wide ib-explore" onClick={explore}>Explore constituent categories</button>
         )}
         <dl className="ib-stats">
           <div><dt>Expenses</dt><dd>{stats.count}</dd></div>

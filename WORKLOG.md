@@ -5651,3 +5651,14 @@ Last updated: 22 December 2026
 - **Not checked:** Safari, a real phone, touch, VoiceOver, Reduce Motion and tablet width.
 - Clean-up: deleted the 13 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, stopped the local app and database, and removed the temporary dev server setting.
 
+
+## 22 December 2026 — 1.31.3: the large card's figures in Safari, and a blue Explore button
+
+- The owner sent feedback with screenshots from Safari on a Mac with a mouse plugged in: in the large category card, **Expected** was cut off and a sideways scroll bar showed; Edge was fine. They also asked for **Explore constituent categories** to be blue in the Glass Theme, like **Parse** and **CSV**. Mockup, now beside proposed: `design/safari-daily-figures-mockups.html`.
+- **Cause:** with a scroll bar that takes up room, Safari didn't take its width off the columns the headings and rows shared (subgrid), so the table ran 7 pixels past its edge. The headings and rows now each use the same fixed proportions.
+- **Found while testing, and fixed:** fixed proportions were too narrow for a day of 10,000.00 or more. The columns then follow the longest figures, and "Running total" may take two lines. This wasn't in the mockup.
+- Specification 1.84 (also a stray comma in 4.22), Architecture 1.58 (decision 67), Test Plan 2.72 (new W-13; X-12), changelog and the Expense Flow version.
+- **Switched off, unchanged:** the style rules apply only inside the large card and to the Explore button, and the column setting is made only for the large card; Summary's own table gets none.
+- Tests: `npm test` 41 of 41 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning. On the demo account in Safari's engine (a WebKit test window, not Safari itself), with scroll bars always shown: the classic look and all five themes, with 3, 7 and 22 days, nothing cut off, out of line or scrolling sideways; the old styles showed the 7-pixel fault there. Three looks again with scroll bars hidden, and the other three at tablet width. Glass also in the built-in browser (Edge's engine). `npm run build` succeeded.
+- **Not checked:** the sideways scroll bar was never reproduced, so only the owner's Safari can confirm it has gone.
+- Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.

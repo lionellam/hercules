@@ -104,6 +104,8 @@ html:root[data-mono] .log-category[data-expanded="true"] { background: transpare
 /* Daily figures: this font is wide, so the columns always keep a gap */
 html:root[data-mono] .daily tr > :first-child { width: 11ch; } /* "Sat, 19 Dec" on one line */
 html:root[data-mono] .daily tr > * + * { padding-left: 6px; }
+/* Experiment: category-details. The large card's columns, in proportion to their number of characters in this font */
+html:root[data-mono] .details-daily tr { grid-template-columns: var(--daily-columns, minmax(0, 11fr) minmax(0, 8.5fr) minmax(0, 13.8fr) minmax(0, 8.9fr)); }
 html:root[data-mono] .cat.open .track { background: var(--m-track); }
 html:root[data-mono] .cat.open .tick { box-shadow: 0 0 0 1.5px var(--bg); }
 html:root[data-mono] .tip { background: var(--bg); border-color: var(--text); border-radius: 8px; box-shadow: none; }

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.83 · Draft
+Version 1.84 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -193,6 +193,7 @@ Produced with AI Assistance (Claude Code)
 | 1.81 | 2026-12-22 | Lionel Lam | Section 4.22: the card follows the rest of the app in its bars, amounts, wording, selected entry, expense rows, dates and movement; **All spending** sits below the list (1.31.1) |
 | 1.82 | 2026-12-22 | Lionel Lam | Integrity check: the Settings row's example count, and "Expenses" for "transactions" in Section 4.22 |
 | 1.83 | 2026-12-22 | Lionel Lam | Section 4.22: the list opens as an accordion, with each category's details under its own entry (1.31.2) |
+| 1.84 | 2026-12-22 | Lionel Lam | Section 4.21: the large card's headings and figures share fixed column proportions and never scroll sideways. Sections 4.12 and 4.22: **Explore constituent categories** is blue in the Glass Theme (1.31.3) |
 
 ---
 
@@ -588,7 +589,7 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline and a deeper shadow than the other floating surfaces, so it clearly floats over the content; its rim is the same as the other floating surfaces', in light and dark. The current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
 | Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); each card has a soft shadow all round, in light and dark: Log's Today and Today by category, Summary's cards, the groups on Settings and Categories & budgets, and the Currency and Experimental features lists; on History, each day is a card with the same shadow. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
-| Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like |
+| Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like, and **Explore constituent categories** in the Interactive Spending Breakdown (Section 4.22) |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |
 | Selected segment | A lit glass thumb, raised with a soft shadow, on a glass track raised from its card like a glass bar, with a bright edge, a highlight along its top, a faint shade along its bottom and a soft shadow below; in light the track is a faint grey-blue and the chosen option solid white, so it stands out as clearly as in dark, with its shadow kept close under it so it looks centred on the track: the month on Summary, the Appearance choice |
@@ -856,7 +857,7 @@ With **Expanded Category Details** turned on, an open category on Summary can be
   - **Heading:** the category's name, the month and the year ("Food & Dining · December 2026"), with **Close**.
   - **Figures:** "Spent so far" with the number of expenses, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
   - **Chart:** the same burn-up chart, drawn at the card's size, so its labels stay a normal reading size. Pointing at it, touching it and the arrow keys work as on Summary.
-  - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll; their column headings stay in view, with the card showing through them as it does through the rows.
+  - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll, up and down and never sideways; their column headings stay in view, with the card showing through them as it does through the rows. The headings and figures share the same column widths, set as proportions of the table (Mono has its own, as its letters are wide; with a figure of 10,000.00 or more, the widths follow the longest figures, and a long heading may take two lines), so they line up whether or not scroll bars take up room.
 - **Layout:** when the card is at least 760 pixels wide inside, or the window is 640 pixels tall or less, the chart is on the left and the figures on the right. Otherwise the chart is above the figures.
 - **Closing:** **Close**, tapping outside the card or pressing Escape. Summary stays as it was, with the category open and **Daily figures** open or shut as before.
 - **A day's expenses:** tapping a day opens its card (Section 4.1) on top. Escape, **Close** or a tap outside closes that card first and leaves the large card open.
@@ -878,8 +879,8 @@ With **Interactive Spending Breakdown** turned on, the pie chart under **Share o
   - **Largest**.
   - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and in **Expenses**, but not in the days.
   - **Largest expenses:** up to three, largest first, in rows divided by lines, each with its merchant (or the text typed, if it has none), date with its weekday, amount, share of the category and a bar of that share, drawn as the theme's budget bars are. Amounts in the details have no currency sign. Equal amounts: the later date first, then the one logged later. For viewing only.
-- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories.
-- **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month,. **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
+- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories. In the Glass Theme it is blue, like the main buttons (Section 4.12).
+- **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month. **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
 - **Which figures:** all come from the month's saved expenses in the default currency (Section 4.6), the same ones for the chart, list and details, so they agree. Last month's expenses are loaded when last month is shown; meanwhile there is a placeholder, and if they can't be loaded, "Couldn't load your expenses" with **Try again** (Section 4.17).
 - **Changing month** or leaving Summary clears the selection.
 - **Size:** on every device the chart sits above the list. Opening an entry can take the chart out of view, above all on a phone; the entry keeps the amount and percentage. A large amount in the centre is drawn smaller to fit.

@@ -694,15 +694,18 @@ html:root:root .sheet.details-sheet { display: flex; flex-direction: column; wid
 .daily.details-daily { display: flex; flex-direction: column; min-height: 0; margin: 0; font-size: 13.5px; }
 .details-daily h3 { flex: none; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 /* Only the rows scroll. The headings are outside the scrolling part, so they need no background of their own and the card shows
-   through them in every theme. The grid and subgrid keep the headings and rows in the same columns. The right-hand space is
-   where a scroll bar goes; the headings leave it too, so they line up where scroll bars take up room */
+   through them in every theme. The headings and each row lay out their own columns, in the same fixed proportions: with one
+   shared grid (subgrid), Safari didn't allow for a scroll bar that takes up room, and cut the last heading off (1.31.3). The
+   right-hand space is where a scroll bar goes; the headings leave it too, so they line up */
 .details-scroll { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-right: -10px; }
-.details-daily table { flex: 1; display: grid; grid-template-columns: repeat(4, auto); grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; margin-top: 0; }
-.details-daily caption, .details-daily thead, .details-daily tbody, .details-daily tr { grid-column: 1 / -1; }
-.details-daily thead, .details-daily tbody, .details-daily tr { display: grid; grid-template-columns: subgrid; }
+.details-daily table { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 0; }
+.details-daily caption, .details-daily thead, .details-daily tbody { display: block; }
+.details-daily caption, .details-daily thead { flex: none; }
+.details-daily tr { display: grid; grid-template-columns: var(--daily-columns, minmax(0, 10fr) minmax(0, 7.5fr) minmax(0, 13fr) minmax(0, 10.5fr)); align-items: end; }
+.details-daily td { white-space: nowrap; }
 .details-daily thead, .details-daily tbody { padding-right: 10px; scrollbar-gutter: stable; }
 .details-daily thead { overflow: hidden; }
-.details-daily tbody { align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.details-daily tbody { min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
 @container (min-width: 760px) {
   .details-grid { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); gap: 28px; }
   .details-grid .details-chart { height: 100%; max-height: 520px; }
