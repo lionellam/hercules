@@ -5627,3 +5627,27 @@ Last updated: 22 December 2026
 - **Not checked:** Safari, a real phone, VoiceOver, Reduce Motion, and wide windows.
 - Clean-up: deleted the 13 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, stopped the local app and database, and removed the temporary dev server setting.
 
+## 22 December 2026 — Document integrity check after 1.31.1: three fixes
+
+- Checked the documents against each other and against version 1.31.1, reading what changed since the check after 1.29.4 and searching the rest for outdated wording. Found three small issues; none affects the app. Fixed with the owner's go-ahead:
+  1. **Specification 4.22:** it still said "the transactions", where the card says "Expenses".
+  2. **Specification, Settings list:** the example count read "1 of 8 on"; now "2 of 11 on", as on Application Screens.
+  3. **web/README:** the list of what `npm test` covers left out the spending breakdown and the Log box's examples.
+- What agreed: document versions and their histories; `web/package.json`, the lock file, the changelog, the Expense Flow version and the tags, here and on GitHub; all 19 user guide pictures and the shared drawing styles; the one-pager and its draft; and the seven live pages and the repository.
+- Left alone: the History search captions on the user guide and Application Screens say "transactions"; public wording is the owner's to change.
+- Not covered: the documents weren't all read end to end, and the app wasn't run.
+- Only documents changed, so the app version stays at 1.31.1.
+
+## 22 December 2026 — 1.31.2: the spending breakdown's list as an accordion
+
+- The owner asked whether the list under the doughnut could open as Summary's categories do. Mockup, today's card beside the accordion: `design/spend-breakdown-accordion-mockups.html`, with made-up figures.
+- **The owner's choice:** build it. This is the layout first mocked up as "inside the chosen row", which had been passed over for details below the list. The trade-off was stated again: opening an entry can scroll the chart out of view.
+- Each entry has an arrow and opens in place, with the category slide and each theme's open-category shading. The "Food & Dining · December" heading went, as the entry names the category. A shut entry's details are inert. Entries are announced as expanded, not pressed.
+- The slide and scrolling are the card's own, modelled on the categories' code, not shared with it, so no code that runs with the switch off changed.
+- **Found while testing, and fixed:** on the shading the Explore button and the row dividers couldn't be seen; and Brushed Metal's chart edge style hid the new arrows.
+- **Slip:** Claude first started the local database from inside another command, not as its own background task. It was found by its port and stopped by process id at the end.
+- Specification 1.83, Architecture 1.57 (decision 68), Test Plan 2.71, changelog and the Expense Flow version.
+- Tests: `npm test` 41 of 41 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded. On the demo account: opening, switching and shutting, with an entry shutting above the one opening; a slice opening its entry; Escape; exploring and back; last month; at phone width and 1280 wide with no sideways overflow; the classic look and all five themes; switched off, the pie chart as before.
+- **Not checked:** Safari, a real phone, touch, VoiceOver, Reduce Motion and tablet width.
+- Clean-up: deleted the 13 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, stopped the local app and database, and removed the temporary dev server setting.
+

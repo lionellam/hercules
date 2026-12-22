@@ -1,8 +1,8 @@
 "use client";
 
 // Experiment: spend-breakdown. Interactive Spending Breakdown (Specification 4.22, Architecture decision 68): Summary's Share
-// of spend as a doughnut and a list that can be tapped. Used only while its switch is on
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+// of spend as a doughnut and a list that opens as an accordion. Used only while its switch is on
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { expensesUrl, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import { dayLabel, daysInMonth, localToday, monthKey, monthLabel } from "@/lib/dates";
 import { cents, paceRows } from "@/lib/pace";
@@ -16,6 +16,61 @@ import { SkeletonBar } from "./loading";
 // The pie chart's colours in turn; "Everything else", and past six inside it, greys
 const colour = (s: BreakdownSlice, i: number) =>
   s.group ? "var(--pie-rest)" : i < 6 ? `var(--pie-${i + 1})` : `color-mix(in srgb, var(--text) ${i % 2 ? 26 : 48}%, var(--bg))`;
+
+// How long an entry takes to open; matches --chart-slide, which Summary's categories use
+const SLIDE_MS = 340;
+
+// Keeps the opening entry in view while entries slide: never under Summary's pinned heading, even when one above it is
+// shutting, and then, if its details run off the bottom, moved up to show them. Stops once the person scrolls or taps.
+// Modelled on Summary's categories, and kept apart from their code
+function follow(row: HTMLElement) {
+  const pane = row.closest(".summary-screen")?.querySelector<HTMLElement>(".pinned-top");
+  const pinned = !!pane && getComputedStyle(pane).position === "sticky";
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const headerBottom = () => (pinned ? pane!.getBoundingClientRect().bottom : 0);
+  const startTop = row.getBoundingClientRect().top;
+  const startGap = startTop - headerBottom();
+  const startY = startTop + window.scrollY;
+  const startTime = performance.now();
+  // What the entries shutting above this one will give up
+  let collapse = 0;
+  for (let above = row.previousElementSibling; above; above = above.previousElementSibling) {
+    const drawer = above.querySelector<HTMLElement>('.ib-drawer[aria-hidden="true"]');
+    if (drawer) collapse += drawer.getBoundingClientRect().height;
+  }
+  let frame = 0;
+  const input = new AbortController();
+  function stop() {
+    cancelAnimationFrame(frame);
+    input.abort();
+  }
+  const keep = () => {
+    const top = row.getBoundingClientRect().top;
+    const lost = startY - (top + window.scrollY);
+    const left = still ? 0 : Math.max(0, 1 - (performance.now() - startTime) / SLIDE_MS);
+    // Spread the correction over the slide, so the entry slows to a stop at the heading
+    const remaining = startGap < 0 ? left ** 3 : collapse > startGap ? Math.max(0, 1 - lost / collapse) : 0;
+    const overlap = headerBottom() + startGap * remaining - top;
+    if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
+    if (left > 0) {
+      frame = requestAnimationFrame(keep);
+      return;
+    }
+    stop();
+    // The tab bar covers the bottom of the screen where it sits there
+    const tabs = document.querySelector(".tabs")?.getBoundingClientRect();
+    const bottom = tabs && tabs.top > window.innerHeight / 2 ? tabs.top : window.innerHeight;
+    const box = row.getBoundingClientRect();
+    const up = Math.min(box.bottom - bottom + 8, box.top - headerBottom() - 6);
+    if (up > 0) window.scrollBy({ top: up, behavior: still ? "instant" : "smooth" });
+  };
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, stop, { passive: true, signal: input.signal });
+  }
+  // After the first frame, so the slide has been set going
+  frame = requestAnimationFrame(keep);
+  return stop;
+}
 
 export default function SpendBreakdown({ cache, month, online }: { cache: ApiCache; month: string; online: boolean }) {
   const format = useMoney();
@@ -32,6 +87,8 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
   const [touched, setTouched] = useState(false);
   const firstEntry = useRef<HTMLButtonElement>(null);
   const restEntry = useRef<HTMLButtonElement>(null);
+  const openEntry = useRef<HTMLLIElement>(null);
+  const ids = useId();
   const focusNext = useRef<"first" | "rest" | null>(null);
   const centre = useRef<HTMLDivElement>(null);
   const [spoken, setSpoken] = useState("");
@@ -85,6 +142,11 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
     to?.focus({ preventScroll: true });
   }, [inside]);
 
+  // Only after a tap or key press, not as a month's figures arrive
+  useEffect(() => {
+    if (openEntry.current) return follow(openEntry.current);
+  }, [selected, inside]);
+
   // The amount in the middle is drawn smaller until it fits
   useLayoutEffect(() => {
     const box = centre.current;
@@ -119,9 +181,6 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
         {slice.group && (
           <button type="button" className="btn btn-ghost btn-wide" onClick={explore}>Explore constituent categories</button>
         )}
-        <h3>
-          {slice.name} <span>· {name}{inside ? " · in Everything else" : ""}</span>
-        </h3>
         <dl className="ib-stats">
           <div><dt>Expenses</dt><dd>{stats.count}</dd></div>
           <div><dt>Average</dt><dd>{amount(stats.average)}</dd></div>
@@ -207,14 +266,17 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                 )}
               </div>
             </div>
-            <ul aria-label="Categories">
+            {/* Keyed by level, so going in or back shows the other list at once, with nothing sliding */}
+            <ul aria-label="Categories" key={inside ? "inside" : "month"}>
               {slices.map((s, i) => (
-                <li key={s.key}>
+                // Open, it takes a category's classes, so each theme shades it as it does an open category
+                <li key={s.key} ref={s === current ? openEntry : undefined} className={s === current ? "cat open" : undefined}>
                   <button
                     type="button"
                     className="leg"
                     ref={s.group ? restEntry : inside && i === 0 ? firstEntry : undefined}
-                    aria-pressed={s === current}
+                    aria-expanded={s === current}
+                    aria-controls={`${ids}-${s.key}`}
                     aria-label={`${s.name}, ${money(s.total)}, ${share(s)} of ${inside ? "Everything else" : name}${s.group ? `, ${s.ids.length} categories` : ""}`}
                     onClick={() => select(s.key)}
                   >
@@ -224,19 +286,20 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                       <span className="amt">{amount(s.total)}</span>
                     </span>
                     <span className="pct">{share(s)}</span>
+                    <svg className="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
+                  {/* Kept while shut, so it can slide either way; inert, so nothing in it is read or reached */}
+                  <div className="ib-drawer" id={`${ids}-${s.key}`} aria-hidden={s !== current} inert={s !== current}>
+                    <div>{details(s)}</div>
+                  </div>
                 </li>
               ))}
             </ul>
             {inside && (
               <div className="ib-backrow">
                 <button type="button" className="btn btn-ghost ib-back" onClick={allSpending}>← All spending</button>
-              </div>
-            )}
-            {/* Slides open when first shown; choosing another swaps what's inside. Keyed by level, so each opens afresh */}
-            {current && (
-              <div className="ib-open" key={inside ? "inside" : "month"}>
-                <div>{details(current)}</div>
               </div>
             )}
           </>

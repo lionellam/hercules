@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.81 · Draft
+Version 1.83 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -191,6 +191,8 @@ Produced with AI Assistance (Claude Code)
 | 1.79 | 2026-12-22 | Lionel Lam | The day card and the large card show the year in their headings (1.30.2) |
 | 1.80 | 2026-12-22 | Lionel Lam | New Section 4.22: the experimental Interactive Spending Breakdown; Sections 4.7 and 4.16 mention it (1.31.0) |
 | 1.81 | 2026-12-22 | Lionel Lam | Section 4.22: the card follows the rest of the app in its bars, amounts, wording, selected entry, expense rows, dates and movement; **All spending** sits below the list (1.31.1) |
+| 1.82 | 2026-12-22 | Lionel Lam | Integrity check: the Settings row's example count, and "Expenses" for "transactions" in Section 4.22 |
+| 1.83 | 2026-12-22 | Lionel Lam | Section 4.22: the list opens as an accordion, with each category's details under its own entry (1.31.2) |
 
 ---
 
@@ -345,7 +347,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget", or "1 category" for one). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
 - **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "1 of 8 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "2 of 11 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number, with a short code for the build in brackets, and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
@@ -868,21 +870,21 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 With **Interactive Spending Breakdown** turned on, the pie chart under **Share of spend** on Summary becomes a doughnut chart that can be tapped, to go from the month's make-up to a category, its spending and its largest expenses. Everything stays on Summary. It doesn't depend on any other experimental feature.
 
 - **The chart:** one slice for each category shown, with the grouping, order and colours of the pie chart (Section 4.16): up to six slices, the smallest grouped as "Everything else" beyond six categories. Its centre reads "Total in [month]" with the month's total.
-- **The list:** under the chart, one entry per slice, with its colour, name, amount (without a currency sign, as in other lists; the centre of the chart shows it) and percentage. The whole entry can be tapped. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
-- **Selecting:** tap a slice or its entry. The slice grows a little and the others fade; the entry is bold, with a larger colour mark and the shading an open category has in the theme; and the centre shows the name, amount and percentage of the month ("20% of December"). Only one is selected at a time. Tapping it again, or pressing Escape, clears it. With a pointer, a slice brightens and an entry is shaded on hover. Slices keep their angles.
-- **Details** (below the list), headed with the category and month:
+- **The list:** under the chart, one entry per slice, with its colour, name, amount (without a currency sign, as in other lists; the centre of the chart shows it) and percentage. The whole entry can be tapped, and has an arrow that turns when it is open. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
+- **Selecting:** tap a slice or its entry. The slice grows a little and the others fade; the entry opens to show its details, shaded as an open category is in the theme, and is bold with a larger colour mark; and the centre shows the name, amount and percentage of the month ("20% of December"). Only one is selected, and open, at a time. Tapping it again, or pressing Escape, clears it. With a pointer, a slice brightens and an entry is shaded on hover. Slices keep their angles.
+- **Details** (under the chosen entry, above the entries after it):
   - **Expenses:** how many.
   - **Average:** their total divided by the number, to the cent.
   - **Largest**.
-  - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and the transactions, but not in the days.
+  - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and in **Expenses**, but not in the days.
   - **Largest expenses:** up to three, largest first, in rows divided by lines, each with its merchant (or the text typed, if it has none), date with its weekday, amount, share of the category and a bar of that share, drawn as the theme's budget bars are. Amounts in the details have no currency sign. Equal amounts: the later date first, then the one logged later. For viewing only.
 - **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories.
-- **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month, and its details are headed "… · in Everything else". **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
+- **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month,. **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
 - **Which figures:** all come from the month's saved expenses in the default currency (Section 4.6), the same ones for the chart, list and details, so they agree. Last month's expenses are loaded when last month is shown; meanwhile there is a placeholder, and if they can't be loaded, "Couldn't load your expenses" with **Try again** (Section 4.17).
 - **Changing month** or leaving Summary clears the selection.
-- **Size:** on every device the chart sits above the list, and the details below it. On a phone the details can start below the screen; the centre of the chart shows the amount and percentage at once. A large amount in the centre is drawn smaller to fit.
-- **Keyboard and screen readers:** the entries, **Explore constituent categories** and **All spending** are buttons; a selected entry is announced as pressed, and the new centre is read out. The slices are for pointing and touch only. Focus moves to the first category's entry on exploring, and back to "Everything else" on return.
-- **Movement:** the other slices fade quickly. The details slide open when something is first selected, and their bars fill from empty; choosing another swaps them in place, and clearing removes them at once. With Reduce Motion on, every change is immediate.
+- **Size:** on every device the chart sits above the list. Opening an entry can take the chart out of view, above all on a phone; the entry keeps the amount and percentage. A large amount in the centre is drawn smaller to fit.
+- **Keyboard and screen readers:** the entries, **Explore constituent categories** and **All spending** are buttons; a selected entry is announced as expanded, and the new centre is read out. The slices are for pointing and touch only. Focus moves to the first category's entry on exploring, and back to "Everything else" on return.
+- **Movement:** the other slices fade quickly. An entry's details slide open and shut as a category does on Summary, one closing as the next opens, and their bars fill from empty. The page moves only as far as needed: the opening entry is never left under the heading at the top, and if its details run off the bottom, it moves up to show them, as far as the entry allows. With Reduce Motion on, every change is immediate.
 - **Switched off:** Summary shows the pie chart of Section 4.16. The switch changes no saved data, total, budget or CSV file.
 
 ## 5. Data Model (Draft)

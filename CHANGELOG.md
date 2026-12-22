@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.2 — 22 December 2026
+
+**Changes**
+
+- **Interactive Spending Breakdown** (experimental): tap a category in the list and its details now open right under it, like the categories on Summary.
+
+---
+
 ## 1.31.1 — 22 December 2026
 
 **Changes**
