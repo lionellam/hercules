@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.76 · Draft
+Version 1.77 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -186,6 +186,7 @@ Produced with AI Assistance (Claude Code)
 | 1.74 | 2026-12-21 | Lionel Lam | Glass Theme: in dark, the tab bar's brighter top edge is softer, closer to light's (Section 4.12) (1.29.3) |
 | 1.75 | 2026-12-21 | Lionel Lam | Glass Theme: in dark, the tab bar's rim is the same as the other floating surfaces', as in light; it keeps its deeper shadow (Section 4.12) (1.29.4) |
 | 1.76 | 2026-12-22 | Lionel Lam | The Log screen's example text changes each time the app is opened, from a list of 12 (Section 4, step 1) (1.29.5) |
+| 1.77 | 2026-12-22 | Lionel Lam | New Section 4.21: the experimental Expanded Category Details, a large card for a category's chart and Daily figures on tablets and computers; listed in Section 4.7 (1.30.0) |
 
 ---
 
@@ -414,6 +415,7 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Loading Screen** ("Show the app loading screen while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.
   - **Daily Budget Alerts** ("Show an alert when a category nears or goes over today's budget."): when on, an alert drops in at the top of the screen after every save or edit into a category that's at 75% of today's budget or more, over it, or over its monthly budget, with the category's bar from Today by category; tapping it goes to that row (Section 4.14). It takes effect straight away, and can be on with any theme.
   - **Log Screen Tabs** ("Show today's expenses and categories under separate tabs."): when on, the Log screen shows today's expenses or today by category, one at a time, under two tabs (Section 4.20). It takes effect straight away, and can be on with any theme.
+  - **Expanded Category Details** ("Open a category's chart and figures in a larger view."): when on, on tablets and computers an open category on Summary has an **Expand** button that shows its chart and daily figures in a large card (Section 4.21). It takes effect straight away, and can be on with any theme.
   - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
   - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
   - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
@@ -836,6 +838,25 @@ With **Log Screen Tabs** turned on, the Log screen's two lists, Today and Today 
 - **The bars' animations** (Section 4.9) play only where they can be seen: after a save with **Expenses** showing, **By category** already shows the new lengths when it's opened.
 - **Exceeded-budget warning fade:** a daily or monthly warning fades in the first time its note appears under **By category** after a budget crossing. Switching to **Expenses** and back does not replay it; leaving while it is fading ends the fade. A new crossing can fade in again. This applies only with **Log Screen Tabs** on; with it off, the existing fade plays on the visible list.
 - **Switched off:** both lists have headings and appear one above the other on phones and side by side from 768 pixels.
+
+### 4.21 Expanded Category Details (Experimental)
+
+With **Expanded Category Details** turned on, an open category on Summary can be shown in a large card, with more room for its chart and daily figures. The category's chart and **Daily figures** under it on Summary are unchanged.
+
+- **Where it shows:** only in windows at least 768 pixels wide and more than 500 pixels tall (tablets and computers, not phones, held upright or sideways). Only this month's categories with a budget have a chart, so only they have the button.
+- **Opening:** an **Expand** button, with an arrows mark, at the right of the open category's **Daily figures** line.
+- **The card:** in the middle of the screen over a darkened Summary, as wide as the window less 24 pixels each side (at most 1120 pixels) and as tall as the window less 24 pixels above and below (at most 820 pixels). In each theme it looks like the other cards.
+  - **Heading:** the category's name and the month ("Food & Dining · December"), with **Close**.
+  - **Figures:** "Spent so far" with the number of expenses, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
+  - **Chart:** the same burn-up chart, drawn at the card's size, so its labels stay a normal reading size. Pointing at it, touching it and the arrow keys work as on Summary.
+  - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll; their column headings stay in view.
+- **Layout:** when the card is at least 760 pixels wide inside, or the window is 640 pixels tall or less, the chart is on the left and the figures on the right. Otherwise the chart is above the figures.
+- **Closing:** **Close**, tapping outside the card or pressing Escape. Summary stays as it was, with the category open and **Daily figures** open or shut as before.
+- **A day's expenses:** tapping a day opens its card (Section 4.1) on top. Escape, **Close** or a tap outside closes that card first and leaves the large card open.
+- **Making the window smaller:** if the window drops below the size above (narrowing it, turning the device or splitting the screen), the card closes, with any day's card opened from it, and doesn't reopen by itself.
+- **Keyboard and screen readers:** focus moves into the card, the page behind can't be reached while it's open, and on closing focus returns to **Expand**. The card is named by its heading.
+- **Movement:** it grows and fades in and out as the other cards do on wider screens (Section 4.2), and only fades with Reduce Motion on.
+- **Switched off:** there is no **Expand** button, and Summary looks and works as described elsewhere.
 
 ## 5. Data Model (Draft)
 

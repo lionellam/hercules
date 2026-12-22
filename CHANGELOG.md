@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.30.0 — 22 December 2026
+
+**New**
+
+- **Expanded Category Details** (experimental: Settings → Experimental features, off until you switch it on). On a tablet or computer, open a category on **Summary** and tap **Expand** to see it in a large card: a bigger chart, with Daily figures always showing and scrolling beside or below it. Phones are unchanged.
+
+---
+
 ## 1.29.5 — 22 December 2026
 
 **Improved**

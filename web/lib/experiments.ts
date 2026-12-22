@@ -41,6 +41,13 @@ const FEATURES = [
     name: "Log Screen Tabs",
     description: "Show today's expenses and categories under separate tabs.",
   },
+  // Architecture decision 67: on tablets and computers, an open category on Summary in a large card
+  // (components/category-details.tsx)
+  {
+    id: "category-details",
+    name: "Expanded Category Details",
+    description: "Open a category's chart and figures in a larger view.",
+  },
 ] as const satisfies readonly Feature[];
 
 // Only the ids of listed features and themes, so a mistyped one, or a check left behind after a feature is removed, fails the

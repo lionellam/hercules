@@ -13,6 +13,9 @@ import { LoadFailed, NoFigure } from "../load-failed";
 import { SkeletonBar, SkeletonCategories, SlowNote } from "../loading";
 import { CategorySheet } from "./categories";
 import { BudgetNotSet } from "../budget-not-set";
+// Experiment: category-details
+import { CategoryDetails, ExpandButton, useDetailsWindow } from "../category-details";
+import { useExperiment } from "../experiments";
 
 // The iPhone home-screen app (navigator.standalone) can't return from a download, so there the CSV goes
 // through the share sheet instead (Specification 4.5). Elsewhere the normal download is used.
@@ -47,6 +50,11 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   // The day tapped under Daily figures, whose expenses show in a card (Architecture decision 64)
   const [openDay, setOpenDay] = useState<{ id: number; category: string; date: string } | null>(null);
   const [downloadNote, setDownloadNote] = useState("");
+  // Experiment: category-details. The category shown in the large card (Specification 4.21)
+  const [detailsId, setDetailsId] = useState<number | null>(null);
+  const detailsOn = useExperiment("category-details");
+  const detailsWindow = useDetailsWindow();
+  const canExpand = detailsOn && detailsWindow;
   const shareMode = useSyncExternalStore(noSubscribe, sharesFiles, () => false);
   const month = monthKey(offset);
   const isCurrent = offset === 0;
@@ -68,6 +76,25 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const spentRows = rows?.filter((r) => r.total > 0);
 
   const total = rows?.reduce((s, r) => s + r.total, 0) ?? 0;
+
+  // Experiment: category-details. The card closes, with a day's card opened from it, if the window gets too small or the
+  // category has nothing left to show
+  const detailsRow = isCurrent && detailsId != null ? (rows as PaceRow[] | undefined)?.find((r) => r.id === detailsId && r.budget != null) : undefined;
+  if (detailsId != null && (!canExpand || !detailsRow)) {
+    setDetailsId(null);
+    setOpenDay(null);
+  }
+
+  // A budget bar, with the marker at today's expected amount. Shared with the large card (Experiment: category-details)
+  const meter = (spent: number, budget: number, marked: boolean) => (
+    <div className="meter">
+      <div className="track">
+        <div className={cents(spent) > cents(budget) ? "fill over" : marked && isOverPace(spent, budget, day, days) ? "fill warn" : "fill"} style={{ width: `${Math.min(spent / budget, 1) * 100}%` }} />
+      </div>
+      {marked && <div className="tick" style={{ left: `${Math.min(day / days, 1) * 100}%` }} />}
+    </div>
+  );
+  const onDay = (id: number, category: string) => (d: number) => setOpenDay({ id, category, date: `${monthKey(0)}-${String(d).padStart(2, "0")}` });
 
   // For the share sheet, the file must be ready the moment CSV is tapped, so it's fetched in advance:
   // once per month shown, and again only after a change made in the app (Specification 4.5)
@@ -328,14 +355,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                     )}
                   </span>
                 </div>
-                {budget != null && (
-                  <div className="meter">
-                    <div className="track">
-                      <div className={cents(r.total) > cents(budget) ? "fill over" : pace && isOverPace(r.total, budget, day, days) ? "fill warn" : "fill"} style={{ width: `${Math.min(r.total / budget, 1) * 100}%` }} />
-                    </div>
-                    {pace && <div className="tick" style={{ left: `${Math.min(day / days, 1) * 100}%` }} />}
-                  </div>
-                )}
+                {budget != null && meter(r.total, budget, pace != null)}
                 {pace && budget != null && <PaceNote total={r.total} budget={budget} day={day} days={days} />}
                 {unbudgeted && <BudgetNotSet category={unbudgeted} onSet={() => setEditing(unbudgeted)} />}
               </>
@@ -364,7 +384,9 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                         month={monthKey(0)}
                         day={day}
                         days={days}
-                        onDay={(d) => setOpenDay({ id: pace.id, category: pace.category, date: `${monthKey(0)}-${String(d).padStart(2, "0")}` })}
+                        onDay={onDay(pace.id, pace.category)}
+                        // Experiment: category-details
+                        action={canExpand ? <ExpandButton category={pace.category} onClick={() => setDetailsId(pace.id)} /> : undefined}
                       />
                     </div>
                   </div>
@@ -386,6 +408,28 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
       {failed && <LoadFailed online={online} onRetry={cache.retryFailed} />}
       {rows?.length === 0 && <p className="sub empty">No expenses in {monthLabel(month, { month: "long" })}.</p>}
       {editing && <CategorySheet category={editing} retired={[]} online={online} onClose={() => setEditing(null)} onChanged={onChanged} />}
+      {/* Experiment: category-details. Before the day's card, which opens on top of it */}
+      {canExpand && detailsRow && detailsRow.budget != null && (
+        <CategoryDetails title={`${detailsRow.category} · ${monthLabel(month, { month: "long" })}`} covered={openDay != null} onClose={() => setDetailsId(null)}>
+          <div className="details-figures">
+            <div className="cat-top">
+              <span>
+                Spent so far
+                <span className="n">{detailsRow.count}</span>
+              </span>
+              <span className="cat-amt">
+                <strong>{fmt(detailsRow.total)}</strong>
+                <span className="of">of {fmt(detailsRow.budget)}</span>
+              </span>
+            </div>
+            {meter(detailsRow.total, detailsRow.budget, true)}
+            <PaceNote total={detailsRow.total} budget={detailsRow.budget} day={day} days={days} />
+          </div>
+          <div className="details-grid">
+            <BurnUp large row={detailsRow} budget={detailsRow.budget} month={monthKey(0)} day={day} days={days} onDay={onDay(detailsRow.id, detailsRow.category)} />
+          </div>
+        </CategoryDetails>
+      )}
       {openDay && (
         <DayCard
           category={openDay.category}

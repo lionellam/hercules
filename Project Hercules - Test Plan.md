@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.65 · Draft
+Version 2.66 · Draft
 Last Reviewed: 22 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -176,6 +176,7 @@ Produced with AI Assistance (Claude Code)
 | 2.63 | 2026-12-21 | Lionel Lam | M-85: the tab bar's rim looks like the Undo bar's, in light and dark (1.29.4) |
 | 2.64 | 2026-12-22 | Lionel Lam | Integrity check: M-67 and M-78 say what a tester sees when using Appearance and the switches |
 | 2.65 | 2026-12-22 | Lionel Lam | New B-36: the Log box's example text changes with each launch (1.29.5) |
+| 2.66 | 2026-12-22 | Lionel Lam | New section W: the experimental Expanded Category Details (1.30.0) |
 
 ---
 
@@ -745,6 +746,27 @@ On the demo account, on a phone or in a phone-width window, with **Log Screen Ta
 | V-08 | Wider windows | Select By category, widen from phone width to tablet width and a wide window, switch to Expenses and narrow again | The selected tab stays selected during resizing. Only its list shows. The tabs and list line up with both edges of the expense box |
 | V-09 | Themes and switched off | Try both tabs with each theme at phone width and in a wide window. With Redmond selected, switch Redmond Theme off. Then switch Log Screen Tabs off | In the other themes, the tabs match Summary’s month switch. In Redmond, a clear gap separates the tabs from Spent today. Switching Redmond Theme off restores the selected Appearance's styling. With Log Screen Tabs off, both lists have headings and appear stacked on phones and side by side in wide windows |
 | V-10 | Warning notes fade once **[Developer]** | With Log Screen Tabs on and Daily Budget Alerts off, on **Expenses** save `[TEST]` expenses that take one category over today's budget and another over its monthly budget. Switch to **By category**, then to **Expenses** and back several times, including once before the fade finishes. Repeat in Light, Dark and with each experimental theme on. Turn Log Screen Tabs off and trigger a warning again | Each warning note fades in on its first view under **By category**. Later tab switches, including one during the fade, don't replay it. A new crossing after spending returns within budget fades once. With tabs off, the note fades once on the visible list. Bars and amounts remain correct in every theme |
+
+---
+
+### W. Expanded Category Details (Experimental)
+
+On the demo account, at tablet width or in a wide window, with **Expanded Category Details** switched on (Settings → Experimental features). Use `[TEST]` expenses on many days of this month in a category with a budget.
+
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| W-01 | The switch | Open Settings → Experimental features | **Expanded Category Details** ("Open a category's chart and figures in a larger view.") is listed after Log Screen Tabs and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
+| W-02 | The button | On Summary, open a budgeted category | **Expand** shows at the right of the **Daily figures** line. A category without a budget, and last month, have no button |
+| W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category and month, the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
+| W-04 | Scrolling the figures | With more days than fit, scroll Daily figures | Only the figures scroll. The chart and the column headings stay in view, and the page behind doesn't move |
+| W-05 | The chart | Point at or touch the chart, and use the arrow keys on it | The same day details as on Summary show |
+| W-06 | A day's expenses | Tap a day in the large card; close its card with **Close**, again by tapping outside, and again with **Escape** | The day's card opens on top. Each way closes only it, leaving the large card open |
+| W-07 | Closing | Note whether **Daily figures** is open on Summary, open the large card, and close it with **Close**, by tapping outside, and with **Escape** | It closes each time. The category is still open, and Daily figures is as it was |
+| W-08 | Keyboard | With a keyboard, move to **Expand** and press Enter; press **Tab** repeatedly; press **Escape** | Focus moves into the card and stays among its controls (or the browser's own bar), never the page behind. After Escape it is back on **Expand** |
+| W-09 | A smaller window | With the card open, narrow the window to phone width, or turn a tablet or phone so it no longer fits; then widen it again | The card closes and Summary shows with the category still open. It doesn't reopen |
+| W-10 | Phones | With the switch on, open a budgeted category on a phone, upright and sideways | No **Expand** button; Summary looks and works as usual |
+| W-11 | Themes | Open the large card with each theme, in Light and Dark, and with Reduce Motion on | It looks like the theme's other cards, with every label readable. With Reduce Motion it only fades |
+| W-12 | Switched off | Switch it off and open a category on Summary | No **Expand** button. The category, chart and Daily figures look and work as in Section J |
 
 ---
 

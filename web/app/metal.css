@@ -308,3 +308,6 @@ html:root[data-metal] .undo-bar { color: var(--m-steel-text); text-shadow: var(-
 html:root[data-metal] .undo-bar button { color: var(--m-tab-on); }
 html:root[data-metal] .budget-alert { background: var(--m-bar); border: 1px solid var(--m-bar-edge); border-radius: 14px; text-shadow: var(--m-engrave);
   box-shadow: inset 0 1px 0 var(--m-bar-hi), 0 8px 24px rgba(0,0,0,.3); }
+
+/* Experiment: category-details. The large card of a category (Specification 4.21) */
+html:root[data-metal] .details-daily th { background: var(--bg); }

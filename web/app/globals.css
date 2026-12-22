@@ -612,3 +612,36 @@ html:root .columns.log-tabbed > div > .recent-h { display: none; }
 .log-tabbed > div > .recent-h + .cat { margin-top: 14px; }
 /* Redmond's group boxes leave room for a heading on their edge */
 html:root[data-redmond] .columns.log-tabbed > div { margin-top: 12px; }
+
+/* Experiment: category-details. Expanded Category Details, experimental (Specification 4.21): the Expand button, and the large
+   card with a category's chart and Daily figures. Used only while its switch is on, on tablets and computers */
+.daily-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.details-open { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin: -8px -6px -8px 0; padding: 0 8px; border: none; border-radius: 8px;
+  background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.details-open svg { width: 14px; height: 14px; }
+html:root:root .sheet.details-sheet { display: flex; flex-direction: column; width: calc(100% - 48px); max-width: 1120px; height: min(820px, calc(100dvh - 48px));
+  margin: 0; padding: 14px 20px 16px; outline: none; container-type: inline-size; }
+.details-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; }
+.details-head h2 { min-width: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.details-head .btn { flex: none; height: 36px; padding: 0 14px; background: var(--soft); color: var(--text); }
+.details-figures { flex: none; margin-top: 8px; }
+.details-figures .cat-top { font-size: 16px; }
+.details-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.details-grid .details-chart { height: clamp(220px, 34dvh, 360px); min-width: 0; margin: 0; }
+.chart.details-chart svg { height: 100%; }
+.details-chart circle { stroke: var(--surface); }
+.daily.details-daily { display: flex; flex-direction: column; min-height: 0; margin: 0; font-size: 13.5px; }
+.details-daily h3 { flex: none; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+/* Only the figures scroll, under their headings */
+.details-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -10px; padding-right: 10px; }
+.details-daily table { margin-top: 0; }
+.details-daily th { position: sticky; top: 0; background: var(--surface); }
+@container (min-width: 760px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); gap: 28px; }
+  .details-grid .details-chart { height: 100%; max-height: 520px; }
+}
+/* In a short window there isn't room for the figures under the chart, so they're side by side whatever the width */
+@media (max-height: 640px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); gap: 20px; }
+  .details-grid .details-chart { height: 100%; max-height: 520px; }
+}
