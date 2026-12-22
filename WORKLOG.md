@@ -5582,6 +5582,7 @@ Last updated: 22 December 2026
 - **Found while testing:** in a short window the figures under the chart had room for barely the column headings. They now sit beside the chart there.
 - **A false alarm, checked:** in the development server, focus didn't return to the day after closing its card from the large card. The cause was React running effects twice in development; with that switched off for the check (and then restored), focus returned correctly. The live app runs them once. A local production build couldn't be used for this, as it refuses sign-in on `localhost`.
 - Clean-up: deleted the 30 `[TEST]` expenses added for this, took the demo account off the allow-list, signed the test browser out as before, switched the feature off again, and stopped the local app and database. The demo account still holds 61 older `[TEST]` expenses, all already deleted in the app, the newest from 16 December; they were left alone.
+- **Confirmed (22 December 2026):** after the deploy, the owner checked Expanded Category Details and confirmed it, apart from the column headings, fixed in 1.30.1.
 
 ## 22 December 2026 — 1.30.1: the large card's column headings
 
@@ -5591,3 +5592,4 @@ Last updated: 22 December 2026
 - **Switched off, unchanged:** the chart component's output was compared with 1.30.0's in 648 cases, with no differences.
 - Tests on the demo account in Chrome's engine: headings transparent and lined up with their columns in the classic look and all five themes, light and dark; checked at 1024 × 768, 768 × 501 (with a wide scroll bar forced on) and 768 × 1024; a date still opens that day's card. **Not checked:** Safari, which matters here as the fix relies on CSS subgrid, a real iPad, or a screen reader.
 - Clean-up: deleted the test expenses added for this, restored the browser's theme and feature settings, signed the demo account out and took it off the allow-list, and stopped the local app and database.
+- **Confirmed (22 December 2026):** after the deploy, the owner checked the column headings and confirmed the fix.
