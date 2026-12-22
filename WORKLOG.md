@@ -5602,3 +5602,4 @@ Last updated: 22 December 2026
 - Tests: `npm test` 33 of 33 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded. On the demo account: "Groceries · December 2026" and "Groceries · Wed, 9 Dec 2026" at 1024 × 768, and the day's card from ordinary Summary at phone width, its heading on one line. **Not checked:** the themes or Safari.
 - Clean-up: deleted the one test expense, switched the feature off, signed the demo account out and took it off the allow-list, and stopped the local app and database.
 - **Slip:** the user guide's "Updated" date wasn't moved when the guide changed in 1.30.0, or at first in this version. Corrected to 22 December 2026. Lesson: change the date in the same edit as the guide.
+- **Confirmed (22 December 2026):** after the deploy, the owner checked the two card headings and confirmed them.
