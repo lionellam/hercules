@@ -2,7 +2,7 @@
 
 ```
 Version 1.52 · Draft
-Last Reviewed: 20 December 2026
+Last Reviewed: 21 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 

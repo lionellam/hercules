@@ -5550,3 +5550,15 @@ Last updated: 22 December 2026
   2. **Next.js guidance:** `CLAUDE.md` now says to read `web/AGENTS.md` before writing code in `web/`. Only `AGENTS.md` mentioned it before.
   3. **Mockups:** the short summary in `AGENTS.md` left out the mockups step. It's now included.
 - Checked by reading the changes back. Only documents changed, so the app version stays at 1.29.4 and no app tests were run.
+
+## 22 December 2026 — Document integrity check after 1.29.4
+
+- Checked the documents against each other and against version 1.29.4, focusing on what changed since the check on 20 December and searching the rest for outdated wording. Found five small issues; none affects the app. Fixed with the owner's go-ahead:
+  1. **Last Reviewed dates:** the Specification, Architecture and Test Plan were changed on 21 December but still said 20 December. The first two now say 21 December, and the Test Plan 22 December, as it changed again today.
+  2. **README:** its "What's here" table left out `prototypes/`, which holds the parked Mac prototype. Added.
+  3. **CLAUDE.md:** it didn't mention the two published preview pages, `userguide-v2.html` and `product-v2.html`. Added, and the integrity check now compares their live copies too.
+  4. **Preview user guide:** it leaves out filtering History by date, and two of its drawings (4.2 and 5.1) are older versions. The owner agreed to leave it as it is, and `CLAUDE.md` now says it isn't kept up to date.
+  5. **Test Plan 2.64:** M-67 and M-78 said controls work or switch "as before". They now say what the tester sees.
+- What agreed: document versions and their histories; `web/package.json`, the changelog and all 133 tags, here and on GitHub; the Glass tab bar's description and its styles; the Expense Flow's parsing steps, messages and limits; all 19 user guide pictures and the shared drawing styles; the one-pager and its draft; and the seven live pages and the repository.
+- Not covered: the server's code for saving an expense wasn't re-read, as it hasn't changed since the last check, and the app wasn't run.
+- Only documents changed, so the app version stays at 1.29.4.

@@ -15,6 +15,7 @@ The app is invite-only: sign-in is with Google, for invited email addresses only
 | [`web/`](web/) | The web app (Next.js on Vercel, Neon Postgres, Claude Haiku 5.5). See [`web/README.md`](web/README.md) for running it locally and deploying |
 | [`poc/`](poc/) | The original command-line proof of concept (Python, local model, SQLite), kept for experiments |
 | [`design/`](design/) | Design mockups made while planning changes |
+| [`prototypes/`](prototypes/) | Trials that aren't part of the app. [`native-mac/`](prototypes/native-mac/) is a Mac window for logging expenses, parked since 20 December 2026 |
 | [Hercules User Guide](Project%20Hercules%20-%20How%20Hercules%20Works.html) | Source of the user guide, with its pictures drawn as mockups in the page itself, published to GitHub Pages as `userguide.html` by [`.github/workflows/guide-pages.yml`](.github/workflows/guide-pages.yml) |
 | [Application Screens](Project%20Hercules%20-%20Screens%20at%20a%20Glance.html) | Every screen drawn as a mockup with a short caption, for showing people what Hercules looks like; published beside the guide as `screens.html` |
 | [Expense Flow](Project%20Hercules%20-%20Expense%20Flow.html) | A swimlane diagram of logging an expense: who does each step, every request to the database and to Claude, and where the flow can stop; published as `flow.html` |
