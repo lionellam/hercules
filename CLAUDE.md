@@ -2,7 +2,7 @@
 
 How changes to Hercules are made, so every session follows the same routine on any machine. The repository is public: nothing in this file, or anything committed, may contain email addresses (other than the placeholders `demo@example.com` and `you@gmail.com`), secrets or personal details.
 
-Key documents, all at the repository root: Specification, Architecture (decision record), Test Plan, Project Charter, Project Plan, Go-Live Checklist, `WORKLOG.md`, `CHANGELOG.md`, the user guide `Project Hercules - How Hercules Works.html`, `Project Hercules - Screens at a Glance.html` (every screen as a captioned mockup), `Project Hercules - Expense Flow.html` (a swimlane diagram of logging an expense), `Project Hercules - Home Page.html` (the GitHub Pages home page linking to all three, and to the source code on GitHub), and `Project Hercules - Product One-Pager.html` (a standalone introduction to Hercules, on trial). The app is in `web/` (see `web/README.md`).
+Key documents, all at the repository root: Specification, Architecture (decision record), Test Plan, Project Charter, Project Plan, Go-Live Checklist, `WORKLOG.md`, `CHANGELOG.md`, the user guide `Project Hercules - How Hercules Works.html`, `Project Hercules - Screens at a Glance.html` (every screen as a captioned mockup), `Project Hercules - Expense Flow.html` (a swimlane diagram of logging an expense), `Project Hercules - Home Page.html` (the GitHub Pages home page linking to all three, and to the source code on GitHub), and `Project Hercules - Product One-Pager.html` (a standalone introduction to Hercules, on trial). The app is in `web/` (see `web/README.md`). Before writing code there, read `web/AGENTS.md`: this version of Next.js has breaking changes, and its own guides come first.
 
 ## Ground rules
 
@@ -13,6 +13,15 @@ Key documents, all at the repository root: Specification, Architecture (decision
 - **Secrets:** never read, print or commit `web/.env.local` or any connection string, key or password. To check which database a script will use, count matches only (for example, whether `DATABASE_URL` points at `127.0.0.1`).
 - **Outward actions:** anything that changes the live app's database, or another service, is done by the owner or only after their go-ahead (for example, the owner clicks Run in Neon's SQL Editor).
 - **Be honest in reports:** say what was tested and what wasn't, and correct mistakes openly, including in the worklog.
+
+## Working alongside another agent
+
+The owner uses Claude Code and Codex on the same folder. These rules apply to both.
+
+- Run `git status -sb` before editing and again before committing, and read a file again before changing it.
+- Treat any change you didn't make as the owner's or the other agent's. Don't undo it, overwrite it or include it in a commit without asking.
+- Stage files by name, never everything at once.
+- Stop only the servers and programs you started.
 
 ## How a change is made, in order
 

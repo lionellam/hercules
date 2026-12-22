@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 ```
 
 ---
@@ -5542,3 +5542,11 @@ Last updated: 21 December 2026
 - Tests: `npm test` 31 of 31 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning in `web/lib/client.ts`; `npm run build` succeeded. On the demo account in Chrome's engine at phone size, the dark tab bar drew the 22% highlight, the 18% outline and the deeper shadow, and light's matched 1.29.3. Not checked in Safari's engine or on an iPhone. No expenses were created.
 - Clean-up: the Glass switch and Appearance put back as they were (both unset), the test browser signed out as before, and the demo account removed from the allow-list.
 - **Confirmed (21 December 2026):** after the deploy, the owner checked on their phone that the dark Glass tab bar's rim is back to how it was before 1.29.2, with its deeper shadow kept.
+
+## 22 December 2026 — CLAUDE.md and AGENTS.md: three gaps closed
+
+- The owner asked whether `AGENTS.md` (read by Codex) and `CLAUDE.md` agree. No contradictions were found, but there were three gaps, fixed with the owner's go-ahead:
+  1. **Sharing the folder with another agent:** these rules were only in `AGENTS.md`, which Claude isn't told to read. They are now in `CLAUDE.md`, for both agents, and `AGENTS.md` points to them.
+  2. **Next.js guidance:** `CLAUDE.md` now says to read `web/AGENTS.md` before writing code in `web/`. Only `AGENTS.md` mentioned it before.
+  3. **Mockups:** the short summary in `AGENTS.md` left out the mockups step. It's now included.
+- Checked by reading the changes back. Only documents changed, so the app version stays at 1.29.4 and no app tests were run.
