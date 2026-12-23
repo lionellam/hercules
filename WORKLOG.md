@@ -5759,3 +5759,4 @@ Last updated: 24 December 2026
 - **Not checked:** the live app, a real phone, the row in each theme, and other languages.
 - **Slip:** the clean-up deleted all 88 `[TEST]` rows in the local database, not just the one from this test. The other 87 were older test rows in the demo account, all already deleted in the app. Claude had said it would leave them. **Lesson:** limit a clean-up to rows created since testing started, and count what it will delete first.
 - Clean-up: deleted the five parse entries, took the demo account off the allow-list, cleared the saved switches, signed the test browser out, and stopped the local app and database.
+- **Confirmed (24 December 2026):** after the deploy, the owner checked on their phone that Steadier Parsing works. Live timings haven't been read yet.
