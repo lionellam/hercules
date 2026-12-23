@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 ```
 
 ---
@@ -5703,3 +5703,13 @@ Last updated: 22 December 2026
 - Tests: `npm test` 41 of 41 passed; `npx eslint .` only the known warning; `npx tsc` clean with the stray duplicates in `.next` left out; `npm run build` succeeded, slowly, as one file still takes about 15 seconds to open on this Mac. On the demo account at phone width, Glass light: the glow fades out evenly, with no sideways scrolling.
 - **Not checked:** Safari, a real phone, and the app in Glass dark.
 - Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.
+
+## 23 December 2026 — Document integrity check after 1.31.7: three fixes
+
+- Checked the documents against each other and against version 1.31.7, reading what changed since the check after 1.31.1. Found three small issues; none affects the app. Fixed with the owner's go-ahead:
+  1. **Worklog:** "Last updated" said 22 December, with entries dated 23 December.
+  2. **Architecture 1.59, decision 68:** its reasons still argued for details below the list, which 1.31.2 reversed.
+  3. **Test Plan 2.76:** W-13 sat above W-12, and X-15 above X-13 and X-14.
+- What agreed: document versions and their histories; `web/package.json`, the lock file, the changelog, the Expense Flow version and the tags, here and on GitHub; all 19 user guide pictures and the shared drawing styles; the 11 experimental features' descriptions in the app and on Application Screens; the one-pager and its draft; and the seven live pages and the repository.
+- Not covered: the documents weren't all read end to end, the app and tests weren't run, and the 1.31.x behaviour descriptions weren't re-checked against the code.
+- Only documents changed, so the app version stays at 1.31.7.
