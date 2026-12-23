@@ -178,7 +178,7 @@ html:root[data-glass] .csv-button { border-radius: 999px; color: #fff; border: 1
 html:root[data-glass] .btn-ghost { color: var(--text); }
 /* Experiment: spend-breakdown. Explore constituent categories: the blue of the main buttons (1.31.3) */
 html:root[data-glass] .pie.ib .ib-explore { color: #fff; border: 1px solid rgba(255,255,255,.35);
-  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+  background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96)) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
 html:root[data-glass] .btn-danger { color: var(--g-red); }
 html:root[data-glass] .month-switch button { border-radius: 50%; }
 

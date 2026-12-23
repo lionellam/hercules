@@ -477,7 +477,8 @@ html:not([data-glass], [data-glossy], [data-mono], [data-redmond], [data-metal])
 /* The details slide open and shut, as a category does. The margins keep focus outlines from being cut off */
 .ib-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--chart-slide); }
 .open > .ib-drawer { grid-template-rows: 1fr; }
-.ib-drawer > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+/* Wider than its contents by 16px a side, so a theme's glow or shadow isn't cut off (1.31.7) */
+.ib-drawer > div { min-height: 0; overflow: hidden; margin: 0 -16px; padding: 0 16px; }
 .ib-panel { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
 .pie.ib .ib-panel .btn-wide { margin-bottom: 12px; font-size: 14px; }
 .ib-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px 12px; }

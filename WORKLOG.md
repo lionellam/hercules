@@ -5693,3 +5693,13 @@ Last updated: 22 December 2026
 - **Not checked:** the production build here, Safari, a real phone and touch.
 - Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.
 - **Confirmed (23 December 2026):** after the deploy, the owner confirmed the checklist on their phone: tapping or briefly holding a slice leaves the page where it is, with the category open in the list below, and tapping a list entry still moves the page to show it.
+
+## 23 December 2026 — 1.31.7: the Explore button's glow in the Glass Theme
+
+- The owner sent a screenshot of faint straight edges around **Explore constituent categories** in Glass. Mockup, now beside proposed: `design/glass-explore-button-edges-mockup.html`.
+- **Cause:** the area that slides open in the spending breakdown clips what spills past it, and left 4 pixels at each side, less than the button's glow spreads.
+- The area is now 16 pixels wider than its contents at each side, and the button's gradient runs under its rim. Changelog and the Expense Flow version. Architecture unchanged. The Specification and Test Plan are unchanged: the owner judged a glow's edges too fine a detail for them, as documents should suit their readers and be fit for purpose.
+- **Switched off, unchanged:** both rules apply only inside the spending breakdown.
+- Tests: `npm test` 41 of 41 passed; `npx eslint .` only the known warning; `npx tsc` clean with the stray duplicates in `.next` left out; `npm run build` succeeded, slowly, as one file still takes about 15 seconds to open on this Mac. On the demo account at phone width, Glass light: the glow fades out evenly, with no sideways scrolling.
+- **Not checked:** Safari, a real phone, and the app in Glass dark.
+- Clean-up: deleted the 44 `[TEST]` expenses and three budgets added for this, took the demo account off the allow-list, signed the test browser out, removed the saved switches, and stopped the local app and database.

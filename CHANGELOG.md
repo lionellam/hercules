@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.7 — 23 December 2026
+
+**Fixes**
+
+- **Interactive Spending Breakdown** (experimental) with the Glass Theme: the glow around **Explore constituent categories** is no longer cut off in straight edges at its sides.
+
+---
+
 ## 1.31.6 — 23 December 2026
 
 **Changes**
