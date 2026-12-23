@@ -5738,3 +5738,4 @@ Last updated: 23 December 2026
 - **Not checked:** the live app, a real phone, and a real reply from Claude in different capitals.
 - Clean-up: nothing was saved. Deleted the five parse entries, took the demo account off the allow-list, signed the test browser out, and stopped the local app, database and stand-in.
 - The other problem found, simultaneous parses passing the 100-a-day limit, is still open.
+- **Confirmed (23 December 2026):** after the deploy, the owner confirmed 1.31.8 on their iPhone. Different capitals can't be brought about on purpose, so this covers everyday parsing, not the fix itself.
