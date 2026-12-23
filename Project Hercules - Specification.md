@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.87 · Draft
+Version 1.88 · Draft
 Last Reviewed: 23 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -197,6 +197,7 @@ Produced with AI Assistance (Claude Code)
 | 1.85 | 2026-12-22 | Lionel Lam | Section 4.22: with no theme, **Explore constituent categories** is solid, in the main buttons' colours (1.31.4) |
 | 1.86 | 2026-12-23 | Lionel Lam | Section 4.3: on a computer, clicking anywhere in the date field opens the calendar, and the hint never lies over the date (1.31.5) |
 | 1.87 | 2026-12-23 | Lionel Lam | Section 4.22: tapping a slice no longer moves the page (1.31.6) |
+| 1.88 | 2026-12-23 | Lionel Lam | Section 4, step 4, and the language model scope table: the returned category is matched ignoring capitals (1.31.8) |
 
 ---
 
@@ -237,7 +238,7 @@ It is the reference for what the app should do. The Architecture describes how i
 1. **User enters expense** — free text, e.g. *"spent $12 on lunch at McDonald's yesterday"*. The Log screen's heading, **Log an expense**, has today's date in grey just below it (for example "Monday, 7 December"), in the classic theme and every theme. The heading and text input stay fixed at the top of the Log screen while the content below scrolls, so a new expense can be entered from anywhere in the list. While the box is empty, it shows an example in grey. Each time the app is opened (or the page reloaded), it shows the next example in this list, starting again after the last: "e.g. Lunch at LJS for $4.50 yesterday"; "e.g. Kopi at Ya Kun 1.80"; "e.g. Grab home 14.20 last night"; "e.g. NTUC groceries $52.35"; "e.g. Dinner 86 with parents at Jumbo"; "e.g. Pad thai in Bangkok 120 baht"; "e.g. SP bill $98.60 on 3 Dec"; "e.g. Movie tickets $27 last Friday"; "e.g. Panadol at Guardian 8.90"; "e.g. Netflix 19.98 monthly"; "e.g. Birthday present for Mum $60"; "e.g. Coffee USD 5.50 at the airport". The example stays the same while the app is open, including after switching tabs, clearing the box or saving. Each device keeps its own place in the list. Once there is text in the box, an "×" button at its top right clears it in one tap, without asking. Pressing **Enter** in the box does the same as tapping **Parse**, and only when Parse can be used (there is text, the device is online, no parse is running and the review card isn't open); otherwise it does nothing. On a computer, **Shift + Enter** starts a new line instead. On a phone, the keyboard's Enter key is labelled **Go** and parses, so a new line can't be typed there; pasted text with line breaks is kept. When Enter parses, the keyboard closes, so the review card isn't hidden behind it. While a keyboard is still composing a word (for example in Chinese or Japanese), Enter confirms the word as usual and doesn't parse. Text typed but not yet saved stays in the box when switching to another tab and back, online or offline, until it is cleared with the "×" or the expense is saved. It is held only while the app is open, and is never stored on the device, so closing or reloading the app, or signing out, clears it. Directly below the input, this section also shows today's total spend (counting only the default currency; other currencies are listed under it as not included, Section 4.6)
 2. **Application fetches active categories** — before calling the language model, the application queries the Category table for the user's active categories and injects the list into the prompt. This is an application-side step; no AI is involved.
 3. **Language model parses input** — the AI step. Produces structured fields (amount, category, merchant, date, etc.) from the raw text, returned via structured outputs so the response is always valid JSON in the expected shape. The currency is returned only when the text names one; otherwise the application uses the default currency from Settings (Section 4.6). For category, the language model is instructed to return exactly one name from the injected category list, or "Other" if nothing fits. No free-text category invention. With the experimental **Intelligent Merchant Selection** switched on, the application also injects the merchant names from this month's and last month's expenses, and the model returns a listed name when the text clearly refers to it (Section 4.7).
-4. **Application resolves `category_id`** — the returned category name is matched via exact lookup against the Category table. If the name doesn't match, the application falls back to the category named "Other", which always sorts last and can't be renamed (Section 5.2). No fuzzy matching required.
+4. **Application resolves `category_id`** — the returned category name is matched against the user's active categories, ignoring capitals and spaces at either end, and the user's own spelling is used. An exact match is preferred. If no name matches, the application falls back to the category named "Other", which always sorts last and can't be renamed (Section 5.2). No fuzzy matching required.
 5. **Review card is presented** — parsed fields shown as editable form elements (not a static summary), as described in Section 4.15.
 6. **User reviews and optionally edits fields directly** — this is the human-in-the-loop step. No re-prompting of the model occurs; corrections are direct field edits.
 7. **User confirms/saves** — the system checks the fields, then writes the structured record, the original raw text, and a flag indicating whether any edit occurred. The date must be a real calendar date in the years 2000 to 2099 (so not, for example, 31 February); otherwise the save is refused with a message to check the fields.
@@ -1009,7 +1010,7 @@ To keep this explicit and reviewable:
 |---|---|
 | Parsing free text → structured fields (amount, merchant guess, date, remarks, and a currency only when the text names one) | Validating the parsed output |
 | Category suggestion — selecting the best match from the user's active category list (injected into the prompt by the application); returns a name from the list or the sentinel "Other" | Fetching the category list (application responsibility) |
-| — | Resolving the returned category name to a `category_id` (application responsibility — exact match lookup) |
+| — | Resolving the returned category name to a `category_id` (application responsibility — matched by name, ignoring capitals) |
 | — | Saving/storing data |
 | — | Retrieving or querying past expenses |
 | — | Handling user edits |

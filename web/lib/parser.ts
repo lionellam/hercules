@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { matchCategory } from "./category-match";
 import { resolveCurrency } from "./currencies";
 import { isRealDate, shiftDays } from "./dates";
 
@@ -90,12 +91,15 @@ export async function parseExpense(
     date: z.string(),
     remarks: z.string().nullable(),
   });
+  // The request asks for one of the category names (the SDK sends the list as a description, which isn't enforced). The reply
+  // is read with any text allowed there, and matched to the person's own categories below (Architecture decision 5)
+  const format = { ...zodOutputFormat(schema), parse: zodOutputFormat(schema.extend({ category: z.string() })).parse };
 
   const client = new Anthropic();
   const response = await client.messages.parse({
     model: MODEL,
     max_tokens: 4000,
-    output_config: { effort: "low", format: zodOutputFormat(schema) },
+    output_config: { effort: "low", format },
     messages: [{ role: "user", content: buildPrompt(rawInput, categories, today, knownMerchants) }],
   });
 
@@ -106,6 +110,7 @@ export async function parseExpense(
   return {
     expense: {
       ...out,
+      category: matchCategory(out.category, categories),
       currency: resolveCurrency(out.currency, rawInput, defaultCurrency),
       date: isRealDate(out.date) ? out.date : today,
     },

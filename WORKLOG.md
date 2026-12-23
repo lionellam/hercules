@@ -5726,3 +5726,15 @@ Last updated: 23 December 2026
   2. Several parses sent at the same moment can pass the limit of 100 in 24 hours, as counting and recording are separate queries. The monthly spend limit still applies.
 - Clean-up: none needed. No shared database, account or local app was used.
 - Only documents changed, so the app version stays at 1.31.7.
+
+## 23 December 2026 — 1.31.8: categories matched whatever their capitals
+
+- Fixes the first problem found while looking into the parse context snapshot: if Claude returned a category in different capitals, the whole parse failed with "Parsing failed. Please try rephrasing." It hasn't been seen for real.
+- **The owner's choice:** build the fix as suggested. The reply's category is matched ignoring capitals, and the person's own spelling is used. One that matches none becomes "Other", and the review card opens. No mockup, as nothing looks different.
+- **Found while testing:** Claude was told the allowed categories, but nothing enforced them. The Anthropic SDK moves the list into a description, which the API treats as a hint. Claude (the assistant) had told the owner that the API restricts the answer to the list, which was wrong; the first wording of the code comments and decision 5 said the same and was corrected. Sending the list as an enforced rule was left alone, as it would change what Claude receives.
+- New `web/lib/category-match.ts`, used in `web/lib/parser.ts`. Specification 1.88 (Section 4, step 4, and the scope table), Architecture 1.61 (decisions 5 and 60), changelog, web/README and the Expense Flow page. Test Plan unchanged: a tester can't make Claude change the capitals, and B-06 covers "Other".
+- **What Claude receives is unchanged:** the old and new parser sent identical requests, character for character, in four cases, two of them with 50 known merchants.
+- Tests: `npm test` 45 of 45 passed (four new); `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded (only comments changed after it). Against a stand-in for Claude, "Food & dining", "DINING OUT" and an unlisted "Holidays" failed in the old parser, and gave "Food & Dining", "Dining out" and "Other" in the new one. On the demo account: the first opened the review card with Food & Dining, and the unlisted one came back as "Other". Two real parses worked.
+- **Not checked:** the live app, a real phone, and a real reply from Claude in different capitals.
+- Clean-up: nothing was saved. Deleted the five parse entries, took the demo account off the allow-list, signed the test browser out, and stopped the local app, database and stand-in.
+- The other problem found, simultaneous parses passing the 100-a-day limit, is still open.

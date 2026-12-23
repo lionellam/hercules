@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.31.8 — 23 December 2026
+
+**Fixes**
+
+- **Parse** no longer fails when Claude returns one of your categories in different capitals: your own spelling is used. If the category matches none of yours, the review card opens with "Other", for you to change.
+
+---
+
 ## 1.31.7 — 23 December 2026
 
 **Fixes**

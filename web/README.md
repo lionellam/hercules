@@ -23,7 +23,7 @@ To use the real parser locally, add an Anthropic API key to `.env.local`.
 
 | Command | Purpose |
 |---|---|
-| `npm test` | Test the calculations (pace, today's budget, alerts, dates, currencies, CSV text, the spending breakdown, the Log box's examples). Needs no database, key or `.env.local`; the tests are in `tests/` (Architecture decision 60) |
+| `npm test` | Test the calculations (pace, today's budget, alerts, dates, currencies, CSV text, the spending breakdown, the Log box's examples, category matching). Needs no database, key or `.env.local`; the tests are in `tests/` (Architecture decision 60) |
 | `npm run db:migrate` | Apply `db/schema.sql` to `DATABASE_URL` (safe to re-run) |
 | `npm run allow -- add <email>` | Invite someone |
 | `npm run allow -- remove <email>` | Revoke access (their data is kept) |
