@@ -5713,3 +5713,16 @@ Last updated: 23 December 2026
 - What agreed: document versions and their histories; `web/package.json`, the lock file, the changelog, the Expense Flow version and the tags, here and on GitHub; all 19 user guide pictures and the shared drawing styles; the 11 experimental features' descriptions in the app and on Application Screens; the one-pager and its draft; and the seven live pages and the repository.
 - Not covered: the documents weren't all read end to end, the app and tests weren't run, and the 1.31.x behaviour descriptions weren't re-checked against the code.
 - Only documents changed, so the app version stays at 1.31.7.
+
+## 23 December 2026 — Parse context snapshot considered, not built
+
+- The owner asked whether categories and merchants should be held on the device as a signed snapshot, instead of being read from the database on every parse. Investigated against the code, the timings on record and the official documentation. Options compared: today's approach, lists derived from data already on the device, the snapshot, a server-side cache, and a mix.
+- **The owner's choice:** keep the existing architecture, as recommended. Recorded as Architecture decision 69 (1.60), with what would reopen it. No other document changes, as the app behaves the same.
+- **Why:** the only live timing on record has categories at 3 ms of a 1,622 ms parse. A snapshot could save one or two queries a parse, but refreshing it after saves would probably cost more than that.
+- **Measured, with made-up data:** the app's own query functions on a temporary in-memory database took about 0.2 ms for categories and 0.6 to 2.1 ms for merchants, without network time. In 14 paid parses through the app's own parser, five of them with the prompt rearranged to try Anthropic's prompt caching, times ran from 0.8 to 3.0 seconds. The slowest wrote the most output, which points to the model call as the place to look for speed. `npm test` 41 of 41 passed.
+- **Limits:** one live timing, and none with merchants. The live app and Neon weren't tested. The 10 to 15 everyday timings planned under decision 37 aren't on record; Vercel's free plan keeps logs for one hour, so they need reading soon after parsing.
+- **Found, not fixed:**
+  1. If Claude returns a category with different capitals, the parse fails with "Parsing failed. Please try rephrasing." Anthropic's documentation says Haiku 5.5 can do this. Reproduced only with a made-up reply.
+  2. Several parses sent at the same moment can pass the limit of 100 in 24 hours, as counting and recording are separate queries. The monthly spend limit still applies.
+- Clean-up: none needed. No shared database, account or local app was used.
+- Only documents changed, so the app version stays at 1.31.7.
