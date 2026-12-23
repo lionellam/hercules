@@ -5,6 +5,7 @@ import { z } from "zod";
 import { matchCategory } from "./category-match";
 import { resolveCurrency } from "./currencies";
 import { isRealDate, shiftDays } from "./dates";
+import { calendar, dateRules, itemPrices, PRICES_RULE, REMARKS_RULE, totalOf } from "./steadier-parsing";
 
 export type ParsedExpense = {
   amount: number | null;
@@ -18,7 +19,7 @@ export type ParsedExpense = {
 export type ParseResult = {
   expense: ParsedExpense;
   model: string;
-  usage: { input: number; output: number } | null;
+  usage: { input: number; output: number; thinking: number } | null; // thinking is part of output
 };
 
 const MODEL = process.env.HERCULES_MODEL ?? "claude-haiku-5-5";
@@ -34,28 +35,29 @@ ${knownMerchants.map((m) => `- ${m}`).join("\n")}
 - For "merchant": if the input refers to one of the merchants above, even shortened, in different capitals, run together without spaces or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"), return that merchant exactly as listed. If the merchant is not on the list, give its name as you would without the list (see the merchant instruction below). The list only corrects spellings: never return null because a merchant is not on it.`;
 }
 
-function buildPrompt(rawInput: string, categories: string[], today: string, knownMerchants: string[]) {
+// Experiment: steadier-parsing. With `steadier` off, the prompt has none of its additions (Architecture decision 70)
+function buildPrompt(rawInput: string, categories: string[], today: string, knownMerchants: string[], steadier: boolean) {
   const yesterday = shiftDays(today, -1);
   return `You are an expense parser. Extract structured expense details from the user's natural language input.
 
 The user's input is:
 "${rawInput}"
 
-Today's date is ${today}.
+${steadier ? calendar(today) : `Today's date is ${today}.`}
 
 The user's available expense categories are:
 ${categories.map((c) => `- ${c}`).join("\n")}${merchantRule(knownMerchants)}
 
 Instructions:
 - Choose the single best-matching category from the list above. If nothing fits, use "Other".
-- For "amount", return a number only (no currency symbols). Return null if no amount is given.
+- For "amount", return a number only (no currency symbols). Return null if no amount is given.${steadier ? PRICES_RULE : ""}
 - For "currency", return the three-letter ISO 4217 code only if the input names a currency: by its code (e.g. "USD", "MYR"), its name (e.g. "baht", "ringgit", "yen", "US dollars"), or a symbol used by only one currency (e.g. "€", "£", "₩", "₹", "RM", "S$", "US$"). A plain "$" or "¥" on its own does not name a currency. If no currency is named, return null.
 - For "date", return the date in YYYY-MM-DD format using these rules in order:
-  (1) If the user states a specific date, always use it. If no year is given, assume the year from ${today}.
+  (1) If the user states a specific date, always use it. If no year is given, assume the year from ${today}.${steadier ? dateRules(rawInput) : ""}
   (2) If the user states a relative date (e.g. "yesterday", "last Friday"), calculate the date by counting back from ${today}.
   (3) If no date is mentioned, use ${today}.
 - For "merchant", return the name of the shop, restaurant, or vendor if mentioned, otherwise null.
-- For "remarks", capture any extra context the user mentioned that doesn't fit the other fields, otherwise null.
+- For "remarks", capture any extra context the user mentioned that doesn't fit the other fields, otherwise null.${steadier ? REMARKS_RULE : ""}
 
 Examples:
 Input: "Grab ride yesterday for $12"
@@ -77,6 +79,7 @@ export async function parseExpense(
   today: string,
   defaultCurrency: string,
   knownMerchants: string[] = [],
+  steadier = false,
 ): Promise<ParseResult> {
   if (!process.env.ANTHROPIC_API_KEY) {
     if (process.env.NODE_ENV === "production") throw new ParseError("Parser is not configured");
@@ -90,32 +93,40 @@ export async function parseExpense(
     merchant: z.string().nullable(),
     date: z.string(),
     remarks: z.string().nullable(),
+    ...(steadier && { item_prices: itemPrices }), // Experiment: steadier-parsing
   });
   // The request asks for one of the category names (the SDK sends the list as a description, which isn't enforced). The reply
   // is read with any text allowed there, and matched to the person's own categories below (Architecture decision 5)
-  const format = { ...zodOutputFormat(schema), parse: zodOutputFormat(schema.extend({ category: z.string() })).parse };
+  const format = { ...zodOutputFormat(schema), parse: zodOutputFormat(schema.extend({ category: z.string(), item_prices: itemPrices.optional() })).parse };
 
   const client = new Anthropic();
   const response = await client.messages.parse({
     model: MODEL,
     max_tokens: 4000,
+    // Experiment: steadier-parsing. Some other models refuse a request that turns thinking off, so only Haiku 5.5 is sent this
+    ...(steadier && MODEL.startsWith("claude-haiku-5-5") && { thinking: { type: "disabled" as const } }),
     output_config: { effort: "low", format },
-    messages: [{ role: "user", content: buildPrompt(rawInput, categories, today, knownMerchants) }],
+    messages: [{ role: "user", content: buildPrompt(rawInput, categories, today, knownMerchants, steadier) }],
   });
 
   if (response.stop_reason === "refusal" || !response.parsed_output) {
     throw new ParseError("The model could not parse this expense");
   }
-  const out = response.parsed_output;
+  const { item_prices, ...out } = response.parsed_output;
   return {
     expense: {
       ...out,
+      amount: totalOf(item_prices ?? [], out.amount), // Experiment: steadier-parsing. Unchanged when no prices are listed
       category: matchCategory(out.category, categories),
       currency: resolveCurrency(out.currency, rawInput, defaultCurrency),
       date: isRealDate(out.date) ? out.date : today,
     },
     model: MODEL,
-    usage: { input: response.usage.input_tokens, output: response.usage.output_tokens },
+    usage: {
+      input: response.usage.input_tokens,
+      output: response.usage.output_tokens,
+      thinking: response.usage.output_tokens_details?.thinking_tokens ?? 0,
+    },
   };
 }
 

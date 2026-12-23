@@ -6,6 +6,17 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.32.0 — 24 December 2026
+
+**New (experimental)**
+
+- **Steadier Parsing**, in Settings → Experimental features, off until you switch it on for a device. Entries with dates like "last Friday" are read in about the same time as any other, instead of sometimes taking two or three seconds. While it's on:
+  - "On Saturday" is always the last Saturday, never the coming one.
+  - Dates with slashes are read as day/month, so "05/12" is 5 December.
+  - Several items with their own prices, such as "coffee 4.20 and lunch 8.50", become one expense for the total, with the items in the remarks. If the prices are in different currencies, the amount is left blank for you to fill in.
+
+---
+
 ## 1.31.8 — 23 December 2026
 
 **Fixes**

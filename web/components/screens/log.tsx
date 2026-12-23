@@ -161,6 +161,9 @@ export default function LogScreen({
   // Experiment: known-merchants. Intelligent Merchant Selection, if switched on on this device (Architecture decision 40)
   const knownMerchants = useExperiment("known-merchants");
 
+  // Experiment: steadier-parsing. Steadier Parsing, if switched on on this device (Architecture decision 70)
+  const steadier = useExperiment("steadier-parsing");
+
   // Experiment: log-tabs. Today's two lists under two tabs, if switched on on this device (Architecture decision 61)
   const tabbed = useExperiment(LOG_TABS_ID);
   const logView = useLogView();
@@ -185,7 +188,7 @@ export default function LogScreen({
       const raw = text.trim();
       const r = await api<Fields & { category_id: number | null }>("/api/parse", {
         method: "POST",
-        body: JSON.stringify({ text: raw, today: localToday(), ...(knownMerchants && { knownMerchants: true }) }),
+        body: JSON.stringify({ text: raw, today: localToday(), ...(knownMerchants && { knownMerchants: true }), ...(steadier && { steadier: true }) }),
       });
       setReviewDirty(false);
       setParsed({ raw, fields: { ...r, category_id: r.category_id ?? categories.at(-1)?.id ?? 0 } });

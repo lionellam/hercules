@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.30 · Draft
-Last Reviewed: 22 December 2026
+Version 0.31 · Draft
+Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -40,6 +40,7 @@ Produced with AI Assistance (Claude Code)
 | 0.28 | 2026-12-20 | Lionel Lam | Integrity check: Phase 3 says History can be searched by month or by date (1.28.0) |
 | 0.29 | 2026-12-22 | Lionel Lam | The Experimental features line names Expanded Category Details too (1.30.0) |
 | 0.30 | 2026-12-22 | Lionel Lam | The Experimental features line names Interactive Spending Breakdown too (1.31.0) |
+| 0.31 | 2026-12-24 | Lionel Lam | The Experimental features line names Steadier Parsing; the multi-item question notes what it tries (1.32.0) |
 
 ---
 
@@ -97,7 +98,7 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **Category Taxonomy** — a per-user, extensible set of expense categories; new users are seeded with a starter list, and can add, rename, retire and restore categories on the Categories & budgets page in Settings
 - **Export / Download** — download a month's expenses as a CSV file from Summary (delivered early, November 2026)
 - **Settings** — Categories & budgets, the default currency (one of 20), appearance (System, Light or Dark), experimental features that can be switched on and off on each device, the signed-in account with sign-out, and the app's version
-- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), a Loading Screen, Daily Budget Alerts, Log Screen Tabs, Expanded Category Details, Interactive Spending Breakdown, and five looks for the app — the Glossy, Glass, Mono, Redmond and Brushed Metal themes — besides the classic one
+- **Experimental features** — switched on and off in Settings, on each device: Intelligent Merchant Selection (merchants you've used before), Steadier Parsing (relative dates read at a steadier speed), a Loading Screen, Daily Budget Alerts, Log Screen Tabs, Expanded Category Details, Interactive Spending Breakdown, and five looks for the app — the Glossy, Glass, Mono, Redmond and Brushed Metal themes — besides the classic one
 - **Hosting & Deployment** — Vercel, with a Neon Postgres database; installable as a Progressive Web App (PWA)
 
 ## 6. Milestones & Deliverables (Subject to Revision)
@@ -119,7 +120,7 @@ Allow-list administration, and other refinements based on use.
 
 ## 7. Risks, Dependencies and Open Questions
 
-- How should multi-item entries in a single input be handled (e.g. "coffee $4 and lunch $12")?
+- How should multi-item entries in a single input be handled (e.g. "coffee $4 and lunch $12")? *Being tried (24 December 2026):* with the experimental Steadier Parsing on, they are logged as one expense for the total, with the items in the remarks
 - Parsing reliability is dependent on the chosen language model's performance on free-form, informal text
 - Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training:
   - **Every time:** the text typed, and the names of the person's active categories, so the model can pick one

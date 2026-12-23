@@ -19,13 +19,14 @@ export function stopwatch() {
         .map(([n, ms]) => `${n};dur=${ms}`)
         .join(", ");
     },
-    // How many merchants were sent, never their names
-    log(outcome: string, result?: ParseResult, merchantsSent?: number) {
+    // How many merchants were sent, never their names, and whether Steadier Parsing was on (Experiment: steadier-parsing)
+    log(outcome: string, result?: ParseResult, merchantsSent?: number, steadier?: boolean) {
       const parts = [...steps.map(([n, ms]) => `${n}=${ms}ms`), `total=${totalMs()}ms`];
       if (merchantsSent !== undefined) parts.push(`merchants_sent=${merchantsSent}`);
+      if (steadier) parts.push("steadier=on");
       if (result) {
         parts.push(`using=${result.model}`);
-        if (result.usage) parts.push(`tokens_in=${result.usage.input}`, `tokens_out=${result.usage.output}`);
+        if (result.usage) parts.push(`tokens_in=${result.usage.input}`, `tokens_out=${result.usage.output}`, `tokens_thinking=${result.usage.thinking}`);
       }
       console.log(`parse timing ${outcome} ${parts.join(" ")}`);
     },

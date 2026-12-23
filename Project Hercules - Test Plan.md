@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.76 · Draft
-Last Reviewed: 23 December 2026
+Version 2.77 · Draft
+Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -187,6 +187,7 @@ Produced with AI Assistance (Claude Code)
 | 2.74 | 2026-12-23 | Lionel Lam | New G-21: the date field on a computer, in Safari and Edge or Chrome (1.31.5) |
 | 2.75 | 2026-12-23 | Lionel Lam | X-13: tapping a slice leaves the page where it is (1.31.6) |
 | 2.76 | 2026-12-23 | Lionel Lam | Integrity check: W-12, W-13 and X-13 to X-15 in number order |
+| 2.77 | 2026-12-24 | Lionel Lam | New B-37 to B-42: the experimental Steadier Parsing; O-05 checks the thinking tokens in the timing line (1.32.0) |
 
 ---
 
@@ -303,6 +304,12 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-34 | Expand today’s categories | On Log with entries today across two categories and more than one currency, open one category from its bar and then open the other. Tap it again. Also try a category without a budget, and one with an expense that has no merchant. | The open category lists only today’s expenses in the default currency, with a merchant and amount on each line; an expense with no merchant shows the text you typed instead. Opening the second closes the first. Tapping again closes the second. The budget help opens separately. |
 | B-35 | Category motion **[Developer]** | At phone width and in a wide window, switch categories in each theme with Log Screen Tabs off and on. Tap rapidly. Test reduced motion and keyboard activation. | The item list slides and the header offset moves smoothly, with legible text and amounts. The final open category follows the last activation. Reduced motion changes the state immediately. Closed items are hidden from assistive technology. In each theme, the open category has the same background, corners and edge as an open one on Summary. |
 | B-36 | Example text | With the box empty on **Log**, note the grey example. Switch to another tab and back; type something, then clear it. Then close the app completely and open it again (on a computer, reload the page), at least 12 times | The box shows an example starting "e.g.", which stays the same while the app is open. Each fresh opening shows the next one in the list in the Specification (Section 4, step 1), starting again after the 12th. Each reads in full, with nothing cut off |
+| B-37 | Steadier Parsing: days and phrases **[Claude]** | Switch **Steadier Parsing** on (Settings → Experimental features). Parse `[TEST] movie 14 last Friday`, `[TEST] badminton 24 on Saturday` and `[TEST] taxi 18 yesterday`, discarding each | Each card shows the right date, checked against a calendar. "On Saturday" is the most recent Saturday before today, not a coming one. The wait feels about the same for all three |
+| B-38 | Steadier Parsing: dates with slashes **[Claude]** | With the switch on, parse `[TEST] petrol 70 05/12` and `[TEST] parking 5 on 9/12/2026` | The dates are 5 December and 9 December 2026: the day comes first, then the month |
+| B-39 | Steadier Parsing: several prices **[Claude]** | With the switch on, parse `[TEST] eggs 3.20, milk 4.10 and bread 2.70`, then `[TEST] 2 shirts 39.80`, then `[TEST] coffee 4.50 and lunch 100 baht` | The first is 10.00, with each item and its price in the remarks. The second is 39.80, not doubled. The third has a blank amount, as the prices are in different currencies, and both are in the remarks |
+| B-40 | Steadier Parsing: everyday entries **[Claude]** | With the switch on, parse `[TEST] lunch at Ya Kun 4.50`, then `[TEST] pad thai in Bangkok 120 baht` | The first shows 4.50, Ya Kun, today's date and the default currency; the second shows THB 120. Every detail can be changed before saving |
+| B-41 | Steadier Parsing with Intelligent Merchant Selection **[Claude]** | With both switches on and "NTUC FairPrice" saved this month, parse `[TEST] ntuc 45.20 last Friday` | The merchant is "NTUC FairPrice" and the date is last Friday's |
+| B-42 | Steadier Parsing's timing line **[Claude]** **[Developer]** | Parse `[TEST] movie 14 last Friday` with the switch on, then off, and look at the server's output | On: the line has `steadier=on` and `tokens_thinking=0`. Off: there is no `steadier`, and `tokens_thinking` is usually above 0. Neither line has any expense text |
 
 ### C. The Review Card
 
@@ -650,7 +657,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | O-02 | Parse limit | Locally, parse 100 `[TEST]` expenses within 24 hours (or ask Claude to set up the limit), then parse once more | "You've reached the limit of 100 parses in 24 hours. Please try again later." The typed text stays in the box |
 | O-03 | Category limit | Locally, with 50 active categories, add another | "That name is already in use, or you've reached the limit of 50 categories." |
 | O-04 | Stale screen | Delete an expense on one device, then try to save an edit to it on another device that still shows it | "This expense or its category is no longer available. Please refresh and try again." |
-| O-05 | Parse timing **[Developer]** | Locally, open the browser's developer tools on the Network tab, parse a `[TEST]` expense, and select the `parse` request. Then look at the dev server's output | The request's timing shows `auth`, `limit`, `categories`, `model` and `total`. The server output has one `parse timing` line with the same steps in milliseconds, the model and the input and output tokens, and no expense text, parsed details, email address or user ID |
+| O-05 | Parse timing **[Developer]** | Locally, open the browser's developer tools on the Network tab, parse a `[TEST]` expense, and select the `parse` request. Then look at the dev server's output | The request's timing shows `auth`, `limit`, `categories`, `model` and `total`. The server output has one `parse timing` line with the same steps in milliseconds, the model and the input, output and thinking tokens, and no expense text, parsed details, email address or user ID |
 | O-06 | Input limits | Parse `[TEST] lunch 5.50`. On the review card, paste more than 200 characters into Merchant and more than 1,000 into Remarks; then change the amount to 10000001 and tap **Save expense**. In Settings → Categories & budgets, tap **Add category** and paste more than 50 characters into the name; then name it `zz-test-limit`, with a monthly budget of 10000001, and tap **Save** | Merchant stops at 200 characters, Remarks at 1,000 and the category name at 50. The expense is refused with "Please check the amount and fields." and the category with "Please check the name and budget." Nothing is saved |
 | O-07 | Parsing fails **[Developer]** | Locally, start the app with a made-up API key: `ANTHROPIC_API_KEY=not-a-real-key npm run dev`. Type `[TEST] lunch 5.50` and tap **Parse**. Restart the app normally afterwards | "Parsing failed. Please try rephrasing." shows. No review card opens, and the typed text stays in the box |
 

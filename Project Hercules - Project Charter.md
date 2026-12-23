@@ -3,8 +3,8 @@
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.19 · Draft
-Last Reviewed: 19 December 2026
+Version 0.20 · Draft
+Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -31,6 +31,7 @@ Produced with AI Assistance (Claude Code)
 | 0.17 | 2026-12-11 | Lionel Lam | Accuracy review: Phase 3 notes daily budgets on the Log screen and the experimental Daily Budget Alerts, delivered early; the data model points to Specification Section 5 for the full schema |
 | 0.18 | 2026-12-15 | Lionel Lam | Accuracy review: title added; the dashboard non-goal notes the daily budget bars and Daily Budget Alerts, delivered early; the core flow covers any device and the review card; the data model is no longer marked proposed; small wording fixes |
 | 0.19 | 2026-12-19 | Lionel Lam | Accuracy review: the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Phase 2 gives the release date of version 1.0.0 |
+| 0.20 | 2026-12-24 | Lionel Lam | The multi-item question notes what the experimental Steadier Parsing tries (1.32.0) |
 
 ---
 
@@ -109,7 +110,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 
 ## 8. Open Questions / Risks
 
-- How to handle multi-item entries in a single input?
+- How to handle multi-item entries in a single input? — *being tried (24 December 2026) with the experimental Steadier Parsing: one expense for the total, with the items in the remarks*
 - ~~Finalize the fixed category taxonomy~~ — *Resolved: categories are per-user and extensible; new users are seeded with a starter list. See spec for details.*
 - ~~Containerize the app, or run natively on the home server?~~ — *Resolved: hosted on Vercel; self-hosting is a non-goal for now.*
 - Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training:

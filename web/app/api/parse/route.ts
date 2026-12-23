@@ -9,6 +9,8 @@ const body = z.object({
   today: realDate,
   // Experiment: known-merchants. Sent by the device when Intelligent Merchant Selection is switched on there (Architecture decision 40)
   knownMerchants: z.boolean().optional(),
+  // Experiment: steadier-parsing. Sent by the device when Steadier Parsing is switched on there (Architecture decision 70)
+  steadier: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -38,15 +40,15 @@ export async function POST(req: Request) {
     timer.lap("merchants");
   }
   try {
-    const result = await parseExpense(input.data.text, categories.map((c) => c.name), input.data.today, user.default_currency, knownMerchants);
+    const result = await parseExpense(input.data.text, categories.map((c) => c.name), input.data.today, user.default_currency, knownMerchants, input.data.steadier);
     timer.lap("model");
-    timer.log("ok", result, knownMerchants?.length);
+    timer.log("ok", result, knownMerchants?.length, input.data.steadier);
     const parsed = result.expense;
     const category = categories.find((c) => c.name === parsed.category) ?? categories.find((c) => c.name === "Other");
     return Response.json({ ...parsed, category_id: category?.id ?? null }, { headers: { "Server-Timing": timer.header() } });
   } catch (e) {
     timer.lap("model");
-    timer.log("failed", undefined, knownMerchants?.length);
+    timer.log("failed", undefined, knownMerchants?.length, input.data.steadier);
     console.error("parse failed", e);
     const message = e instanceof ParseError ? e.message : "Parsing failed. Please try rephrasing.";
     return Response.json({ error: message }, { status: 502, headers: { "Server-Timing": timer.header() } });

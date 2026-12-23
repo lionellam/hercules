@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 23 December 2026
+Last updated: 24 December 2026
 ```
 
 ---
@@ -5739,3 +5739,23 @@ Last updated: 23 December 2026
 - Clean-up: nothing was saved. Deleted the five parse entries, took the demo account off the allow-list, signed the test browser out, and stopped the local app, database and stand-in.
 - The other problem found, simultaneous parses passing the 100-a-day limit, is still open.
 - **Confirmed (23 December 2026):** after the deploy, the owner confirmed 1.31.8 on their iPhone. Different capitals can't be brought about on purpose, so this covers everyday parsing, not the fix itself.
+
+## 24 December 2026 — 1.32.0: Steadier Parsing, experimental
+
+- The owner asked whether the model's thinking could be tuned, as parse times vary a lot. Investigated first, with 2,988 test parses of made-up notes (US$0.57). **Cause:** the model's thinking step, set off mostly by phrases such as "last Friday". Turning it off and giving the model a calendar halved the slow end; the typical parse was unchanged.
+- **The owner's choices:** build it as an experimental feature named Steadier Parsing; slash dates are day/month; several prices become one total; "on Saturday" is always the last one; spend about US$0.25 on a confirmation test. No separate mockup, as the only visible change is one more row in Experimental features.
+- **What it does:** Specification 1.89 (Section 4.7) and Architecture 1.62 (decision 70). Also changed: Test Plan 2.77 (B-37 to B-42, O-05), Project Plan 0.31, Charter 0.20, Application Screens 9.1, the Expense Flow page, CLAUDE.md, web/README and the changelog.
+- **The confirmation test failed two of its pass marks,** set in writing beforehand (1,056 parses, half with the switch on):
+  - Passed: 90% of parses finished within 1,163 ms, against 2,663 ms with the switch off. The five main fields were right in 365 of 372 of the main notes, against 350.
+  - Failed: 27 of 42 notes with slash dates right. Three prices were added up wrongly all six times (10.20 for 10.00).
+  - Code now does both jobs: it spells out slash dates and adds up the prices.
+  - The first fix brought two new faults, found on re-testing: "2 shirts 39.80" was doubled, and dollars were added to baht. Both fixed: the last is now left blank.
+- **After the fixes** (122 parses in all): slash dates 32 of 32; several prices or a quantity, on the final version, 21 of 21; other notes, on the final version, 33 of 33. **The final version hasn't had a full run of its own**, as the budget was used: US$0.25 with the checks in the app.
+- **Lesson:** a rule in the prompt isn't a guarantee, above all for sums. Give exact work to code, and test the final wording before release.
+- **Switched off, unchanged:** the released and new parsers sent identical requests, character for character, in all 328 combinations tried (82 notes, each with no merchant list, an empty one, one merchant and 50). The timing line in the server log gains a count of thinking tokens, switch on or off.
+- **In the app** (demo account): the switch, its row at phone width and in a wide window, several prices with a slash date, both parsing switches together ("ntuc" gave "NTUC FairPrice", last Friday), and a save that kept the typed text.
+- **Known limit:** `[TEST] badminton court 24 on Saturday` came back with the right date but no amount, as "court 24" can be a court number. With the switch off it gave the amount, but a coming Saturday, after 5.1 seconds.
+- Tests: `npm test` 52 of 52 passed (seven new); `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded.
+- **Not checked:** the live app, a real phone, the row in each theme, and other languages.
+- **Slip:** the clean-up deleted all 88 `[TEST]` rows in the local database, not just the one from this test. The other 87 were older test rows in the demo account, all already deleted in the app. Claude had said it would leave them. **Lesson:** limit a clean-up to rows created since testing started, and count what it will delete first.
+- Clean-up: deleted the five parse entries, took the demo account off the allow-list, cleared the saved switches, signed the test browser out, and stopped the local app and database.

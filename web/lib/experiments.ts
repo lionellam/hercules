@@ -21,6 +21,13 @@ const FEATURES = [
     name: "Intelligent Merchant Selection",
     description: "Infer merchant names from this month's and last month's expenses.",
   },
+  // Architecture decision 70: Parse without the model's thinking step, with a calendar of the last two weeks
+  // (lib/steadier-parsing.ts)
+  {
+    id: "steadier-parsing",
+    name: "Steadier Parsing",
+    description: 'Read entries with dates like "last Friday" at a steadier speed.',
+  },
   // Architecture decision 47: the ship picture while the app starts. Read before the first paint by the script in
   // app/layout.tsx, which uses this id too, so it takes effect the next time the app is opened
   {
