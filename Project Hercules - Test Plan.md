@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.77 · Draft
+Version 2.78 · Draft
 Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -188,6 +188,7 @@ Produced with AI Assistance (Claude Code)
 | 2.75 | 2026-12-23 | Lionel Lam | X-13: tapping a slice leaves the page where it is (1.31.6) |
 | 2.76 | 2026-12-23 | Lionel Lam | Integrity check: W-12, W-13 and X-13 to X-15 in number order |
 | 2.77 | 2026-12-24 | Lionel Lam | New B-37 to B-42: the experimental Steadier Parsing; O-05 checks the thinking tokens in the timing line (1.32.0) |
+| 2.78 | 2026-12-24 | Lionel Lam | X-03 and X-04: the percentage matches its row, and the four figures sit two by two (1.32.1) |
 
 ---
 
@@ -797,8 +798,8 @@ On the demo account with **Interactive Spending Breakdown** switched on (Setting
 |---|---|---|---|
 | X-01 | The switch | Open Settings → Experimental features | **Interactive Spending Breakdown** ("Tap the spending chart for category details and largest expenses.") is listed after Expanded Category Details and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
 | X-02 | The doughnut | On Summary, look under **Share of spend** | A ring chart with the month's total in its centre, and under it one entry per slice with colour, name, amount (no currency sign) and percentage. There are up to six, the last being "Everything else (n)" when there are more than six categories. The amounts add up to the total |
-| X-03 | Selecting | Tap a slice; tap another category's entry; tap that entry again; select one and press **Escape** | The chosen slice grows and the others fade, its entry opens under itself, shaded like an open category, with its arrow turned, and the centre shows its name, amount and share of the month. Only one is open at a time. A second tap, or Escape, shuts it |
-| X-04 | Details | Select a category; check its figures against History for that month | Expenses, average, largest, days with spending (of the days so far this month) and up to three largest expenses, largest first with weekday and date, amount and share, all match. A category with one expense lists one |
+| X-03 | Selecting | Tap a slice; tap another category's entry; tap that entry again; select one and press **Escape** | The chosen slice grows and the others fade, its entry opens under itself, shaded like an open category, with its arrow turned, and the centre shows its name, amount and share of the month. Only one is open at a time. In every entry, open or shut, the percentage looks like the name and amount beside it. A second tap, or Escape, shuts it |
+| X-04 | Details | Select a category; check its figures against History for that month | Expenses, average, largest, days with spending (of the days so far this month) and up to three largest expenses, largest first with weekday and date, amount and share, all match. The first four sit two by two, each centred in its half, at phone width and in a wide window. A category with one expense lists one |
 | X-05 | Future date | Save a `[TEST]` expense dated later this month in the selected category | It counts in the total and Expenses; Days with spending doesn't count it |
 | X-06 | Everything else | Select "Everything else"; tap **Explore constituent categories** | The details cover the whole group, naming the category of each large expense. Exploring shows a ring of just those categories, the group's total and share of the month in the centre, percentages of the group and the note that says so. The amounts add up to the group's total |
 | X-07 | Inside the group and back | Select a category inside; then tap **All spending** | Its centre shows its share of the group and of the month, and its details open under its entry. **All spending** is centred below the list, and returns to the whole month with "Everything else" open |

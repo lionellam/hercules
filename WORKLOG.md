@@ -5760,3 +5760,14 @@ Last updated: 24 December 2026
 - **Slip:** the clean-up deleted all 88 `[TEST]` rows in the local database, not just the one from this test. The other 87 were older test rows in the demo account, all already deleted in the app. Claude had said it would leave them. **Lesson:** limit a clean-up to rows created since testing started, and count what it will delete first.
 - Clean-up: deleted the five parse entries, took the demo account off the allow-list, cleared the saved switches, signed the test browser out, and stopped the local app and database.
 - **Confirmed (24 December 2026):** after the deploy, the owner checked on their phone that Steadier Parsing works. Live timings haven't been read yet.
+
+## 24 December 2026 — 1.32.1: spending breakdown's percentage and figures
+
+- The owner sent a PDF of two fixes for Interactive Spending Breakdown: the percentage didn't look like the rest of its row, and the four figures sometimes made three columns with one left over.
+- Mockup: `design/spend-breakdown-fixes-mockups.html`. For the figures, **A** (two by two, each centred in its half) or **B** (left-aligned, block moved in). **The owner's choice:** A.
+- Two style rules in `web/app/globals.css`, both used only by the breakdown (`.pie.ib` and `.ib-stats`), so the pie chart shown with the switch off is unchanged. Specification 1.90 (Section 4.22), Test Plan 2.78 (X-03, X-04), changelog and the Expense Flow page. No architecture change.
+- Tests: `npm test` 52 of 52 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded.
+- In the app (demo account): at 320, 375, 768 and 1280 pixels wide, with Glass Theme, the percentage had the same colour, weight and size as the amount and name in all six entries, open and shut; the figures sat two by two, with nothing cut off and no sideways scrolling. With no theme the percentages matched too. Looked at Glass Theme light at phone width, and dark, with and without it, in a wide window.
+- **Not checked:** the live app, a real phone, and the other themes.
+- Clean-up: deleted the ten `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
+

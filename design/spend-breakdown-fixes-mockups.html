@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spending breakdown: row and figures fixes</title>
+<style>
+  :root { --text: #16181d; --muted: #6b7280; --line: #e5e7eb; --surface: #fff; --bg: #f3f4f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--text); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 28px 0 10px; }
+  p { margin: 0; color: var(--muted); max-width: 640px; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  figure { margin: 0; width: 343px; max-width: 100%; }
+  figure.wide { width: 500px; }
+  figcaption { font-size: 13px; margin-bottom: 8px; }
+  figcaption b { display: block; }
+  .card { background: var(--surface); border-radius: 14px; padding: 4px 12px 14px; }
+  .leg { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 8px; font-size: 13px; }
+  .sw { width: 10px; height: 10px; margin: 0 2px; border-radius: 3px; background: #2a78d6; }
+  .open .sw { width: 14px; height: 14px; margin: 0; }
+  .name { flex: 1; min-width: 0; }
+  .amt, .pct { font-variant-numeric: tabular-nums; }
+  .pct { min-width: 38px; text-align: right; }
+  .now .pct { color: var(--muted); font-weight: 400; }
+  .open .leg { font-weight: 700; }
+  .chev { width: 14px; text-align: center; color: var(--muted); }
+  .panel { border-top: 1px solid var(--line); padding: 12px 8px 0; }
+  dl { display: grid; gap: 14px 12px; margin: 0; }
+  dt { font-size: 12px; color: var(--muted); }
+  dd { margin: 1px 0 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .auto { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+  .two { grid-template-columns: 1fr 1fr; }
+  .centre { text-align: center; }
+  .inset { padding: 0 32px; }
+</style>
+</head>
+<body>
+  <h1>Spending breakdown: two fixes</h1>
+  <p>Only Interactive Spending Breakdown changes. The pie chart you see with it switched off stays as it is.</p>
+
+  <h2>1. The percentage matches the rest of its row</h2>
+  <div class="row">
+    <figure><figcaption><b>Now</b>Grey, and never bold.</figcaption>
+      <div class="card now"><div class="leg"><span class="sw"></span><span class="name">Transport</span><span class="amt">412.30</span><span class="pct">14%</span><span class="chev">⌄</span></div>
+      <div class="open"><div class="leg"><span class="sw"></span><span class="name">Health, Hygiene &amp; Grooming</span><span class="amt">722.96</span><span class="pct">25%</span><span class="chev">⌃</span></div></div></div>
+    </figure>
+    <figure><figcaption><b>Proposed</b>Same colour and weight as the name and amount, open or shut.</figcaption>
+      <div class="card"><div class="leg"><span class="sw"></span><span class="name">Transport</span><span class="amt">412.30</span><span class="pct">14%</span><span class="chev">⌄</span></div>
+      <div class="open"><div class="leg"><span class="sw"></span><span class="name">Health, Hygiene &amp; Grooming</span><span class="amt">722.96</span><span class="pct">25%</span><span class="chev">⌃</span></div></div></div>
+    </figure>
+  </div>
+
+  <h2>2. The four figures</h2>
+  <p>Both options keep two columns at every width, so one figure can't drop to a row of its own.</p>
+  <div class="row" style="margin-top:12px">
+    <figure class="wide"><figcaption><b>Now, on a slightly wider screen</b>Three columns, with the fourth wrapped.</figcaption>
+      <div class="card"><div class="panel"><dl class="auto"><div><dt>Expenses</dt><dd>7</dd></div><div><dt>Average</dt><dd>103.28</dd></div><div><dt>Largest</dt><dd>289.11</dd></div><div><dt>Days with spending</dt><dd>7 of 24</dd></div></dl></div></div>
+    </figure>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <figure><figcaption><b>A (recommended)</b>Each figure centred in its half.</figcaption>
+      <div class="card"><div class="panel"><dl class="two centre"><div><dt>Expenses</dt><dd>7</dd></div><div><dt>Average</dt><dd>103.28</dd></div><div><dt>Largest</dt><dd>289.11</dd></div><div><dt>Days with spending</dt><dd>7 of 24</dd></div></dl></div></div>
+    </figure>
+    <figure><figcaption><b>B</b>Text stays left-aligned, with the whole block moved in from both sides.</figcaption>
+      <div class="card"><div class="panel"><dl class="two inset"><div><dt>Expenses</dt><dd>7</dd></div><div><dt>Average</dt><dd>103.28</dd></div><div><dt>Largest</dt><dd>289.11</dd></div><div><dt>Days with spending</dt><dd>7 of 24</dd></div></dl></div></div>
+    </figure>
+    <figure class="wide"><figcaption><b>A on the wider screen</b>Still two by two.</figcaption>
+      <div class="card"><div class="panel"><dl class="two centre"><div><dt>Expenses</dt><dd>7</dd></div><div><dt>Average</dt><dd>103.28</dd></div><div><dt>Largest</dt><dd>289.11</dd></div><div><dt>Days with spending</dt><dd>7 of 24</dd></div></dl></div></div>
+    </figure>
+  </div>
+</body>
+</html>

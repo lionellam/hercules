@@ -6,6 +6,15 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.32.1 — 24 December 2026
+
+**Fixed**
+
+- In **Interactive Spending Breakdown**, each category's percentage now looks like the name and amount beside it.
+- The four figures in a category's details now sit two by two, centred, on every screen size. On some widths one could drop to a row of its own.
+
+---
+
 ## 1.32.0 — 24 December 2026
 
 **New (experimental)**

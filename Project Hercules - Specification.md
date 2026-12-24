@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.89 · Draft
+Version 1.90 · Draft
 Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -199,6 +199,7 @@ Produced with AI Assistance (Claude Code)
 | 1.87 | 2026-12-23 | Lionel Lam | Section 4.22: tapping a slice no longer moves the page (1.31.6) |
 | 1.88 | 2026-12-23 | Lionel Lam | Section 4, step 4, and the language model scope table: the returned category is matched ignoring capitals (1.31.8) |
 | 1.89 | 2026-12-24 | Lionel Lam | Section 4.7: the experimental Steadier Parsing, and its rules for dates and several prices; Section 4, step 3, and the language model scope table mention it (1.32.0) |
+| 1.90 | 2026-12-24 | Lionel Lam | Section 4.22: the percentage matches the rest of its row, and the four figures sit two by two, centred (1.32.1) |
 
 ---
 
@@ -883,9 +884,9 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 With **Interactive Spending Breakdown** turned on, the pie chart under **Share of spend** on Summary becomes a doughnut chart that can be tapped, to go from the month's make-up to a category, its spending and its largest expenses. Everything stays on Summary. It doesn't depend on any other experimental feature.
 
 - **The chart:** one slice for each category shown, with the grouping, order and colours of the pie chart (Section 4.16): up to six slices, the smallest grouped as "Everything else" beyond six categories. Its centre reads "Total in [month]" with the month's total.
-- **The list:** under the chart, one entry per slice, with its colour, name, amount (without a currency sign, as in other lists; the centre of the chart shows it) and percentage. The whole entry can be tapped, and has an arrow that turns when it is open. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
+- **The list:** under the chart, one entry per slice, with its colour, name, amount (without a currency sign, as in other lists; the centre of the chart shows it) and percentage. The whole entry can be tapped, and has an arrow that turns when it is open. The percentage has the same colour and weight as the name and amount, open or shut. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
 - **Selecting:** tap a slice or its entry. The slice grows a little and the others fade; the entry opens to show its details, shaded as an open category is in the theme, and is bold with a larger colour mark; and the centre shows the name, amount and percentage of the month ("20% of December"). Only one is selected, and open, at a time. Tapping it again, or pressing Escape, clears it. With a pointer, a slice brightens and an entry is shaded on hover. Slices keep their angles.
-- **Details** (under the chosen entry, above the entries after it):
+- **Details** (under the chosen entry, above the entries after it). The four figures sit two by two at every width, each centred in its half:
   - **Expenses:** how many.
   - **Average:** their total divided by the number, to the cent.
   - **Largest**.
