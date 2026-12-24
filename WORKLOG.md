@@ -5771,3 +5771,4 @@ Last updated: 24 December 2026
 - **Not checked:** the live app, a real phone, and the other themes.
 - Clean-up: deleted the ten `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
 
+- **Confirmed (24 December 2026):** after the deploy, the owner confirmed 1.32.1 on their iPhone.
