@@ -5783,4 +5783,4 @@ Last updated: 24 December 2026
 - In the app (demo account): in dark, Log, Summary, History, the edit card and the large category card at 1280 by 800, and Summary at phone width; in light, Summary. No line was visible on the large card.
 - **Not checked:** the live app, a real phone, a confirmation and a budget alert on screen.
 - Clean-up: deleted the three `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
-
+- **Confirmed (24 December 2026):** after the deploy, the owner checked 1.32.2 on their iPhone and in a desktop-sized window on their Mac.
