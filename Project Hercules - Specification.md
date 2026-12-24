@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.90 · Draft
+Version 1.91 · Draft
 Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -200,6 +200,7 @@ Produced with AI Assistance (Claude Code)
 | 1.88 | 2026-12-23 | Lionel Lam | Section 4, step 4, and the language model scope table: the returned category is matched ignoring capitals (1.31.8) |
 | 1.89 | 2026-12-24 | Lionel Lam | Section 4.7: the experimental Steadier Parsing, and its rules for dates and several prices; Section 4, step 3, and the language model scope table mention it (1.32.0) |
 | 1.90 | 2026-12-24 | Lionel Lam | Section 4.22: the percentage matches the rest of its row, and the four figures sit two by two, centred (1.32.1) |
+| 1.91 | 2026-12-24 | Lionel Lam | Section 4.19: in dark, plates, cards and pop-ups are lighter than the background; the brush streaks join up with no line (1.32.2) |
 
 ---
 
@@ -813,7 +814,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | Background | Brushed metal with soft, faint horizontal brush streaks that join up with no breaks, staying still behind the app, lit by a soft spotlight from the top that fades to darker edges: light aluminium in light, dark charcoal graphite in dark |
 | Top of each screen | A band of the same brushed metal as the background, lit from the top, flush with the top and sides of the screen as in the classic theme, with a darker edge and a soft shadow along its bottom. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it |
 | Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is a raised pill of spun metal, with fine, soft-edged round rings around its centre, which stay smooth however wide the tab is. The four tabs share the bar equally and stay in place when the current tab changes |
-| Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in light a shade lighter than the background, in dark a darker metal close to the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
+| Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in both light and dark a shade lighter than the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
 | Main buttons | Glossy blue pills: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is a chrome pill |
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are glossy red pills; **Delete** on the edit card and **Sign out** on Settings are chrome pills with red lettering |
 | Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons in the Log box and History's search are small round steel buttons; those on the cards stay grey |
@@ -824,7 +825,7 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 | "Budget not set" | A small brass plate |
 | Settings icons | Small steel tiles |
 | Switches | A groove in the metal, anodised blue when on, with a steel knob |
-| Cards that slide up and confirmations | Polished metal sheets with a darker edge, over a darkened screen: on a phone at the bottom of the screen, sliding up, and on tablets and computers in the middle, as in the classic theme. In a delete confirmation the expense sits on a small raised plate |
+| Cards that slide up and confirmations | Polished metal sheets with a darker edge, over a darkened screen (in dark the same lighter graphite as the plates, as are the large category card and Daily Budget Alerts): on a phone at the bottom of the screen, sliding up, and on tablets and computers in the middle, as in the classic theme. In a delete confirmation the expense sits on a small raised plate |
 | Undo bar | A steel bar above the tab bar, **Undo** in blue |
 | Pie chart | Its colours, with a light edge between the slices and a soft shadow, so it sits on its plate |
 

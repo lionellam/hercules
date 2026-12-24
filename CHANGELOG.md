@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.32.2 — 24 December 2026
+
+**Changed (experimental Brushed Metal Theme)**
+
+- In dark, cards and pop-ups are now lighter than the background, as they are in light, and the background is a little darker.
+
+**Fixed**
+
+- A faint straight line could show across large cards and wide windows, where the brushed texture didn't join up.
+
+---
+
 ## 1.32.1 — 24 December 2026
 
 **Fixed**

@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.78 · Draft
+Version 2.79 · Draft
 Last Reviewed: 24 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -189,6 +189,7 @@ Produced with AI Assistance (Claude Code)
 | 2.76 | 2026-12-23 | Lionel Lam | Integrity check: W-12, W-13 and X-13 to X-15 in number order |
 | 2.77 | 2026-12-24 | Lionel Lam | New B-37 to B-42: the experimental Steadier Parsing; O-05 checks the thinking tokens in the timing line (1.32.0) |
 | 2.78 | 2026-12-24 | Lionel Lam | X-03 and X-04: the percentage matches its row, and the four figures sit two by two (1.32.1) |
+| 2.79 | 2026-12-24 | Lionel Lam | M-74: in dark, cards are lighter than the background; no seam in the brushed texture (1.32.2) |
 
 ---
 
@@ -626,7 +627,7 @@ Drawing 9.9 on Application Screens shows the look in light. The mockups in `desi
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
 | M-73 | Brushed Metal Theme | Switch **Brushed Metal Theme** on (Settings → Experimental features), then go to each tab in **Light** | It takes effect at once, with no reload, and each tab looks like drawing 9.9: brushed aluminium with soft brush streaks, a metal band across the top lit from above, a metal tab bar with the current tab as a raised spun-metal pill, content on raised plates with a bright rim, and **Parse** as a chrome pill that turns glossy blue once something is typed. The Settings row counts it as on |
-| M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable; the plates have a quiet grey edge, not a white outline. Light: light aluminium. It follows each change at once |
+| M-74 | Light and dark | With it on, set Appearance to **Dark**, then **System** with the device in dark mode, then **Light** | Dark: dark graphite metal with light text, everything readable; the plates have a quiet grey edge, not a white outline, and they, the pop-ups and the large category card are clearly lighter than the metal behind them, with grey and red words easy to read. In a **wide window**, in Light and Dark, no straight line cuts across a large card or the background where the brush streaks fail to join. Light: light aluminium. It follows each change at once |
 | M-75 | Only one theme | With it on, switch **Glass Theme** on; then switch Brushed Metal Theme on again; then try **Glossy Theme**, **Mono Theme** and **Redmond Theme** | Each switch turns the others off at once (their switches flip), and only the newest theme shows |
 | M-76 | Bars, plates and notes | With it on, in **Light** and **Dark**: look at Today by category and Summary, with a category over today's budget, one over its monthly budget and one with no budget; open a category on Summary; look at History on a month with a day of several expenses; search History for a merchant | The bars sit in a groove with a soft glow: blue, amber over today's budget, red over budget, and how full each one is is easy to see; Summary's pace marker is a small steel pin. "Budget not set for this category" is a small brass plate. Each History day is one plate with its date at the top and its expenses below, parted by lines; a day with one expense is a single plate. Search matches stand out. The pie chart keeps its colours |
 | M-77 | Buttons, cards and confirmations | With it on, in **Light** and **Dark**: parse an expense; open an expense and tap **Delete**, then **Cancel**; change it and tap **Cancel**, then **Keep editing**; delete one and use **Undo**; open a category's card; tap **Sign out**, then **Cancel** | The buttons are pill-shaped: **Save expense** and **Save** glossy blue; **Delete expense** glossy red; **Cancel**, **Keep editing** and **Discard** chrome; **Delete** on the edit card and **Sign out** on Settings chrome with red lettering. All read clearly. The cards and confirmations are polished metal, their fields readable, and on a phone they slide up from the bottom. **Undo** works |

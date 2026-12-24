@@ -5770,5 +5770,17 @@ Last updated: 24 December 2026
 - In the app (demo account): at 320, 375, 768 and 1280 pixels wide, with Glass Theme, the percentage had the same colour, weight and size as the amount and name in all six entries, open and shut; the figures sat two by two, with nothing cut off and no sideways scrolling. With no theme the percentages matched too. Looked at Glass Theme light at phone width, and dark, with and without it, in a wide window.
 - **Not checked:** the live app, a real phone, and the other themes.
 - Clean-up: deleted the ten `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
-
 - **Confirmed (24 December 2026):** after the deploy, the owner confirmed 1.32.1 on their iPhone.
+
+## 24 December 2026 — 1.32.2: Brushed Metal's dark cards and the texture seam
+
+- The owner sent a PDF: in dark, cards and pop-ups should be lighter than the background, as in light, and large surfaces showed artifacts in the brushed texture. They confirmed the artifact meant was a straight line down the large category card.
+- **Cause of the line:** each grain image's filter covered an area larger than its 600-pixel tile, so the noise was stitched along the wrong edges. The earlier "no seams" wording (1.20.4) had not been measured. **Fix:** the filter is given the tile's own area, in light and dark.
+- Mockup: `design/metal-dark-lighter-mockups.html`, with **A** (lighter cards), **B** (lighter cards, darker background) and **C** (much lighter cards). **The owner's choice:** B. The red in dark is a shade lighter (`#ffa39b`), to stay readable on the lighter cards: about 4.8 to 1, as before. Grey words go from about 6 to 1 to 5.1.
+- Changed only `web/app/metal.css`, all under `data-metal`, so nothing changes with the theme off. Cards, confirmations and Daily Budget Alerts take a new `--m-sheet` fill; the tab bar is unchanged. Specification 1.91 (Section 4.19), Architecture 1.63 (decision 58), Test Plan 2.79 (M-74), changelog and the Expense Flow page. Application Screens unchanged: drawing 9.9 is the light look.
+- Tests: `npm test` 52 of 52 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded.
+- **Seam, measured in Safari's engine** (tiles side by side and stacked): the step at the side join fell from about 10–12 to about 0.1, the same as elsewhere. The top join was, and stays, within the normal row-to-row variation.
+- In the app (demo account): in dark, Log, Summary, History, the edit card and the large category card at 1280 by 800, and Summary at phone width; in light, Summary. No line was visible on the large card.
+- **Not checked:** the live app, a real phone, a confirmation and a budget alert on screen.
+- Clean-up: deleted the three `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
+

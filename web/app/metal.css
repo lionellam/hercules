@@ -16,7 +16,7 @@ html:root[data-metal] {
      background's streaks, a little fainter and from another part of the pattern (seed 23), the same in light and dark */
   --m-plate: linear-gradient(180deg, #f7f8f9 0%, #eceef0 100%);
   --m-plate-flat: #f0f2f4; /* plates built from rows (History's days, a card's fields): one even tone, so rows don't band */
-  --m-plate-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.3'/%3E%3C/svg%3E") 0 0 / 600px 600px;
+  --m-plate-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.3'/%3E%3C/svg%3E") 0 0 / 600px 600px;
   --m-plate-edge: #a3a8af; --m-plate-hi: inset 0 1px 0 #fff; --m-plate-drop: 0 5px 14px rgba(0,0,0,.22);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.55); --m-ring: 0 0 0 1px rgba(0,0,0,.08); /* one-piece plates only, so rows don't each get a rim */
   /* The light: a spotlight from the top and darker edges, over the background and the top band */
@@ -28,6 +28,7 @@ html:root[data-metal] {
   --m-chrome-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.35);
   --m-head: linear-gradient(180deg, #4b5057 0%, #1c1e21 100%); --m-head-shadow: drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 2px rgba(0,0,0,.2));
   --m-bar: linear-gradient(180deg, #f0f2f4 0%, #dcdfe3 100%); --m-bar-edge: #8b9097; --m-bar-hi: rgba(255,255,255,.8);
+  --m-sheet: var(--m-bar); /* cards, confirmations and alerts: the bar's metal in light, the plates' in dark */
   --m-well: #f5f6f7; --m-well-edge: #8b9097; --m-well-shadow: inset 0 2px 4px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.55);
   --m-steel: linear-gradient(180deg, #fbfbfc 0%, #e6e8eb 46%, #d0d4d8 54%, #e4e7ea 100%); --m-steel-edge: #8f959c; --m-steel-text: #2a2d31;
   --m-steel-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.25);
@@ -40,23 +41,25 @@ html:root[data-metal] {
   --m-open: rgba(0,0,0,.06); --m-scrim: rgba(20,22,26,.42); --m-pie-edge: #eef0f2;
   /* The grain: soft brush streaks, a stretched noise blended softly into the metal under them. The noise is stitched so each
      600-pixel tile joins the next with no seam; the first layer is empty (it held fine lines until 1.20.4) so that the
-     background-blend-mode lists that use the grain keep their places */
+     background-blend-mode lists that use the grain keep their places. The filter is given the tile's own area (1.32.2): without
+     it, it covered more than the tile, the wrong edges were stitched and a line showed where tiles met */
   --m-grain:
     linear-gradient(transparent, transparent),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.38'/%3E%3C/svg%3E") 0 0 / 600px 600px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.55' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.38'/%3E%3C/svg%3E") 0 0 / 600px 600px;
 }
 /* Graphite (dark), as the Appearance setting chooses */
 @media (prefers-color-scheme: dark) {
   html:root[data-metal]:not([data-theme="light"]) {
-    --bg: #3b3e43; --surface: #3b3e43; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
-    --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ff8a80; --good: #6fd08c;
+    --bg: #3b3e43; --surface: #44484e; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
+    --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ffa39b; --good: #6fd08c;
     --sk: #2f3236; --sk-hi: #3a3d42;
     --m-tab-on: #8dbbf0;
-    --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
-    --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
+    --m-base: linear-gradient(180deg, #2c2e32 0%, #1f2124 50%, #191a1d 100%);
+    --m-plate: linear-gradient(180deg, #44484e 0%, #3a3d42 100%); --m-plate-flat: #3f4247;
+    --m-sheet: var(--m-plate);
     --m-plate-edge: #5d6167; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.16); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
     --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
-    --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
+    --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%);
     --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
     --m-chrome: linear-gradient(180deg, #e6e8eb 0%, #b4b8bd 48%, #969ba1 52%, #c4c8cc 100%);
     --m-streak: linear-gradient(90deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 88%);
@@ -76,15 +79,16 @@ html:root[data-metal] {
   }
 }
 html:root[data-metal][data-theme="dark"] {
-  --bg: #3b3e43; --surface: #3b3e43; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
-  --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ff8a80; --good: #6fd08c;
+  --bg: #3b3e43; --surface: #44484e; --text: #f1f3f5; --muted: #bcc1c8; --line: rgba(0,0,0,.4); --soft: #2c2f33; --track: #1c1e21;
+  --bar: #3a7cc9; --accent: #7fb0ea; --accent-text: #0d0e12; --warn: #f0a23a; --warn-text: #f6bd66; --bad: #ffa39b; --good: #6fd08c;
   --sk: #2f3236; --sk-hi: #3a3d42;
   --m-tab-on: #8dbbf0;
-  --m-base: linear-gradient(180deg, #3e4146 0%, #2b2d31 50%, #222427 100%);
-  --m-plate: linear-gradient(180deg, #3a3d42 0%, #303337 100%); --m-plate-flat: #35383c;
+  --m-base: linear-gradient(180deg, #2c2e32 0%, #1f2124 50%, #191a1d 100%);
+  --m-plate: linear-gradient(180deg, #44484e 0%, #3a3d42 100%); --m-plate-flat: #3f4247;
+  --m-sheet: var(--m-plate);
   --m-plate-edge: #5d6167; --m-plate-hi: inset 0 1px 0 rgba(255,255,255,.16); --m-plate-drop: 0 6px 16px rgba(0,0,0,.55);
   --m-rim: inset 0 0 0 1px rgba(255,255,255,.08); --m-ring: 0 0 0 1px rgba(0,0,0,.5);
-  --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
+  --m-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%);
   --m-vign: radial-gradient(140% 95% at 50% 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%);
   --m-chrome: linear-gradient(180deg, #e6e8eb 0%, #b4b8bd 48%, #969ba1 52%, #c4c8cc 100%);
   --m-streak: linear-gradient(90deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 88%);
@@ -282,7 +286,7 @@ html:root[data-metal] .currency-list .ck { color: var(--m-tab-on); }
 /* Cards that slide up and confirmations: polished metal sheets over a darkened screen */
 html:root[data-metal] .sheet-backdrop, html:root[data-metal] .confirm-backdrop { background: var(--m-scrim); }
 html:root[data-metal] .sheet,
-html:root[data-metal] .confirm-sheet { background: var(--m-grain), var(--m-bar); background-blend-mode: soft-light, soft-light, normal;
+html:root[data-metal] .confirm-sheet { background: var(--m-grain), var(--m-sheet); background-blend-mode: soft-light, soft-light, normal;
   border-top: 1px solid var(--m-bar-edge); border-radius: 18px 18px 0 0; box-shadow: inset 0 1px 0 var(--m-bar-hi), 0 -8px 24px rgba(0,0,0,.28); }
 html:root[data-metal] .sheet { padding-top: 10px; }
 html:root[data-metal] .sheet .card { background: transparent; }
@@ -306,5 +310,5 @@ html:root[data-metal] .confirm-ref { background: var(--m-plate-grain), var(--m-p
 html:root[data-metal] .undo-bar { color: var(--m-steel-text); text-shadow: var(--m-engrave); background: var(--m-steel); border: 1px solid var(--m-steel-edge);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 14px rgba(0,0,0,.3); }
 html:root[data-metal] .undo-bar button { color: var(--m-tab-on); }
-html:root[data-metal] .budget-alert { background: var(--m-bar); border: 1px solid var(--m-bar-edge); border-radius: 14px; text-shadow: var(--m-engrave);
+html:root[data-metal] .budget-alert { background: var(--m-sheet); border: 1px solid var(--m-bar-edge); border-radius: 14px; text-shadow: var(--m-engrave);
   box-shadow: inset 0 1px 0 var(--m-bar-hi), 0 8px 24px rgba(0,0,0,.3); }
