@@ -5828,3 +5828,4 @@ Last updated: 26 December 2026
 - **Not checked:** the user guide's pictures by eye, Safari, a real phone, the live app.
 - **Slips:** the options drawing showed "$3,500.00" while the app showed "SGD …", so it hid the wrapping.
 - Clean-up: cleared the saved switches and hidden choices used in testing, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file. No test expenses were added.
+- **Confirmed (26 December 2026):** after the deploy, the owner checked on their iPhone that 1.33.1 looks right.
