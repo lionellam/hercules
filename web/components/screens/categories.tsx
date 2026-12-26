@@ -4,6 +4,7 @@ import { useContext, useState } from "react";
 import { api, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
 import { BUDGET_KEY } from "@/lib/amount-visibility";
+import { DOLLARS } from "@/lib/currencies";
 import { EyeButton, HideableAmount, useAmountHidden, useButtonDrop } from "../amount-visibility";
 import { ConfirmSheet, UndoContext, useEscape, useLeave } from "../confirm";
 import { useHomeCurrency, useMoney } from "../currency";
@@ -152,7 +153,8 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
   );
   // The total can be hidden (Specification 4.23)
   const showTotal = !categoriesFailed && categories.length > 0;
-  const totalText = `${home} ${fmt(budgetTotalCents / 100)}`;
+  const money = useMoney();
+  const totalText = money(budgetTotalCents / 100);
   const [hidden, toggleHidden] = useAmountHidden(BUDGET_KEY);
   const totalRow = useButtonDrop(showTotal ? totalText : "");
 
@@ -177,7 +179,7 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
             <dl className="category-budget-total">
               <dt>Monthly budget total</dt>
               <dd className="amount-line">
-                <span className="amt"><HideableAmount hidden={hidden} value={totalText} symbol={home} /></span>
+                <span className="amt"><HideableAmount hidden={hidden} value={totalText} symbol={DOLLARS.has(home) ? "$" : home} /></span>
                 <EyeButton hidden={hidden} what="total monthly budget" onToggle={toggleHidden} />
               </dd>
             </dl>

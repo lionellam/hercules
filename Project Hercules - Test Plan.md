@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.80 · Draft
+Version 2.81 · Draft
 Last Reviewed: 26 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -191,6 +191,7 @@ Produced with AI Assistance (Claude Code)
 | 2.78 | 2026-12-24 | Lionel Lam | X-03 and X-04: the percentage matches its row, and the four figures sit two by two (1.32.1) |
 | 2.79 | 2026-12-24 | Lionel Lam | M-74: in dark, cards are lighter than the background; no seam in the brushed texture (1.32.2) |
 | 2.80 | 2026-12-26 | Lionel Lam | New Section Y: hiding the headline totals (1.33.0) |
+| 2.81 | 2026-12-26 | Lionel Lam | New Y-17: the two headline totals and their buttons match; K-11 and Y-04: the budget total shows "$" for dollar currencies (1.33.1) |
 
 ---
 
@@ -476,7 +477,7 @@ To set up I-01 to I-05: create a `zz-test-` category with a $300 budget and log 
 | K-08 | Other can't be renamed or retired | Open **Other** | The name can't be edited and has no pencil; there's no Retire button; the note says it can't be renamed or retired. The budget can still be changed, and has a pencil |
 | K-09 | Pencils on the category card | Open a category's edit card, tap the pencil beside **Name**, then the pencil beside **Monthly budget**; then do the same on **Add category** | A pencil shows to the right of each value. Tapping a pencil puts the cursor in that box, with the keyboard open on a phone |
 | K-10 | Clearing on the category card | Open a `zz-test-` category with a budget; tap **Name**, then its ×; type the name back; tap **Monthly budget**, then its ×; **Cancel**. Then open **Other** and tap its Name | Each × empties its box (the budget shows "Set amount"), with the cursor still in it and the keyboard open on a phone. **Other**'s Name can't be typed in and shows no × |
-| K-11 | Monthly budget total | On the demo account, open **Categories & budgets** and note the total. Add two test categories, one with a budget of 50.25 and one without a budget. Change 50.25 to 70.50, retire the budgeted category, restore it, then clear its budget | The total shows the sum of active category budgets with two decimal places and the default currency code. It increases by 50.25 after adding both categories, increases by another 20.25 after editing, returns to the starting total on retirement, increases by 70.50 on restoration and returns to the starting total when the budget is cleared |
+| K-11 | Monthly budget total | On the demo account, open **Categories & budgets** and note the total. Add two test categories, one with a budget of 50.25 and one without a budget. Change 50.25 to 70.50, retire the budgeted category, restore it, then clear its budget | The total shows the sum of active category budgets with two decimal places, with "$" for a dollar currency such as SGD and the currency code otherwise. It increases by 50.25 after adding both categories, increases by another 20.25 after editing, returns to the starting total on retirement, increases by 70.50 on restoration and returns to the starting total when the budget is cleared |
 | K-12 | Budget total layout and currency | View **Categories & budgets** at phone width and in a wide window. Scroll at phone width. Change the default currency, then return to the page | The total and **Add category** remain readable without overlap, and stay with the header while the category list scrolls at phone width. The total shows the new currency code with the same amount |
 
 ### L. Retiring and Restoring Categories
@@ -823,7 +824,7 @@ On the demo account, with `[TEST]` expenses this month and last month, and categ
 | Y-01 | First use | With nothing saved, open Summary, then Settings → **Categories & budgets** | Both totals show, each with an open eye just after it. **Add category** is on the right of the budget total |
 | Y-02 | Hide and show spending | On Summary, tap the eye; tap it again | The total becomes "$ ••••••" with a struck-through eye; the second tap shows the total again. Category rows, chart and **CSV** are unaffected |
 | Y-03 | Both months, one setting | Hide the total, then switch to last month and back; go to Log and return | It stays hidden on both months and after returning |
-| Y-04 | Hide and show the budget | Hide the budget total; look at the category list; tap **Add category**, then **Cancel** | "SGD ••••••" (your default currency's code). Each category's budget still shows, and the card opens as usual |
+| Y-04 | Hide and show the budget | Hide the budget total; look at the category list; tap **Add category**, then **Cancel** | "$ ••••••" (the currency code instead of "$" if your default isn't a dollar currency). Each category's budget still shows, and the card opens as usual |
 | Y-05 | Independent | Hide one total only, then check the other screen | The other total still shows. Repeat the other way round |
 | Y-06 | Changes while hidden | With both hidden, log and delete a `[TEST]` expense with Undo, and change a `zz-test-` category's budget, retire and restore it; then show both | Both stay hidden throughout, and show the up-to-date totals when tapped |
 | Y-07 | Reload and relaunch | For each of the four hidden/shown pairs, reload the page, then close the browser and open it again | Each total comes back as it was left, and Appearance is unchanged |
@@ -836,6 +837,7 @@ On the demo account, with `[TEST]` expenses this month and last month, and categ
 | Y-14 | Sizes and looks | With large `[TEST]` amounts and everyday ones, look at both screens at phone width (including a very small phone), tablet width and a wide window, in Light and Dark and with each theme; tap each eye | Nothing overlaps, is cut off or scrolls sideways. A button without room moves to the next line, and doesn't move when the eye is tapped. The eyes are easy to see |
 | Y-15 | Nothing extra sent **[Developer]** | With the Network panel open, tap each eye | No requests |
 | Y-16 **[Phone]** | On the phone | In Safari and in the home-screen app, hide both, close the app fully and open it again | Each comes back hidden where it was hidden. Safari and the home-screen app are set separately |
+| Y-17 | Matching headings | Look at Summary, then Settings → **Categories & budgets**, with every theme off; then again with **Mono Theme** on, and switch it off afterwards | The two totals and their labels look the same size, and **CSV** and **Add category** look like a matching pair that reads clearly. In the Mono Theme both buttons are outlined |
 
 ---
 

@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.1 — 26 December 2026
+
+**Changed**
+
+- On **Summary** and **Categories & budgets**, the two totals are now the same size, and so are the **CSV** and **Add category** buttons beside them.
+- **Monthly budget total** shows "$" for dollar currencies, as **Summary** does.
+- In the **Mono Theme**, **Add category** is outlined, like **CSV**.
+
+---
+
 ## 1.33.0 — 26 December 2026
 
 **New**

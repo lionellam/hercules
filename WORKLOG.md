@@ -5812,3 +5812,19 @@ Last updated: 26 December 2026
 - Changed both places: hiding the total on the Summary section, and the **Monthly budget total** under categories and budgets. Documents only, so the app version is unchanged.
 - Checked in the browser pane: the Monthly budget total paragraph reads correctly. The first sentence was not viewed there.
 - **Not checked:** the live guide, until this is pushed.
+
+## 26 December 2026 — 1.33.1: matching headline totals and buttons
+
+- **Asked for:** the totals and the buttons beside them on **Summary** and **Categories & budgets** looked mismatched (Add category too large, the budget total too small, the spent total a bit large beside CSV).
+- **Options:** both totals 26px (A), 28px (B) or 22px (C), all with 36px buttons, drawn in `design/headline-sizes-mockups.html`. The owner chose A, with Add category outlined in the Mono Theme to match CSV.
+- **Changed:** both totals 26px with 14px labels; Add category the same size as CSV, still at least 44px high to tap; outlined in Mono; in Redmond it measures like CSV. The loading placeholder on Summary is smaller to match. Specification 1.93, Test Plan 2.81 (Y-17), Architecture 1.65 (decision 63), changelog, Expense Flow version, and the drawings on Application Screens and in the user guide.
+- **Found in testing:** at 26px, "SGD 3,800.00" left no room on a 375-wide phone, so Add category moved to its own line. The drawing had missed this (see Slips). The owner chose to show "$" for dollar currencies, as Summary does.
+- **Switched off, unchanged:** the theme rules added apply only with Mono or Redmond on.
+- **Tests:** `npm test` 57 of 57 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded.
+- **In the app (demo account):**
+  - Before the "$" change: both totals 26px and both buttons 36px high in all six looks, light and dark, with no overlap or sideways scrolling (Summary at 375 and 1280 wide, Categories at 320, 375 and 1280). Add category could be tapped just above and below its edge.
+  - After it, at 375 wide: the button sat beside the total in Classic, Glossy, Glass, Redmond and Brushed Metal, and in Mono when turned on and the page reloaded. Hidden, the budget total read "$ ••••••".
+  - The two Categories drawings on Application Screens keep the button beside the total.
+- **Not checked:** the user guide's pictures by eye, Safari, a real phone, the live app.
+- **Slips:** the options drawing showed "$3,500.00" while the app showed "SGD …", so it hid the wrapping.
+- Clean-up: cleared the saved switches and hidden choices used in testing, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file. No test expenses were added.

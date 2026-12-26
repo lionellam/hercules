@@ -82,6 +82,8 @@ html:root[data-redmond] .btn:disabled,
 html:root[data-redmond] .month-switch button:disabled { opacity: 1; color: var(--d-sh); text-shadow: 1px 1px var(--d-emboss); }
 html:root[data-redmond] .back-link { padding: 4px 10px; margin: 0 0 8px; font-size: 13px; }
 html:root[data-redmond] .csv-button { margin-bottom: 4px; }
+/* Add category sits and measures like CSV (1.33.1) */
+html:root[data-redmond] .budget-head > .btn { height: 36px; margin-bottom: 4px; }
 /* The little × buttons: raised squares */
 html:root[data-redmond] .text-clear span,
 html:root[data-redmond] .search-clear span,

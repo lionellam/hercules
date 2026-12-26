@@ -72,6 +72,8 @@ html:root[data-mono] .btn-small,
 html:root[data-mono] .month-switch button { background: transparent; border: 1px solid var(--m-box); border-radius: 8px; }
 html:root[data-mono] .month-switch button:disabled { opacity: 1; color: var(--m-off); border-color: var(--line); }
 html:root[data-mono] .csv-button { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); border-radius: 8px; }
+/* Add category is outlined like CSV beside Summary's total (1.33.1) */
+html:root[data-mono] .budget-head > .btn { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-weight: 600; }
 html:root[data-mono] .currency-pick { background: transparent; border: 1px solid var(--m-box); border-radius: 6px; }
 
 /* Text boxes: outlined, no fill */

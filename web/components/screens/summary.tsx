@@ -313,7 +313,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
                 ) : failed ? (
                   <div className="big"><NoFigure /></div>
                 ) : (
-                  <SkeletonBar width={150} height={30} className="sk-big" />
+                  <SkeletonBar width={125} height={24} className="sk-big" />
                 )}
                 <EyeButton hidden={hidden} what="spending amount" onToggle={toggleHidden} />
               </div>

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.92 · Draft
+Version 1.93 · Draft
 Last Reviewed: 26 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -202,6 +202,7 @@ Produced with AI Assistance (Claude Code)
 | 1.90 | 2026-12-24 | Lionel Lam | Section 4.22: the percentage matches the rest of its row, and the four figures sit two by two, centred (1.32.1) |
 | 1.91 | 2026-12-24 | Lionel Lam | Section 4.19: in dark, plates, cards and pop-ups are lighter than the background; the brush streaks join up with no line (1.32.2) |
 | 1.92 | 2026-12-26 | Lionel Lam | New Section 4.23: the headline spending and budget totals can be hidden; Sections 4.4, 4.16 and 4.22 follow it (1.33.0) |
+| 1.93 | 2026-12-26 | Lionel Lam | The two headline totals and the buttons beside them are the same sizes; the budget total shows "$" for dollar currencies, as Summary does; in the Mono Theme, Add category is outlined like CSV (Sections 4.4, 4.13 and 4.23) (1.33.1) |
 
 ---
 
@@ -362,7 +363,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency or Experimental features was open when you left it.
 
-On **Categories & budgets**, the fixed header shows **Monthly budget total** on the left, with a muted label above a bold amount and an eye button that hides it (Section 4.23), and **Add category** on the right. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total uses the default currency code and two decimal places (for example "SGD 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total, and **Add category** stays on the right.
+On **Categories & budgets**, the fixed header shows **Monthly budget total** on the left, with a muted label above a bold amount and an eye button that hides it (Section 4.23), and **Add category** on the right. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total has two decimal places and is written as Summary's total is: "$" for a dollar currency (for example "$2,850.00"), otherwise the currency code (for example "MYR 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total, and **Add category** stays on the right.
 
 ### 4.5 Downloading Expenses (CSV)
 
@@ -648,7 +649,7 @@ With **Mono Theme** turned on, the app is displayed in white on pure black, with
 | Top of each screen | The screen's own heading at the top, as without the theme. On tablets and computers, the band's bottom line spans the whole window, while its contents line up with the centred column below |
 | Headings | Every screen's heading is bold and white, in the monospaced font, the same size on Log, History, Summary, Settings and Settings' pages; on Log, today's date sits in grey just below it |
 | Content | Grouped in boxes with a thin grey outline and no fill: Log and Summary's columns, the Settings groups, the categories list, the currency list and the experimental features list. On History, each day is one outlined box, with the day's heading inside at the top, in searches too. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
-| Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save**, **Add category** and the like |
+| Main buttons | Solid white with black text: **Parse**, **Save expense**, **Save** and the like. **Add category** on Categories & budgets is outlined in white with no fill, like **CSV** |
 | Delete and sign out buttons | Solid red with black text in their confirmations; **Delete** and **Retire** on the cards are red text |
 | Other buttons | **Cancel** and the like in grey text; **CSV** and History's month arrows outlined |
 | Selected segment | Summary's months and Appearance alike, as without the theme: outlined segments sharing the full width, with a grey line between; the chosen one solid white with black text, the others in grey |
@@ -914,7 +915,7 @@ Two headline amounts can be hidden from people looking at the screen: the **mont
 | Shown | the amount, for example "$2,450.80" | open eye | "Hide spending amount" or "Hide total monthly budget" |
 | Hidden | "$ ••••••" | eye struck through | "Show spending amount" or "Show total monthly budget" |
 
-- A hidden amount keeps its currency as the shown one does ("$", or a code such as "MYR"; the budget total always shows the code, for example "SGD ••••••"), a space, then six dots, whatever the amount.
+- A hidden amount keeps its currency as the shown one does ("$", or a code such as "MYR"), a space, then six dots, whatever the amount.
 - The real amount isn't put on the page while hidden, so screen readers can't read it: they hear the currency and "Amount hidden". The button has no tooltip.
 - The button is at least 44 pixels square and can be used with a keyboard, with a visible focus ring. Tapping it asks the server for nothing.
 
@@ -936,7 +937,8 @@ Two headline amounts can be hidden from people looking at the screen: the **mont
 
 **Layout**
 
-- Neither total changes size. When a total and its button (**CSV** or **Add category**) don't fit on one line, the button moves to the next line, on the right. It stays there whether the amount is hidden or shown, so nothing moves under a finger.
+- The two headline totals are drawn the same way: a 14px muted label above a 26px bold amount. **CSV** and **Add category** match too: 36px high, 14px bold text, sitting level with the bottom of the amount. **Add category** can still be tapped over at least 44 pixels of height.
+- Hiding a total doesn't change its size. When a total and its button (**CSV** or **Add category**) don't fit on one line, the button moves to the next line, on the right. It stays there whether the amount is hidden or shown, so nothing moves under a finger.
 - On a screen narrower than 360 pixels, **Add category** is always on its own line. On the narrowest phones **CSV** is too, for most totals.
 - While the figures are loading, or can't be loaded, Summary shows its placeholder or dash as usual, with the eye beside it.
 
