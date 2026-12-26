@@ -5804,3 +5804,4 @@ Last updated: 26 December 2026
 - **Not checked:** the live app, a real phone, Safari, a screen reader, and the CSV download (its code is unchanged).
 - **Slips:** the first test expenses were refused for a missing field; the Categories drawing first put Add category on a second line, unlike the app.
 - Clean-up: deleted the nine `[TEST]` expenses added for this test (the demo account's sample data was left), cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
+- **Confirmed (26 December 2026):** after the deploy, the owner checked on their phone that hiding the totals works.
