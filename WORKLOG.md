@@ -5805,3 +5805,10 @@ Last updated: 26 December 2026
 - **Slips:** the first test expenses were refused for a missing field; the Categories drawing first put Add category on a second line, unlike the app.
 - Clean-up: deleted the nine `[TEST]` expenses added for this test (the demo account's sample data was left), cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
 - **Confirmed (26 December 2026):** after the deploy, the owner checked on their phone that hiding the totals works.
+
+## 26 December 2026 — User guide: "eye icon"
+
+- The owner asked for the guide to say **eye icon**, not just "eye", so the kind of control is clear.
+- Changed both places: hiding the total on the Summary section, and the **Monthly budget total** under categories and budgets. Documents only, so the app version is unchanged.
+- Checked in the browser pane: the Monthly budget total paragraph reads correctly. The first sentence was not viewed there.
+- **Not checked:** the live guide, until this is pushed.
