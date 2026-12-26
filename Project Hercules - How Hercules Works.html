@@ -284,8 +284,12 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .gbtn { height: 42px; border-radius: 12px; border: 1px solid var(--m-g-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
 .m .fine { color: var(--m-muted); font-size: 10.5px; margin-top: 10px; }
 .m .budget-actions { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
-.m .budget-total { margin-left: auto; text-align: right; font-size: 10px; color: var(--m-muted); }
-.m .budget-total strong { display: block; color: var(--m-text); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m .budget-total { font-size: 10px; color: var(--m-muted); }
+.m .budget-total strong { display: flex; align-items: center; gap: 6px; color: var(--m-text); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m .budget-actions > .btn { margin-left: auto; padding-left: 12px; padding-right: 12px; }
+.m .mbig { display: flex; align-items: center; gap: 7px; }
+.m .meye { display: inline-flex; color: var(--m-muted); }
+.m .meye svg { width: 15px; height: 15px; }
 .m .cat-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
 .m .cat-row > span:last-child { color: var(--m-muted); font-size: 11.5px; }
 .m .cat-row > span.set { color: var(--m-text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -410,6 +414,7 @@ html { scroll-behavior: smooth; }
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7l9 9-6 6-9-9V5zM8 9h.01"/></symbol>
@@ -427,7 +432,7 @@ html { scroll-behavior: smooth; }
     <p class="lede"><b>Track expenses in your own words.</b> Describe what you spent, review the details Hercules suggests, then save it. Set category budgets and see where your money goes.</p>
     <div class="meta">
       <span><b>Works on:</b> phones, tablets and computers</span>
-      <span><b>Updated:</b> 22 December 2026</span>
+      <span><b>Updated:</b> 26 December 2026</span>
     </div>
   </header>
 
@@ -816,6 +821,7 @@ html { scroll-behavior: smooth; }
       <li><b>Share of spend:</b> a pie chart showing how your expenditure is distributed across categories. This helps you identify which categories account for the largest proportion of your spending.</li>
       <li><b>Spending pace:</b> for the current month, budgeted categories also display spending-pace indicators. These help you understand whether your spending is ahead of, at or behind the expected budget rate.</li>
     </ul>
+    <p><b>Hiding your total:</b> when others might see your screen, tap the eye beside the total to hide it, and tap it again to show it. The choice covers both months and is remembered on your device. Your other figures stay visible.</p>
     <h3>Monthly budget management</h3>
     <p>For a category with no budget, go to the <b>Summary</b> screen, tap <b>Budget not set for this category</b> under it, then tap the tooltip link <b>Set a budget for…</b>. Alternatively, category budgets can be managed under <b>Settings</b> → <b>Categories &amp; budgets</b>.</p>
     <h3>Exporting your expenses</h3>
@@ -826,7 +832,7 @@ html { scroll-behavior: smooth; }
         <div class="top">
           <h5>Summary</h5>
           <div class="seg"><span class="on">November</span><span>October</span></div>
-          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="mbig"><div class="big">$3,184.40</div><span class="meye"><svg><use href="#i-eye"/></svg></span></div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
           <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
         </div>
         <div class="body">
@@ -860,7 +866,7 @@ html { scroll-behavior: smooth; }
         <div class="top">
           <h5>Summary</h5>
           <div class="seg"><span class="on">November</span><span>October</span></div>
-          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="mbig"><div class="big">$3,184.40</div><span class="meye"><svg><use href="#i-eye"/></svg></span></div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
           <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
         </div>
         <div class="body">
@@ -918,7 +924,7 @@ html { scroll-behavior: smooth; }
         <div class="top" style="position:relative;z-index:1;background:var(--m-bg)">
           <h5>Summary</h5>
           <div class="seg"><span class="on">November</span><span>October</span></div>
-          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="mbig"><div class="big">$3,184.40</div><span class="meye"><svg><use href="#i-eye"/></svg></span></div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
           <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
         </div>
         <div class="body" style="position:relative">
@@ -963,7 +969,7 @@ html { scroll-behavior: smooth; }
         <div class="top">
           <h5>Summary</h5>
           <div class="seg"><span class="on">November</span><span>October</span></div>
-          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="big">$3,184.40</div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
+          <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="mbig"><div class="big">$3,184.40</div><span class="meye"><svg><use href="#i-eye"/></svg></span></div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
           <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
         </div>
         </div>
@@ -1048,7 +1054,7 @@ html { scroll-behavior: smooth; }
     <p>Open a category to change its name. The new name also appears on past expenses.</p>
     <h3>Setting or changing a budget</h3>
     <p>Open a category and enter a monthly budget. The amount is treated as being in your default currency. Leave it blank if you do not want to track a budget. Budgeted categories show a daily budget on the <b>Log</b> screen, and spending pace and amount left on the <b>Summary</b> screen.</p>
-    <p>On this screen, the <b>Monthly budget total</b> adds up the budgets of all <i>active</i> expense categories (those that are not retired).</p>
+    <p>On this screen, the <b>Monthly budget total</b> adds up the budgets of all <i>active</i> expense categories (those that are not retired). Tap the eye beside it to hide it. This is set separately from the total on the <b>Summary</b> screen.</p>
     <h3>Retiring a category</h3>
     <p>Open the category and tap the <b>Retire</b> button. It will not appear in new expenses, and past expenses keep the category. You can tap the <b>Undo</b> button in the notification shortly after retiring it.</p>
     <h3>Restoring a retired category</h3>
@@ -1062,7 +1068,7 @@ html { scroll-behavior: smooth; }
           <div class="back">‹ Settings</div>
           <h5>Categories &amp; budgets</h5>
           <div class="sub" style="margin-top:3px">Manage your expense categories and category budgets.</div>
-          <div class="budget-actions"><span class="btn">Add category</span><span class="budget-total">Monthly budget total<strong>SGD 3,150.00</strong></span></div>
+          <div class="budget-actions"><span class="budget-total">Monthly budget total<strong>SGD 3,150.00<span class="meye"><svg><use href="#i-eye"/></svg></span></strong></span><span class="btn">Add category</span></div>
         </div>
         <div class="body">
           <div class="cat-row"><span>Food &amp; Dining</span><span class="set">500.00</span></div>

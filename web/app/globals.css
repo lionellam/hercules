@@ -67,10 +67,20 @@ textarea::placeholder { color: var(--muted); }
 .today-total strong { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
 .row-end { display: flex; justify-content: flex-end; }
 .row-start { display: flex; margin-top: 16px; }
-.category-budget-actions { align-items: center; flex-wrap: wrap; gap: 10px 14px; }
-.category-budget-total { margin: 0 0 0 auto; max-width: 100%; text-align: right; line-height: 1.2; }
+/* Categories & budgets: the total on the left, Add category on the right */
+.budget-head { align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
+.category-budget-total { margin: 0; max-width: 100%; line-height: 1.2; }
 .category-budget-total dt { color: var(--muted); font-size: 12px; }
-.category-budget-total dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.category-budget-total dd { margin: 3px 0 0; font-size: 19px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.budget-head > .btn { margin-left: auto; }
+/* The two headline totals and their eyes (Specification 4.23). Neither total shrinks; a button without room beside one
+   takes the next line (.drop, set by useButtonDrop) */
+.amount-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2px; min-width: 0; }
+.amount-line > .amt { white-space: nowrap; }
+.eye-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -2px 0; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.eye-btn svg { width: 20px; height: 20px; }
+.eye-btn:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.budget-head .eye-btn { margin: -10px 0; }
 .btn { height: 44px; padding: 0 20px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-primary { background: var(--accent); color: var(--accent-text); }
 .btn-ghost { background: transparent; color: var(--muted); }
@@ -261,7 +271,13 @@ textarea::placeholder { color: var(--muted); }
 .total { margin-top: 16px; }
 .total .big { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 /* CSV download beside the month's total (Specification 4.5). Solid, in the main buttons' colours, but smaller (1.22.3) */
-.total-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.total-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 4px 12px; }
+.total-row > .amount-col { flex: 1 0 auto; max-width: 100%; }
+.total-row > .csv-button { margin-left: auto; }
+.total-row.drop > .amount-col, .budget-head.drop > .category-budget-total { flex-basis: 100%; }
+.total .amount-line .big { line-height: 40px; }
+/* The button's empty right edge is tucked in, to leave the total more room */
+.total .eye-btn { margin-right: -12px; }
 .csv-button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; background: var(--accent); color: var(--accent-text);
               font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-bottom: 6px; flex-shrink: 0; }
 .csv-button svg { width: 16px; height: 16px; }
@@ -620,6 +636,8 @@ html:not([data-glass], [data-glossy], [data-mono], [data-redmond], [data-metal])
      fits on one line); a longer one still shows in full. 2.8em is two lines at its line height of 1.4 */
   .experiment-text .d { min-height: 2.8em; }
 }
+/* On a very narrow phone Add category always has its own line, so hiding the total never moves it */
+@media (max-width: 359px) { .budget-head > .category-budget-total { flex-basis: 100%; } }
 
 @media (min-width: 768px) {
   .app { max-width: 820px; }

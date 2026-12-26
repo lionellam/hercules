@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 24 December 2026
+Last updated: 26 December 2026
 ```
 
 ---
@@ -5784,3 +5784,23 @@ Last updated: 24 December 2026
 - **Not checked:** the live app, a real phone, a confirmation and a budget alert on screen.
 - Clean-up: deleted the three `[TEST]` expenses added for this test, cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.
 - **Confirmed (24 December 2026):** after the deploy, the owner checked 1.32.2 on their iPhone and in a desktop-sized window on their Mac.
+
+## 26 December 2026 — 1.33.0: hiding the month total and the Monthly budget total
+
+- The owner asked for eye buttons that hide the Summary month total and the Monthly budget total on Categories & budgets, for use where others can see the screen (brief "Financial Amount Visibility Controls", 1.2). A standard feature, not an experiment.
+- Mockup: `design/amount-visibility-mockups.html`. **The owner's choices:** hide the ring chart's centre total too (a change to the experimental breakdown, agreed); leave the "Not included" line showing; keep the space in `$ ••••••`; keep both totals at their current size; apply a choice to other open tabs; where the row is too narrow, move CSV or Add category to the next line, and keep it there whether the total is hidden or not; keep the brief's wording.
+- **How:** each choice is one word saved in the browser (`hidden` or `shown`), read before a total is drawn, so a hidden total isn't shown first. Anything unreadable or unexpected counts as hidden. No server or database change.
+- Documents: Specification 1.92 (new Section 4.23), Architecture 1.64 (decision 71), Test Plan 2.80 (Section Y), Project Plan 0.32, changelog, the Expense Flow version, Application Screens (six Summary and two Categories drawings) and the user guide (the same drawings, the Updated date and new wording about hiding totals). The Charter is unchanged.
+- **Switched off, unchanged:** `spend-breakdown.tsx` runs only with its switch on, `summary.tsx` only passes it one more value at the marked place, and no theme stylesheet changed.
+- Tests: `npm test` 57 of 57 passed (five new); `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded.
+- In the app (demo account):
+  - Hidden, the total was nowhere in the page's text or labels, and tapping the eye made no new request. Last month was hidden too, and the two totals were set separately.
+  - After a reload, and after signing out and in, hidden stayed hidden. Watching the page while opening Summary and Categories, the hidden total never appeared.
+  - An unexpected saved word, or storage that throws, gave hidden, and the eye still worked. Hiding in one tab hid the total in a second. The eye worked from the keyboard, with a visible ring.
+  - With the breakdown on, the centre was hidden and the text read aloud held no total.
+  - At 320, 360, 375, 768 and 1280 pixels wide, in all six looks, light and dark: nothing overlapped or scrolled sideways, and the CSV and Add category buttons didn't move on a tap.
+- **Found and fixed in testing:** at 320 pixels with no theme, CSV moved up on hiding. Widths were compared in whole pixels and missed by less than one.
+- **Edge case left:** with a made-up total over $10,000,000 in Mono at 320 pixels, the eye wraps under the number, so CSV moves on a tap. That test also scrolled sideways, at a category row holding the same amount. A total of $1,234,672.80 showed no fault.
+- **Not checked:** the live app, a real phone, Safari, a screen reader, and the CSV download (its code is unchanged).
+- **Slips:** the first test expenses were refused for a missing field; the Categories drawing first put Add category on a second line, unlike the app.
+- Clean-up: deleted the nine `[TEST]` expenses added for this test (the demo account's sample data was left), cleared the saved switches, signed the test browser out, took the demo account off the allow-list, stopped the local app and database, and removed the temporary `.claude/launch.json`.

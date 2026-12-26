@@ -3,6 +3,8 @@
 import { useContext, useState } from "react";
 import { api, fmt, hasFailed, useCached, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
+import { BUDGET_KEY } from "@/lib/amount-visibility";
+import { EyeButton, HideableAmount, useAmountHidden, useButtonDrop } from "../amount-visibility";
 import { ConfirmSheet, UndoContext, useEscape, useLeave } from "../confirm";
 import { useHomeCurrency, useMoney } from "../currency";
 import { LoadFailed } from "../load-failed";
@@ -148,6 +150,11 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
     (cents, category) => cents + Math.round((category.monthly_budget ?? 0) * 100),
     0,
   );
+  // The total can be hidden (Specification 4.23)
+  const showTotal = !categoriesFailed && categories.length > 0;
+  const totalText = `${home} ${fmt(budgetTotalCents / 100)}`;
+  const [hidden, toggleHidden] = useAmountHidden(BUDGET_KEY);
+  const totalRow = useButtonDrop(showTotal ? totalText : "");
 
   async function restore(c: Category) {
     setRestoreError("");
@@ -165,14 +172,17 @@ export default function CategoriesScreen({ categories, online, cache, onChanged,
         <button className="back-link" onClick={onBack}>‹ Settings</button>
         <h1>Categories &amp; budgets</h1>
         <p className="sub">Manage your expense categories and category budgets.</p>
-        <div className="row-start category-budget-actions">
-          <button className="btn btn-primary" disabled={!online} onClick={() => setEditing("new")}>Add category</button>
-          {!categoriesFailed && categories.length > 0 && (
+        <div className="row-start budget-head" ref={totalRow}>
+          {showTotal && (
             <dl className="category-budget-total">
               <dt>Monthly budget total</dt>
-              <dd>{home} {fmt(budgetTotalCents / 100)}</dd>
+              <dd className="amount-line">
+                <span className="amt"><HideableAmount hidden={hidden} value={totalText} symbol={home} /></span>
+                <EyeButton hidden={hidden} what="total monthly budget" onToggle={toggleHidden} />
+              </dd>
             </dl>
           )}
+          <button className="btn btn-primary" disabled={!online} onClick={() => setEditing("new")}>Add category</button>
         </div>
       </div>
       {categoriesFailed ? (

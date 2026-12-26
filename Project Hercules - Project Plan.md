@@ -1,8 +1,8 @@
 # Project Hercules — Project Plan
 
 ```
-Version 0.31 · Draft
-Last Reviewed: 24 December 2026
+Version 0.32 · Draft
+Last Reviewed: 26 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -41,6 +41,7 @@ Produced with AI Assistance (Claude Code)
 | 0.29 | 2026-12-22 | Lionel Lam | The Experimental features line names Expanded Category Details too (1.30.0) |
 | 0.30 | 2026-12-22 | Lionel Lam | The Experimental features line names Interactive Spending Breakdown too (1.31.0) |
 | 0.31 | 2026-12-24 | Lionel Lam | The Experimental features line names Steadier Parsing; the multi-item question notes what it tries (1.32.0) |
+| 0.32 | 2026-12-26 | Lionel Lam | The headline spending and budget totals can be hidden (1.33.0) |
 
 ---
 
@@ -89,9 +90,9 @@ A high-level look at the functional pieces of the system. The [Specification](Pr
 - **NL Parsing Engine** — cloud language model (Claude Haiku 5.5 via the Anthropic API) that parses input into structured fields and suggests the best-matching expense category from the user's active category list; when the text names no currency, the user's default currency is used
 - **Review Card** — editable review step, opened over the Log screen, before data is committed to the database
 - **Expense Storage** — structured, queryable storage of logged expenses, scoped per user; edits and soft deletes supported, with a confirmation before deleting and Undo afterwards
-- **History & Summary** — month-by-month list of expenses with text search and a date filter that jumps to the selected month, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted
+- **History & Summary** — month-by-month list of expenses with text search and a date filter that jumps to the selected month, and category totals for the current and previous month, with a pie chart of each category's share. Totals count only the user's default currency; spending in other currencies is shown separately as not included, never converted. The headline total can be hidden from onlookers
 - **Budget Tracking** — an optional monthly budget for each category, and tracking against it:
-  - **Categories & budgets** (in Settings) — set or change any budget, and see the total of them all; a category without one can also be given a budget from Summary or Log
+  - **Categories & budgets** (in Settings) — set or change any budget, and see the total of them all (which can be hidden too); a category without one can also be given a budget from Summary or Log
   - **Summary** — the current month's spending against each budget, with spending pace: a marker for the amount expected by today, a note, and a burn-up chart for each budgeted category; under the chart, Daily figures lists each day's spending, and tapping a day lists that day's expenses in the category
   - **Log** — Today by category measures today's spending in each budgeted category against a daily budget; tapping any category lists today's expenses in it
   - **Daily Budget Alerts** (experimental) — an alert when a category nears or goes over its daily budget, or goes over its monthly budget

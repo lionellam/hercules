@@ -5,6 +5,9 @@ import { expensesUrl, fmt, hasFailed, summaryUrl, useCached, type ApiCache } fro
 import { daysInMonth, localToday, monthKey, monthLabel, shortDay } from "@/lib/dates";
 import { cents, isOverPace, paceRows, type PaceRow } from "@/lib/pace";
 import type { Category, Expense, SummaryRow } from "@/lib/types";
+import { SPENDING_KEY } from "@/lib/amount-visibility";
+import { DOLLARS } from "@/lib/currencies";
+import { EyeButton, HideableAmount, useAmountHidden, useButtonDrop } from "../amount-visibility";
 import { DayCard } from "../day-card";
 import { BurnUp, PaceNote } from "../pace";
 import SpendPie from "../spend-pie";
@@ -80,6 +83,9 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const spentRows = rows?.filter((r) => r.total > 0);
 
   const total = rows?.reduce((s, r) => s + r.total, 0) ?? 0;
+  // The month's total can be hidden, one choice for both months (Specification 4.23)
+  const [hidden, toggleHidden] = useAmountHidden(SPENDING_KEY);
+  const totalRow = useButtonDrop(rows ? money(total) : "");
 
   // Experiment: category-details. The card closes, with a day's card opened from it, if the window gets too small or the
   // category has nothing left to show
@@ -297,11 +303,20 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
         </div>
         {/* The total stays in view with the month switcher while the categories scroll (Specification step 8) */}
         <div className="total">
-          <div className="total-row">
-            <div>
+          <div className="total-row" ref={totalRow}>
+            <div className="amount-col">
               <div className="sub">{offset === 0 ? "Spent so far this month" : `Spent in ${monthLabel(month)}`}</div>
               {/* A placeholder, not $0.00, until the month's figures first arrive */}
-              {rows ? <div className="big">{money(total)}</div> : failed ? <div className="big"><NoFigure /></div> : <SkeletonBar width={150} height={30} className="sk-big" />}
+              <div className="amount-line">
+                {rows ? (
+                  <div className="big amt"><HideableAmount hidden={hidden} value={money(total)} symbol={DOLLARS.has(home) ? "$" : home} /></div>
+                ) : failed ? (
+                  <div className="big"><NoFigure /></div>
+                ) : (
+                  <SkeletonBar width={150} height={30} className="sk-big" />
+                )}
+                <EyeButton hidden={hidden} what="spending amount" onToggle={toggleHidden} />
+              </div>
             </div>
             {/* Downloads the month shown as a CSV file (Specification 4.5) */}
             <a
@@ -406,7 +421,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
         {spentRows && spentRows.length > 0 && (
           <div>
             {/* Experiment: spend-breakdown. The month as its key clears the selection on a change of month */}
-            {breakdownOn ? <SpendBreakdown key={month} cache={cache} month={month} online={online} /> : <SpendPie rows={spentRows} />}
+            {breakdownOn ? <SpendBreakdown key={month} cache={cache} month={month} online={online} totalHidden={hidden} /> : <SpendPie rows={spentRows} />}
           </div>
         )}
       </div>

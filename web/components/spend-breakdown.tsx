@@ -8,6 +8,8 @@ import { dayLabel, daysInMonth, localToday, monthKey, monthLabel } from "@/lib/d
 import { cents, paceRows } from "@/lib/pace";
 import { breakdown, REST_KEY, ringPath, sliceStats, type BreakdownSlice } from "@/lib/spend-breakdown";
 import { sharePercent } from "@/lib/spend-share";
+import { DOLLARS } from "@/lib/currencies";
+import { HideableAmount } from "./amount-visibility";
 import type { Expense } from "@/lib/types";
 import { useHomeCurrency, useMoney } from "./currency";
 import { LoadFailed } from "./load-failed";
@@ -72,7 +74,8 @@ function follow(row: HTMLElement) {
   return stop;
 }
 
-export default function SpendBreakdown({ cache, month, online }: { cache: ApiCache; month: string; online: boolean }) {
+// totalHidden: the month's total is hidden at the top of Summary, so the chart's centre hides it too (Specification 4.23)
+export default function SpendBreakdown({ cache, month, online, totalHidden }: { cache: ApiCache; month: string; online: boolean; totalHidden: boolean }) {
   const format = useMoney();
   // With its sign in the chart's centre and in words read out; rows show the number alone, as the app's lists do
   const money = (c: number) => format(c / 100);
@@ -92,6 +95,12 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
   const focusNext = useRef<"first" | "rest" | null>(null);
   const centre = useRef<HTMLDivElement>(null);
   const [spoken, setSpoken] = useState("");
+  // Words read out before the eye was tapped may hold the total, so they're cleared with it
+  const [wasHidden, setWasHidden] = useState(totalHidden);
+  if (wasHidden !== totalHidden) {
+    setWasHidden(totalHidden);
+    setSpoken("");
+  }
 
   const expenses = (all ?? []).filter((e) => e.currency === home);
   const model = breakdown(paceRows(expenses, [], daysInMonth(month)));
@@ -171,7 +180,7 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
 
   // The centre's words, for screen readers
   useEffect(() => {
-    if (touched && centre.current) setSpoken([...centre.current.children].map((c) => (c as HTMLElement).innerText.replace(/\n/g, ", ")).join(", "));
+    if (touched && centre.current) setSpoken([...centre.current.children].map((c) => (c as HTMLElement).dataset.spoken ?? (c as HTMLElement).innerText.replace(/\n/g, ", ")).join(", "));
   }, [touched, selected, inside]);
 
   if (all && !slices.length) return null;
@@ -266,7 +275,9 @@ export default function SpendBreakdown({ cache, month, online }: { cache: ApiCac
                 ) : (
                   <>
                     <div className="c-sub">Total in {name}</div>
-                    <div className="c-amt">{money(total)}</div>
+                    <div className="c-amt" data-spoken={totalHidden ? "Amount hidden" : undefined}>
+                      <HideableAmount hidden={totalHidden} value={money(total)} symbol={DOLLARS.has(home) ? "$" : home} />
+                    </div>
                   </>
                 )}
               </div>

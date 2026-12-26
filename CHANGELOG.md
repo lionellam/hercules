@@ -6,6 +6,19 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.0 — 26 December 2026
+
+**New**
+
+- Hide the month's total on **Summary**, or the **Monthly budget total** on **Categories & budgets**, with the eye beside it. Each is set on its own and remembered on the device. With **Interactive Spending Breakdown** on, the chart's centre hides the month's total too.
+
+**Changed**
+
+- On **Categories & budgets**, the budget total is now on the left and **Add category** on the right.
+- On narrow phones, **CSV** and **Add category** move to the next line when there isn't room beside the total.
+
+---
+
 ## 1.32.2 — 24 December 2026
 
 **Changed (experimental Brushed Metal Theme)**

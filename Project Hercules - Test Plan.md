@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.79 · Draft
-Last Reviewed: 24 December 2026
+Version 2.80 · Draft
+Last Reviewed: 26 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -190,6 +190,7 @@ Produced with AI Assistance (Claude Code)
 | 2.77 | 2026-12-24 | Lionel Lam | New B-37 to B-42: the experimental Steadier Parsing; O-05 checks the thinking tokens in the timing line (1.32.0) |
 | 2.78 | 2026-12-24 | Lionel Lam | X-03 and X-04: the percentage matches its row, and the four figures sit two by two (1.32.1) |
 | 2.79 | 2026-12-24 | Lionel Lam | M-74: in dark, cards are lighter than the background; no seam in the brushed texture (1.32.2) |
+| 2.80 | 2026-12-26 | Lionel Lam | New Section Y: hiding the headline totals (1.33.0) |
 
 ---
 
@@ -812,6 +813,29 @@ On the demo account with **Interactive Spending Breakdown** switched on (Setting
 | X-13 **[Phone]** | Touch | On a phone, tap slices and entries | Each tap opens or shuts the one tapped. After a slice the page stays where it is, with the chart in view, and the entry is open below. After an entry the page moves smoothly, and the opened entry is in view, never under the heading at the top |
 | X-14 | Switched off | Switch it off and look at Summary, this month and last | The pie chart and its list, as in H-08 |
 | X-15 | Movement and bars | Select a category, then another lower down, then clear it, in the classic look and a theme with its own bars (such as Redmond or Mono) | Details slide open and shut as a category does, one shutting as the next opens, and the bars fill in the theme's own bar style. With Reduce Motion nothing slides or fills |
+
+### Y. Hiding the Headline Totals
+
+On the demo account, with `[TEST]` expenses this month and last month, and categories with budgets. To start afresh, clear the browser's saved data for the app.
+
+| ID | Test | Steps | Expected result |
+|---|---|---|---|
+| Y-01 | First use | With nothing saved, open Summary, then Settings → **Categories & budgets** | Both totals show, each with an open eye just after it. **Add category** is on the right of the budget total |
+| Y-02 | Hide and show spending | On Summary, tap the eye; tap it again | The total becomes "$ ••••••" with a struck-through eye; the second tap shows the total again. Category rows, chart and **CSV** are unaffected |
+| Y-03 | Both months, one setting | Hide the total, then switch to last month and back; go to Log and return | It stays hidden on both months and after returning |
+| Y-04 | Hide and show the budget | Hide the budget total; look at the category list; tap **Add category**, then **Cancel** | "SGD ••••••" (your default currency's code). Each category's budget still shows, and the card opens as usual |
+| Y-05 | Independent | Hide one total only, then check the other screen | The other total still shows. Repeat the other way round |
+| Y-06 | Changes while hidden | With both hidden, log and delete a `[TEST]` expense with Undo, and change a `zz-test-` category's budget, retire and restore it; then show both | Both stay hidden throughout, and show the up-to-date totals when tapped |
+| Y-07 | Reload and relaunch | For each of the four hidden/shown pairs, reload the page, then close the browser and open it again | Each total comes back as it was left, and Appearance is unchanged |
+| Y-08 | Sign out and in | Hide both, sign out, sign in again | Both are still hidden |
+| Y-09 | Nothing shows while loading **[Developer]** | With both hidden, slow the connection down, reload, and go straight to Summary, then Categories & budgets | The real totals never appear, even for a moment |
+| Y-10 | Screen reader and keyboard | Reach each eye with **Tab** and press Enter; try VoiceOver with the total hidden | Focus shows clearly; the button is named "Show…" or "Hide…" for its total, and a hidden total is read as "Amount hidden", never the figure |
+| Y-11 | Doughnut centre | With **Interactive Spending Breakdown** on, hide the total; look at the ring's centre, tap a slice, tap it again; then show the total | The centre hides the month's total too. A chosen slice still shows its category's amount |
+| Y-12 | Two tabs | Open the app in two tabs, both on Summary; hide the total in one | The other hides it too, without reloading |
+| Y-13 | Damaged or blocked storage **[Developer]** | Set `hercules-hide-spending` to other text and reload; then block the site's storage | The total is hidden, the eye still shows it, and nothing breaks |
+| Y-14 | Sizes and looks | With large `[TEST]` amounts and everyday ones, look at both screens at phone width (including a very small phone), tablet width and a wide window, in Light and Dark and with each theme; tap each eye | Nothing overlaps, is cut off or scrolls sideways. A button without room moves to the next line, and doesn't move when the eye is tapped. The eyes are easy to see |
+| Y-15 | Nothing extra sent **[Developer]** | With the Network panel open, tap each eye | No requests |
+| Y-16 **[Phone]** | On the phone | In Safari and in the home-screen app, hide both, close the app fully and open it again | Each comes back hidden where it was hidden. Safari and the home-screen app are set separately |
 
 ---
 

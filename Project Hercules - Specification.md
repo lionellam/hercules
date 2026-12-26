@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.91 · Draft
-Last Reviewed: 24 December 2026
+Version 1.92 · Draft
+Last Reviewed: 26 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -201,6 +201,7 @@ Produced with AI Assistance (Claude Code)
 | 1.89 | 2026-12-24 | Lionel Lam | Section 4.7: the experimental Steadier Parsing, and its rules for dates and several prices; Section 4, step 3, and the language model scope table mention it (1.32.0) |
 | 1.90 | 2026-12-24 | Lionel Lam | Section 4.22: the percentage matches the rest of its row, and the four figures sit two by two, centred (1.32.1) |
 | 1.91 | 2026-12-24 | Lionel Lam | Section 4.19: in dark, plates, cards and pop-ups are lighter than the background; the brush streaks join up with no line (1.32.2) |
+| 1.92 | 2026-12-26 | Lionel Lam | New Section 4.23: the headline spending and budget totals can be hidden; Sections 4.4, 4.16 and 4.22 follow it (1.33.0) |
 
 ---
 
@@ -361,7 +362,7 @@ Settings is the fourth tab, with a gear icon, after Log, History and Summary. It
 
 Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency or Experimental features was open when you left it.
 
-On **Categories & budgets**, the fixed header shows **Monthly budget total** beside **Add category**, with a muted label above a bold, right aligned amount. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total uses the default currency code and two decimal places (for example "SGD 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total. If the button and total cannot fit beside each other, the total moves below the button.
+On **Categories & budgets**, the fixed header shows **Monthly budget total** on the left, with a muted label above a bold amount and an eye button that hides it (Section 4.23), and **Add category** on the right. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total uses the default currency code and two decimal places (for example "SGD 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total, and **Add category** stays on the right.
 
 ### 4.5 Downloading Expenses (CSV)
 
@@ -736,7 +737,7 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 
 **Summary's categories:** for the current month, a category with a budget shows its spend as "x of budget", with its bar showing the share of the budget used (full at or above 100%, amber while over pace, and red once spend is over the budget). Each budgeted bar also has a marker at the amount expected by today (budget × day of month ÷ days in month, counting today), and a note: "Over budget by $X" (red), "Budget used", "On pace" (within 5% of the budget either side of the expected amount), or "$X over pace" (amber) or "$X under pace", followed by the amount left and about how much a day remains (see Section 4.1 for the exact rules). Tapping a budgeted category opens a burn-up chart of its running total against the budget spread evenly over the month, with a "Daily figures" table; tapping a day in the table opens a card of that category's expenses on that date (Section 4.1). Categories with no spending in the month are not listed, whether or not they have a budget. Past months are shown without pace notes or bars: each category shows its name, number of expenses and amount only, because Hercules keeps only each category's current budget, not what it was in earlier months. In the current month, a category without a budget has no bar; see "Categories without a budget" in Section 4.1. Below its category list, Summary shows a pie chart of the month's spend by category for any month with expenses: up to six slices, with any beyond the largest five grouped as "Everything else" with their count, for example "Everything else (3)". With **Interactive Spending Breakdown** turned on, this is a doughnut chart that can be tapped (Section 4.22).
 
-**Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field and a **Filters** row sit below the month control (Section 4.3). On Summary, the fixed section also holds the month's total with the **CSV** button and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
+**Fixed tops:** History and Summary keep their heading and month control fixed at the top while the content below scrolls; on History, a search field and a **Filters** row sit below the month control (Section 4.3). On Summary, the fixed section also holds the month's total, with its eye button (Section 4.23) and the **CSV** button, and, for the current month, the day of the month ("Day 12 of 30 · Thu, 12 Nov"), so the total stays in view while scrolling through the categories. Summary doesn't compare the total with the month before.
 
 ### 4.17 Empty Screens, Loading and Fixed Tops
 
@@ -884,7 +885,7 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 
 With **Interactive Spending Breakdown** turned on, the pie chart under **Share of spend** on Summary becomes a doughnut chart that can be tapped, to go from the month's make-up to a category, its spending and its largest expenses. Everything stays on Summary. It doesn't depend on any other experimental feature.
 
-- **The chart:** one slice for each category shown, with the grouping, order and colours of the pie chart (Section 4.16): up to six slices, the smallest grouped as "Everything else" beyond six categories. Its centre reads "Total in [month]" with the month's total.
+- **The chart:** one slice for each category shown, with the grouping, order and colours of the pie chart (Section 4.16): up to six slices, the smallest grouped as "Everything else" beyond six categories. Its centre reads "Total in [month]" with the month's total, hidden while the total at the top of Summary is hidden (Section 4.23).
 - **The list:** under the chart, one entry per slice, with its colour, name, amount (without a currency sign, as in other lists; the centre of the chart shows it) and percentage. The whole entry can be tapped, and has an arrow that turns when it is open. The percentage has the same colour and weight as the name and amount, open or shut. "Everything else" shows its number of categories, for example "Everything else (3)". A name or amount too long for one line wraps.
 - **Selecting:** tap a slice or its entry. The slice grows a little and the others fade; the entry opens to show its details, shaded as an open category is in the theme, and is bold with a larger colour mark; and the centre shows the name, amount and percentage of the month ("20% of December"). Only one is selected, and open, at a time. Tapping it again, or pressing Escape, clears it. With a pointer, a slice brightens and an entry is shaded on hover. Slices keep their angles.
 - **Details** (under the chosen entry, above the entries after it). The four figures sit two by two at every width, each centred in its half:
@@ -901,6 +902,43 @@ With **Interactive Spending Breakdown** turned on, the pie chart under **Share o
 - **Keyboard and screen readers:** the entries, **Explore constituent categories** and **All spending** are buttons; a selected entry is announced as expanded, and the new centre is read out. The slices are for pointing and touch only. Focus moves to the first category's entry on exploring, and back to "Everything else" on return.
 - **Movement:** the other slices fade quickly. An entry's details slide open and shut as a category does on Summary, one closing as the next opens, and their bars fill from empty. After a tap on a slice the page stays where it is, so the chart stays in view; the entry still opens below. After a tap on an entry the page moves only as far as needed: the opening entry is never left under the heading at the top, and if its details run off the bottom, it moves up to show them, as far as the entry allows. With Reduce Motion on, every change is immediate.
 - **Switched off:** Summary shows the pie chart of Section 4.16. The switch changes no saved data, total, budget or CSV file.
+
+### 4.23 Hiding the Headline Amounts
+
+Two headline amounts can be hidden from people looking at the screen: the **month's total on Summary** and the **Monthly budget total** on Categories & budgets. Each has an eye button just after it. This is visual privacy only, not security: nothing is encrypted or locked, and the figures that add up to each total stay visible.
+
+**The button**
+
+| State | Amount | Icon | Button's name, as read out |
+|---|---|---|---|
+| Shown | the amount, for example "$2,450.80" | open eye | "Hide spending amount" or "Hide total monthly budget" |
+| Hidden | "$ ••••••" | eye struck through | "Show spending amount" or "Show total monthly budget" |
+
+- A hidden amount keeps its currency as the shown one does ("$", or a code such as "MYR"; the budget total always shows the code, for example "SGD ••••••"), a space, then six dots, whatever the amount.
+- The real amount isn't put on the page while hidden, so screen readers can't read it: they hear the currency and "Amount hidden". The button has no tooltip.
+- The button is at least 44 pixels square and can be used with a keyboard, with a visible focus ring. Tapping it asks the server for nothing.
+
+**What each setting covers**
+
+- **Spending:** one setting for this month and last month. It also hides the total in the centre of the doughnut chart (Interactive Spending Breakdown, Section 4.22), including what a screen reader reads there.
+- **Budget:** its own setting. Hiding one total doesn't hide the other.
+- **Not hidden:** individual expenses, category figures and budgets (including "Everything else" and a chosen slice on the doughnut), charts, daily figures, the "Not included" line, Log, History, alerts and the CSV file.
+
+**Remembering the choice**
+
+- Saved on the device, in the browser, as Appearance is: only "hidden" or "shown", never an amount. Nothing goes to the server, and another device or browser has its own choice.
+- It is kept through reloading, closing and reopening the app, and signing out and in. It belongs to the browser, not the account, so another person signing in on the same browser gets the same choice.
+- With nothing saved, both totals are shown. Clearing the browser's storage, therefore, shows them again.
+- A change applies at once to other open tabs of Hercules in the same browser.
+- A hidden total never shows, even briefly, while a screen or its figures load: the saved choice is read before the amount is first drawn.
+- **If the saved choice can't be read,** or holds anything else, the total is hidden. The eye still works. If a choice can't be saved, it lasts until the app is closed.
+- An iPhone home-screen app keeps its own storage, separate from Safari's.
+
+**Layout**
+
+- Neither total changes size. When a total and its button (**CSV** or **Add category**) don't fit on one line, the button moves to the next line, on the right. It stays there whether the amount is hidden or shown, so nothing moves under a finger.
+- On a screen narrower than 360 pixels, **Add category** is always on its own line. On the narrowest phones **CSV** is too, for most totals.
+- While the figures are loading, or can't be loaded, Summary shows its placeholder or dash as usual, with the eye beside it.
 
 ## 5. Data Model (Draft)
 
