@@ -5841,3 +5841,4 @@ Last updated: 27 December 2026
 - **Found and fixed:** in Mono at 320 wide the words need two lines, so the button now grows instead of staying 36px.
 - **Not checked:** Safari, a real phone, keyboard focus on the new shape, the live app.
 - Clean-up: deleted the nine `[TEST]` expenses added for this test and confirmed none remain this month, cleared the saved switch, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file.
+- **Confirmed (27 December 2026):** after the deploy, the owner checked 1.33.2 on their iPhone.
