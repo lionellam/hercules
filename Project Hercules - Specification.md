@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.94 · Draft
+Version 1.95 · Draft
 Last Reviewed: 27 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -204,6 +204,7 @@ Produced with AI Assistance (Claude Code)
 | 1.92 | 2026-12-26 | Lionel Lam | New Section 4.23: the headline spending and budget totals can be hidden; Sections 4.4, 4.16 and 4.22 follow it (1.33.0) |
 | 1.93 | 2026-12-26 | Lionel Lam | The two headline totals and the buttons beside them are the same sizes; the budget total shows "$" for dollar currencies, as Summary does; in the Mono Theme, Add category is outlined like CSV (Sections 4.4, 4.13 and 4.23) (1.33.1) |
 | 1.94 | 2026-12-27 | Lionel Lam | Section 4.22: **Explore constituent categories** is a smaller, centred button (1.33.2) |
+| 1.95 | 2026-12-27 | Lionel Lam | Section 9: Application Screens can show its drawings in any app theme, following the app's theme looks; the sign-in drawings stay Classic and the loading screen white |
 
 ---
 
@@ -1107,3 +1108,9 @@ Carried forward, not yet resolved:
 1. Review and resolve (or explicitly defer) the open questions in Section 7
 2. The Expense Flow page now shows the process flow for this spec (one bounded AI step, no re-parse loop, edits made at the review card), and Application Screens shows the current screens. The Log an Expense Flow (draw.io), Entity Relationship Diagram and Application Wireframes in the repository date from July 2026 and still show the proof-of-concept design (profile picker, local model); treat them as historical. The Entity Relationship Diagram has not been redrawn; Section 5 is the current data model
 3. The feature breakdown is in the Project Plan (Section 5); keep it in step with this spec as features are added
+
+### Application Screens theme picker
+
+**App theme** appears in the sidebar on wide windows and in the bar at the top on narrower ones. It starts on **Classic · Light**. Readers can choose Classic, Glass, Redmond or Brushed Metal in light or dark, Glossy in light, or Mono in dark. The drawings change immediately and keep the selected theme in the white screenshot view. Each look follows the app's own theme: its backgrounds, panels or boxes, controls, sheets and confirmations, and chart colours. Where a look makes a screen longer than the phone, the list runs under the tab bar. The drawings use the page's own fonts and icons, so they are a close likeness rather than a screenshot.
+
+As in the app, the sign-in drawings (1.1, 1.2) stay in the Classic look: a light or dark choice sets their light or dark, and Glossy or Mono leaves it as it was. The loading screen (9.4) stays white. The five named theme examples (9.9–9.13) keep their documented looks in both views. The **Light / Dark** page control works independently of the drawings.

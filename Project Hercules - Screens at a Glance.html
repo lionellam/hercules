@@ -72,8 +72,6 @@ nav.toc a[aria-current] { color: var(--ink); font-weight: 700; border-left-color
   .side .bar { flex-wrap: nowrap; justify-content: space-between; gap: 8px 10px; max-width: 360px; font-size: 13px; }
   .side .bar .ctl { gap: 5px; white-space: nowrap; }
   .side .pill button { font-size: 12.5px; padding: 3px 8px; }
-  .side .app-word { display: none; }
-  .side .theme-word { text-transform: capitalize; }
   .jump { display: block; width: 100%; max-width: 360px; font: inherit; font-size: 14.5px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
   h2 { scroll-margin-top: 108px; }
   .gallery > figure { scroll-margin-top: 108px; }
@@ -531,6 +529,275 @@ html.wv-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .wv-open, .wv-ctl, .wv-count { transition: none; } }
 #wv-stage .phone.wide { width: 628px; max-width: none; flex: none; }
+/* Drawing theme selector, independent of the appearance of this page. */
+.side .bar .drawing-theme { display: grid; gap: 5px; }
+.drawing-theme select { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--rule);
+  border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; }
+.drawing-theme select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 960px) {
+  .side .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .side .bar > .ctl:not(.drawing-theme) { min-height: 32px; }
+  h2, .gallery > figure { scroll-margin-top: 150px; }
+}
+/* Scale the app's sign-in notice and Google button to the drawing (app/globals.css). */
+.m .signin .notice { color: var(--m-bad); background: none; padding: 0; text-align: center; line-height: 1.5; }
+.m .signin .gbtn { background: #fff; color: #1f1f1f; }
+.m.dark .signin .gbtn { background: #131314; color: #e3e3e3; }
+/* The phone frame can fill the column on mobile. Keep its burn-up chart from making it taller. */
+.phone:not(.wide) .m .chart svg { max-height: 160px; }
+
+body .m.theme-preview:is([data-preview-theme="glass-dark"], [data-preview-theme="metal-dark"], [data-preview-theme="redmond-dark"]) {
+  --m-hl: #713f12; --m-good: #70d696; --m-off: #636368;
+  --m-nudge-bg: #382b12; --m-nudge-text: #ffda92; --m-g-border: #9b9ba5;
+}
+/* Dark Glass backdrop and control colours from app/glass.css. */
+body .m.gs[data-preview-theme="glass-dark"] {
+  --m-bg: #0d0e12; --m-text: #f4f4f5; --m-muted: rgba(242,242,244,.62); --m-line: rgba(255,255,255,.09); --m-soft: rgba(255,255,255,.1);
+  --m-bar: #6fb0ff; --m-bad: #f87171; --m-warn-text: #fbbf24;
+  --gs-edge: rgba(255,255,255,.16); --gs-ctl-edge: rgba(255,255,255,.18);
+  --gs-hi: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 1px rgba(255,255,255,.06);
+  --glass-control: rgba(255,255,255,.1);
+  background: radial-gradient(60% 40% at 15% 20%, #1f3a6b 0%, transparent 70%),
+              radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+              radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%),
+              radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%), var(--m-bg);
+  color: var(--m-text); color-scheme: dark;
+}
+.m.gs[data-preview-theme="glass-dark"] :is(.top, .tabs) { background: rgba(38,40,50,.34); }
+.m.gs[data-preview-theme="glass-dark"] .input { background: rgba(44,46,58,.55); }
+.m.gs[data-preview-theme="glass-dark"] :is(.m-sheet, .m-confirm, .day-sheet) { background: rgba(44,46,58,.76); }
+.m.gs[data-preview-theme="glass-dark"] .tabs .on { color: var(--m-bar); background: rgba(255,255,255,.18); }
+.m.gs[data-preview-theme="glass-dark"] .fill.over { background-color: var(--m-bad); }
+/* High Contrast Black colours from app/redmond.css. */
+body .m.cd[data-preview-theme="redmond-dark"] {
+  --m-bg: #000; --m-text: #fff; --m-muted: #c0c0c0; --m-line: #808080; --m-soft: #000;
+  --m-bar: #00ffff; --m-bad: #ff5050; --m-warn: #ffb000; --m-warn-text: #ffd040; --m-good: #00ff00;
+  --cd-raised: inset 0 0 0 1px #fff, inset 2px 2px #777;
+  --cd-sunken: inset 0 0 0 1px #888, inset -2px -2px #fff;
+  background: #000; color: #fff; color-scheme: dark;
+}
+.m.cd[data-preview-theme="redmond-dark"] h5 { background: #800080; }
+.m.cd[data-preview-theme="redmond-dark"] :is(.input .txt, .mx, .btn, .spent, .track, .tabs) { background: #000; color: #fff; }
+.m.cd[data-preview-theme="redmond-dark"] .tabs span.on { background: repeating-conic-gradient(#000 0 25%, #4a4a4a 0 50%) 0 0 / 2px 2px; }
+.m.cd[data-preview-theme="redmond-dark"] .tabs span, .m.cd[data-preview-theme="redmond-dark"] .tabs span.on { color: #fff; }
+/* Graphite colours and gradients from app/metal.css. */
+body .m.bm[data-preview-theme="metal-dark"] {
+  --m-bg: #3b3e43; --m-text: #f1f3f5; --m-muted: #bcc1c8; --m-line: rgba(0,0,0,.4); --m-soft: #2c2f33;
+  --m-bar: #3a7cc9; --m-bad: #ffa39b; --m-warn: #f0a23a; --m-warn-text: #f6bd66; --m-good: #6fd08c;
+  --bm-base: linear-gradient(180deg, #2c2e32 0%, #1f2124 50%, #191a1d 100%);
+  --bm-spot: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.08), transparent 70%);
+  --bm-bar: linear-gradient(180deg, #34373b 0%, #2a2c30 100%); --bm-edge: #5d6167;
+  --bm-steel: linear-gradient(180deg, #7b8088 0%, #62676e 46%, #4d5157 54%, #5c6168 100%);
+  --bm-engrave: 0 1px 0 #0009;
+  color: var(--m-text); color-scheme: dark;
+}
+.m.bm[data-preview-theme="metal-dark"] .top h5 {
+  background: linear-gradient(180deg, #ffffff 0%, #c3c8ce 100%); background-clip: text; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+.m.bm[data-preview-theme="metal-dark"] .input { background: #282a2d; }
+.m.bm[data-preview-theme="metal-dark"] .mx { background: var(--bm-steel); color: #fff; text-shadow: 0 1px #000; }
+/* ===== The chosen theme on the regular drawings, following the app's theme stylesheets (web/app/*.css).
+   Scoped to .theme-preview, so the five named examples (9.9 to 9.13) are untouched. ===== */
+/* Groups the app draws as panels in every theme but Classic */
+.m .tp { display: contents; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp { display: block; margin-top: 10px; padding: 1px 10px 7px; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > :is(.h,.sh,.day):first-child { margin-top: 8px; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > .cat:first-child { margin-top: 9px; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > .m-pie:first-child { margin-top: 9px; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > :is(.item,.srow,.cat-row,.xrow,.clist):last-child,
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > .clist > div:last-child { border-bottom: none; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > .clist { margin: 0; }
+.m.theme-preview:is(.gl,.gs,.mo,.cd,.bm) .tp > .cat.open { margin-left: -4px; margin-right: -4px; padding-left: 6px; padding-right: 6px; }
+/* A theme's bars and padding make some screens longer than the phone: the list runs under the tab bar, as in the app */
+.gallery .phone[data-theme-long], #wv-stage .phone[data-theme-long] { height: 613px; }
+.phone[data-theme-long] .m { min-height: 0; }
+.phone[data-theme-long] .m > .body { flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+/* Glossy (glossy.css) */
+.m.gl.theme-preview .tp { background: rgba(255,255,255,.97); border: 1px solid #c4c4c4; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.13); }
+.m.gl.theme-preview :is(.msearch,.input) { background: #fff; border: 1px solid #9c9c9c; box-shadow: inset 0 2px 3px rgba(0,0,0,.16); }
+.m.gl.theme-preview .msearch { border-radius: 999px; }
+.m.gl.theme-preview :is(.mcsv,.m-save,.seg span.on,.date-chip) { border: 1px solid; border-color: #5a82b4 #5a82b4 #4a5f80; border-radius: 999px; color: #152c57; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15)) center 1px / 86% 46% no-repeat, var(--gl-blue); box-shadow: 0 3px 6px rgba(40,100,180,.28); }
+.m.gl.theme-preview :is(.month i,.m-cancel,.day-close) { border: 1px solid #b9b9bd; border-radius: 999px; color: #3a3a3f; background: linear-gradient(180deg,#ececec,#e2e2e2 45%,#e8e8e8 72%,#f7f7f7); box-shadow: 0 3px 5px rgba(0,0,0,.14); }
+.m.gl.theme-preview .month i { border-radius: 50%; }
+.m.gl.theme-preview .m-cancel { margin-top: 8px; padding: 7px 0; }
+.m.gl.theme-preview .m-red { border: 1px solid; border-color: #a95a52 #a95a52 #7d443f; border-radius: 999px; color: #4d0f0c; background: linear-gradient(180deg,#e9a097,#d6756b 45%,#dd877e 72%,#f5c3bc); }
+.m.gl.theme-preview .seg { border-radius: 999px; padding: 2px; background: linear-gradient(180deg,#f6f6f6,#dcdcdc); box-shadow: inset 0 1px 2px rgba(0,0,0,.18); }
+.m.gl.theme-preview .seg span { border-radius: 999px; }
+.m.gl.theme-preview :is(.m-sheet,.ba) { background: linear-gradient(180deg,#fdfdfd,#f0f0f0); border: 1px solid #b5b5b5; }
+.m.gl.theme-preview .field { background: #fff; border: 1px solid #b9b9b9; border-width: 1px 1px 0; padding-left: 10px; padding-right: 10px; }
+.m.gl.theme-preview :not(.field) + .field { border-radius: 9px 9px 0 0; }
+.m.gl.theme-preview .field:not(:has(+ .field)) { border-bottom-width: 1px; border-radius: 0 0 9px 9px; }
+.m.gl.theme-preview .pick { background: linear-gradient(180deg,#fff,#f0f0f0 50%,#e0e0e0 51%,#f6f6f6); border: 1px solid #a5a5a5; border-radius: 999px; padding: 2px 8px; }
+.m.gl.theme-preview .srow .ic { background: linear-gradient(180deg,#fff,#d9d9d9); border: 1px solid #b5b5b5; }
+.m.gl.theme-preview .switch { background: linear-gradient(180deg,#cfcfcf,#ededed); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); }
+.m.gl.theme-preview .switch.on { background: var(--gl-blue); }
+.m.gl.theme-preview .switch.on::after { background: linear-gradient(180deg,#fff,#dcdcdc); }
+.m.gl.theme-preview .m-undo { background: linear-gradient(180deg,#5a606e,#373c48 50%,#282c36 51%,#3e4450); color: #fff; border-radius: 999px; }
+.m.gl.theme-preview .cat.open { background: #f3f7fd; }
+
+/* Glass (glass.css): light values on .gs, dark values below */
+.m.gs.theme-preview { --gs-card: rgba(255,255,255,.4); --gs-strong: rgba(255,255,255,.72); --gs-control: rgba(255,255,255,.55); --gs-inputbg: rgba(255,255,255,.5);
+  --gs-thumb: #fff; --gs-segbg: rgba(120,130,160,.14); --gs-segedge: rgba(255,255,255,.75); --gs-tint: #0a64e0;
+  --gs-day: 0 4px 16px rgba(30,40,70,.14), 0 1px 3px rgba(30,40,70,.08); --gs-drop: 0 1px 3px rgba(30,40,70,.12); }
+.m.gs.theme-preview .tp { background: var(--gs-card); border: 1px solid var(--gs-edge); border-radius: 18px; box-shadow: var(--gs-hi), var(--gs-day); }
+.m.gs.theme-preview .msearch { background: var(--gs-control); border: 1px solid var(--gs-ctl-edge); border-radius: 999px; box-shadow: var(--gs-hi); }
+.m.gs.theme-preview :is(.month i,.m-cancel,.day-close,.pick,.srow .ic) { background: var(--gs-control); border: 1px solid var(--gs-ctl-edge); box-shadow: var(--gs-hi), var(--gs-drop); }
+.m.gs.theme-preview :is(.month i) { border-radius: 50%; }
+.m.gs.theme-preview :is(.m-cancel,.pick,.day-close) { border-radius: 999px; }
+.m.gs.theme-preview .m-cancel { margin-top: 8px; padding: 7px 0; color: var(--m-text); }
+.m.gs.theme-preview :is(.mcsv,.m-save,.m-red) { border-radius: 999px; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(180deg,rgba(60,140,255,.96),rgba(10,100,224,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+.m.gs.theme-preview .m-red { background: linear-gradient(180deg,rgba(240,80,70,.96),rgba(200,35,25,.96)); box-shadow: 0 4px 14px rgba(200,35,25,.3); }
+.m.gs.theme-preview .seg { border-radius: 999px; background: var(--gs-segbg); border: 1px solid var(--gs-segedge); box-shadow: var(--gs-hi), var(--gs-drop); }
+.m.gs.theme-preview .seg span { border-radius: 999px; }
+.m.gs.theme-preview .seg span.on { background: var(--gs-thumb); color: var(--m-text); font-weight: 600; box-shadow: var(--gs-hi), var(--gs-drop); }
+.m.gs.theme-preview :is(.m-sheet,.ba) { background: var(--gs-strong); border: 1px solid var(--gs-edge); box-shadow: var(--gs-hi), 0 8px 24px rgba(30,40,70,.18); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+.m.gs.theme-preview .m-sheet { left: 7px; right: 7px; bottom: 7px; border-radius: 26px; }
+.m.gs.theme-preview .ba { border-radius: 18px; }
+.m.gs.theme-preview .m-sheet.under { bottom: 127px; }
+.m.gs.theme-preview .field { background: var(--gs-control); border: 1px solid var(--gs-ctl-edge); border-width: 1px 1px 0; padding-left: 11px; padding-right: 11px; }
+.m.gs.theme-preview :not(.field) + .field { border-radius: 15px 15px 0 0; }
+.m.gs.theme-preview .field:not(:has(+ .field)) { border-bottom-width: 1px; border-radius: 0 0 15px 15px; }
+.m.gs.theme-preview .switch.on { background: var(--gs-tint); }
+.m.gs.theme-preview .switch.on::after { background: #fff; }
+.m.gs.theme-preview .cat.open { background: var(--gs-control); }
+.m.gs.theme-preview .m-undo { background: var(--gs-strong); color: var(--m-text); border: 1px solid var(--gs-edge); border-radius: 999px; }
+body .m.gs[data-preview-theme="glass-dark"] { --gs-card: rgba(38,40,50,.42); --gs-strong: rgba(44,46,58,.76); --gs-control: rgba(255,255,255,.1); --gs-inputbg: rgba(44,46,58,.55);
+  --gs-thumb: rgba(255,255,255,.18); --gs-segbg: rgba(255,255,255,.08); --gs-segedge: rgba(255,255,255,.12); --gs-tint: #6fb0ff;
+  --gs-day: 0 4px 16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25); --gs-drop: 0 1px 3px rgba(0,0,0,.4); }
+
+/* Mono (mono.css) */
+.m.mo.theme-preview .tp { border: 1px solid #5a5a5a; border-radius: 8px; }
+.m.mo.theme-preview .msearch { background: none; border: 1px solid #5a5a5a; border-radius: 8px; }
+.m.mo.theme-preview .month i { background: none; border: 1px solid #5a5a5a; }
+.m.mo.theme-preview .seg { background: none; padding: 0; gap: 0; border: 1px solid #5a5a5a; border-radius: 8px; overflow: hidden; }
+.m.mo.theme-preview .seg span { border-radius: 0; }
+.m.mo.theme-preview .seg span + span { border-left: 1px solid #5a5a5a; }
+.m.mo.theme-preview .seg span.on { background: #fff; color: #000; font-weight: 700; box-shadow: none; }
+.m.mo.theme-preview .mcsv { background: none; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.m.mo.theme-preview .budget-actions > .btn { background: none; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.m.mo.theme-preview .m-save { background: #fff; color: #000; border-radius: 8px; font-weight: 700; }
+.m.mo.theme-preview .m-red { color: #000; font-weight: 700; border-radius: 8px; }
+.m.mo.theme-preview :is(.m-sheet,.ba) { background: #000; border: 0; border-top: 1px solid #fff; box-shadow: none; }
+.m.mo.theme-preview .ba { border: 1px solid #fff; border-radius: 8px; }
+.m.mo.theme-preview :is(.pick,.srow .ic) { background: none; border: 1px solid #5a5a5a; border-radius: 6px; }
+.m.mo.theme-preview .switch { background: none; box-shadow: inset 0 0 0 1px #5a5a5a; }
+.m.mo.theme-preview .switch::after { background: #8f8f8f; box-shadow: none; }
+.m.mo.theme-preview .switch.on { background: #fff; }
+.m.mo.theme-preview .switch.on::after { background: #000; }
+.m.mo.theme-preview .m-undo { border-radius: 8px; }
+.m.mo.theme-preview .cat.open { background: none; border: 1px solid #5a5a5a; }
+.m.mo.theme-preview .track { -webkit-mask: repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px); mask: repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px); }
+.m.mo.theme-preview :is(.sub,.srow .d,.xrow .d) { line-height: 1.35; }
+
+/* Redmond (redmond.css): grey in light, High Contrast Black in dark */
+.m.cd.theme-preview { font-family: Tahoma, Verdana, Geneva, sans-serif; --d-field: #fff; --d-face: #c0c0c0; --d-ink: #000; --d-edge: #808080; --d-hi: #fff; --d-dither: #fff;
+  --m-pie-1: #000080; --m-pie-2: #008080; --m-pie-3: #800000; --m-pie-4: #808000; --m-pie-5: #800080; --m-pie-rest: #808080; }
+body .m.cd[data-preview-theme="redmond-dark"] { --d-field: #000; --d-face: #000; --d-ink: #fff; --d-edge: #808080; --d-hi: transparent; --d-dither: #4a4a4a;
+  --m-pie-1: #0080ff; --m-pie-2: #00ffff; --m-pie-3: #ff4040; --m-pie-4: #ffff00; --m-pie-5: #ff00ff; --m-pie-rest: #c0c0c0; }
+.m.cd.theme-preview .m-pie path { stroke: var(--d-ink); stroke-width: .8; }
+.m.cd.theme-preview .m-pie .sw { border-radius: 0; outline: 1px solid var(--d-ink); }
+.m.cd.theme-preview .tp { position: relative; border: 1px solid var(--d-edge); box-shadow: inset 1px 1px var(--d-hi), 1px 1px var(--d-hi); margin-top: 15px; }
+.m.cd.theme-preview .tp > :is(.h,.sh):first-child { position: absolute; top: -7px; left: 7px; margin: 0 !important; padding: 0 3px; background: var(--d-face); color: var(--d-ink); font-weight: 400; letter-spacing: 0; line-height: 14px; }
+.m.cd.theme-preview .tp > :is(.h,.sh):first-child + * { margin-top: 6px; }
+.m.cd.theme-preview .tp > .day:first-child { font-weight: 700; color: var(--d-ink); letter-spacing: 0; padding-bottom: 3px; border-bottom: 1px solid var(--d-edge); }
+.m.cd.theme-preview .msearch { background: var(--d-field); border-radius: 0; box-shadow: var(--cd-sunken); }
+.m.cd.theme-preview :is(.month i,.mcsv,.budget-actions > .btn,.m-save,.m-red,.m-cancel,.day-close,.pick,.srow .ic) { border-radius: 0; border: 0; background: var(--d-face); color: var(--d-ink); box-shadow: var(--cd-raised); }
+.m.cd.theme-preview :is(.m-save,.m-red) { font-weight: 700; box-shadow: inset 0 0 0 1px var(--d-ink), var(--cd-raised); }
+.m.cd.theme-preview .m-red { color: var(--m-bad); }
+.m.cd.theme-preview .m-cancel { margin-top: 7px; padding: 7px 0; }
+.m.cd.theme-preview .pinned-seg { background: none; padding: 0 0 0 2px; gap: 0; border-radius: 0; box-shadow: inset 0 -1px var(--d-hi); }
+.m.cd.theme-preview .pinned-seg span { flex: none; margin-top: 3px; padding: 6px 12px; border-radius: 4px 4px 0 0; color: var(--d-ink); box-shadow: inset 1px 1px var(--m-line), inset -1px 0 var(--d-edge); }
+.m.cd.theme-preview .pinned-seg span.on { margin-top: 0; padding-top: 8px; font-weight: 700; background: var(--d-face); box-shadow: inset 1px 1px var(--d-ink), inset -1px 0 var(--d-ink); }
+.m.cd.theme-preview .seg:not(.pinned-seg) { background: none; padding: 2px 0; gap: 16px; border-radius: 0; }
+.m.cd.theme-preview .seg:not(.pinned-seg) span { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 0; background: none; box-shadow: none; color: var(--d-ink); font-weight: 400; }
+.m.cd.theme-preview .seg:not(.pinned-seg) span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--d-field); border: 1px solid var(--d-edge); }
+.m.cd.theme-preview .seg:not(.pinned-seg) span.on::before { background: radial-gradient(circle, var(--d-ink) 0 2px, var(--d-field) 2.5px); }
+.m.cd.theme-preview :is(.m-sheet,.ba) { border-radius: 0; background: var(--d-face); box-shadow: var(--cd-raised), 0 -2px 0 rgba(0,0,0,.25); }
+.m.cd.theme-preview .m-sheet { padding: 3px 9px 14px; }
+.m.cd.theme-preview :is(.card-t,.m-confirm-t) { margin: 0 -6px 8px; padding: 4px 7px; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; background: linear-gradient(90deg,#000080,#1084d0); }
+body .m.cd[data-preview-theme="redmond-dark"] :is(.card-t,.m-confirm-t) { background: #800080; }
+.m.cd.theme-preview .field { align-items: center; border-top: 0; padding: 3px 0; gap: 8px; }
+.m.cd.theme-preview .field > span:first-child { width: 66px; flex: none; }
+.m.cd.theme-preview .field > span:last-child { flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: var(--d-field); box-shadow: var(--cd-sunken); }
+.m.cd.theme-preview .ba { background: var(--d-field); border: 1px solid var(--d-ink); border-radius: 9px; top: auto; bottom: 52px; }
+.m.cd.theme-preview .switch { order: -1; width: 16px; height: 16px; margin: 2px 0 0; border-radius: 0; background: var(--d-field); box-shadow: var(--cd-sunken); }
+.m.cd.theme-preview .switch::after { display: none; }
+.m.cd.theme-preview .switch.on::after { display: block; content: "✓"; position: absolute; inset: 0; width: auto; height: auto; transform: none; background: none; box-shadow: none; border-radius: 0; font: 700 12px/16px Tahoma, Verdana, sans-serif; text-align: center; color: var(--d-ink); }
+.m.cd.theme-preview .xrow > div { flex: 1; }
+.m.cd.theme-preview .m-undo { border-radius: 0; background: var(--d-face); color: var(--d-ink); box-shadow: var(--cd-raised); }
+.m.cd.theme-preview .cat.open { background: var(--d-field); border-radius: 0; box-shadow: var(--cd-sunken); }
+.m.cd.theme-preview .track { background: var(--d-field); }
+body .m.cd[data-preview-theme="redmond-dark"] .track { box-shadow: inset 0 0 0 1px var(--d-edge); }
+
+.m.cd.theme-preview .srow.out .tx { flex: 0 0 auto; padding: 5px 20px; box-shadow: var(--cd-raised); }
+.m.cd.theme-preview .srow.out { border-bottom: 0; }
+
+/* Brushed Metal (metal.css): aluminium in light, graphite in dark */
+.m.bm.theme-preview { --bm-plate: linear-gradient(180deg,#f7f8f9,#eceef0); --bm-plate-edge: #a3a8af; --bm-plate-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.55), 0 5px 14px rgba(0,0,0,.22);
+  --bm-chrome: linear-gradient(90deg,rgba(255,255,255,0) 12%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 88%), linear-gradient(180deg,#fbfbfc,#d9dcdf 48%,#b7bbc0 52%,#e3e5e8);
+  --bm-chrome-ink: #2a2d31; --bm-well: #f5f6f7; --bm-slot: linear-gradient(180deg,#bcc0c6,#ccd0d4); --bm-groove: #a4a9b0; --bm-sheet: var(--bm-bar); }
+body .m.bm[data-preview-theme="metal-dark"] { --bm-plate: linear-gradient(180deg,#44484e,#3a3d42); --bm-plate-edge: #5d6167; --bm-plate-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 16px rgba(0,0,0,.55);
+  --bm-chrome: linear-gradient(90deg,rgba(255,255,255,0) 12%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 88%), linear-gradient(180deg,#e6e8eb,#b4b8bd 48%,#969ba1 52%,#c4c8cc);
+  --bm-well: #232528; --bm-slot: linear-gradient(180deg,#26282c,#2f3236); --bm-groove: #1c1e21; --bm-sheet: linear-gradient(180deg,#44484e,#3a3d42); }
+.m.bm.theme-preview .tp { background: var(--bm-plate); border: 1px solid var(--bm-plate-edge); border-radius: 14px; box-shadow: var(--bm-plate-shadow); }
+.m.bm.theme-preview .msearch { background: var(--bm-well); border: 1px solid var(--bm-edge); border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,.2); }
+.m.bm.theme-preview :is(.month i,.mcsv,.m-cancel,.day-close,.pick,.seg span.on) { border: 1px solid #8a9097; border-radius: 999px; color: var(--bm-chrome-ink); text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.35); }
+.m.bm.theme-preview .m-cancel { margin-top: 8px; padding: 7px 0; }
+.m.bm.theme-preview :is(.m-save,.m-red), .m.bm.theme-preview .budget-actions > .btn { border-radius: 999px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35); border: 1px solid #143e70; background: linear-gradient(180deg,#7fb2ee,#3d7fcc 48%,#2363ad 52%,#2f72c2); }
+.m.bm.theme-preview .m-red { border-color: #7d1a14; background: linear-gradient(180deg,#ee9a92,#d0574e 48%,#b3261e 52%,#c7372e); }
+.m.bm.theme-preview .seg { background: var(--bm-slot); border: 1px solid var(--bm-edge); border-radius: 999px; box-shadow: inset 0 2px 3px rgba(0,0,0,.22); }
+.m.bm.theme-preview .seg span { border-radius: 999px; }
+.m.bm.theme-preview :is(.m-sheet,.ba) { background: var(--bm-grain), var(--bm-sheet); background-blend-mode: soft-light, soft-light, normal; border: 0; border-top: 1px solid var(--bm-edge); }
+.m.bm.theme-preview .ba { border: 1px solid var(--bm-edge); }
+.m.bm.theme-preview .field { background: var(--bm-plate); border: 1px solid var(--bm-plate-edge); border-width: 1px 1px 0; padding-left: 11px; padding-right: 11px; }
+.m.bm.theme-preview :not(.field) + .field { border-radius: 11px 11px 0 0; }
+.m.bm.theme-preview .field:not(:has(+ .field)) { border-bottom-width: 1px; border-radius: 0 0 11px 11px; }
+.m.bm.theme-preview .srow .ic { background: var(--bm-steel); border: 1px solid #8f959c; }
+body .m.bm[data-preview-theme="metal-dark"] .srow .ic { background: linear-gradient(180deg,#7b8088,#62676e 46%,#4d5157 54%,#5c6168); border-color: #1f2124; }
+.m.bm.theme-preview .switch { background: var(--bm-groove); box-shadow: inset 0 1px 2px rgba(0,0,0,.45); }
+.m.bm.theme-preview .switch.on { background: linear-gradient(180deg,#22507f,#2f6fb8 60%,#628fc4); }
+.m.bm.theme-preview .switch.on::after { background: linear-gradient(180deg,#fbfbfc,#d0d4d8 54%,#e4e7ea); }
+.m.bm.theme-preview .track { background: var(--bm-groove); }
+.m.bm.theme-preview .m-undo { background: var(--bm-chrome); color: var(--bm-chrome-ink); border: 1px solid #8f959c; }
+.m.bm.theme-preview .cat.open { background: rgba(0,0,0,.08); }
+body .m.bm[data-preview-theme="metal-dark"] .cat.open { background: rgba(0,0,0,.22); }
+.m.bm.theme-preview .btn.dim { opacity: 1; color: #6b7077; background: var(--bm-chrome); border-color: #8a9097; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.m.cd.theme-preview .btn.dim { opacity: 1; color: var(--d-edge); text-shadow: 1px 1px var(--d-hi); }
+/* The edit card's Delete and Cancel are quieter than Save; Delete's word is red */
+.m.gl.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid #b9b9bd; border-radius: 999px; text-shadow: none; background: linear-gradient(180deg,#ececec,#e2e2e2 45%,#e8e8e8 72%,#f7f7f7); box-shadow: 0 3px 5px rgba(0,0,0,.14); color: #3a3a3f; }
+.m.gs.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid var(--gs-ctl-edge); border-radius: 999px; background: var(--gs-control); box-shadow: var(--gs-hi), var(--gs-drop); color: var(--m-text); }
+.m.bm.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid #8a9097; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.35); color: var(--bm-chrome-ink); }
+.m.cd.theme-preview .acts .btn { border: 0; border-radius: 0; background: var(--d-face); color: var(--d-ink); text-shadow: none; box-shadow: var(--cd-raised); }
+.m.cd.theme-preview .acts .btn:not(.ghost,.red) { font-weight: 700; box-shadow: inset 0 0 0 1px var(--d-ink), var(--cd-raised); }
+.m.mo.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { background: none; box-shadow: none; }
+.m.mo.theme-preview :is(.acts .ghost, .xhead .btn, .explore .btn) { color: var(--m-muted); }
+.m:is(.gl,.gs,.cd,.mo).theme-preview .acts .btn.red { color: var(--m-bad); }
+.m.bm.theme-preview .acts .btn.red { color: #b3261e; }
+/* Redmond: a main button has a black edge; Back is a button; Settings arrows sit in small buttons; a confirmation
+   has a warning sign and its two buttons side by side */
+.m.cd.theme-preview .budget-actions > .btn { font-weight: 700; box-shadow: inset 0 0 0 1px var(--d-ink), var(--cd-raised); }
+.m.cd.theme-preview .back { width: fit-content; padding: 2px 8px; color: var(--d-ink); box-shadow: var(--cd-raised); }
+.m.cd.theme-preview .srow .chev { padding: 0 6px 2px; color: var(--d-ink); box-shadow: var(--cd-raised); }
+.m.cd.theme-preview .m-sheet:has(> .m-confirm-t) { display: flex; flex-wrap: wrap; column-gap: 8px; }
+.m.cd.theme-preview .m-sheet:has(> .m-confirm-t) > * { width: 100%; }
+.m.cd.theme-preview .m-sheet > :is(.m-confirm-t, .m-confirm-t ~ .m-confirm-b) { width: calc(100% + 12px); }
+.m.cd.theme-preview .m-sheet > .m-confirm-t { margin: 0 -6px 8px; }
+.m.cd.theme-preview .m-sheet > .m-confirm-t + .m-confirm-b { position: relative; width: 100%; box-sizing: border-box; min-height: 24px; padding-left: 34px; }
+.m.cd.theme-preview .m-sheet > .m-confirm-t + .m-confirm-b::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 21px; background: #000; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.m.cd.theme-preview .m-sheet > .m-confirm-t + .m-confirm-b::after { content: "!"; position: absolute; left: 2px; top: 2px; width: 20px; height: 18px; padding-top: 4px; box-sizing: border-box; font: 700 10px/14px Tahoma, Verdana, sans-serif; text-align: center; color: #000; background: #ffff00; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.m.cd.theme-preview .m-sheet:has(> .m-confirm-t) > :is(.m-red, .m-cancel) { width: auto; flex: 1; align-self: flex-end; margin: 9px 0 0; padding: 7px 0; text-align: center; }
+/* "Budget not set": a brass plate in Brushed Metal, a plain box in Redmond, an outline in Mono */
+.m.bm.theme-preview .nb { color: #4f3600; text-shadow: 0 1px 0 rgba(255,255,255,.45); background: linear-gradient(180deg,#f4e2a6,#e2c072 50%,#d4ad55 51%,#e6c97f); border: 1px solid #a07c32; }
+body .m.bm[data-preview-theme="metal-dark"] .nb { color: #fff3d1; text-shadow: 0 -1px 0 rgba(0,0,0,.45); background: linear-gradient(180deg,#a3864a,#86692f 50%,#765c27 51%,#8a6f38); border-color: #2a2110; }
+.m.cd.theme-preview .nb { border-radius: 0; background: #ffffe1; color: #000; border: 1px solid #000; }
+body .m.cd[data-preview-theme="redmond-dark"] .nb { background: #000; color: #fff; border-color: #fff; }
+.m.mo.theme-preview .nb { background: none; color: var(--m-muted); border: 1px solid #5a5a5a; }
+.m.cd.theme-preview .amt b { flex: 1; padding: 1px 8px; background: var(--d-field); box-shadow: var(--cd-sunken); font-size: 24px; }
+.m.bm.theme-preview .amt { align-items: center; padding: 5px 10px 5px 7px; background: var(--bm-well); border: 1px solid var(--bm-edge); border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,.2); }
+.m.bm.theme-preview .srow.out { margin-top: 8px; padding: 7px 0; border: 1px solid #8a9097; border-radius: 9px; background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.3); }
+.m.bm.theme-preview .srow.out .t { color: #b3261e; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 </style>
 <script>
 /* Apply a remembered light or dark choice before the page is drawn; with none, the device's setting applies */
@@ -572,7 +839,21 @@ html.wv-lock { overflow: hidden; }
   <aside class="side">
     <p class="side-h">Show</p>
     <div class="bar">
-      <span class="ctl"><span><span class="app-word">App </span><span class="theme-word">theme</span></span> <span class="pill" role="group" aria-label="App theme"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></span></span>
+      <label class="ctl drawing-theme" for="drawing-theme">
+        <span>App theme</span>
+        <select id="drawing-theme">
+          <option value="classic-light">Classic · Light</option>
+          <option value="classic-dark">Classic · Dark</option>
+          <option value="glossy">Glossy</option>
+          <option value="glass-light">Glass · Light</option>
+          <option value="glass-dark">Glass · Dark</option>
+          <option value="mono">Mono</option>
+          <option value="redmond-light">Redmond · Light</option>
+          <option value="redmond-dark">Redmond · Dark</option>
+          <option value="metal-light">Brushed Metal · Light</option>
+          <option value="metal-dark">Brushed Metal · Dark</option>
+        </select>
+      </label>
       <span class="ctl">Captions <span class="pill" role="group" aria-label="Captions"><button type="button" data-cap="on" aria-pressed="true">On</button><button type="button" data-cap="off" aria-pressed="false">Off</button></span></span>
     </div>
     <p class="side-h">Contents</p>
@@ -593,9 +874,9 @@ html.wv-lock { overflow: hidden; }
 
   <!-- ============ 1. Signing in ============ -->
   <h2 id="signin"><span class="n">1</span>Signing in to Hercules</h2>
-  <p class="intro">Use your Google account to sign in. User email accounts will need to be added to an allow-list beforehand.</p>
+  <p class="intro">Use your Google account to sign in. User email accounts will need to be added to an allow-list beforehand. Sign-in follows the app’s light or dark Appearance; experimental themes apply after sign-in.</p>
   <div class="gallery">
-    <figure id="s1-1">
+    <figure id="s1-1" data-sign-in>
       <div class="phone"><div class="m">
         <div class="signin">
           <div><div class="art"></div><h6>Hercules</h6><div class="sub" style="font-size:13px">Log expenses the way you'd say them.</div></div>
@@ -604,7 +885,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">1.1</span><b>Welcome to Hercules.</b> Sign in with your Google account to access your personal expense tracker.</figcaption>
     </figure>
-    <figure id="s1-2">
+    <figure id="s1-2" data-sign-in>
       <div class="phone"><div class="m">
         <div class="signin">
           <div><div class="art"></div><h6>Hercules</h6><div class="sub" style="font-size:13px">Log expenses the way you'd say them.</div></div>
@@ -1408,7 +1689,7 @@ html.wv-lock { overflow: hidden; }
 
   <!-- ============ 9. Experimental features ============ -->
   <h2 id="experimental"><span class="n">9</span>Experimental features</h2>
-  <p class="intro">New ideas being tried out.</p>
+  <p class="intro">New ideas being tried out. The five named theme examples retain their original appearance for comparison.</p>
   <div class="gallery">
     <figure id="s9-1">
       <div class="phone cut"><div class="m">
@@ -1483,7 +1764,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.3</span><b>Dates in your own words.</b> Another way of reading entries, so that dates like “last Monday” are read at a steadier speed.</figcaption>
     </figure>
-    <figure id="s9-4">
+    <figure id="s9-4" data-fixed-theme>
       <div class="phone"><div class="m">
         <div class="splash"><div class="art"></div><h6>Hercules</h6></div>
       </div></div>
@@ -1609,7 +1890,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.8</span><b>Tap into your spending.</b> The doughnut chart can be tapped to show a category’s figures and largest expenses. <b>Explore constituent categories</b> breaks down <b>Everything else</b>.</figcaption>
     </figure>
-    <figure id="s9-9">
+    <figure id="s9-9" data-fixed-theme>
       <div class="phone"><div class="m gl">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1629,7 +1910,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.9</span><b>A touch of nostalgia.</b> The Glossy theme brings an early-2000s desktop aesthetic to Hercules, with shiny surfaces, pinstripes and soft panels.</figcaption>
     </figure>
-    <figure id="s9-10">
+    <figure id="s9-10" data-fixed-theme>
       <div class="phone"><div class="m gs">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1649,7 +1930,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.10</span><b>A lighter, floating aesthetic.</b> The Glass theme introduces translucent, frosted surfaces for a contemporary layered appearance.</figcaption>
     </figure>
-    <figure id="s9-11">
+    <figure id="s9-11" data-fixed-theme>
       <div class="phone"><div class="m mo">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1669,7 +1950,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.11</span><b>Minimalism in monochrome.</b> The Mono theme uses high-contrast black and white, monospaced typography and outlined elements.</figcaption>
     </figure>
-    <figure id="s9-12">
+    <figure id="s9-12" data-fixed-theme>
       <div class="phone"><div class="m cd">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1689,7 +1970,7 @@ html.wv-lock { overflow: hidden; }
       </div></div>
       <figcaption><span class="no">9.12</span><b>A classic desktop experience.</b> The Redmond theme revisits the visual language of late-1990s desktop software, complete with bevelled controls and classic window styling.</figcaption>
     </figure>
-    <figure id="s9-13">
+    <figure id="s9-13" data-fixed-theme>
       <div class="phone"><div class="m bm">
         <div class="top">
           <h5>Log an expense</h5>
@@ -1748,10 +2029,59 @@ document.querySelectorAll(".tabs[data-on]").forEach((bar) => {
 function setPressed(attr, value) {
   document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
 }
-document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
-  document.body.classList.toggle("mdark", b.dataset.mode === "dark");
-  setPressed("mode", b.dataset.mode);
-}));
+const drawingTheme = document.getElementById("drawing-theme");
+const themeClass = {
+  "classic-light": "", "classic-dark": "dark", glossy: "gl",
+  "glass-light": "gs", "glass-dark": "gs", mono: "mo",
+  "redmond-light": "cd", "redmond-dark": "cd", "metal-light": "bm", "metal-dark": "bm"
+};
+const drawings = document.querySelectorAll(".gallery > figure:not([data-fixed-theme], [data-sign-in]) .phone > .m");
+const signInDrawings = document.querySelectorAll("[data-sign-in] .phone > .m");
+let signInDark = false;
+const themeClasses = ["dark", "gl", "gs", "mo", "cd", "bm"];
+// The groups the app draws as panels: each day, each Settings group, each Summary or Log section, each list
+function groupDrawing(body) {
+  const kids = [...body.children];
+  const starts = (el) => el.matches(".day, .h, .sh, .clist") || (el.matches(".cat, .item, .srow, .cat-row, .mretired, .xrow, .m-pie, .ibk") && !open);
+  let open = null;
+  for (const el of kids) {
+    if (el.matches(".ver, .note, .empty, .nores, .mcount")) { open = null; continue; }
+    if (el.matches(".day, .h, .sh, .mretired") || !open) {
+      if (!starts(el) && !el.matches(".mretired")) continue;
+      open = document.createElement("div");
+      open.className = "tp";
+      body.insertBefore(open, el);
+    }
+    open.appendChild(el);
+  }
+}
+for (const body of document.querySelectorAll(".gallery > figure:not([data-fixed-theme]) .phone > .m > .body")) groupDrawing(body);
+for (const seg of document.querySelectorAll(".gallery .m .top .seg")) seg.classList.add("pinned-seg");
+function cutLongScreens() {
+  for (const drawing of drawings) {
+    const phone = drawing.parentElement;
+    if (phone.classList.contains("cut") || phone.classList.contains("wide")) continue;
+    phone.removeAttribute("data-theme-long");
+    if (phone.offsetWidth && phone.offsetHeight > 613) phone.setAttribute("data-theme-long", "");
+  }
+}
+function showDrawingTheme() {
+  const mode = drawingTheme.value;
+  // Glossy and Mono have fixed looks in the app and leave the saved Appearance alone.
+  if (mode.endsWith("-light")) signInDark = false;
+  if (mode.endsWith("-dark")) signInDark = true;
+  for (const drawing of signInDrawings) drawing.classList.toggle("dark", signInDark);
+  for (const drawing of drawings) {
+    drawing.classList.remove(...themeClasses);
+    drawing.classList.add("theme-preview");
+    if (themeClass[mode]) drawing.classList.add(themeClass[mode]);
+    drawing.dataset.previewTheme = mode;
+  }
+}
+drawingTheme.addEventListener("change", showDrawingTheme);
+drawingTheme.addEventListener("change", cutLongScreens);
+addEventListener("load", cutLongScreens);
+showDrawingTheme();
 document.querySelectorAll("[data-cap]").forEach((b) => b.addEventListener("click", () => {
   document.body.classList.toggle("nocap", b.dataset.cap === "off");
   setPressed("cap", b.dataset.cap);
