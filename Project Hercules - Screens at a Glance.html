@@ -659,6 +659,10 @@ body .m.bm[data-preview-theme="metal-dark"] {
 .m.gs.theme-preview .field { background: var(--gs-control); border: 1px solid var(--gs-ctl-edge); border-width: 1px 1px 0; padding-left: 11px; padding-right: 11px; }
 .m.gs.theme-preview :not(.field) + .field { border-radius: 15px 15px 0 0; }
 .m.gs.theme-preview .field:not(:has(+ .field)) { border-bottom-width: 1px; border-radius: 0 0 15px 15px; }
+/* Glass's tab bar floats over the list, which carries on underneath it, as in the app */
+.m.gs.theme-preview > .tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; -webkit-backdrop-filter: blur(10px) saturate(180%); backdrop-filter: blur(10px) saturate(180%); }
+.m.gs.theme-preview > .body { padding-bottom: 80px; }
+.m.gs.theme-preview > .m-undo { position: absolute; left: 0; right: 0; bottom: 76px; z-index: 1; }
 .m.gs.theme-preview .switch.on { background: var(--gs-tint); }
 .m.gs.theme-preview .switch.on::after { background: #fff; }
 .m.gs.theme-preview .cat.open { background: var(--gs-control); }

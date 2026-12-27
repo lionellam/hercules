@@ -5905,3 +5905,9 @@ Last updated: 27 December 2026
 - **Tested:** all ten looks at 1440 pixels keep every regular phone 613 pixels tall with no sideways scrolling.
 - **Cleaned up:** the four `[TEST]` expenses deleted (none remain), the demo account removed from the allow-list and signed out, the test browser's settings restored, and the local server, database and launch file removed.
 - **Slip, caught on the final look:** the change for **Add category** turned Brushed Metal's red buttons blue, through a stronger selector. Split the rule; red buttons checked red in both Brushed Metal looks, and all phones 613 pixels tall again.
+
+## 27 December 2026 — Application Screens: the list runs under Glass's tab bar
+
+- **Reported by the owner:** in the Glass drawings the content above the floating tab bar was cut off in a straight line, showing at the bar's rounded corners.
+- **Fixed:** in Glass Light and Dark the tab bar now floats over the list, which carries on underneath it and is frosted by the bar, as in the app. The Undo bar sits just above it. Other themes have a solid bar at the bottom, so they are unchanged.
+- **Tested:** looked over the regular drawings in Glass (Dark for most, Light for the rest), and 9.8 in the white view. All regular phones stay 613 pixels tall in Classic, Glass and Mono. Not checked on a real device or Safari. The named Glass example keeps its own drawing.
