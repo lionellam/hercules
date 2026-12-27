@@ -5962,3 +5962,11 @@ Last updated: 27 December 2026
 - **Switch-off path:** both changes are in the large card, which exists only with Expanded Category Details on, and in styles used only there.
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account, the card showed "1 expense" and, with two test expenses added, "3 expenses", in a wide window in Dark with no theme. Not checked: the themes, Light, tablet width and real devices.
 - **Cleaned up:** the two test expenses deleted, the feature switched off, demo access removed, the server and test database stopped.
+
+## 27 December 2026 — 1.33.4: Steadier Parsing's description
+
+- **Asked by the owner:** the line under **Steadier Parsing** in Experimental features to read "Improve expense note parsing performance and accuracy."
+- **Done:** changed in the app, Specification 1.97 and drawing 9.1. No mockup, as the owner gave the exact words. The caption of drawing 9.3 and the Project Plan still describe the feature in their own words.
+- **Switch-off path:** only the description changes; what's sent to the model is untouched.
+- **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width the new line takes two lines.
+- **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses were made.

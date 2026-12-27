@@ -26,7 +26,7 @@ const FEATURES = [
   {
     id: "steadier-parsing",
     name: "Steadier Parsing",
-    description: 'Read entries with dates like "last Friday" at a steadier speed.',
+    description: "Improve expense note parsing performance and accuracy.",
   },
   // Architecture decision 47: the ship picture while the app starts. Read before the first paint by the script in
   // app/layout.tsx, which uses this id too, so it takes effect the next time the app is opened

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.96 · Draft
+Version 1.97 · Draft
 Last Reviewed: 27 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -206,6 +206,7 @@ Produced with AI Assistance (Claude Code)
 | 1.94 | 2026-12-27 | Lionel Lam | Section 4.22: **Explore constituent categories** is a smaller, centred button (1.33.2) |
 | 1.95 | 2026-12-27 | Lionel Lam | Section 9: Application Screens can show its drawings in any app theme, following the app's theme looks; the sign-in drawings stay Classic and the loading screen white |
 | 1.96 | 2026-12-27 | Lionel Lam | Section 4.21: the large card writes out the number of expenses ("Spent so far · 7 expenses"), with more space under its heading (1.33.3) |
+| 1.97 | 2026-12-27 | Lionel Lam | Section 4.11: new description under Steadier Parsing (1.33.4) |
 
 ---
 
@@ -431,7 +432,7 @@ A page for trying out features that are built and deployed but not yet switched 
 - **Adding and removing features:** each feature is added to the list in the code with its own name and description. When a feature is ready for everyone, its switch is removed and it is simply part of the app (a normal release); when one is dropped, its code and switch are removed. A saved switch for a feature no longer in the list is ignored.
 - **Features listed now:**
   - **Intelligent Merchant Selection** ("Infer merchant names from this month's and last month's expenses."): when on, each Parse also gives the language model the merchant names already on this month's and last month's expenses (the month of today's date on the device, and the calendar month before it), and the model returns the name exactly as listed when the text clearly refers to one of them, even shortened, in different capitals or only in part (for example "ntuc" or "fairprice" for "NTUC FairPrice"). Otherwise it returns the merchant as written, or none, as when the switch is off; it doesn't force an unrelated merchant onto the list. Names that differ only in capitals or spaces count as one, using the spelling used most often across the two months; the list holds at most the 50 merchants used most across both. With no merchants in either month, parsing works as with the switch off. The review card looks the same; only the merchant it shows can differ, and it can be changed before saving as usual. Only Parse on the Log screen uses it. While it's on, this month's and last month's merchant names are sent to the language model with each entry.
-  - **Steadier Parsing** ("Read entries with dates like "last Friday" at a steadier speed."): when on, Parse works to these rules. It takes effect with the next Parse. Only Parse on the Log screen uses it, and it works with Intelligent Merchant Selection on or off.
+  - **Steadier Parsing** ("Improve expense note parsing performance and accuracy."): when on, Parse works to these rules. It takes effect with the next Parse. Only Parse on the Log screen uses it, and it works with Intelligent Merchant Selection on or off.
     - **No thinking step:** the language model answers straight away, instead of sometimes working through the entry first. Entries with a relative date, such as "last Friday", come back in about the same time as others. An entry with no date may take slightly longer than with the switch off.
     - **A calendar:** the application tells the model today's day of the week, and the day of the week and date of each of the 14 days before it. The model still decides which day the person means.
     - **A day of the week on its own** ("on Saturday") is the most recent one before today, never a future date.

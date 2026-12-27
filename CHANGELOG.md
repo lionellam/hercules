@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.4 — 27 December 2026
+
+**Changed**
+
+- A new description under **Steadier Parsing** in Experimental features: "Improve expense note parsing performance and accuracy."
+
+---
+
 ## 1.33.3 — 27 December 2026
 
 **Changed**
