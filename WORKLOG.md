@@ -5971,3 +5971,9 @@ Last updated: 27 December 2026
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width the new line takes two lines.
 - **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses were made.
 - **Confirmed (27 December 2026):** after the deploy, the owner checked on their phone that the new description shows under **Steadier Parsing** in Experimental features.
+
+## 27 December 2026 — Application Screens: the open row on drawing 9.8 follows the theme
+
+- **Reported by the owner:** in Redmond, the open **Everything else** row had rounded corners and was not sunk into the panel as in the app.
+- **Cause:** that row had no theme styling, so every theme showed the standard look. It now shares each theme's open-row rule.
+- **Tested:** in all ten looks the row takes the theme's background, and in Redmond it is square and sunken; the phone stays the same height. Checked by eye in Redmond Light. Real devices not checked.
