@@ -5970,3 +5970,4 @@ Last updated: 27 December 2026
 - **Switch-off path:** only the description changes; what's sent to the model is untouched.
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width the new line takes two lines.
 - **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses were made.
+- **Confirmed (27 December 2026):** after the deploy, the owner checked on their phone that the new description shows under **Steadier Parsing** in Experimental features.
