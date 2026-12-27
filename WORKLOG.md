@@ -5842,3 +5842,11 @@ Last updated: 27 December 2026
 - **Not checked:** Safari, a real phone, keyboard focus on the new shape, the live app.
 - Clean-up: deleted the nine `[TEST]` expenses added for this test and confirmed none remain this month, cleared the saved switch, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file.
 - **Confirmed (27 December 2026):** after the deploy, the owner checked 1.33.2 on their iPhone.
+
+## 27 December 2026 — Application Screens: audit and new drawings
+
+- **Audit, asked for by the owner:** how current the drawings are, what is missing, and whether the experimental features are in switch order.
+- **Found:** Settings said "2 of 11 on" (there are 12 switches); no drawings for Steadier Parsing, Expanded Category Details, Interactive Spending Breakdown or the hidden totals; Log Screen Tabs was drawn after the themes. Also not drawn, and left as optional: the empty month, the "Set a budget for …" bubble, the failed-load screen and an opened category on Log.
+- **Fixed, with the owner's go-ahead:** the count (also in the user guide); new drawings 5.7, 9.3, 9.7 (wider, as the feature is for tablets and computers) and 9.8; section 9 in switch order; the Test Plan's drawing numbers (2.83). The new drawing styles are copied into the guide. Documents only, so the app version is unchanged.
+- **Found while checking:** 5.1 to 5.3 were already a little taller than the other phones (620 against 613). Their spacing is trimmed, and the guide's copy of 5.3 with them.
+- **Checked in the browser pane:** every phone is 613 high; 9.7 keeps its layout in the white view and shrinks whole at phone width; the guide's 19 pictures match their drawings. **Not checked:** the dark App theme, the guide by eye, Safari, a real phone.
