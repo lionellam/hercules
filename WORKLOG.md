@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 26 December 2026
+Last updated: 27 December 2026
 ```
 
 ---
@@ -5829,3 +5829,15 @@ Last updated: 26 December 2026
 - **Slips:** the options drawing showed "$3,500.00" while the app showed "SGD …", so it hid the wrapping.
 - Clean-up: cleared the saved switches and hidden choices used in testing, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file. No test expenses were added.
 - **Confirmed (26 December 2026):** after the deploy, the owner checked on their iPhone that 1.33.1 looks right.
+
+## 27 December 2026 — 1.33.2: a smaller Explore constituent categories button
+
+- **Asked for:** the button did not need to take up the full width of its section.
+- **Options:** drawn in `design/explore-button-mockups.html`: fits its words and 36px high like CSV (A), plain like All spending (B), or a text link (C). The owner chose A.
+- **Changed:** the button is centred, only as wide as its words and 36px high, still at least 44px high to tap; each theme keeps its own colours and shape. Specification 1.94, Test Plan 2.82 (X-12), changelog, Expense Flow version.
+- **Switched off, unchanged:** the change is in `spend-breakdown.tsx`, which runs only with Interactive Spending Breakdown on, and in styles that start `.pie.ib`.
+- **Tests:** `npm test` 57 of 57 passed; `npx tsc --noEmit` clean; `npx eslint .` only the known warning; `npm run build` succeeded, run again after the last style change.
+- **In the app (demo account, breakdown on):** at 320, 375 and 1280 wide, in all six looks, light and dark, the button was centred, could be tapped just above and below its edge, and nothing scrolled sideways. Tapping it showed the Everything else chart.
+- **Found and fixed:** in Mono at 320 wide the words need two lines, so the button now grows instead of staying 36px.
+- **Not checked:** Safari, a real phone, keyboard focus on the new shape, the live app.
+- Clean-up: deleted the nine `[TEST]` expenses added for this test and confirmed none remain this month, cleared the saved switch, signed the test browser out, took the demo account off the allow-list, stopped the servers and removed the temporary launch file.

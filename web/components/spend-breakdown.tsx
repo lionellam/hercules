@@ -193,7 +193,7 @@ export default function SpendBreakdown({ cache, month, online, totalHidden }: { 
     return (
       <div className="ib-panel">
         {slice.group && (
-          <button type="button" className="btn btn-ghost btn-wide ib-explore" onClick={explore}>Explore constituent categories</button>
+          <button type="button" className="btn btn-ghost ib-explore" onClick={explore}>Explore constituent categories</button>
         )}
         <dl className="ib-stats">
           <div><dt>Expenses</dt><dd>{stats.count}</dd></div>

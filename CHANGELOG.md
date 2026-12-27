@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.2 — 27 December 2026
+
+**Changed**
+
+- In the Interactive Spending Breakdown, **Explore constituent categories** is a smaller, centred button.
+
+---
+
 ## 1.33.1 — 26 December 2026
 
 **Changed**
