@@ -5977,3 +5977,10 @@ Last updated: 27 December 2026
 - **Reported by the owner:** in Redmond, the open **Everything else** row had rounded corners and was not sunk into the panel as in the app.
 - **Cause:** that row had no theme styling, so every theme showed the standard look. It now shares each theme's open-row rule.
 - **Tested:** in all ten looks the row takes the theme's background, and in Redmond it is square and sunken; the phone stays the same height. Checked by eye in Redmond Light. Real devices not checked.
+
+## 27 December 2026 — Application Screens: Glossy buttons get their shine
+
+- **Reported by the owner:** the **Sign out** and **Cancel** buttons did not look right in Glossy.
+- **Cause:** the drawings had the app's colours but left out the shine across the top on every button except the plain ones.
+- **Fixed:** the app's Glossy button style now applies to confirmation buttons, the save button, the day card's Close, month arrows, CSV and the chosen tab, with the darker bottom edge and soft shadow.
+- **Tested:** in Glossy each of these kinds has the shine; Classic, Metal and Redmond do not take it; phone heights are unchanged. Checked by eye on the Sign out drawing. Real devices not checked.

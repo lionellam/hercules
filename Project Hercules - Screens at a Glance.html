@@ -788,6 +788,14 @@ body .m.bm[data-preview-theme="metal-dark"] .cat.open, body .m.bm[data-preview-t
 .m.cd.theme-preview .btn.dim { opacity: 1; color: var(--d-edge); text-shadow: 1px 1px var(--d-hi); }
 /* The edit card's Delete and Cancel are quieter than Save; Delete's word is red */
 .m.gl.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid #b9b9bd; border-radius: 999px; text-shadow: none; background: linear-gradient(180deg,#ececec,#e2e2e2 45%,#e8e8e8 72%,#f7f7f7); box-shadow: 0 3px 5px rgba(0,0,0,.14); color: #3a3a3f; }
+/* The app's glossy buttons: a pill of shine across the top, a darker bottom edge and a soft shadow */
+.m.gl.theme-preview :is(.m-cancel,.m-red,.m-save,.mcsv,.day-close,.month i,.seg span.on) { position: relative; isolation: isolate; }
+.m.gl.theme-preview :is(.m-cancel,.m-red,.m-save,.mcsv,.day-close,.month i,.seg span.on)::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 48%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.18)); pointer-events: none; }
+.m.gl.theme-preview .month i::before { left: 16%; right: 16%; }
+.m.gl.theme-preview :is(.m-cancel,.day-close,.month i,.acts .ghost,.acts .red,.xhead .btn,.explore .btn,.cat-row .btn) { border-color: #b9b9bd #b9b9bd #9d9da3; text-shadow: 0 1px 0 rgba(255,255,255,.6); box-shadow: 0 3px 5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.1); }
+.m.gl.theme-preview .m-red { text-shadow: 0 1px 0 rgba(255,255,255,.35); box-shadow: 0 3px 6px rgba(180,60,50,.25), 0 1px 1px rgba(0,0,0,.15); }
+.m.gl.theme-preview :is(.m-save,.mcsv,.seg span.on) { background: linear-gradient(180deg,#94b8e4,#6a9ed6 45%,#74ade0 72%,#aedcf6); border: 1px solid; border-color: #5a82b4 #5a82b4 #4a5f80; border-radius: 999px; color: #152c57; text-shadow: 0 1px 0 rgba(255,255,255,.35); box-shadow: 0 3px 6px rgba(40,100,180,.28), 0 1px 1px rgba(0,0,0,.15); }
+.m.gl.theme-preview .seg span.on { box-shadow: 0 2px 4px rgba(40,100,180,.28); }
 .m.gs.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid var(--gs-ctl-edge); border-radius: 999px; background: var(--gs-control); box-shadow: var(--gs-hi), var(--gs-drop); color: var(--m-text); }
 .m.bm.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid #8a9097; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.35); color: var(--bm-chrome-ink); }
 .m.cd.theme-preview .acts .btn { border: 0; border-radius: 0; background: var(--d-face); color: var(--d-ink); text-shadow: none; box-shadow: var(--cd-raised); }
