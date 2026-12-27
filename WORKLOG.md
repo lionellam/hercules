@@ -5911,3 +5911,11 @@ Last updated: 27 December 2026
 - **Reported by the owner:** in the Glass drawings the content above the floating tab bar was cut off in a straight line, showing at the bar's rounded corners.
 - **Fixed:** in Glass Light and Dark the tab bar now floats over the list, which carries on underneath it and is frosted by the bar, as in the app. The Undo bar sits just above it. Other themes have a solid bar at the bottom, so they are unchanged.
 - **Tested:** looked over the regular drawings in Glass (Dark for most, Light for the rest), and 9.8 in the white view. All regular phones stay 613 pixels tall in Classic, Glass and Mono. Not checked on a real device or Safari. The named Glass example keeps its own drawing.
+
+## 27 December 2026 — Application Screens: button colours checked against the app's styles
+
+- **Reported by the owner:** in Glass, **Explore constituent categories** was grey in the drawing; the app's is the blue of the main buttons.
+- **Slip:** when these buttons were changed earlier today, the colour was taken from the button's general type, missing the app's own rule for it in Glass. **Lesson:** compare the finished look, not the class name.
+- **Checked properly this time:** a temporary page showed 16 kinds of button in all ten looks, drawn by the app's stylesheets and by the page's, and compared their colours and weights. It covers the buttons by themselves, not whole screens.
+- **Fixed:** Explore in Glass (blue), Mono and Redmond Light; **Restore** in most looks (it was a main button's colour, or its word too pale); **Close** on the category details in Mono; the red buttons' words in Redmond and Classic Dark; lighter lettering on Redmond's secondary buttons; and **Add category** as a full pill in Glossy and Glass.
+- **Tested:** all ten looks at 1440 and 375 pixels: every regular phone 613 pixels tall and no sideways scrolling. The named examples' styles aren't touched. Safari and real devices were not checked. No app account or data was used, and the temporary page and its server were removed.

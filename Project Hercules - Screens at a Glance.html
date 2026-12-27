@@ -770,13 +770,26 @@ body .m.bm[data-preview-theme="metal-dark"] .cat.open { background: rgba(0,0,0,.
 .m.bm.theme-preview .btn.dim { opacity: 1; color: #6b7077; background: var(--bm-chrome); border-color: #8a9097; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 .m.cd.theme-preview .btn.dim { opacity: 1; color: var(--d-edge); text-shadow: 1px 1px var(--d-hi); }
 /* The edit card's Delete and Cancel are quieter than Save; Delete's word is red */
-.m.gl.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid #b9b9bd; border-radius: 999px; text-shadow: none; background: linear-gradient(180deg,#ececec,#e2e2e2 45%,#e8e8e8 72%,#f7f7f7); box-shadow: 0 3px 5px rgba(0,0,0,.14); color: #3a3a3f; }
-.m.gs.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid var(--gs-ctl-edge); border-radius: 999px; background: var(--gs-control); box-shadow: var(--gs-hi), var(--gs-drop); color: var(--m-text); }
-.m.bm.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { border: 1px solid #8a9097; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.35); color: var(--bm-chrome-ink); }
+.m.gl.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid #b9b9bd; border-radius: 999px; text-shadow: none; background: linear-gradient(180deg,#ececec,#e2e2e2 45%,#e8e8e8 72%,#f7f7f7); box-shadow: 0 3px 5px rgba(0,0,0,.14); color: #3a3a3f; }
+.m.gs.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid var(--gs-ctl-edge); border-radius: 999px; background: var(--gs-control); box-shadow: var(--gs-hi), var(--gs-drop); color: var(--m-text); }
+.m.bm.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { border: 1px solid #8a9097; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.7); background: var(--bm-chrome); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 5px rgba(0,0,0,.35); color: var(--bm-chrome-ink); }
 .m.cd.theme-preview .acts .btn { border: 0; border-radius: 0; background: var(--d-face); color: var(--d-ink); text-shadow: none; box-shadow: var(--cd-raised); }
 .m.cd.theme-preview .acts .btn:not(.ghost,.red) { font-weight: 700; box-shadow: inset 0 0 0 1px var(--d-ink), var(--cd-raised); }
-.m.mo.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn) { background: none; box-shadow: none; }
-.m.mo.theme-preview :is(.acts .ghost, .xhead .btn, .explore .btn) { color: var(--m-muted); }
+.m.mo.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn) { background: none; box-shadow: none; }
+.m.mo.theme-preview .acts .ghost { color: var(--m-muted); }
+.m.mo.theme-preview :is(.acts .ghost, .acts .red, .xhead .btn, .explore .btn, .cat-row .btn, .budget-actions > .btn) { font-weight: 600; }
+.m.mo.theme-preview :is(.xhead .btn, .explore .btn) { background: var(--m-soft); color: var(--m-text); }
+.m.mo.theme-preview .cat-row .btn { color: var(--m-text); box-shadow: inset 0 0 0 1px #5a5a5a; }
+/* Explore constituent categories is a main (blue) button in Glass only */
+.m.gs.theme-preview .ibk .explore .btn { color: #fff; border: 1px solid rgba(255,255,255,.35); background: linear-gradient(180deg,rgba(60,140,255,.96),rgba(10,100,224,.96)) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+.m.cd.theme-preview :is(.acts .ghost, .xhead .btn, .explore .btn, .cat-row .btn) { background: var(--d-face); color: var(--d-ink); font-weight: 400; box-shadow: var(--cd-raised); }
+.m.cd.theme-preview[data-preview-theme] .m-red { color: var(--m-bad); }
+.m.cd.theme-preview :is(.mcsv, .m-cancel, .day-close) { font-weight: 400; }
+.m:is(.gl,.gs).theme-preview .budget-actions > .btn { border-radius: 999px; }
+body .m.gs[data-preview-theme="glass-light"] { --m-text: #18181b; }
+/* Classic: Restore's word is black (white in dark), and a red button's word is dark on the paler red of dark */
+.m.theme-preview:not(.gl,.gs,.mo,.cd,.bm) .cat-row .btn { color: var(--m-text); }
+.m.dark.theme-preview .m-red { color: #18181b; }
 .m:is(.gl,.gs,.cd,.mo).theme-preview .acts .btn.red { color: var(--m-bad); }
 .m.bm.theme-preview .acts .btn.red { color: #b3261e; }
 /* Redmond: a main button has a black edge; Back is a button; Settings arrows sit in small buttons; a confirmation
