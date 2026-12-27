@@ -5927,3 +5927,11 @@ Last updated: 27 December 2026
 - **Checked:** a temporary page compared 37 small pieces in the real drawings with the app's stylesheets in all ten looks: colours, edges, shadows, corners and weight of lettering. It covers these pieces by themselves, not spacing or whole screens.
 - **Fixed:** the date chip in Glass, Redmond and Brushed Metal, with a small shadow removed in Glossy; the date box under Filters; highlighted search words in Mono and Redmond; the help bubble, chart bubble, offline message, budget alert and month tabs in Redmond; the **Undo** bar and its link; the switches in Glass, Glossy and Brushed Metal; the expense shown in the delete confirmation; and Brushed Metal's fields. The differences left are too slight to see at this size, or come from the two sides being built differently (such as Redmond's tick boxes).
 - **Tested:** all ten looks at 1440 and 375 pixels: every regular phone 613 pixels tall and no sideways scrolling. The named examples' styles aren't touched. Safari and real devices were not checked. No app account or data was used, and the temporary page and its server were removed.
+
+## 27 December 2026 — Application Screens: drawing 5.5 in the themes
+
+- **Reported by the owner:** in Glass, 5.5's list stuck out above its card under the top panel, and was cut off in a straight line above the tab bar.
+- **Cause:** the drawing showed a scrolled list with styles written on it by hand, which the themes couldn't adjust: the list was pulled up out of its card, the tab bar was forced back to a solid strip, and the top was forced to plain white. Every theme was affected in some way.
+- **Fixed:** the same effect now comes from the page's own rules, so the card moves as one and the themes' top and tab bars apply. Mono's table lettering is a little smaller, as its columns ran into each other. The user guide's copy of 5.5 is updated the same way.
+- **Lesson:** don't style one drawing by hand; the themes have to be able to restyle it.
+- **Tested:** 5.5 in all ten looks; all ten looks at 1440 and 375 pixels with every regular phone 613 pixels tall and no sideways scrolling. The guide's copy looks as before. Safari and real devices were not checked. No app account or data was used.

@@ -147,6 +147,9 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .fade { opacity: .35; }
 .m .top { padding: 20px 16px 12px; border-bottom: 1px solid var(--m-line); }
 .m .top.flat { border-bottom: none; }
+/* A list shown part of the way down (5.5): it sits higher, under the top */
+.m .top.over { position: relative; z-index: 1; background: var(--m-bg); }
+.m .body.scrolled .cat.open { margin-top: -118px; }
 .m h5 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 .m .sub { color: var(--m-muted); font-size: 11.5px; }
 /* Log: the date just below the heading */
@@ -953,14 +956,14 @@ html { scroll-behavior: smooth; }
     <div class="figure-row pair">
       <figure>
         <div class="phone cut" data-screen="5.5"><div class="m">
-        <div class="top" style="position:relative;z-index:1;background:var(--m-bg)">
+        <div class="top over">
           <h5>Summary</h5>
           <div class="seg"><span class="on">November</span><span>October</span></div>
           <div class="mtotal"><div><div style="margin-top:12px" class="sub">Spent so far this month</div><div class="mbig"><div class="big">$3,184.40</div><span class="meye"><svg><use href="#i-eye"/></svg></span></div></div><span class="mcsv"><svg><use href="#i-down"/></svg>CSV</span></div>
           <div class="dayline"><b>Day 7 of 30</b> · Sat, 7 Nov</div>
         </div>
-        <div class="body" style="position:relative">
-          <div class="cat open" style="margin-top:-118px"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
+        <div class="body scrolled">
+          <div class="cat open"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
             <div class="chart"><svg viewBox="0 0 359 200" role="img" aria-label="Burn-up chart: $210 spent by 7 November against $116.67 expected">
               <line x1="6" x2="353" y1="176" y2="176" stroke="var(--m-muted)" stroke-opacity=".5"/>
               <line x1="6" x2="353" y1="36.7" y2="36.7" stroke="var(--m-muted)" stroke-opacity=".35"/>
@@ -991,7 +994,7 @@ html { scroll-behavior: smooth; }
             </div>
           </div>
         </div>
-        <div class="tabs" data-on="summary" style="position:relative;z-index:1"></div>
+        <div class="tabs" data-on="summary"></div>
       </div></div>
         <figcaption><b>Daily breakdown by category.</b> See your daily spending for each expense category. Tap on each line item to view the details of your spending specific to that day.</figcaption>
       </figure>
