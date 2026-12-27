@@ -714,8 +714,9 @@ html:root:root .sheet.details-sheet { display: flex; flex-direction: column; wid
 .details-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; }
 .details-head h2 { min-width: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .details-head .btn { flex: none; height: 36px; padding: 0 14px; background: var(--soft); color: var(--text); }
-.details-figures { flex: none; margin-top: 8px; }
+.details-figures { flex: none; margin-top: 22px; }
 .details-figures .cat-top { font-size: 16px; }
+.details-count { color: var(--muted); font-size: 14px; }
 .details-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; margin-top: 14px; }
 .details-grid .details-chart { height: clamp(220px, 34dvh, 360px); min-width: 0; margin: 0; }
 .chart.details-chart svg { height: 100%; }

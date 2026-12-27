@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.3 — 27 December 2026
+
+**Changed**
+
+- In the large card (Expanded Category Details), the number of expenses is now written out, as in "Spent so far · 7 expenses", with more space under the heading.
+
+---
+
 ## 1.33.2 — 27 December 2026
 
 **Changed**

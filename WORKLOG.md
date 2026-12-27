@@ -5954,3 +5954,11 @@ Last updated: 27 December 2026
 - **Reported by the owner:** the large card had no brushed texture in Brushed Metal.
 - **Cause:** none of the themes' sheet surfaces had been applied to it. **Fixed:** 9.7's card now has each theme's sheet look, such as Brushed Metal's grain, Glass's frosted panel and Redmond's title bar.
 - **Tested:** 9.7 seen in all ten looks. Safari and real devices were not checked.
+
+## 27 December 2026 — 1.33.3: the number of expenses written out on the large card
+
+- **Asked by the owner:** what the bare "90" after **Spent so far** meant. Options: write it out, drop it, move it to the title, or leave it; the owner chose to write it out, then asked for more space under the heading (mockup `design/details-expense-count-mockup.html`).
+- **Done:** "Spent so far · 7 expenses" (or "· 1 expense"), with 22 pixels above that row instead of 8. Specification 1.96, Test Plan 2.86 (W-03), drawing 9.7 updated.
+- **Switch-off path:** both changes are in the large card, which exists only with Expanded Category Details on, and in styles used only there.
+- **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account, the card showed "1 expense" and, with two test expenses added, "3 expenses", in a wide window in Dark with no theme. Not checked: the themes, Light, tablet width and real devices.
+- **Cleaned up:** the two test expenses deleted, the feature switched off, demo access removed, the server and test database stopped.

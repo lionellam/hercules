@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.95 · Draft
+Version 1.96 · Draft
 Last Reviewed: 27 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -205,6 +205,7 @@ Produced with AI Assistance (Claude Code)
 | 1.93 | 2026-12-26 | Lionel Lam | The two headline totals and the buttons beside them are the same sizes; the budget total shows "$" for dollar currencies, as Summary does; in the Mono Theme, Add category is outlined like CSV (Sections 4.4, 4.13 and 4.23) (1.33.1) |
 | 1.94 | 2026-12-27 | Lionel Lam | Section 4.22: **Explore constituent categories** is a smaller, centred button (1.33.2) |
 | 1.95 | 2026-12-27 | Lionel Lam | Section 9: Application Screens can show its drawings in any app theme, following the app's theme looks; the sign-in drawings stay Classic and the loading screen white |
+| 1.96 | 2026-12-27 | Lionel Lam | Section 4.21: the large card writes out the number of expenses ("Spent so far · 7 expenses"), with more space under its heading (1.33.3) |
 
 ---
 
@@ -873,7 +874,7 @@ With **Expanded Category Details** turned on, an open category on Summary can be
 - **Opening:** an **Expand** button, with an arrows mark, at the right of the open category's **Daily figures** line.
 - **The card:** in the middle of the screen over a darkened Summary, as wide as the window less 24 pixels each side (at most 1120 pixels) and as tall as the window less 24 pixels above and below (at most 820 pixels). In each theme it looks like the other cards.
   - **Heading:** the category's name, the month and the year ("Food & Dining · December 2026"), with **Close**.
-  - **Figures:** "Spent so far" with the number of expenses, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
+  - **Figures:** "Spent so far" with the number of expenses written out after a dot ("· 7 expenses", or "· 1 expense"), 22 pixels below the heading, the amount "of" the budget, the budget bar with its expected-by-today marker, and the pace note, all as on Summary (Section 4.1).
   - **Chart:** the same burn-up chart, drawn at the card's size, so its labels stay a normal reading size. Pointing at it, touching it and the arrow keys work as on Summary.
   - **Daily figures:** always showing, with the same columns, hint and day cards as on Summary. Only the figures scroll, up and down and never sideways; their column headings stay in view, with the card showing through them as it does through the rows. The headings and figures share the same column widths, set as proportions of the table (Mono has its own, as its letters are wide; with a figure of 10,000.00 or more, the widths follow the longest figures, and a long heading may take two lines), so they line up whether or not scroll bars take up room.
 - **Layout:** when the card is at least 760 pixels wide inside, or the window is 640 pixels tall or less, the chart is on the left and the figures on the right. Otherwise the chart is above the figures.

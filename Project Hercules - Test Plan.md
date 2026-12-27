@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.85 · Draft
+Version 2.86 · Draft
 Last Reviewed: 27 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -196,6 +196,7 @@ Produced with AI Assistance (Claude Code)
 | 2.83 | 2026-12-27 | Lionel Lam | Drawing numbers follow Application Screens' new order for the experimental features |
 | 2.84 | 2026-12-27 | Lionel Lam | Application Screens' controls stay in view (new case S-15); drawing numbers above the theme and tab cases corrected |
 | 2.85 | 2026-12-27 | Lionel Lam | Application Screens theme dropdown and fixed examples (S-10, S-12, S-15 and new S-16) |
+| 2.86 | 2026-12-27 | Lionel Lam | W-03: the large card writes out the number of expenses (1.33.3) |
 
 ---
 
@@ -783,7 +784,7 @@ On the demo account, at tablet width or in a wide window, with **Expanded Catego
 |---|---|---|---|
 | W-01 | The switch | Open Settings → Experimental features | **Expanded Category Details** ("Open a category's chart and figures in a larger view.") is listed after Log Screen Tabs and before the themes, off. Switching it on takes effect at once; the Settings row counts it as on |
 | W-02 | The button | On Summary, open a budgeted category | **Expand** shows at the right of the **Daily figures** line. A category without a budget, and last month, have no button |
-| W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category, month and year, the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
+| W-03 | The large card | Tap **Expand** at tablet width held upright, held sideways, and in a wide window | A card in the middle of the screen shows the category, month and year, "Spent so far" with the number of expenses written out (such as "· 7 expenses", or "· 1 expense" for a single one), the amount of the budget, the bar and pace note, a large chart with labels that read comfortably, and Daily figures. Held upright the chart is above the figures; sideways and in a wide window they are side by side. Nothing is cut off |
 | W-04 | Scrolling the figures | With more days than fit, scroll Daily figures | Only the figures scroll. The chart and the column headings stay in view, and the page behind doesn't move. The headings have the same background as the rest of the card, with no band behind them, in each theme, and line up with their columns |
 | W-05 | The chart | Point at or touch the chart, and use the arrow keys on it | The same day details as on Summary show |
 | W-06 | A day's expenses | Tap a day in the large card; close its card with **Close**, again by tapping outside, and again with **Escape** | The day's card opens on top. Each way closes only it, leaving the large card open |

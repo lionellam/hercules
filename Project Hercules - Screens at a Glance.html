@@ -481,6 +481,8 @@ body .m.bm, body.mdark .m.bm { --m-bg: #d3d6da; --m-text: #1c1e21; --m-muted: #4
 /* A category in the large view, on tablets and computers (9.7) */
 .phone.wide { width: 628px; }
 .m .xcard { position: absolute; z-index: 3; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; background: var(--m-bg); border-radius: 18px; padding: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+.m .xcard .cat.xfig { margin-top: 18px; }
+.m .xcount { color: var(--m-muted); font-size: 11px; }
 .m.dark .xcard, body.mdark .m .xcard { border: 1px solid var(--m-line); }
 .m .xhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .m .xhead h6 { margin: 0; font-size: 15px; font-weight: 700; }
@@ -1943,7 +1945,7 @@ body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
         <div class="scrim"></div>
         <div class="xcard">
           <div class="xhead"><h6>Food &amp; Dining · November 2026</h6><span class="btn small">Close</span></div>
-          <div class="cat"><div class="cat-top"><span>Spent so far<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div></div>
+          <div class="cat xfig"><div class="cat-top"><span>Spent so far <span class="xcount">· 7 expenses</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div></div>
           <div class="xgrid">
             <div class="chart"><svg viewBox="0 0 359 200" role="img" aria-label="Burn-up chart: $210 spent by 7 November against $116.67 expected">
               <line x1="6" x2="353" y1="176" y2="176" stroke="var(--m-muted)" stroke-opacity=".5"/>

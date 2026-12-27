@@ -434,8 +434,7 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
           <div className="details-figures">
             <div className="cat-top">
               <span>
-                Spent so far
-                <span className="n">{detailsRow.count}</span>
+                Spent so far <span className="details-count">· {detailsRow.count} {detailsRow.count === 1 ? "expense" : "expenses"}</span>
               </span>
               <span className="cat-amt">
                 <strong>{fmt(detailsRow.total)}</strong>

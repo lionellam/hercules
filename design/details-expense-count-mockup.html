@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large category card: what the number counts</title>
+<style>
+  :root { --bg: #f7f7f5; --ink: #18181b; --note: #5c5c66; --card: #fff; --line: #e4e4e7; --muted: #71717a; --track: #c9c9cf; --warn: #e0962b; --warn-text: #a4581c; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f0f11; --ink: #f4f4f5; --note: #a1a1aa; --card: #18181b; --line: #2f2f35; --muted: #a1a1aa; --track: #555558; --warn: #e8a33d; --warn-text: #f2bd4b; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; padding: 24px 16px 48px; }
+  main { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--note); margin: 28px 0 8px; }
+  p.note { color: var(--note); margin: 8px 0 0; font-size: 13.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .head b { font-size: 18px; }
+  .close { font-size: 13px; font-weight: 600; background: var(--line); border-radius: 10px; padding: 6px 14px; }
+  .top { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; margin-bottom: 6px; }
+  .n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .words { color: var(--muted); font-size: 14px; }
+  .of { color: var(--muted); font-weight: 400; }
+  .meter { position: relative; }
+  .track { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+  .fill { height: 100%; width: 72%; background: var(--warn); border-radius: 3px; }
+  .tick { position: absolute; left: 64%; top: -3px; width: 2px; height: 12px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--card); }
+  .pace { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .pace b { color: var(--warn-text); }
+  .mark { width: 13px; height: 13px; border-radius: 50%; background: var(--warn-text); color: var(--card); display: grid; place-items: center; font-size: 9px; font-weight: 800; flex: none; }
+  .one { margin-top: 12px; }
+  /* Proposed: more room under the heading row */
+  .roomy .head { margin-bottom: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Large category card: what the number counts</h1>
+  <p class="note">Two changes: the words beside <b>Spent so far</b>, and more space under the heading row.</p>
+
+  <h2>Today</h2>
+  <div class="card">
+    <div class="head"><b>Food &amp; Dining · November 2026</b><span class="close">Close</span></div>
+    <div class="top"><span>Spent so far<span class="n">7</span></span><span><b>210.00</b> <span class="of">of 500.00</span></span></div>
+    <div class="meter"><div class="track"><div class="fill" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div>
+    <div class="pace"><span class="mark">!</span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
+  </div>
+
+  <h2>Proposed</h2>
+  <div class="card roomy">
+    <div class="head"><b>Food &amp; Dining · November 2026</b><span class="close">Close</span></div>
+    <div class="top"><span>Spent so far <span class="words">· 7 expenses</span></span><span><b>210.00</b> <span class="of">of 500.00</span></span></div>
+    <div class="meter"><div class="track"><div class="fill" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div>
+    <div class="pace"><span class="mark">!</span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div>
+  </div>
+
+  <h2>Proposed, with one expense</h2>
+  <div class="card">
+    <div class="top"><span>Spent so far <span class="words">· 1 expense</span></span><span><b>12.00</b> <span class="of">of 500.00</span></span></div>
+    <div class="meter"><div class="track"><div class="fill" style="width:3%; background:var(--ink)"></div></div><div class="tick" style="left:23.3%"></div></div>
+    <div class="pace"><span><b style="color:var(--ink)">$104.67 under pace</b> · $488.00 left, about $21.22/day</span></div>
+  </div>
+</main>
+</body>
+</html>
