@@ -5850,3 +5850,11 @@ Last updated: 27 December 2026
 - **Fixed, with the owner's go-ahead:** the count (also in the user guide); new drawings 5.7, 9.3, 9.7 (wider, as the feature is for tablets and computers) and 9.8; section 9 in switch order; the Test Plan's drawing numbers (2.83). The new drawing styles are copied into the guide. Documents only, so the app version is unchanged.
 - **Found while checking:** 5.1 to 5.3 were already a little taller than the other phones (620 against 613). Their spacing is trimmed, and the guide's copy of 5.3 with them.
 - **Checked in the browser pane:** every phone is 613 high; 9.7 keeps its layout in the white view and shrinks whole at phone width; the guide's 19 pictures match their drawings. **Not checked:** the dark App theme, the guide by eye, Safari, a real phone.
+
+## 27 December 2026 — Application Screens: controls stay in view
+
+- **Asked by the owner:** the App theme and Captions switches and the section links scrolled out of view; put them in a sidebar like the user guide's.
+- **Mockup** (`design/screens-sidebar-mockup.html`): a sidebar on wide screens; on narrower ones, A (as before) or B (a bar that stays at the top). The owner chose **B**.
+- **Built:** wide windows (961px and up) have a sidebar with the two switches and the contents, marking the section being read; narrower ones keep the switches and a "Jump to a section" menu at the top. At about 1024px there are two drawings to a row instead of three. Test Plan 2.84 (new case S-15). Documents only, so the app version is unchanged.
+- **Slip from the previous change:** the drawing numbers in six sentences of the Test Plan (above the theme and tab cases) were not updated with the new section 9 order, because only the table rows were searched. Fixed here. **Lesson:** search the whole document for a renumbered reference, not one kind of line.
+- **Checked in the browser pane** at 1440px and phone width: the controls stay in view, the marked section follows the scroll, a jump leaves the heading clear of the bar, the switches work and nothing overflows. **Not checked:** Safari, a real phone or tablet.

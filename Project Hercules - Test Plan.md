@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.83 · Draft
+Version 2.84 · Draft
 Last Reviewed: 27 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -194,6 +194,7 @@ Produced with AI Assistance (Claude Code)
 | 2.81 | 2026-12-26 | Lionel Lam | New Y-17: the two headline totals and their buttons match; K-11 and Y-04: the budget total shows "$" for dollar currencies (1.33.1) |
 | 2.82 | 2026-12-27 | Lionel Lam | X-12: **Explore constituent categories** is a small centred button (1.33.2) |
 | 2.83 | 2026-12-27 | Lionel Lam | Drawing numbers follow Application Screens' new order for the experimental features |
+| 2.84 | 2026-12-27 | Lionel Lam | Application Screens' controls stay in view (new case S-15); drawing numbers above the theme and tab cases corrected |
 
 ---
 
@@ -556,7 +557,7 @@ Before starting, make `zz-test-pets` with a budget of 50 and log a `[TEST]` expe
 
 #### Glossy Theme
 
-Drawing 9.5 on Application Screens shows the look.
+Drawing 9.9 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -572,7 +573,7 @@ Drawing 9.5 on Application Screens shows the look.
 
 #### Glass Theme
 
-Drawing 9.6 on Application Screens shows the look.
+Drawing 9.10 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -591,7 +592,7 @@ Drawing 9.6 on Application Screens shows the look.
 
 #### Mono Theme
 
-Drawing 9.7 on Application Screens shows the look.
+Drawing 9.11 on Application Screens shows the look.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -609,7 +610,7 @@ Drawing 9.7 on Application Screens shows the look.
 
 #### Redmond Theme
 
-Drawing 9.8 on Application Screens shows the look in light.
+Drawing 9.12 on Application Screens shows the look in light.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -626,7 +627,7 @@ Drawing 9.8 on Application Screens shows the look in light.
 
 #### Brushed Metal Theme
 
-Drawing 9.9 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark, `design/metal-solid-plates-mockups.html` the solid plates (option A, Satin), and `design/metal-reference-look-mockups.html` the chrome look (all six parts).
+Drawing 9.13 on Application Screens shows the look in light. The mockups in `design/metal-theme-mockups.html` show it in light and dark, `design/metal-solid-plates-mockups.html` the solid plates (option A, Satin), and `design/metal-reference-look-mockups.html` the chrome look (all six parts).
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -756,7 +757,7 @@ On the demo account, with **Daily Budget Alerts** switched on (Settings → Expe
 
 ### V. Log Screen Tabs (Experimental)
 
-On the demo account, on a phone or in a phone-width window, with **Log Screen Tabs** switched on (Settings → Experimental features) and a few `[TEST]` expenses dated today in different categories. Drawing 9.10 on Application Screens shows the two tabs.
+On the demo account, on a phone or in a phone-width window, with **Log Screen Tabs** switched on (Settings → Experimental features) and a few `[TEST]` expenses dated today in different categories. Drawing 9.6 on Application Screens shows the two tabs.
 
 | ID | Test | Steps | Expected result |
 |---|---|---|---|
@@ -858,11 +859,12 @@ A quick check on the live app after each deploy. Use your own account, and remov
 | S-07 | Version | Settings → look at the bottom, above the tab bar | After a release, the version matches the newest entry in `CHANGELOG.md`, the short code matches the latest commit, and "Last updated" is the time of this deploy |
 | S-08 | CSV download | Summary → **CSV** on this month; open the file. In the iPhone home-screen app, the share sheet opens instead: choose **Save to Files**, then open the file | The file downloads (or saves to Files), and its Amount column, counting only rows in the default currency, adds up to this month's total on Summary |
 | S-09 | Security headers **[Developer]** | On the live address, check the response headers as in A-11 (or `curl -sI` the address) | The four headers from A-11 are there, as well as `Strict-Transport-Security` |
-| S-10 | Light and dark on the GitHub Pages | Open https://lionellam.github.io/hercules/ and choose **Dark** with the switch at the top right. Open each card, reload one page, then choose **Light** on any page and go back to the home page. On Application Screens, use **App theme** in the bar | Every page has the same **Light / Dark** switch at the top right, on the row with **← Hercules home** (alone on the home page). The first time, it matches the device's setting. Dark stays on as you move between pages and after the reload; choosing Light on any page carries to the others. **App theme** changes only the drawings, not the page |
+| S-10 | Light and dark on the GitHub Pages | Open https://lionellam.github.io/hercules/ and choose **Dark** with the switch at the top right. Open each card, reload one page, then choose **Light** on any page and go back to the home page. On Application Screens, use the **App theme** switch | Every page has the same **Light / Dark** switch at the top right, on the row with **← Hercules home** (alone on the home page). The first time, it matches the device's setting. Dark stays on as you move between pages and after the reload; choosing Light on any page carries to the others. **App theme** changes only the drawings, not the page |
 | S-11 | Documents-only push | After the next push that changes only documents (nothing under `web/`), including one more than 10 commits after the last app change, look at the commit's Vercel check on GitHub, then Settings → the bottom | Vercel reports the build as skipped (ignored build step), not deployed. Settings still shows the same version, short code and "Last updated" as before the push |
 | S-12 | White screenshot view on Application Screens | On a computer, open https://lionellam.github.io/hercules/screens.html, hover over a drawing and click the expand button at its top right. Wait 2 seconds without moving the mouse, then move it; press → and ←, then Esc. Set **App theme** to Dark and open one again | The phone opens alone on a pure white background, as large as the window allows, with no caption or shadow. After 2 seconds the ×, the arrows, the screen number and the pointer fade out, and come back when the mouse moves. → and ← step to the next and previous screens, each the same size as the last; Esc closes, back where you were. With App theme Dark, the phone is dark on white |
 | S-13 | App icon on the phone | After a release that changes the icon: remove Hercules from the phone's home screen and add it again, as in N-01 (a phone keeps the icon Hercules was added with) | The home screen shows the ship icon; signing out shows the ship picture on the sign-in screen |
 | S-14 | White screenshot view on a phone **[Phone]** | On a phone, open Application Screens and tap a drawing's expand button; use the arrows; close it | The expand button shows without hovering; the drawing opens alone on white, with the arrows below it, not over it, and they step through the screens |
+| S-15 | Controls stay in view on Application Screens | Open https://lionellam.github.io/hercules/screens.html in a wide window and scroll to the bottom; click a section under **Contents**. Then make the window phone width, scroll down, change **Theme** and **Captions**, and pick a section from **Jump to a section** | In the wide window a sidebar with the **App theme** and **Captions** switches and the section names stays in view, and marks the section being read. At phone width the two switches and the menu stay at the top, without covering a section's heading after a jump. Nothing is cut off |
 
 The test expense from S-03 stays in the database as a deleted record. That's harmless, but it can be removed by Lionel if wanted.
 
