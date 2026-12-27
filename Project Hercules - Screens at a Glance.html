@@ -183,6 +183,11 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 .m .pace.warn .wm { display: grid; place-items: center; width: 11px; height: 11px; border-radius: 50%; background: var(--m-warn-text); flex-shrink: 0; }
 .m .pace.warn .wm span { color: var(--m-bg); font-size: 7.5px; font-weight: 800; line-height: 1; }
 .m .pace.warn b { color: var(--m-warn-text); }
+/* The red "!" before Over budget, and a "!" that stays with the first line when the words wrap */
+.m .pace.bad { display: flex; align-items: center; gap: 4px; }
+.m .pace.bad .wm { display: grid; place-items: center; width: 11px; height: 11px; border-radius: 50%; background: var(--m-bad); flex-shrink: 0; }
+.m .pace.bad .wm span { color: var(--m-bg); font-size: 7.5px; font-weight: 800; line-height: 1; }
+.m .pace.warn .wm { align-self: flex-start; margin-top: 1px; }
 .m .seg { display: flex; background: var(--m-soft); border-radius: 10px; padding: 3px; margin-top: 12px; }
 .m .seg span { flex: 1; text-align: center; padding: 6px 0; border-radius: 8px; font-size: 12px; color: var(--m-muted); }
 .m .seg span.on { background: var(--m-bg); color: var(--m-text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -599,6 +604,8 @@ body .m.bm[data-preview-theme="metal-dark"] {
   --bm-engrave: 0 1px 0 #0009;
   color: var(--m-text); color-scheme: dark;
 }
+.m.bm[data-preview-theme="metal-dark"] .tabs { border-top-color: #1c1e21; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.m.bm[data-preview-theme="metal-dark"] .top { border-bottom-color: #1c1e21; }
 .m.bm[data-preview-theme="metal-dark"] .top h5 {
   background: linear-gradient(180deg, #ffffff 0%, #c3c8ce 100%); background-clip: text; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
 .m.bm[data-preview-theme="metal-dark"] .input { background: #282a2d; }
@@ -890,6 +897,25 @@ body .m.bm[data-preview-theme="metal-dark"] .mx { color: var(--bm-steel-ink); bo
 .m.bm.theme-preview .ba { box-shadow: inset 0 1px 0 var(--bm-rim), 0 8px 24px rgba(0,0,0,.3); }
 body .m.bm[data-preview-theme="metal-dark"] .ba { border-color: #1c1e21; }
 body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
+/* Each theme's own pace marker */
+.m.gl.theme-preview .tick { top: -2px; height: 15px; background: #444; box-shadow: 0 0 0 1.5px #fff; }
+.m.gl.theme-preview .cat.open .tick { box-shadow: 0 0 0 1.5px #f3f7fd; }
+.m.gs.theme-preview .tick, .m.gs.theme-preview .cat.open .tick { top: -3px; width: 3px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+.m.mo.theme-preview .tick, .m.mo.theme-preview .cat.open .tick { border-radius: 0; box-shadow: 0 0 0 1.5px var(--m-bg); }
+.m.cd.theme-preview .tick, .m.cd.theme-preview .cat.open .tick { top: -3px; height: 18px; border-radius: 0; background: var(--d-ink); box-shadow: none; }
+.m.bm.theme-preview .tick, .m.bm.theme-preview .cat.open .tick { box-sizing: border-box; top: -4px; width: 4px; height: 16px; border-radius: 2px; transform: translateX(-2px); background: linear-gradient(90deg,#f4f5f7,#9ea3aa); border: 1px solid #50555c; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.m.bm.theme-preview[data-preview-theme="metal-dark"] .tick, .m.bm.theme-preview[data-preview-theme="metal-dark"] .cat.open .tick { background: linear-gradient(90deg,#e4e6e9,#8a8f97); border-color: #0d0e10; }
+/* The large category card (9.7) has the surface of each theme's sheets */
+.m.gl.theme-preview .xcard { background: linear-gradient(180deg,#fdfdfd,#f0f0f0); border: 1px solid #b5b5b5; box-shadow: 0 8px 28px rgba(0,0,0,.28), inset 0 1px 0 #fff; }
+.m.gs.theme-preview .xcard { background: var(--gs-strong); border: 1px solid var(--gs-edge); border-radius: 30px; box-shadow: var(--gs-hi), 0 8px 24px rgba(30,40,70,.18); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+.m.mo.theme-preview .xcard { background: var(--m-bg); border: 1px solid var(--m-text); box-shadow: none; }
+.m.cd.theme-preview .xcard { background: var(--d-face); border: 0; border-radius: 0; padding: 3px 3px 10px; box-shadow: var(--cd-window), 0 -2px 0 rgba(0,0,0,.25); }
+.m.cd.theme-preview .xcard .xhead { padding: 3px 3px 3px 8px; color: #fff; background: linear-gradient(90deg,#000080,#1084d0); }
+.m.cd.theme-preview[data-preview-theme="redmond-dark"] .xcard .xhead { background: #800080; }
+.m.cd.theme-preview .xcard .xhead h6 { color: #fff; }
+.m.cd.theme-preview .xcard > :not(.xhead) { padding-left: 8px; padding-right: 8px; }
+.m.bm.theme-preview .xcard { background: var(--bm-grain), var(--bm-sheet); background-blend-mode: soft-light, soft-light, normal; border: 1px solid var(--bm-edge); box-shadow: inset 0 1px 0 var(--bm-rim), 0 12px 32px rgba(0,0,0,.35); }
+.m.bm.theme-preview[data-preview-theme="metal-dark"] .xcard { border-color: #1c1e21; }
 </style>
 <script>
 /* Apply a remembered light or dark choice before the page is drawn; with none, the device's setting applies */
@@ -1462,7 +1488,7 @@ body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
         </div>
         <div class="body">
           <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div></div>
-          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>128.00</strong> <span class="of">of 100.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace bad"><b>Over budget by $28.00</b></div></div>
+          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>128.00</strong> <span class="of">of 100.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace bad"><span class="wm"><span>!</span></span><b>Over budget by $28.00</b></div></div>
           <div class="cat"><div class="cat-top"><span>Transport<span class="n">3</span></span><span><strong>30.00</strong> <span class="of">of 150.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill" style="width:20%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace"><b>On pace</b> · $120.00 left, about $5.22/day</div></div>
           <div class="h" style="margin-top:20px">SHARE OF SPEND</div>
           <div class="m-pie"><svg viewBox="0 0 100 100" role="img" aria-label="Share of spend pie chart"><path d="M50 50 L50.00 0.00 A50 50 0 1 1 13.97 84.67 Z" fill="var(--m-pie-1)"/><path d="M50 50 L13.97 84.67 A50 50 0 0 1 6.04 26.18 Z" fill="var(--m-pie-2)"/><path d="M50 50 L6.04 26.18 A50 50 0 0 1 19.35 10.49 Z" fill="var(--m-pie-3)"/><path d="M50 50 L19.35 10.49 A50 50 0 0 1 30.20 4.09 Z" fill="var(--m-pie-4)"/><path d="M50 50 L30.20 4.09 A50 50 0 0 1 38.27 1.40 Z" fill="var(--m-pie-5)"/><path d="M50 50 L38.27 1.40 A50 50 0 0 1 50.00 0.00 Z" fill="var(--m-pie-rest)"/></svg><ul><li><span class="sw" style="background:var(--m-pie-1)"></span><span class="nm">Rent</span><span class="pct">63%</span></li><li><span class="sw" style="background:var(--m-pie-2)"></span><span class="nm">Shopping</span><span class="pct">20%</span></li><li><span class="sw" style="background:var(--m-pie-3)"></span><span class="nm">Food &amp; Dining</span><span class="pct">7%</span></li><li><span class="sw" style="background:var(--m-pie-4)"></span><span class="nm">Entertainment</span><span class="pct">4%</span></li><li><span class="sw" style="background:var(--m-pie-5)"></span><span class="nm">Utilities</span><span class="pct">3%</span></li><li><span class="sw" style="background:var(--m-pie-rest)"></span><span class="nm">Everything else (3)</span><span class="pct">4%</span></li></ul></div>
@@ -1568,7 +1594,7 @@ body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
         </div>
         <div class="body">
           <div class="cat"><div class="cat-top"><span>Food &amp; Dining<span class="n">7</span></span><span><strong>210.00</strong> <span class="of">of 500.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill warn" style="width:42%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace warn"><span class="wm"><span>!</span></span><span><b>$93.33 over pace</b> · $290.00 left, about $12.61/day</span></div></div>
-          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>128.00</strong> <span class="of">of 100.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace bad"><b>Over budget by $28.00</b></div></div>
+          <div class="cat"><div class="cat-top"><span>Entertainment<span class="n">2</span></span><span><strong>128.00</strong> <span class="of">of 100.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill over" style="width:100%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace bad"><span class="wm"><span>!</span></span><b>Over budget by $28.00</b></div></div>
           <div class="cat"><div class="cat-top"><span>Transport<span class="n">3</span></span><span><strong>30.00</strong> <span class="of">of 150.00</span><svg class="chev"><use href="#i-chev"/></svg></span></div><div class="meter"><div class="track"><div class="fill" style="width:20%"></div></div><div class="tick" style="left:23.3%"></div></div><div class="pace"><b>On pace</b> · $120.00 left, about $5.22/day</div></div>
           <div class="h" style="margin-top:20px">SHARE OF SPEND</div>
           <div class="m-pie"><svg viewBox="0 0 100 100" role="img" aria-label="Share of spend pie chart"><path d="M50 50 L50.00 0.00 A50 50 0 1 1 13.97 84.67 Z" fill="var(--m-pie-1)"/><path d="M50 50 L13.97 84.67 A50 50 0 0 1 6.04 26.18 Z" fill="var(--m-pie-2)"/><path d="M50 50 L6.04 26.18 A50 50 0 0 1 19.35 10.49 Z" fill="var(--m-pie-3)"/><path d="M50 50 L19.35 10.49 A50 50 0 0 1 30.20 4.09 Z" fill="var(--m-pie-4)"/><path d="M50 50 L30.20 4.09 A50 50 0 0 1 38.27 1.40 Z" fill="var(--m-pie-5)"/><path d="M50 50 L38.27 1.40 A50 50 0 0 1 50.00 0.00 Z" fill="var(--m-pie-rest)"/></svg><ul><li><span class="sw" style="background:var(--m-pie-1)"></span><span class="nm">Rent</span><span class="pct">63%</span></li><li><span class="sw" style="background:var(--m-pie-2)"></span><span class="nm">Shopping</span><span class="pct">20%</span></li><li><span class="sw" style="background:var(--m-pie-3)"></span><span class="nm">Food &amp; Dining</span><span class="pct">7%</span></li><li><span class="sw" style="background:var(--m-pie-4)"></span><span class="nm">Entertainment</span><span class="pct">4%</span></li><li><span class="sw" style="background:var(--m-pie-5)"></span><span class="nm">Utilities</span><span class="pct">3%</span></li><li><span class="sw" style="background:var(--m-pie-rest)"></span><span class="nm">Everything else (3)</span><span class="pct">4%</span></li></ul></div>

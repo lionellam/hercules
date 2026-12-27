@@ -5935,3 +5935,22 @@ Last updated: 27 December 2026
 - **Fixed:** the same effect now comes from the page's own rules, so the card moves as one and the themes' top and tab bars apply. Mono's table lettering is a little smaller, as its columns ran into each other. The user guide's copy of 5.5 is updated the same way.
 - **Lesson:** don't style one drawing by hand; the themes have to be able to restyle it.
 - **Tested:** 5.5 in all ten looks; all ten looks at 1440 and 375 pixels with every regular phone 613 pixels tall and no sideways scrolling. The guide's copy looks as before. Safari and real devices were not checked. No app account or data was used.
+
+## 27 December 2026 — Application Screens: Brushed Metal Dark's tab bar edge
+
+- **Reported by the owner:** a light stripe along the top of the tab bar in Brushed Metal Dark.
+- **Cause:** the dark drawing kept Light's bright highlight (white at 80%) and a paler edge line. **Fixed:** it now has the app's values, a near-black line with white at 18%. Light was checked and already matched.
+- **Also fixed:** the line under the top panel in the dark drawing was pale for the same reason. I had first said it matched, after comparing only its shadow.
+- **Tested:** the tab bar's edge read from the page in both Brushed Metal looks and seen in Dark. Safari and real devices were not checked.
+
+## 27 December 2026 — Application Screens: budget marks and pace markers
+
+- **Reported by the owner:** the **Over budget** line had no red "!", and the pace markers didn't look like the app's in Brushed Metal.
+- **Fixed:** the red "!" is on the three lines that needed it (two on Application Screens, one in the user guide), and the "!" now stays beside the first line when the words wrap. Each theme's drawings now use that theme's pace marker, such as Brushed Metal's steel pin.
+- **Tested:** all ten looks at 1440 and 375 pixels. Safari and real devices were not checked. No app account or data was used.
+
+## 27 December 2026 — Application Screens: the large category card (9.7) in the themes
+
+- **Reported by the owner:** the large card had no brushed texture in Brushed Metal.
+- **Cause:** none of the themes' sheet surfaces had been applied to it. **Fixed:** 9.7's card now has each theme's sheet look, such as Brushed Metal's grain, Glass's frosted panel and Redmond's title bar.
+- **Tested:** 9.7 seen in all ten looks. Safari and real devices were not checked.
