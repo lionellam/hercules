@@ -6053,3 +6053,4 @@ Last updated: 28 December 2026
 - **Trade-off:** a shared word now always fills in a shop, which may be the wrong one, so the merchant is worth checking.
 - **Tested:** 66 app tests, type check, lint (one known warning) and build. On the demo account on the local app, through the parse request: a shared word, a word of one branch, and part of a word. Not tested: a real phone.
 - **Cleaned up:** the three test expenses deleted, demo access removed, signed out, the server and test database stopped.
+- **Confirmed (28 December 2026):** after the deploy, the owner checked on their phone that version 1.35.2 works.
