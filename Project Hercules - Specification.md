@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.100 · Draft
+Version 1.101 · Draft
 Last Reviewed: 28 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -210,6 +210,7 @@ Produced with AI Assistance (Claude Code)
 | 1.98 | 2026-12-28 | Lionel Lam | Step 1: Go parses on a phone even when the keyboard's own Shift is on (1.33.5) |
 | 1.99 | 2026-12-28 | Lionel Lam | Section 4.17: the app fetches its data again when you come back to it; Section 4.5: the CSV file is prepared afresh then (1.34.0) |
 | 1.100 | 2026-12-28 | Lionel Lam | New experimental Parse Without AI: Section 4.7, with steps 2 and 3 and Section 6 (1.35.0) |
+| 1.101 | 2026-12-28 | Lionel Lam | Section 4.7: Parse Without AI also matches a saved merchant by part of its name (1.35.1) |
 
 ---
 
@@ -446,7 +447,7 @@ A page for trying out features that are built and deployed but not yet switched 
     - **Amount:** the money figure. Figures that are times ("7.30pm"), dates, counts of items ("2 coffees"), sizes ("500ml") or discounts ("$5 off") are ignored. Several prices are added up; prices in different currencies leave the amount blank. "12,50" is read as 12.50, and "1,480" as 1480. With no amount found, it is left blank to fill in.
     - **Currency:** a code, name or symbol that means one currency ("usd", "baht", "€"); "$" as in Section 4.6; otherwise the default currency.
     - **Date:** "today", "yesterday", "last night", "3 days ago", "last Friday" or "on Saturday" (the last such day before today), "3 Dec", "14/11" (day first). With no year typed, a date that would be in the future is taken as last year's. Otherwise today.
-    - **Merchant:** a merchant already on your saved expenses, named in full in the note (capitals, spaces and apostrophes don't matter; the longest name wins). Otherwise the capitalised name, or the name, after "at". Otherwise blank.
+    - **Merchant:** a merchant already on your saved expenses, named in full in the note (capitals, spaces and apostrophes don't matter; the longest name wins). Failing that, a saved merchant named in part, by whole words of its name ("ntuc" for "NTUC FairPrice"): the word has at least three letters, isn't an everyday or ordinary word such as "coffee" or "dad", and belongs to only one saved merchant; words pointing to two merchants match neither, and when the note has a name after "at", only that name is matched this way. Otherwise the capitalised name, or the name, after "at". Otherwise blank.
     - **Category:** for a merchant you have saved, the category you have used most for it (in a tie, the one used most recently), if it is still active. Otherwise everyday words, such as "lunch" or "taxi", tied to the starting categories; a category you have renamed or added is matched by its own name in the note. If nothing matches, or words point to two categories, "Other".
     - **Remarks:** left blank; the review card shows the note.
   - **Loading Screen** ("Show the app loading screen while the app starts. while the app starts."): when on, opening the app shows a screen with the ship picture and "Hercules" until the Log screen is ready (Section 4.10). Unlike the other switches, it takes effect the next time the app is opened or reloaded, since the app has already started when it's switched on.

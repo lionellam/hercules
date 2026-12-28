@@ -6,6 +6,18 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.35.1 — 28 December 2026
+
+**Changed**
+
+- **Parse Without AI** now recognises a saved shop from part of its name, such as "ntuc" for NTUC FairPrice, when the word points to one shop only.
+
+**Fixed**
+
+- With **Parse Without AI** on, a note with a date straight after "at", such as "lunch at yesterday 5", no longer makes Parse fail.
+
+---
+
 ## 1.35.0 — 28 December 2026
 
 **New**

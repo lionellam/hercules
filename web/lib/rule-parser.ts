@@ -36,6 +36,28 @@ function findSaved(text: string, saved: SavedMerchant[]) {
   return null;
 }
 
+// Words too ordinary to stand for a shop on their own: "coffee" doesn't mean The Coffee Bean
+const ORDINARY = new Set(
+  ("the and for with from at last this next new old ago day days week month today tonight yesterday night morning " +
+    "paid cost bill fee shop store stall mart house home work office family express centre center corner " +
+    "mum mom dad kids parents friends colleagues storage singapore").split(" "),
+);
+
+const wordsOf = (s: string) => s.toLowerCase().replace(/['’]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+// A saved merchant named only in part, by whole words of its name ("ntuc" for "NTUC FairPrice"). The word has at least three
+// letters, isn't an ordinary one, and belongs to just one saved merchant. Words pointing to two merchants give neither
+function findByWord(text: string, saved: SavedMerchant[], categories: string[]) {
+  const typed = wordsOf(text).filter((w) => (w.match(/\p{L}/gu)?.length ?? 0) >= 3 && !ORDINARY.has(w) && !isEveryday(w, categories));
+  const names = saved.map((merchant) => ({ merchant, words: new Set(wordsOf(merchant.name)) }));
+  const found = new Set<SavedMerchant>();
+  for (const word of typed) {
+    const having = names.filter((n) => n.words.has(word));
+    if (having.length === 1) found.add(having[0].merchant);
+  }
+  return found.size === 1 ? [...found][0] : null;
+}
+
 // ---- Dates ----
 
 const MONTH = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
@@ -163,7 +185,7 @@ const NAME_ENDS = /^(?:for|with|and|on|last|this|yesterday|today|tonight|ago|fro
 
 // The name after "at": its capitalised words, or else the word or two typed there, given capitals
 function nameAfterAt(rest: string) {
-  const after = rest.match(/(?:^|\s)(?:at|@)\s+([^|,.;:!?()$\d]+)/i)?.[1]?.trim().split(/\s+/) ?? [];
+  const after = rest.match(/(?:^|\s)(?:at|@)\s+([^|,.;:!?()$\d]+)/i)?.[1]?.split(/\s+/).filter(Boolean) ?? [];
   if (!after.length || NOT_A_NAME.test(after[0])) return null;
   const capitalised = /^\p{Lu}/u.test(after[0]);
   const words: string[] = [];
@@ -192,12 +214,21 @@ const WORDS: Record<string, string> = {
   Travel: "flights?|hotel|airbnb|hostel|visa fee|travel insurance",
 };
 
+// Plurals too: "2 coffees"
+const hasWord = (text: string, words: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?:e?s)?(?![\\p{L}\\p{N}])`, "iu").test(text);
+
+// Names among the everyday words: each can still stand for a saved merchant, as "ntuc" does for "NTUC FairPrice"
+const BRANDS = new Set("ntuc fairprice sheng siong gojek netflix spotify ikea lazada shopee amazon".split(" "));
+
+// An everyday word for a category, or a word of a category's name
+const isEveryday = (word: string, categories: string[]) =>
+  !BRANDS.has(word) && (Object.values(WORDS).some((words) => hasWord(word, words)) || categories.some((c) => wordsOf(c).includes(word)));
+
 function categoryByWords(text: string, categories: string[]) {
   const found = categories.filter((category) => {
     if (category === "Other") return false;
     const words = [escape(category.toLowerCase()), ...(WORDS[category] ? [WORDS[category]] : [])].join("|");
-    // Plurals too: "2 coffees"
-    return new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?:e?s)?(?![\\p{L}\\p{N}])`, "iu").test(text);
+    return hasWord(text, words);
   });
   // Words for two categories: it could be either, so neither
   return found.length === 1 ? found[0] : "Other";
@@ -210,7 +241,10 @@ export function parseByRules(text: string, categories: string[], today: string, 
   // A saved name can hold figures ("7-Eleven"), so it is set aside before looking for dates and money
   const { date, rest } = readDate(known ? text.replace(known.typed, " | ") : text, today);
   const { amount, currency } = readMoney(rest, defaultCurrency);
-  const merchant = known?.merchant.name ?? nameAfterAt(rest);
-  const usual = known && categories.includes(known.merchant.category) ? known.merchant.category : null;
+  const afterAt = nameAfterAt(rest);
+  // With no saved name in full, part of one will do. A note that says "at" somewhere is matched on that name alone
+  const shop = known?.merchant ?? findByWord(afterAt ?? rest, saved, categories);
+  const merchant = shop?.name ?? afterAt;
+  const usual = shop && categories.includes(shop.category) ? shop.category : null;
   return { amount, currency, category: usual ?? categoryByWords(text, categories), merchant, date, remarks: null };
 }

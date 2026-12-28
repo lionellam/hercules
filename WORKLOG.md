@@ -6034,3 +6034,13 @@ Last updated: 28 December 2026
 - **Changed after approval:** the mockup's and Test Plan's "nothing to go on" example is now `haircut 18`, because "panadol" is one of the everyday words for Health & Medical. Plurals ("2 coffees") were added to the word matching.
 - **Cleaned up:** the test expenses and the parse record deleted, demo access removed, signed out, the server and test database stopped. Older soft-deleted test rows in the local database were left alone.
 - **Confirmed (28 December 2026):** after the deploy, the owner checked on their phone that Parse Without AI works on version 1.35.0.
+
+## 28 December 2026 — 1.35.1: Parse Without AI matches part of a saved name
+
+- **Asked by the owner:** whether a saved shop could be matched by part of its name. Any run of letters was set aside as guessing too much; the owner chose **whole words**.
+- **Done:** a saved merchant also matches by a word of its name (three letters or more, not an everyday or ordinary word) that belongs to it alone. With "at" in the note, only the name after it is matched this way.
+- **A fault found in 1.35.0:** testing showed that a date straight after "at" ("lunch at yesterday 5") made Parse fail with the switch on. 1.35.0's tests had no such note. Fixed, with a test.
+- **Accuracy**, with ten shops saved beforehand: 19 of 25 Mac-trial notes fully right (11 with none saved), 35 of the 40. A trap it showed: "cloud storage" picked **Cold Storage**; "storage" is now treated as an ordinary word. Other wrong matches of this kind remain possible, so the merchant is worth checking.
+- **Switch off:** only the rules file changed in the app's code, and it runs only with the switch on.
+- **Tested:** 66 app tests, type check, lint (one known warning) and build. On the demo account on the local app, through the parse request: a shop named in part, a part of a word, and a date after "at". Not tested: a real phone.
+- **Cleaned up:** the test expense deleted, demo access removed, signed out, the server and test database stopped.
