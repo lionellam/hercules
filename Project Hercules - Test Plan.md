@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.90 · Draft
+Version 2.91 · Draft
 Last Reviewed: 28 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -201,6 +201,7 @@ Produced with AI Assistance (Claude Code)
 | 2.88 | 2026-12-28 | Lionel Lam | New O-08 and O-09: changes from another device show on coming back; O-04 opens the edit card before deleting (1.34.0) |
 | 2.89 | 2026-12-28 | Lionel Lam | New section Z: Parse Without AI (1.35.0) |
 | 2.90 | 2026-12-28 | Lionel Lam | New Z-12 and Z-13: part of a saved name, and a date after "at" (1.35.1) |
+| 2.91 | 2026-12-28 | Lionel Lam | New Z-14: several saved names sharing a word (1.35.2) |
 
 ---
 
@@ -872,6 +873,7 @@ On the demo account, with the starting categories, **Parse Without AI** switched
 | Z-11 | Switched off | Switch **Parse Without AI** off and parse `lunch at Ya Kun for $4.50` | Parse reads the note with AI, as in Section B |
 | Z-12 | Part of a saved name | Save a `[TEST]` expense for merchant `Zebra Grocer`, then parse `zebra 12` and `zeb 12` | Merchant **Zebra Grocer** with its category; then merchant blank |
 | Z-13 | A date after "at" | Parse `lunch at yesterday 5` | The review card opens with yesterday's date and a blank merchant |
+| Z-14 | Shared word | Save two `[TEST]` expenses for `Zebra Grocer` and one for `Zebra Grocer Finest`, then parse `zebra 12` and `finest 12` | Merchant **Zebra Grocer**, the one used most; then **Zebra Grocer Finest** |
 
 ## 6. After Every Deploy (Live App)
 

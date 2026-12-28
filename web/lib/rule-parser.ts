@@ -3,7 +3,7 @@
 import { CURRENCIES, resolveCurrency } from "./currencies";
 import { isRealDate, shiftDays } from "./dates";
 
-// A merchant on the person's saved expenses, with the category used most for it
+// A merchant on the person's saved expenses, with the category used most for it. Lists of them are most used first
 export type SavedMerchant = { name: string; category: string };
 
 export type RuleExpense = {
@@ -46,16 +46,18 @@ const ORDINARY = new Set(
 const wordsOf = (s: string) => s.toLowerCase().replace(/['’]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 // A saved merchant named only in part, by whole words of its name ("ntuc" for "NTUC FairPrice"). The word has at least three
-// letters, isn't an ordinary one, and belongs to just one saved merchant. Words pointing to two merchants give neither
+// letters and isn't an ordinary one. Of the merchants sharing the words, the one with most of them wins, then the one used
+// most: `saved` comes in that order
 function findByWord(text: string, saved: SavedMerchant[], categories: string[]) {
-  const typed = wordsOf(text).filter((w) => (w.match(/\p{L}/gu)?.length ?? 0) >= 3 && !ORDINARY.has(w) && !isEveryday(w, categories));
-  const names = saved.map((merchant) => ({ merchant, words: new Set(wordsOf(merchant.name)) }));
-  const found = new Set<SavedMerchant>();
-  for (const word of typed) {
-    const having = names.filter((n) => n.words.has(word));
-    if (having.length === 1) found.add(having[0].merchant);
+  const typed = [...new Set(wordsOf(text))].filter((w) => (w.match(/\p{L}/gu)?.length ?? 0) >= 3 && !ORDINARY.has(w) && !isEveryday(w, categories));
+  let best: SavedMerchant | null = null;
+  let most = 0;
+  for (const merchant of saved) {
+    const words = new Set(wordsOf(merchant.name));
+    const shared = typed.filter((w) => words.has(w)).length;
+    if (shared > most) [best, most] = [merchant, shared];
   }
-  return found.size === 1 ? [...found][0] : null;
+  return best;
 }
 
 // ---- Dates ----

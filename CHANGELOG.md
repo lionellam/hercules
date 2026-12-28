@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.35.2 — 28 December 2026
+
+**Changed**
+
+- **Parse Without AI:** when several saved shops share a word, such as "ntuc" in NTUC FairPrice and NTUC FairPrice Finest, it now picks the one you've used most. Before, it left the merchant blank.
+
+---
+
 ## 1.35.1 — 28 December 2026
 
 **Changed**

@@ -6044,3 +6044,12 @@ Last updated: 28 December 2026
 - **Switch off:** only the rules file changed in the app's code, and it runs only with the switch on.
 - **Tested:** 66 app tests, type check, lint (one known warning) and build. On the demo account on the local app, through the parse request: a shop named in part, a part of a word, and a date after "at". Not tested: a real phone.
 - **Cleaned up:** the test expense deleted, demo access removed, signed out, the server and test database stopped.
+
+## 28 December 2026 — 1.35.2: the most used shop wins
+
+- **Asked by the owner:** on 1.35.1, "ntuc" did not find NTUC FairPrice, because other saved names such as NTUC FairPrice Finest share the word, and the rule then picked none.
+- **Options:** A, the shared base name; B, the one used most. The owner chose **B**.
+- **Done:** of the saved merchants sharing the typed words, the one with most of them wins, then the one on most expenses, then the latest used. A word of its own ("finest") still finds that branch. The merchant query now returns the most used first.
+- **Trade-off:** a shared word now always fills in a shop, which may be the wrong one, so the merchant is worth checking.
+- **Tested:** 66 app tests, type check, lint (one known warning) and build. On the demo account on the local app, through the parse request: a shared word, a word of one branch, and part of a word. Not tested: a real phone.
+- **Cleaned up:** the three test expenses deleted, demo access removed, signed out, the server and test database stopped.

@@ -131,19 +131,24 @@ export async function monthMerchants(userId: string, month: string) {
 }
 
 // Experiment: parse-without-ai. Each merchant on the person's expenses with the category used most for it (in a tie, the
-// one used most recently), counting names that differ only in capitals or spaces as one (Architecture decision 74)
+// one used most recently), counting names that differ only in capitals or spaces as one. The merchants used most come first,
+// then the latest used (Architecture decision 74)
 export function savedMerchants(userId: string) {
   return query<{ name: string; category: string }>(
-    `SELECT DISTINCT ON (key) name, category
+    `SELECT name, category FROM (
+     SELECT DISTINCT ON (key) name, category, total, latest, newest
      FROM (
        SELECT lower(regexp_replace(btrim(e.merchant), '\\s+', ' ', 'g')) AS key,
               mode() WITHIN GROUP (ORDER BY regexp_replace(btrim(e.merchant), '\\s+', ' ', 'g')) AS name,
-              c.name AS category, COUNT(*) AS uses, MAX(e.date) AS latest, MAX(e.id) AS newest
+              c.name AS category, COUNT(*) AS uses, MAX(e.date) AS latest, MAX(e.id) AS newest,
+              SUM(COUNT(*)) OVER (PARTITION BY lower(regexp_replace(btrim(e.merchant), '\\s+', ' ', 'g'))) AS total
        FROM expenses e JOIN categories c ON c.id = e.category_id
        WHERE e.user_id = $1 AND e.deleted_at IS NULL AND btrim(COALESCE(e.merchant, '')) <> ''
        GROUP BY 1, c.name
      ) used
-     ORDER BY key, uses DESC, latest DESC, newest DESC`,
+     ORDER BY key, uses DESC, latest DESC, newest DESC
+     ) merchants
+     ORDER BY total DESC, latest DESC, newest DESC`,
     [userId],
   );
 }

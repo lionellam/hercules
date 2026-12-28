@@ -58,20 +58,21 @@ test("merchant: a saved one named in full, whatever its capitals and spacing", (
   assert.equal(read("kopiyakun 2", saved).merchant, null);
 });
 
-test("merchant: part of a saved name, by whole words that point to one merchant only", () => {
-  const saved = ["NTUC FairPrice", "Toast Box", "Toast Junction", "The Coffee Bean", "Popular Bookshop", "Dad's Corner"].map((name) => ({
+test("merchant: part of a saved name, by whole words", () => {
+  // Most used first, as the app lists them
+  const saved = ["NTUC FairPrice", "NTUC FairPrice Finest", "Song Fa", "Song Kee", "The Coffee Bean", "Popular Bookshop", "Dad's Corner"].map((name) => ({
     name,
-    category: name === "NTUC FairPrice" ? "Groceries" : "Food & Dining",
+    category: name.startsWith("NTUC") ? "Groceries" : "Food & Dining",
   }));
   assert.equal(read("ntuc 54.30", saved).merchant, "NTUC FairPrice");
   assert.equal(read("ntuc 54.30", saved).category, "Groceries");
-  assert.equal(read("fairprice 12", saved).merchant, "NTUC FairPrice");
-  assert.equal(read("junction 6", saved).merchant, "Toast Junction");
-  assert.equal(read("toast 4", saved).merchant, null); // two merchants have it
+  assert.equal(read("finest 12", saved).merchant, "NTUC FairPrice Finest");
+  assert.equal(read("fairprice finest 12", saved).merchant, "NTUC FairPrice Finest"); // more of its words
+  assert.equal(read("song 4", saved).merchant, "Song Fa"); // the one used most
+  assert.equal(read("kee 6", saved).merchant, "Song Kee");
   assert.equal(read("coffee 5", saved).merchant, null); // an everyday word
   assert.equal(read("gift for dad 60", saved).merchant, null); // an ordinary word
   assert.equal(read("fair 9", saved).merchant, null); // part of a word
-  assert.equal(read("junction and popular 30", saved).merchant, null); // two merchants named
   assert.equal(read("lunch at Maxwell with popular mates 12", saved).merchant, "Maxwell");
   assert.equal(read("books at popular 23", saved).merchant, "Popular Bookshop");
 });
