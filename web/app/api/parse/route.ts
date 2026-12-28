@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/session";
-import { claimParse, getCategories, monthMerchants, realDate, DAILY_PARSE_LIMIT } from "@/lib/expenses";
+import { claimParse, getCategories, monthMerchants, realDate, savedMerchants, DAILY_PARSE_LIMIT } from "@/lib/expenses";
 import { parseExpense, ParseError } from "@/lib/parser";
+import { parseByRules } from "@/lib/rule-parser"; // Experiment: parse-without-ai
 import { stopwatch } from "@/lib/timing";
 
 const body = z.object({
@@ -11,6 +12,8 @@ const body = z.object({
   knownMerchants: z.boolean().optional(),
   // Experiment: steadier-parsing. Sent by the device when Steadier Parsing is switched on there (Architecture decision 70)
   steadier: z.boolean().optional(),
+  // Experiment: parse-without-ai. Sent by the device when Parse Without AI is switched on there (Architecture decision 74)
+  withoutAi: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -21,6 +24,17 @@ export async function POST(req: Request) {
 
   const input = body.safeParse(await req.json().catch(() => null));
   if (!input.success) return Response.json({ error: "Please enter an expense." }, { status: 400 });
+
+  // Experiment: parse-without-ai. The app's own rules read the note: nothing goes to a language model, and the limit on
+  // parses, which is there for the model's cost, isn't counted
+  if (input.data.withoutAi) {
+    const [categories, saved] = await Promise.all([getCategories(user.id), savedMerchants(user.id)]);
+    timer.lap("merchants");
+    const parsed = parseByRules(input.data.text, categories.map((c) => c.name), input.data.today, user.default_currency, saved);
+    const category = categories.find((c) => c.name === parsed.category) ?? categories.find((c) => c.name === "Other");
+    timer.lap("rules");
+    return Response.json({ ...parsed, category_id: category?.id ?? null }, { headers: { "Server-Timing": timer.header() } });
+  }
 
   const allowed = await claimParse(user.id);
   timer.lap("limit");

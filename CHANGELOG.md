@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.35.0 — 28 December 2026
+
+**New**
+
+- **Parse Without AI** (Experimental features): **Parse** reads your note with the app's own rules, and nothing is sent to AI. It's less clever than AI, so check the details before saving. It learns a merchant's category from your saved expenses; what it can't tell is left blank or filed under **Other**.
+
+---
+
 ## 1.34.0 — 28 December 2026
 
 **New**

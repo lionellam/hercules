@@ -130,6 +130,24 @@ export async function monthMerchants(userId: string, month: string) {
   return rows.map((r) => r.name);
 }
 
+// Experiment: parse-without-ai. Each merchant on the person's expenses with the category used most for it (in a tie, the
+// one used most recently), counting names that differ only in capitals or spaces as one (Architecture decision 74)
+export function savedMerchants(userId: string) {
+  return query<{ name: string; category: string }>(
+    `SELECT DISTINCT ON (key) name, category
+     FROM (
+       SELECT lower(regexp_replace(btrim(e.merchant), '\\s+', ' ', 'g')) AS key,
+              mode() WITHIN GROUP (ORDER BY regexp_replace(btrim(e.merchant), '\\s+', ' ', 'g')) AS name,
+              c.name AS category, COUNT(*) AS uses, MAX(e.date) AS latest, MAX(e.id) AS newest
+       FROM expenses e JOIN categories c ON c.id = e.category_id
+       WHERE e.user_id = $1 AND e.deleted_at IS NULL AND btrim(COALESCE(e.merchant, '')) <> ''
+       GROUP BY 1, c.name
+     ) used
+     ORDER BY key, uses DESC, latest DESC, newest DESC`,
+    [userId],
+  );
+}
+
 export function listExpenses(userId: string, month: string) {
   const [start, end] = monthRange(month);
   return query<Expense>(

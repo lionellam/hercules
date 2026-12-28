@@ -28,6 +28,12 @@ const FEATURES = [
     name: "Steadier Parsing",
     description: "Improve expense note parsing performance and accuracy.",
   },
+  // Architecture decision 74: Parse reads the note with the app's own rules, not a language model (lib/rule-parser.ts)
+  {
+    id: "parse-without-ai",
+    name: "Parse Without AI",
+    description: "Read notes without AI. Check the details before saving.",
+  },
   // Architecture decision 47: the ship picture while the app starts. Read before the first paint by the script in
   // app/layout.tsx, which uses this id too, so it takes effect the next time the app is opened
   {

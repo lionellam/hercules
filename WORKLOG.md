@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 27 December 2026
+Last updated: 28 December 2026
 ```
 
 ---
@@ -6022,3 +6022,14 @@ Last updated: 27 December 2026
 - **Asked by the owner:** the buttons leading to other pages should open in a new tab.
 - **Done:** both **Read the user guide** buttons, **See the app screens** and **See how an expense is saved**. **See how it works** (same page) and the GitHub text link are unchanged. Draft first, then the published page.
 - **Tested:** in the draft, the four buttons are set to open in a new tab and **See how it works** is not. Clicking on a real device not checked.
+
+## 28 December 2026 — 1.35.0: Parse Without AI (experimental)
+
+- **Asked by the owner:** a way to read expense notes without sending them to AI, for people who choose not to. Offline use is not the aim.
+- **Options and choices:** rules on the device or on the server (server: the saved merchants are there); no category found: require a choice, or "Other" (the owner first chose to require one, then changed to **Other**); switch per device or per account (**per device**); installations with no AI service (**left for later**). External libraries were looked at and set aside by the owner. Design and mockup: `design/parse-without-ai-design.md`, `design/parse-without-ai-mockup.html`.
+- **Done:** new rules in `web/lib/rule-parser.ts`, one new query for saved merchants, a branch in the parse route that returns before the daily limit and the AI, the switch, its tests, the documents, the Expense Flow diagram, and drawing 9.1. The Settings drawings (also copied in the user guide) now read "2 of 13 on".
+- **Accuracy:** 40 new notes written by Claude before the rules, plus the 25 from the Mac trial. First run on the 40: 32 fully right; amount, currency or date wrong in 4; no wrong merchant or category filled in. Two faults it showed (US dollars and ¥ read as the default currency) were fixed, so the 40 are no longer unseen. After fixes: 35 of 40 and 11 of 25 fully right; amount, currency or date wrong in 1 of 65 (target: at most 5 in 100); wrong merchant or category filled in 0 times (target: at most 5 in 100). Most misses are blank merchants for shops not saved yet. **The owner's own notes have not been used.**
+- **Switch off:** with it off the app sent only the note and date, as the code before does; the server's AI steps, the prompt and the review card are unchanged in the diff. One real parse with the switch off worked.
+- **Tested:** 65 app tests, type check, lint (one known warning) and build. On the demo account on the local app: known merchants, unknown notes, dates, currencies, several prices, two categories and no amount through the parse request, and one note on screen at phone width. The server's timings showed no limit or AI step with the switch on. Not tested: a server with no AI key (Z-09), a real phone.
+- **Changed after approval:** the mockup's and Test Plan's "nothing to go on" example is now `haircut 18`, because "panadol" is one of the everyday words for Health & Medical. Plurals ("2 coffees") were added to the word matching.
+- **Cleaned up:** the test expenses and the parse record deleted, demo access removed, signed out, the server and test database stopped. Older soft-deleted test rows in the local database were left alone.
