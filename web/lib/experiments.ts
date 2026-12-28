@@ -28,7 +28,7 @@ const FEATURES = [
     name: "Steadier Parsing",
     description: "Improve expense note parsing performance and accuracy.",
   },
-  // Architecture decision 74: Parse reads the note with the app's own rules, not a language model (lib/rule-parser.ts)
+  // Experiment: parse-without-ai. Architecture decision 74: Parse reads the note with the app's own rules, not a language model (lib/rule-parser.ts)
   {
     id: "parse-without-ai",
     name: "Parse Without AI",
