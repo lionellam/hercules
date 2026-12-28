@@ -5993,3 +5993,4 @@ Last updated: 27 December 2026
 - **Done:** the Log screen's box notes when a Shift key is held. Specification 1.98, Architecture 1.67 (decision 48), Test Plan 2.87 (B-43).
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width, with Parse stubbed: Return flagged as Shift with no Shift key press parsed; with a Shift key held it left the new line; after release, and after leaving the box, it parsed. The last three used simulated key events. Not checked: a real phone or a physical keyboard.
 - **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses or parse calls.
+- **Confirmed (28 December 2026):** after the deploy, the owner checked on their phone that tapping **Go** after pasting a note parses it.
