@@ -140,6 +140,8 @@ export default function LogScreen({
   // The Edit category card, opened from a "Budget not set" line under Today by category (Specification 4.9)
   const [budgeting, setBudgeting] = useState<Category | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  // Whether a Shift key is being held down (see the box's key handling below)
+  const shiftHeld = useRef(false);
   const example = useExampleText();
   const todayKey = localToday();
   const monthRows = useCached<Expense[]>(cache, expensesUrl(todayKey.slice(0, 7)));
@@ -234,8 +236,15 @@ export default function LogScreen({
             onChange={(e) => setText(e.target.value)}
             // Enter parses, as Parse does; Shift + Enter keeps its new line (Specification step 1, Architecture decision 48)
             enterKeyHint="go"
+            // A phone keyboard can switch its own Shift on (after pasted text, say) and report Go as Shift + Enter,
+            // without ever sending a Shift key press. So Shift counts only if its key was pressed
+            onKeyUp={(e) => {
+              if (e.key === "Shift") shiftHeld.current = false;
+            }}
+            onBlur={() => (shiftHeld.current = false)}
             onKeyDown={(e) => {
-              if (e.key !== "Enter" || e.shiftKey) return;
+              if (e.key === "Shift") shiftHeld.current = true;
+              if (e.key !== "Enter" || (e.shiftKey && shiftHeld.current)) return;
               // While an input method is composing a word (Chinese, Japanese…), Enter confirms the word
               if (e.nativeEvent.isComposing || e.keyCode === 229) return;
               e.preventDefault();

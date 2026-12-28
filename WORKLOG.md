@@ -5984,3 +5984,12 @@ Last updated: 27 December 2026
 - **Cause:** the drawings had the app's colours but left out the shine across the top on every button except the plain ones.
 - **Fixed:** the app's Glossy button style now applies to confirmation buttons, the save button, the day card's Close, month arrows, CSV and the chosen tab, with the darker bottom edge and soft shadow.
 - **Tested:** in Glossy each of these kinds has the shine; Classic, Metal and Redmond do not take it; phone heights are unchanged. Checked by eye on the Sign out drawing. Real devices not checked.
+
+## 28 December 2026 — 1.33.5: Go parses a pasted note on a phone
+
+- **Reported by the owner:** after pasting a note on a phone, the keyboard's Enter key started a new line instead of parsing.
+- **Likely cause (not seen on a real phone keyboard):** an iPhone keyboard switches Shift on by itself in places and can then report Go as Shift + Enter, which the app treats as a new line. In the browser, Shift + Enter gives exactly the reported behaviour. The iOS Simulator could not be used, as Xcode is not installed.
+- **Options:** A, count Shift only when its key was pressed; B, always parse on touch devices; C, stop automatic capitals. The owner chose **A**.
+- **Done:** the Log screen's box notes when a Shift key is held. Specification 1.98, Architecture 1.67 (decision 48), Test Plan 2.87 (B-43).
+- **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width, with Parse stubbed: Return flagged as Shift with no Shift key press parsed; with a Shift key held it left the new line; after release, and after leaving the box, it parsed. The last three used simulated key events. Not checked: a real phone or a physical keyboard.
+- **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses or parse calls.

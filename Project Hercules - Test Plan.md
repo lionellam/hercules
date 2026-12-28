@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.86 · Draft
-Last Reviewed: 27 December 2026
+Version 2.87 · Draft
+Last Reviewed: 28 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -197,6 +197,7 @@ Produced with AI Assistance (Claude Code)
 | 2.84 | 2026-12-27 | Lionel Lam | Application Screens' controls stay in view (new case S-15); drawing numbers above the theme and tab cases corrected |
 | 2.85 | 2026-12-27 | Lionel Lam | Application Screens theme dropdown and fixed examples (S-10, S-12, S-15 and new S-16) |
 | 2.86 | 2026-12-27 | Lionel Lam | W-03: the large card writes out the number of expenses (1.33.3) |
+| 2.87 | 2026-12-28 | Lionel Lam | New B-43: Go parses a pasted note even with the keyboard's Shift on (1.33.5) |
 
 ---
 
@@ -319,6 +320,7 @@ For each run, note the date, the device and browser, whether it was the local or
 | B-40 | Steadier Parsing: everyday entries **[Claude]** | With the switch on, parse `[TEST] lunch at Ya Kun 4.50`, then `[TEST] pad thai in Bangkok 120 baht` | The first shows 4.50, Ya Kun, today's date and the default currency; the second shows THB 120. Every detail can be changed before saving |
 | B-41 | Steadier Parsing with Intelligent Merchant Selection **[Claude]** | With both switches on and "NTUC FairPrice" saved this month, parse `[TEST] ntuc 45.20 last Friday` | The merchant is "NTUC FairPrice" and the date is last Friday's |
 | B-42 | Steadier Parsing's timing line **[Claude]** **[Developer]** | Parse `[TEST] movie 14 last Friday` with the switch on, then off, and look at the server's output | On: the line has `steadier=on` and `tokens_thinking=0`. Off: there is no `steadier`, and `tokens_thinking` is usually above 0. Neither line has any expense text |
+| B-43 | Go after pasting **[Phone]** | Copy `[TEST] lunch 5.50.` with a space after the full stop, paste it into the box on **Log**, and, with the keyboard's Shift key lit, tap **Go** | The note is parsed and the review card opens; no new line is added |
 
 ### C. The Review Card
 

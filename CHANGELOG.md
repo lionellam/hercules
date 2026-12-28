@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.33.5 — 28 December 2026
+
+**Fixed**
+
+- On a phone, tapping **Go** after pasting a note now parses it. Before, it could start a new line instead, when the keyboard had switched Shift on by itself.
+
+---
+
 ## 1.33.4 — 27 December 2026
 
 **Changed**
