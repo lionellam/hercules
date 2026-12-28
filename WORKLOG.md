@@ -6003,3 +6003,4 @@ Last updated: 27 December 2026
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width, with expenses added behind the screen and simulated events: they showed on focus, visibility and online; a second trigger within 10 seconds did nothing; nothing while the page reported itself hidden; an open edit card and a half-typed note were kept; no budget alert. Not checked: a real second device, real window switching, Back or Forward, or the CSV share sheet.
 - **Slip:** the first edit script failed on a quoting error and only the version changed, so the first test run checked the old code. It was rerun after the edits.
 - **Cleaned up:** test expenses deleted, the alerts switch reset, signed out, demo access removed, the server and test database stopped.
+- **Confirmed (28 December 2026):** after the deploy, the owner checked on another device that changes show on coming back to the app.
