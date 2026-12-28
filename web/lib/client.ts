@@ -35,6 +35,9 @@ export function useOnline() {
 export const expensesUrl = (month: string) => `/api/expenses?month=${month}`;
 export const summaryUrl = (month: string) => `/api/summary?month=${month}`;
 
+// The shortest time between two refreshes on coming back to the app
+const REFRESH_GAP = 10_000;
+
 // Holds API responses in memory only, so they are gone once the app closes or the user signs out
 export function useApiCache() {
   const [data, setData] = useState<Record<string, unknown>>({});
@@ -43,7 +46,11 @@ export function useApiCache() {
   // The newest request for each URL still in flight; older responses are ignored so they can't overwrite newer data
   const pending = useRef(new Map<string, object>());
 
+  // Every URL asked for so far, so all of them can be fetched again on coming back to the app
+  const requested = useRef(new Set<string>());
+
   const load = useCallback((url: string, force = false) => {
+    requested.current.add(url);
     if (!force && pending.current.has(url)) return;
     const request = {};
     pending.current.set(url, request);
@@ -82,12 +89,40 @@ export function useApiCache() {
   // Goes up with every save, edit or delete in the app, so anything prepared from the data can tell it's out of date
   const [version, setVersion] = useState(0);
 
+  // Coming back to the app fetches everything again, to pick up changes made on another device (Specification 4.17,
+  // Architecture decision 73). Counted apart from `version`, which stands for changes made here
+  const [refreshes, setRefreshes] = useState(0);
+  const refreshedAt = useRef(0);
+  useEffect(() => {
+    const refresh = (gap: number) => {
+      if (document.visibilityState !== "visible" || !navigator.onLine || Date.now() - refreshedAt.current < gap) return;
+      refreshedAt.current = Date.now();
+      setRefreshes((n) => n + 1);
+      for (const url of requested.current) load(url, true);
+    };
+    const onReturn = () => refresh(REFRESH_GAP);
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) onReturn();
+    };
+    const onOnline = () => refresh(0);
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("online", onOnline);
+    return () => {
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("focus", onReturn);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("online", onOnline);
+    };
+  }, [load]);
+
   const reloadAll = () => {
     setVersion((v) => v + 1);
     for (const url of new Set([...Object.keys(data), ...Object.keys(failed), ...pending.current.keys()])) load(url, true);
   };
 
-  return { data, failed, load, retryFailed, reloadAll, version };
+  return { data, failed, load, retryFailed, reloadAll, version, refreshes };
 }
 export type ApiCache = ReturnType<typeof useApiCache>;
 

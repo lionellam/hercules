@@ -1,7 +1,7 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.87 · Draft
+Version 2.88 · Draft
 Last Reviewed: 28 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -198,6 +198,7 @@ Produced with AI Assistance (Claude Code)
 | 2.85 | 2026-12-27 | Lionel Lam | Application Screens theme dropdown and fixed examples (S-10, S-12, S-15 and new S-16) |
 | 2.86 | 2026-12-27 | Lionel Lam | W-03: the large card writes out the number of expenses (1.33.3) |
 | 2.87 | 2026-12-28 | Lionel Lam | New B-43: Go parses a pasted note even with the keyboard's Shift on (1.33.5) |
+| 2.88 | 2026-12-28 | Lionel Lam | New O-08 and O-09: changes from another device show on coming back; O-04 opens the edit card before deleting (1.34.0) |
 
 ---
 
@@ -667,10 +668,12 @@ Drawing 9.13 on Application Screens shows the look in light. The mockups in `des
 | O-01 | Offline | Turn on airplane mode, open the Log screen and type something. Switch to History and back to Log | "You're offline. Parsing of expenses is not available. Please try again later." Parse and Save are dimmed. The text is still in the box after switching tabs. Back online, Parse works and the text is still there |
 | O-02 | Parse limit | Locally, parse 100 `[TEST]` expenses within 24 hours (or ask Claude to set up the limit), then parse once more | "You've reached the limit of 100 parses in 24 hours. Please try again later." The typed text stays in the box |
 | O-03 | Category limit | Locally, with 50 active categories, add another | "That name is already in use, or you've reached the limit of 50 categories." |
-| O-04 | Stale screen | Delete an expense on one device, then try to save an edit to it on another device that still shows it | "This expense or its category is no longer available. Please refresh and try again." |
+| O-04 | Stale screen | Open an expense's edit card on one device, delete the expense on another, then save the edit on the first without leaving the app | "This expense or its category is no longer available. Please refresh and try again." |
 | O-05 | Parse timing **[Developer]** | Locally, open the browser's developer tools on the Network tab, parse a `[TEST]` expense, and select the `parse` request. Then look at the dev server's output | The request's timing shows `auth`, `limit`, `categories`, `model` and `total`. The server output has one `parse timing` line with the same steps in milliseconds, the model and the input, output and thinking tokens, and no expense text, parsed details, email address or user ID |
 | O-06 | Input limits | Parse `[TEST] lunch 5.50`. On the review card, paste more than 200 characters into Merchant and more than 1,000 into Remarks; then change the amount to 10000001 and tap **Save expense**. In Settings → Categories & budgets, tap **Add category** and paste more than 50 characters into the name; then name it `zz-test-limit`, with a monthly budget of 10000001, and tap **Save** | Merchant stops at 200 characters, Remarks at 1,000 and the category name at 50. The expense is refused with "Please check the amount and fields." and the category with "Please check the name and budget." Nothing is saved |
 | O-07 | Parsing fails **[Developer]** | Locally, start the app with a made-up API key: `ANTHROPIC_API_KEY=not-a-real-key npm run dev`. Type `[TEST] lunch 5.50` and tap **Parse**. Restart the app normally afterwards | "Parsing failed. Please try rephrasing." shows. No review card opens, and the typed text stays in the box |
+| O-08 | Coming back shows other devices' changes | With Hercules open on two devices or two browsers, wait 10 seconds, save a `[TEST]` expense on one, then go back to the other by each of: selecting its tab, clicking its window, and unlocking the phone | The new expense shows without switching screens, with no message and no grey placeholders. The same happens for an edit or a delete |
+| O-09 | Coming back keeps what you're doing | Open an expense's edit card and change a field without saving; switch to another window for over 10 seconds, then come back. Repeat with a note typed in the box on **Log** | The card stays open with your change, and the typed note is still there |
 
 ### P. Data Safety Checks (Database) **[Developer]**
 

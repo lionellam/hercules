@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.34.0 — 28 December 2026
+
+**New**
+
+- **Up to date when you come back.** Return to Hercules (select its tab, click its window or unlock your phone) and it fetches your latest expenses, including any changed on another device. You no longer need to switch screens.
+
+---
+
 ## 1.33.5 — 28 December 2026
 
 **Fixed**

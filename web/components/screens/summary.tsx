@@ -107,8 +107,8 @@ export default function SummaryScreen({ cache, categories, online, onChanged }: 
   const onDay = (id: number, category: string) => (d: number) => setOpenDay({ id, category, date: `${monthKey(0)}-${String(d).padStart(2, "0")}` });
 
   // For the share sheet, the file must be ready the moment CSV is tapped, so it's fetched in advance:
-  // once per month shown, and again only after a change made in the app (Specification 4.5)
-  const fileKey = `${month}:${cache.version}`;
+  // once per month shown, and again only after a change made in the app or a refresh on coming back (Specification 4.5)
+  const fileKey = `${month}:${cache.version}:${cache.refreshes}`;
   useEffect(() => {
     if (!shareMode || preparedFiles.has(fileKey) || preparing.has(fileKey)) return;
     preparing.add(fileKey);

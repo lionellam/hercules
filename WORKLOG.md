@@ -5994,3 +5994,12 @@ Last updated: 27 December 2026
 - **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width, with Parse stubbed: Return flagged as Shift with no Shift key press parsed; with a Shift key held it left the new line; after release, and after leaving the box, it parsed. The last three used simulated key events. Not checked: a real phone or a physical keyboard.
 - **Cleaned up:** signed out, demo access removed, the server and test database stopped. No test expenses or parse calls.
 - **Confirmed (28 December 2026):** after the deploy, the owner checked on their phone that tapping **Go** after pasting a note parses it.
+
+## 28 December 2026 — 1.34.0: up to date when you come back
+
+- **Asked by the owner:** changes made on another device showed only after switching screens.
+- **Options:** A, fetch again on coming back to the app; B, also every minute while on screen; C, the server pushes changes. The owner chose **A**.
+- **Done:** the app reloads what it has loaded when its tab or window is shown or focused, when Back or Forward restores it, and when the device comes back online; at most once in 10 seconds (coming online always), never while hidden or offline. Counted apart from changes made here, so budget alerts stay quiet; the prepared CSV file is refreshed. Specification 1.99, Architecture 1.68 (decision 73), Test Plan 2.88 (O-04, O-08, O-09).
+- **Tested:** 57 app tests, type check, lint (one known warning) and build passed. On the demo account at phone width, with expenses added behind the screen and simulated events: they showed on focus, visibility and online; a second trigger within 10 seconds did nothing; nothing while the page reported itself hidden; an open edit card and a half-typed note were kept; no budget alert. Not checked: a real second device, real window switching, Back or Forward, or the CSV share sheet.
+- **Slip:** the first edit script failed on a quoting error and only the version changed, so the first test run checked the old code. It was rerun after the edits.
+- **Cleaned up:** test expenses deleted, the alerts switch reset, signed out, demo access removed, the server and test database stopped.

@@ -1,7 +1,7 @@
 # Project Hercules — Specification
 
 ```
-Version 1.98 · Draft
+Version 1.99 · Draft
 Last Reviewed: 28 December 2026
 Produced with AI Assistance (Claude Code)
 ```
@@ -208,6 +208,7 @@ Produced with AI Assistance (Claude Code)
 | 1.96 | 2026-12-27 | Lionel Lam | Section 4.21: the large card writes out the number of expenses ("Spent so far · 7 expenses"), with more space under its heading (1.33.3) |
 | 1.97 | 2026-12-27 | Lionel Lam | Section 4.11: new description under Steadier Parsing (1.33.4) |
 | 1.98 | 2026-12-28 | Lionel Lam | Step 1: Go parses on a phone even when the keyboard's own Shift is on (1.33.5) |
+| 1.99 | 2026-12-28 | Lionel Lam | Section 4.17: the app fetches its data again when you come back to it; Section 4.5: the CSV file is prepared afresh then (1.34.0) |
 
 ---
 
@@ -386,7 +387,7 @@ Summary has a **CSV** button beside the month's total. It is solid, in the same 
 
 The file is produced by the server and sent as a download. After tapping the button, a short message names the file being downloaded.
 
-**iPhone, opened from the home screen:** there, a download would replace the app's full-screen window with the file's preview and leave no way back to the app. So when Hercules is opened from the home screen and the phone can share files, **CSV** opens the iPhone's share sheet instead (Save to Files, AirDrop, Mail and so on); closing it returns to Summary. To open the share sheet the moment the button is tapped, the file for the month shown is prepared in the background the first time that month is shown after the app opens. It is kept while the app is open, so returning to Summary doesn't fetch it again, and it is prepared afresh after any change made in the app (saving, editing or deleting an expense, or changing categories). Changes made on another device are included once the app is reopened. If it isn't ready yet, a short message asks to try again in a moment. In Safari, on Android and on computers, the normal download is used. A month with no expenses still downloads, with the header row only.
+**iPhone, opened from the home screen:** there, a download would replace the app's full-screen window with the file's preview and leave no way back to the app. So when Hercules is opened from the home screen and the phone can share files, **CSV** opens the iPhone's share sheet instead (Save to Files, AirDrop, Mail and so on); closing it returns to Summary. To open the share sheet the moment the button is tapped, the file for the month shown is prepared in the background the first time that month is shown after the app opens. It is kept while the app is open, so returning to Summary doesn't fetch it again, and it is prepared afresh after any change made in the app (saving, editing or deleting an expense, or changing categories) and after the app fetches again on coming back to it. Changes made on another device are included once the app has fetched again after you come back to it (Section 4.17). If it isn't ready yet, a short message asks to try again in a moment. In Safari, on Android and on computers, the normal download is used. A month with no expenses still downloads, with the header row only.
 
 ### 4.6 Default Currency
 
@@ -764,6 +765,8 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 - **Categories & budgets** does the same when the categories can't be loaded, with "Couldn't load your categories" as the first line. Its row on Settings then reads "Couldn't load". While loading, both say "Loading…".
 
 **While loading:** screens show the last-loaded data straight away and refresh it in the background; saving, editing or deleting a record reloads it. Until a screen's data has arrived for the first time (for example when the app is opened after a quiet spell, or History is moved to a month not yet loaded), grey placeholders the shape of what's coming stand in for it, with a soft shimmer (still when the device's Reduce Motion setting is on): on Log, three placeholder rows under Today and a short bar for the "Spent today" figure; on History, two placeholder day headings with rows; on Summary, a bar for the month's total and four placeholder category bars. Empty messages ("Nothing logged yet today.", "No expenses in [month].") and totals appear only once the data has arrived, so nothing shows as empty or $0.00 while it's still loading. If loading takes more than 3 seconds, a line under the placeholders reads "Taking a little longer than usual. Hercules is starting up after a quiet spell." The text box, Parse, the month buttons, search and CSV work while the data loads. Later refreshes keep showing the current data, without placeholders. With the experimental **Loading Screen** switched on, opening the app shows a loading screen over the Log screen while it loads, instead of the "Loading…" line and placeholders (Section 4.10).
+
+**Coming back to the app:** so that changes made on another device show without switching screens, the app fetches what it has loaded again when you come back to it: when its browser tab or window is shown again (including unlocking the device), when its window is clicked or switched to, when the browser's Back or Forward button brings it back, and when the device comes back online. It does this quietly, keeping what is on screen until the new data arrives, with no message if it fails. It doesn't do it again within 10 seconds (coming back online always does), or while the app is hidden or offline. Moving the mouse, scrolling or waiting does nothing, so a window left in view beside another isn't updated until it is clicked. An open edit or review card keeps what is in it. Daily Budget Alerts (Section 4.14) still appear only after a change made on this device.
 
 ### 4.18 Redmond Theme (Experimental)
 
