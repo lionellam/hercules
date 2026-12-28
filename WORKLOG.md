@@ -6016,3 +6016,9 @@ Last updated: 27 December 2026
 - **Asked by the owner:** clicking the logo should bring the reader back to the top, with no # in the address.
 - **Done:** the logo now scrolls to the top (smoothly, or at once with Reduce motion) and removes any # left by the section links. Changed in the draft first, then the published page. The logo was the page's only link to the home page; the owner was told and chose to publish. CLAUDE.md updated to match.
 - **Tested:** the draft, served locally: after following a section link, the logo returned to the top with no # and no new history entry. Real devices not checked.
+
+## 28 December 2026 — Product one-pager: page buttons open in a new tab
+
+- **Asked by the owner:** the buttons leading to other pages should open in a new tab.
+- **Done:** both **Read the user guide** buttons, **See the app screens** and **See how an expense is saved**. **See how it works** (same page) and the GitHub text link are unchanged. Draft first, then the published page.
+- **Tested:** in the draft, the four buttons are set to open in a new tab and **See how it works** is not. Clicking on a real device not checked.
