@@ -62,7 +62,8 @@ nav.toc a[aria-current] { color: var(--ink); font-weight: 700; border-left-color
   .wrap > header.hero { grid-column: 2; grid-row: 1; }
   .wrap > .side { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); max-height: calc(100vh - 48px); overflow: auto; }
   .wrap > .main { grid-column: 2; grid-row: 2; }
-  .side .bar { display: grid; gap: 8px; margin-bottom: 22px; }
+  .side nav.toc { margin-bottom: 22px; }
+  .side .bar { display: grid; gap: 8px; }
   .side .bar .ctl { justify-content: space-between; }
 }
 @media (max-width: 960px) {
@@ -545,7 +546,7 @@ html.wv-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .wv-open, .wv-ctl, .wv-count { transition: none; } }
 #wv-stage .phone.wide { width: 628px; max-width: none; flex: none; }
 /* Drawing theme selector, independent of the appearance of this page. */
-.side .bar .drawing-theme { display: grid; gap: 5px; }
+.side .bar .drawing-theme { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 5px; }
 .drawing-theme select { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--rule);
   border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; }
 .drawing-theme select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -965,6 +966,18 @@ body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
   </header>
   <!-- The page controls: a sidebar on wide screens, a bar that stays at the top on narrower ones -->
   <aside class="side">
+    <p class="side-h">Contents</p>
+    <nav class="toc" aria-label="Contents">
+      <a href="#signin">Signing in to Hercules</a>
+      <a href="#log">Logging an expense</a>
+      <a href="#fix">Editing and deleting expenses</a>
+      <a href="#history">Expense history</a>
+      <a href="#summary">Spending summary</a>
+      <a href="#settings">Settings</a>
+      <a href="#categories">Categories and budgets</a>
+      <a href="#currency">Currency</a>
+      <a href="#experimental">Experimental features</a>
+    </nav>
     <p class="side-h">Show</p>
     <div class="bar">
       <label class="ctl drawing-theme" for="drawing-theme">
@@ -984,18 +997,6 @@ body .m.bm[data-preview-theme="metal-dark"] .ctip { background: #44484e; }
       </label>
       <span class="ctl">Captions <span class="pill" role="group" aria-label="Captions"><button type="button" data-cap="on" aria-pressed="true">On</button><button type="button" data-cap="off" aria-pressed="false">Off</button></span></span>
     </div>
-    <p class="side-h">Contents</p>
-    <nav class="toc" aria-label="Contents">
-      <a href="#signin">Signing in to Hercules</a>
-      <a href="#log">Logging an expense</a>
-      <a href="#fix">Editing and deleting expenses</a>
-      <a href="#history">Expense history</a>
-      <a href="#summary">Spending summary</a>
-      <a href="#settings">Settings</a>
-      <a href="#categories">Categories and budgets</a>
-      <a href="#currency">Currency</a>
-      <a href="#experimental">Experimental features</a>
-    </nav>
     <select class="jump" aria-label="Jump to a section"><option value="">Jump to a section…</option></select>
   </aside>
   <div class="main">

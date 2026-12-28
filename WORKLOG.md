@@ -6004,3 +6004,9 @@ Last updated: 27 December 2026
 - **Slip:** the first edit script failed on a quoting error and only the version changed, so the first test run checked the old code. It was rerun after the edits.
 - **Cleaned up:** test expenses deleted, the alerts switch reset, signed out, demo access removed, the server and test database stopped.
 - **Confirmed (28 December 2026):** after the deploy, the owner checked on another device that changes show on coming back to the app.
+
+## 28 December 2026 — Application Screens: the sidebar's controls sit below Contents
+
+- **Asked by the owner:** move **App theme** and **Captions** below the contents list, and make the theme list as wide as the sidebar. (The owner called the page the user guide; these controls are on Application Screens.)
+- **Done:** built directly from the instruction, without a separate mockup, and shown before committing. Narrower windows keep the same top bar.
+- **Tested:** at 1280 × 800 the list is 220 pixels, the sidebar's width, and sits below Contents; at phone width the bar looks the same. Real devices not checked.
