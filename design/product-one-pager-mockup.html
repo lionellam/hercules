@@ -154,7 +154,7 @@ footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--mute
 <body>
 <header class="site-header">
   <div class="top shell">
-    <a class="brand" href="../Project%20Hercules%20-%20Home%20Page.html"><img src="logo-ship-source.webp" alt=""><span>Hercules</span></a>
+    <a class="brand" href=""><img src="logo-ship-source.webp" alt=""><span>Hercules</span></a>
     <nav class="nav" aria-label="Page sections"><a href="#how">How it works</a><a href="#features">Understand your spending</a>
       <div class="theme" role="group" aria-label="Page appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div>
     </nav>
@@ -274,6 +274,15 @@ footer { border-top:1px solid var(--rule); padding:24px 0 34px; color:var(--mute
 <footer><div class="shell">Hercules · Smart expense tracker</div></footer>
 <script>
 (function(){var root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),buttons=document.querySelectorAll("[data-theme-choice]");function sync(){var t=root.dataset.theme||(dark.matches?"dark":"light");buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===t));});}buttons.forEach(function(b){b.addEventListener("click",function(){root.dataset.theme=b.dataset.themeChoice;try{localStorage.setItem("hercules-pages-theme",b.dataset.themeChoice);}catch(e){}sync();});});dark.addEventListener("change",sync);sync();})();
+</script>
+<script>
+// The logo goes back to the top of this page, leaving no # in the address
+document.querySelector(".brand").addEventListener("click", function (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo({ top: 0 });
+});
 </script>
 </body>
 </html>

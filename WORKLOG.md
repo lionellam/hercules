@@ -6010,3 +6010,9 @@ Last updated: 27 December 2026
 - **Asked by the owner:** move **App theme** and **Captions** below the contents list, and make the theme list as wide as the sidebar. (The owner called the page the user guide; these controls are on Application Screens.)
 - **Done:** built directly from the instruction, without a separate mockup, and shown before committing. Narrower windows keep the same top bar.
 - **Tested:** at 1280 × 800 the list is 220 pixels, the sidebar's width, and sits below Contents; at phone width the bar looks the same. Real devices not checked.
+
+## 28 December 2026 — Product one-pager: the logo goes back to the top
+
+- **Asked by the owner:** clicking the logo should bring the reader back to the top, with no # in the address.
+- **Done:** the logo now scrolls to the top (smoothly, or at once with Reduce motion) and removes any # left by the section links. Changed in the draft first, then the published page. The logo was the page's only link to the home page; the owner was told and chose to publish. CLAUDE.md updated to match.
+- **Tested:** the draft, served locally: after following a section link, the logo returned to the top with no # and no new history entry. Real devices not checked.
