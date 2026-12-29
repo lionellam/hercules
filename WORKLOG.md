@@ -6064,3 +6064,4 @@ Last updated: 29 December 2026
 - **Found on the way:** 1.35.0 had doubled "while the app starts" in the Specification's Loading Screen line. Taking the feature out puts the right wording back.
 - **Tests:** 57 passed; type check and build passed; lint shows the one known warning. On the demo account, with the old switch still saved in the browser: the parse request didn't ask for reading without AI, the review card opened, Settings showed 0 of 12 on, and the list had no such switch. Nothing was saved. Not tested on a phone.
 - **Clean-up:** removed the test parse record and the demo account's access, signed out, stopped the servers and removed the temporary launch setting.
+- **Confirmed (29 December 2026):** after the deploy, the owner checked on their phone that Parse Without AI is gone on version 1.36.0.
