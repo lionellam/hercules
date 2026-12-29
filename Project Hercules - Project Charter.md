@@ -3,8 +3,8 @@
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.21 · Draft
-Last Reviewed: 28 December 2026
+Version 0.22 · Draft
+Last Reviewed: 29 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -33,6 +33,7 @@ Produced with AI Assistance (Claude Code)
 | 0.19 | 2026-12-19 | Lionel Lam | Accuracy review: the privacy risk says category names are sent for parsing too; Phases 3 and 4 say what has been delivered and what is left; losing data is listed as an open risk; the CPMAI objective names the methodology and the PMI-CPMAI certification based on it, and is about applying the methodology rather than proving it; Phase 2 gives the release date of version 1.0.0 |
 | 0.20 | 2026-12-24 | Lionel Lam | The multi-item question notes what the experimental Steadier Parsing tries (1.32.0) |
 | 0.21 | 2026-12-28 | Lionel Lam | An experimental switch reads notes without AI (1.35.0) |
+| 0.22 | 2026-12-29 | Lionel Lam | The experimental switch that read notes without AI is removed (1.36.0) |
 
 ---
 
@@ -78,7 +79,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 
 1. User signs in with Google (allow-listed accounts only)
 2. User enters a natural language expense (text only) on their phone, tablet or computer
-3. Language model (Claude Haiku 5.5) parses the input into structured fields. With the experimental Parse Without AI on, the app's own rules do this instead
+3. Language model (Claude Haiku 5.5) parses the input into structured fields
 4. App displays a review card with editable fields, over the Log screen
 5. User reviews, corrects if needed, and saves
 6. Data is saved to a cloud-hosted database, scoped to the user's account
@@ -114,7 +115,7 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
 - How to handle multi-item entries in a single input? — *being tried (24 December 2026) with the experimental Steadier Parsing: one expense for the total, with the items in the remarks*
 - ~~Finalize the fixed category taxonomy~~ — *Resolved: categories are per-user and extensible; new users are seeded with a starter list. See spec for details.*
 - ~~Containerize the app, or run natively on the home server?~~ — *Resolved: hosted on Vercel; self-hosting is a non-goal for now.*
-- Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training. With the experimental Parse Without AI on, nothing is sent:
+- Some personal data is sent to a cloud model provider (Anthropic) each time an expense is parsed — accepted, on the basis that API data is not used for training:
   - **Every time:** the text typed, and the names of the person's active categories, so the model can pick one
   - **Only with the experimental Intelligent Merchant Selection on:** the merchant names from this month and last month
 - Dependency on third-party services (Anthropic, Vercel, Neon, Google)

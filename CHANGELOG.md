@@ -6,6 +6,14 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.36.0 — 29 December 2026
+
+**Removed**
+
+- **Parse Without AI** has gone from Experimental features. **Parse** reads your notes with AI. If you had the switch on, your next note goes to AI.
+
+---
+
 ## 1.35.2 — 28 December 2026
 
 **Changed**

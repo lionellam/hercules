@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 28 December 2026
+Last updated: 29 December 2026
 ```
 
 ---
@@ -6054,3 +6054,13 @@ Last updated: 28 December 2026
 - **Tested:** 66 app tests, type check, lint (one known warning) and build. On the demo account on the local app, through the parse request: a shared word, a word of one branch, and part of a word. Not tested: a real phone.
 - **Cleaned up:** the three test expenses deleted, demo access removed, signed out, the server and test database stopped.
 - **Confirmed (28 December 2026):** after the deploy, the owner checked on their phone that version 1.35.2 works.
+
+## 29 December 2026 — 1.36.0: Parse Without AI removed
+
+- **Why:** the owner found it not very useful and asked for it to be removed from Experimental features.
+- **Done:** the switch, its rules (`web/lib/rule-parser.ts`), their tests and the saved-merchant query are deleted. The code, Application Screens, the user guide and Expense Flow are back to how they were before 1.35.0, apart from version and date. The five documents have a new version; decision 74 now records that it was tried and removed. The design note and mockup stay in `design/`.
+- **Choices:** version 1.36.0 (a feature gone, so a minor step). No mockup, since the screens return to ones already drawn. No database change.
+- **Switch-off path:** `route.ts`, `log.tsx`, `expenses.ts` and `experiments.ts` are identical to the commit before the feature (`4f5b21a`).
+- **Found on the way:** 1.35.0 had doubled "while the app starts" in the Specification's Loading Screen line. Taking the feature out puts the right wording back.
+- **Tests:** 57 passed; type check and build passed; lint shows the one known warning. On the demo account, with the old switch still saved in the browser: the parse request didn't ask for reading without AI, the review card opened, Settings showed 0 of 12 on, and the list had no such switch. Nothing was saved. Not tested on a phone.
+- **Clean-up:** removed the test parse record and the demo account's access, signed out, stopped the servers and removed the temporary launch setting.

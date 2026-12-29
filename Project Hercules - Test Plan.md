@@ -1,8 +1,8 @@
 # Project Hercules — Test Plan: Web App v1
 
 ```
-Version 2.91 · Draft
-Last Reviewed: 28 December 2026
+Version 2.92 · Draft
+Last Reviewed: 29 December 2026
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -202,6 +202,7 @@ Produced with AI Assistance (Claude Code)
 | 2.89 | 2026-12-28 | Lionel Lam | New section Z: Parse Without AI (1.35.0) |
 | 2.90 | 2026-12-28 | Lionel Lam | New Z-12 and Z-13: part of a saved name, and a date after "at" (1.35.1) |
 | 2.91 | 2026-12-28 | Lionel Lam | New Z-14: several saved names sharing a word (1.35.2) |
+| 2.92 | 2026-12-29 | Lionel Lam | Section Z removed with Parse Without AI (1.36.0) |
 
 ---
 
@@ -853,27 +854,6 @@ On the demo account, with `[TEST]` expenses this month and last month, and categ
 | Y-17 | Matching headings | Look at Summary, then Settings → **Categories & budgets**, with every theme off; then again with **Mono Theme** on, and switch it off afterwards | The two totals and their labels look the same size, and **CSV** and **Add category** look like a matching pair that reads clearly. In the Mono Theme both buttons are outlined |
 
 ---
-
-### Z. Parse Without AI (Experimental)
-
-On the demo account, with the starting categories, **Parse Without AI** switched on, and `[TEST]` expenses saved for merchants `[TEST] Ya Kun` (Food & Dining) and `[TEST] Guardian` (Health & Medical).
-
-| ID | Test | Steps | Expected result |
-|---|---|---|---|
-| Z-01 | The switch | Open Settings → **Experimental features** | **Parse Without AI**, "Read notes without AI. Check the details before saving.", under **Steadier Parsing**, off until switched on |
-| Z-02 | A saved merchant | Parse `[test] ya kun 6.80` | Amount 6.80, merchant **[TEST] Ya Kun**, category **Food & Dining**, today's date |
-| Z-03 | Nothing to go on | Parse `haircut 18` | Amount 18.00, merchant blank, category **Other** |
-| Z-04 | Everyday words and dates | Parse `taxi 18 yesterday`, then `lunch at Saizeriya 12 last Friday` | Transport, yesterday's date; then Food & Dining, merchant Saizeriya, the last Friday's date |
-| Z-05 | Currency | Parse `pad thai 120 baht`, then `coffee usd 5.50` | THB 120.00; USD 5.50 |
-| Z-06 | Several prices and counts | Parse `coffee 4.20 and lunch 8.50`, then `2 coffees 9` | 12.70; then 9.00 |
-| Z-07 | Two categories | Parse `taxi to lunch 12` | Category **Other** |
-| Z-08 | No amount | Parse `lunch with Sam`, then tap **Save expense** | The amount is blank, and the card asks for an amount |
-| Z-09 | No AI, no limit **[Developer]** | With the server's AI key removed, parse a note | The review card opens as usual, and no parse is added to the day's count |
-| Z-10 | Other switches | Switch on **Intelligent Merchant Selection** and **Steadier Parsing** too, and parse `haircut 18` | The same result as Z-03 |
-| Z-11 | Switched off | Switch **Parse Without AI** off and parse `lunch at Ya Kun for $4.50` | Parse reads the note with AI, as in Section B |
-| Z-12 | Part of a saved name | Save a `[TEST]` expense for merchant `Zebra Grocer`, then parse `zebra 12` and `zeb 12` | Merchant **Zebra Grocer** with its category; then merchant blank |
-| Z-13 | A date after "at" | Parse `lunch at yesterday 5` | The review card opens with yesterday's date and a blank merchant |
-| Z-14 | Shared word | Save two `[TEST]` expenses for `Zebra Grocer` and one for `Zebra Grocer Finest`, then parse `zebra 12` and `finest 12` | Merchant **Zebra Grocer**, the one used most; then **Zebra Grocer Finest** |
 
 ## 6. After Every Deploy (Live App)
 
