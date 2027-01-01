@@ -64,7 +64,7 @@ export default function HerculesApp({ email, defaultCurrency }: { email: string;
         {/* Experiment: budget-alerts. Daily Budget Alerts, if switched on on this device (Architecture decision 54) */}
         <BudgetAlerts cache={cache} categories={categories} onLog={() => setTab("log")} />
         <ThemeColorSync />
-        {/* Experiment: themes */}
+        {/* Themes */}
         <ThemeSync />
       </main>
     </UndoContext.Provider>

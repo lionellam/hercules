@@ -3,8 +3,8 @@
 **Natural Language Expense & Budget Tracker**
 
 ```
-Version 0.22 · Draft
-Last Reviewed: 29 December 2026
+Version 0.23 · Draft
+Last Reviewed: 1 January 2027
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -34,6 +34,7 @@ Produced with AI Assistance (Claude Code)
 | 0.20 | 2026-12-24 | Lionel Lam | The multi-item question notes what the experimental Steadier Parsing tries (1.32.0) |
 | 0.21 | 2026-12-28 | Lionel Lam | An experimental switch reads notes without AI (1.35.0) |
 | 0.22 | 2026-12-29 | Lionel Lam | The experimental switch that read notes without AI is removed (1.36.0) |
+| 0.23 | 2027-01-01 | Lionel Lam | The themes are a standard feature under Settings → Appearance (1.37.0) |
 
 ---
 
@@ -131,5 +132,5 @@ Friction of maintaining an up-to-date expense and budget log can be due to the f
   - **Delivered early, November–December 2026:** monthly budgets per category, with spending pace; History search; daily budgets on the Log screen; and the experimental Daily Budget Alerts
   - **Still to do:** budget history, and asking about spending in plain language
 - **Phase 4 —** Polish (partly delivered)
-  - **Delivered early, November–December 2026:** category management, including retiring and restoring; the monthly CSV download; a default currency for each person; and the other experimental features, including five themes
+  - **Delivered early, November–December 2026:** category management, including retiring and restoring; the monthly CSV download; a default currency for each person; the other experimental features; and five themes, now chosen under Settings → Appearance
   - **Still to do:** a screen for managing the allow-list

@@ -1,8 +1,8 @@
 # Project Hercules — Specification
 
 ```
-Version 1.103 · Draft
-Last Reviewed: 29 December 2026
+Version 1.104 · Draft
+Last Reviewed: 1 January 2027
 Produced with AI Assistance (Claude Code)
 ```
 
@@ -213,6 +213,7 @@ Produced with AI Assistance (Claude Code)
 | 1.101 | 2026-12-28 | Lionel Lam | Section 4.7: Parse Without AI also matches a saved merchant by part of its name (1.35.1) |
 | 1.102 | 2026-12-28 | Lionel Lam | Section 4.7: when saved merchants share a word, the most used wins (1.35.2) |
 | 1.103 | 2026-12-29 | Lionel Lam | Parse Without AI removed: Section 4.7, steps 2 and 3, and Section 6 (1.36.0) |
+| 1.104 | 2027-01-01 | Lionel Lam | Themes move from Experimental features to a new Appearance page (new Section 4.24; Sections 4.4, 4.7, 4.11 to 4.13, 4.18 and 4.19) (1.37.0) |
 
 ---
 
@@ -366,12 +367,12 @@ Matching happens on the device. Filtering by a date in another month uses the us
 Settings is the fourth tab, with a gear icon, after Log, History and Summary. It replaces the Categories tab and lists:
 
 - **Spending:** **Categories & budgets**, with the number of categories in use and how many have a budget (for example "14 categories · 5 with a budget", or "1 category" for one). Tapping it opens the Categories & budgets page (see the Category notes in Section 5), with "‹ Settings" at the top to go back. Below it, **Currency** shows the default currency (for example "SGD · Singapore dollar") and opens the Currency page (Section 4.6).
-- **Appearance:** System, Light or Dark. System follows the device's setting. The choice is saved on that device only.
-- **Experimental:** **Experimental features**, showing how many are switched on (for example "2 of 11 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
+- **Display:** **Appearance**, showing what's chosen (for example "System · Classic", or just "Glossy" or "Mono", which take no notice of light or dark). It opens the Appearance page (Section 4.24).
+- **Experimental:** **Experimental features**, showing how many are switched on (for example "2 of 7 on"), or "None right now" when there are none. It opens the Experimental features page (Section 4.7).
 - **Account:** the email address signed in with, and **Sign out**, which asks for confirmation first (Section 4.2). Sign out is centred in its full-width row, so either thumb can reach it.
 - **At the bottom of the screen,** just above the tab bar: the app's version number, with a short code for the build in brackets, and the date and time it was last updated, meaning when the version running was built and deployed. Updates to documents alone don't rebuild the app, so they don't change it. On a screen too short to show everything, it follows Sign out and is reached by scrolling.
 
-Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency or Experimental features was open when you left it.
+Opening the Settings tab always shows the Settings list, even if Categories & budgets, Currency, Appearance or Experimental features was open when you left it.
 
 On **Categories & budgets**, the fixed header shows **Monthly budget total** on the left, with a muted label above a bold amount and an eye button that hides it (Section 4.23), and **Add category** on the right. It adds the defined monthly budgets of active categories, including **Other** if it has a budget. Retired categories and categories marked **No budget** contribute nothing. The total has two decimal places and is written as Summary's total is: "$" for a dollar currency (for example "$2,850.00"), otherwise the currency code (for example "MYR 2,850.00"). It updates as budgets change or categories are retired or restored. When the list has loaded and no category has a budget, it shows zero. While categories are loading or unavailable, the header omits the total, and **Add category** stays on the right.
 
@@ -450,12 +451,6 @@ A page for trying out features that are built and deployed but not yet switched 
   - **Log Screen Tabs** ("Show today's expenses and categories under separate tabs."): when on, the Log screen shows today's expenses or today by category, one at a time, under two tabs (Section 4.20). It takes effect straight away, and can be on with any theme.
   - **Expanded Category Details** ("Open a category's chart and figures in a larger view."): when on, on tablets and computers an open category on Summary has an **Expand** button that shows its chart and daily figures in a large card (Section 4.21). It takes effect straight away, and can be on with any theme.
   - **Interactive Spending Breakdown** ("Tap the spending chart for category details and largest expenses."): when on, the pie chart on Summary is a doughnut chart that can be tapped for a category's details and largest expenses (Section 4.22). It takes effect straight away, and can be on with any theme.
-  - **Glossy Theme** ("Show the app in a glossy, early-2000s desktop style."): when on, the app is shown in a glossy style, in light only (Section 4.11). It takes effect straight away.
-  - **Glass Theme** ("Show the app with frosted glass surfaces."): when on, the app is shown with floating, frosted-glass surfaces, in light or dark (Section 4.12). It takes effect straight away.
-  - **Mono Theme** ("Show the app in high-contrast black and white."): when on, the app is shown in white on black with a monospaced font, in dark only (Section 4.13). It takes effect straight away.
-  - **Redmond Theme** ("Show the app in a late-1990s desktop style."): when on, the app is shown as a late-1990s desktop program, with grey bevelled panels, title bars and block progress bars, in light or dark (Section 4.18). It takes effect straight away.
-  - **Brushed Metal Theme** ("Show the app in brushed metal, with metal buttons."): when on, the app is shown in brushed metal, aluminium in light and graphite in dark, with metal buttons (Section 4.19). It takes effect straight away.
-  - **One theme at a time:** only one of the Glossy, Glass, Mono, Redmond and Brushed Metal themes can be on. Switching one on switches the others off.
 
 ### 4.8 App Icon and Sign-in Picture
 
@@ -562,18 +557,18 @@ The app never stays stuck on the loading screen.
 - **Switching it on or off** is saved straight away, and takes effect the next time the app is opened or reloaded.
 - **Not covered:** the blank moment before the page itself arrives, for example while the home-screen app starts. That moment is white, as set by the app's manifest.
 
-### 4.11 Glossy Theme (Experimental)
+### 4.11 Glossy theme
 
-An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+One of the themes on the Appearance page (Section 4.24). It applies only on the device and browser where it's chosen.
 
-With **Glossy Theme** turned on, the app is displayed in a glossy style inspired by early-2000s desktop software design. Only the look changes; everything works the same as with it turned off.
+With the **Glossy** theme chosen, the app is displayed in a glossy style inspired by early-2000s desktop software design. Only the look changes; everything works the same as in Classic.
 
 **What changes**
 
-| Part of the app | With Glossy Theme on |
+| Part of the app | With Glossy |
 |---|---|
 | Background | Fine grey-and-white horizontal pinstripes, even all the way down however long the screen (for example a full month on History) |
-| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Appearance, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
+| Content | Grouped in white panels with rounded corners and a soft shadow: on Log, the Today list and Today by category; on Summary, the categories and the pie chart; on History, each day; on Settings, each group (Spending, Display, Experimental, Account); on Categories & budgets, the categories and the Retired group; on Currency and Experimental features, the list. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Top of each screen | A glossy light-grey band with a fine shadow under it. On tablets and computers it spans the whole window, with its contents lined up with the centred column |
 | Main buttons | Sky-blue "gel" pills with dark navy text: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like, and Summary's **CSV**. Every gel button glows lighter towards its bottom, has a rounded shine across its top, a fine edge that is darker along the bottom, and a soft shadow |
 | Delete and sign out buttons | Soft red gel pills with dark red text (**Delete expense**, **Sign out** in its confirmation) |
@@ -595,26 +590,24 @@ With **Glossy Theme** turned on, the app is displayed in a glossy style inspired
 
 **How it works with the rest of the app**
 
-- **Light only:** with the switch on, the app uses its light colours whatever the Appearance setting, including the phone's status-bar colour. Switching it off brings back the chosen appearance.
-- **Takes effect straight away** when switched on or off, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the classic theme first.
+- **Light only:** with it chosen, the app uses its light colours whatever the Appearance setting, including the phone's status-bar colour. Choosing another theme brings back the chosen light or dark.
+- **Takes effect straight away** when chosen, with no reload. It's saved in the browser's storage on the device (Section 4.7) and read as the page arrives, as the Appearance setting is, so reopening the app never shows the classic theme first.
 - **No movement:** the bar stripes are still, so Reduce Motion needs no change.
-- **With the switch off,** the app looks exactly as it does without the feature.
-- **Only one theme at a time:** switching Glossy Theme on switches the Glass Theme (Section 4.12), the Mono Theme (Section 4.13), the Redmond Theme (Section 4.18) and the Brushed Metal Theme (Section 4.19) off, and switching any of them on switches Glossy Theme off.
 
-### 4.12 Glass Theme (Experimental)
+### 4.12 Glass theme
 
-An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+One of the themes on the Appearance page (Section 4.24). It applies only on the device and browser where it's chosen.
 
-With **Glass Theme** turned on, the app is displayed with an aesthetically pleasing, see through, frosted glass look and feel. Only the look changes; everything works the same as with it turned off.
+With the **Glass** theme chosen, the app is displayed with an aesthetically pleasing, see through, frosted glass look and feel. Only the look changes; everything works the same as in Classic.
 
 **What changes**
 
-| Part of the app | With Glass Theme on |
+| Part of the app | With Glass |
 |---|---|
 | Background | A soft, colourful backdrop that stays still behind the app: pale blue, pink, green and yellow patches in light; deep, dark versions of them in dark |
 | Top of each screen | A full-width frosted glass band, flush with the top and sides of the screen as in the classic theme, with no outside border or rounded corners; a fine line and a soft shadow run along its bottom edge. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it and shows through, blurred |
 | Tab bar | A floating glass capsule above the bottom of the screen, with a fine outline and a deeper shadow than the other floating surfaces, so it clearly floats over the content; its rim is the same as the other floating surfaces', in light and dark. The current tab is lit, in blue, and raised with a soft shadow, like the chosen Appearance option. The content scrolls underneath it |
-| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy Theme's panels (Section 4.11); each card has a soft shadow all round, in light and dark: Log's Today and Today by category, Summary's cards, the groups on Settings and Categories & budgets, and the Currency and Experimental features lists; on History, each day is a card with the same shadow. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
+| Content | Grouped in soft see-through cards with rounded corners, the same groups as the Glossy theme's panels (Section 4.11); each card has a soft shadow all round, in light and dark: Log's Today and Today by category, Summary's cards, the groups on Settings and Categories & budgets, and the Currency and Experimental features lists; on History, each day is a card with the same shadow. A panel with nothing in it isn't drawn: on Summary in a month with no expenses, only "No expenses in [month]." shows. On Log with nothing logged today, "Nothing logged yet today." shows on its own, with no panel (Section 4.17) |
 | Main buttons | Solid blue capsules: **Parse**, **Save expense**, **Save**, **CSV**, **Add category**, **Set a budget for…** and the like, and **Explore constituent categories** in the Interactive Spending Breakdown (Section 4.22) |
 | Delete and sign out buttons | Solid red capsules in their confirmations; **Delete** on the edit card is glass with red text |
 | Other buttons | Glass capsules with a fine outline and a small shadow: **Cancel**, **Keep editing**, **Discard**, the currency button beside the amount, the round month arrows on History; the Settings icons are drawn the same way. In light the outline is a soft grey-blue, so it shows against the pale glass; in dark it is a faint white line |
@@ -636,23 +629,21 @@ With **Glass Theme** turned on, the app is displayed with an aesthetically pleas
 **How it works with the rest of the app**
 
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
-- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the Glossy Theme is (Section 4.11).
-- **Only one theme at a time:** switching Glass Theme on switches the Glossy, Mono, Redmond and Brushed Metal themes off, and switching any of them on switches Glass Theme off. Each switch on the Experimental features page shows its new position at once.
+- **Takes effect straight away** when chosen, with no reload; read before the page is drawn, as the Glossy theme is (Section 4.11).
 - **How see-through:** the cards are about 40% solid (42% in dark), the top band, tab bar and undo bar about a third, and the Log box about half, so the backdrop's colours show through them. The cards that slide up and confirmations stay more solid, about three quarters, so the forms in them stay easy to read.
 - **Blur only where it floats:** the frosted blur is used on the top band, the tab bar, the cards that slide up, confirmations and the undo bar. The cards in the scrolling content are see-through without blur, so scrolling stays smooth.
 - **Reduce Transparency:** where the device reports this setting, the glass becomes solid. Where it isn't reported, the glass is still solid enough, and the blur strong enough, that text stays readable over anything behind it. Where blur isn't available, the surfaces are drawn more solid instead.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
-- **With the switch off,** the app looks exactly as it does without the feature.
 
-### 4.13 Mono Theme (Experimental)
+### 4.13 Mono theme
 
-An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+One of the themes on the Appearance page (Section 4.24). It applies only on the device and browser where it's chosen.
 
-With **Mono Theme** turned on, the app is displayed in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes. Only the look changes; everything works the same as with it turned off.
+With the **Mono** theme chosen, the app is displayed in white on pure black, with a monospaced font, thin outlined boxes and few filled shapes. Only the look changes; everything works the same as in Classic.
 
 **What changes**
 
-| Part of the app | With Mono Theme on |
+| Part of the app | With Mono |
 |---|---|
 | Colours | White text on pure black. Grey for secondary text, labels and lines. Red for over the monthly budget, delete and sign out; amber for over today's budget, as without the theme; green for "Saved" |
 | Font | A monospaced font (JetBrains Mono) for all text and figures |
@@ -680,13 +671,11 @@ With **Mono Theme** turned on, the app is displayed in white on pure black, with
 
 **How it works with the rest of the app**
 
-- **Dark only:** with the switch on, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when the switch is turned off.
+- **Dark only:** with it chosen, the app is black whatever the Appearance setting, including the phone's status bar. The Appearance choice is kept, and applies again when another theme is chosen.
 - **Not on the sign-in screen:** as with the Glossy and Glass themes, the sign-in screen keeps the classic theme's look, in light or dark as Appearance sets, whatever theme is on, so it is the same for everyone.
-- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
-- **Only one theme at a time:** switching Mono Theme on switches the Glossy, Glass, Redmond and Brushed Metal themes off, and switching any of them on switches Mono Theme off.
+- **Takes effect straight away** when chosen, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Over budget:** a bar that's over its budget is amber (today's budget) or red (the monthly budget) all the way across, as without the theme.
 - **No movement:** nothing in the theme moves, so Reduce Motion needs no change.
-- **With the switch off,** the app looks exactly as it does without the feature.
 
 ### 4.14 Daily Budget Alerts (Experimental)
 
@@ -772,15 +761,15 @@ The edit card for a saved expense has the same pencil and calendar icons, and ke
 
 **Coming back to the app:** so that changes made on another device show without switching screens, the app fetches what it has loaded again when you come back to it: when its browser tab or window is shown again (including unlocking the device), when its window is clicked or switched to, when the browser's Back or Forward button brings it back, and when the device comes back online. It does this quietly, keeping what is on screen until the new data arrives, with no message if it fails. It doesn't do it again within 10 seconds (coming back online always does), or while the app is hidden or offline. Moving the mouse, scrolling or waiting does nothing, so a window left in view beside another isn't updated until it is clicked. An open edit or review card keeps what is in it. Daily Budget Alerts (Section 4.14) still appear only after a change made on this device.
 
-### 4.18 Redmond Theme (Experimental)
+### 4.18 Redmond theme
 
-An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+One of the themes on the Appearance page (Section 4.24). It applies only on the device and browser where it's chosen.
 
-With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop program: grey panels with raised and sunken edges, a blue title bar on each screen, and a taskbar along the bottom. Only the look changes; everything works the same as with it turned off.
+With the **Redmond** theme chosen, the app is displayed as a late-1990s desktop program: grey panels with raised and sunken edges, a blue title bar on each screen, and a taskbar along the bottom. Only the look changes; everything works the same as in Classic.
 
 **What changes**
 
-| Part of the app | With Redmond Theme on |
+| Part of the app | With Redmond |
 |---|---|
 | Colours | Light: black text on mid grey, with navy for the budget bars and selections. Dark: the period's high-contrast black scheme, white text on black, with purple title bars and cyan budget bars. Amber for over today's budget and red for over the monthly budget, as without the theme |
 | Font | A plain system font without smoothing: Tahoma where it's installed (most computers), Verdana on phones, which don't have Tahoma |
@@ -808,27 +797,25 @@ With **Redmond Theme** turned on, the app is displayed as a late-1990s desktop p
 
 - **Light and dark** follow the Appearance setting (System, Light or Dark): the grey scheme in light, the high-contrast black scheme in dark.
 - **Not on the sign-in screen:** as with the other themes, the sign-in screen keeps the classic theme's look, whatever theme is on, so it is the same for everyone.
-- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
-- **Only one theme at a time:** switching Redmond Theme on switches the Glossy, Glass, Mono and Brushed Metal themes off, and switching any of them on switches Redmond Theme off.
+- **Takes effect straight away** when chosen, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **Daily Budget Alerts** (Section 4.14): the alert is a pale yellow balloon tip with a black edge and a tail, rising from just above the tab bar rather than dropping in at the top. It works as without the theme: tapping it goes to the category's row, which flashes in navy.
 - **Tablets and computers:** the app becomes a window on a teal desktop (black in dark), centred and as wide as without the theme, with its title bar across the top. The taskbar sits flush along the bottom of the screen, as wide as the app window and lined up under it, with desktop on either side, and the four tab buttons at a fixed width, centred. When a long page such as History scrolls, the window's title bar stays below a band of desktop at the top, as a window would, rather than scrolling to the top edge of the screen.
 - **No new movement:** the theme adds no animation of its own; the alert's slide is replaced by a short rise. With Reduce Motion on, the alert only fades, as without the theme.
-- **With the switch off,** the app looks exactly as it does without the feature.
 
-### 4.19 Brushed Metal Theme (Experimental)
+### 4.19 Brushed Metal theme
 
-An experimental feature (Section 4.7); this is turned off by default, and when it is turned on, it takes effect only on that device and browser (it isn't synced to your other devices).
+One of the themes on the Appearance page (Section 4.24). It applies only on the device and browser where it's chosen.
 
-With **Brushed Metal Theme** turned on, the app looks as if it is made of brushed metal: aluminium in light and graphite in dark, with metal buttons. Only the look changes; everything works the same as with it turned off.
+With the **Brushed Metal** theme chosen, the app looks as if it is made of brushed metal: aluminium in light and graphite in dark, with metal buttons. Only the look changes; everything works the same as in Classic.
 
 **What changes**
 
-| Part of the app | With Brushed Metal Theme on |
+| Part of the app | With Brushed Metal |
 |---|---|
 | Background | Brushed metal with soft, faint horizontal brush streaks that join up with no breaks, staying still behind the app, lit by a soft spotlight from the top that fades to darker edges: light aluminium in light, dark charcoal graphite in dark |
 | Top of each screen | A band of the same brushed metal as the background, lit from the top, flush with the top and sides of the screen as in the classic theme, with a darker edge and a soft shadow along its bottom. On tablets and computers it spans the whole window, while its contents line up with the centred column below. The content scrolls underneath it |
 | Tab bar | A polished metal bar along the bottom, spanning the whole window; the current tab is a raised pill of spun metal, with fine, soft-edged round rings around its centre, which stay smooth however wide the tab is. The four tabs share the bar equally and stay in place when the current tab changes |
-| Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass Theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in both light and dark a shade lighter than the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
+| Content | Raised metal plates with rounded corners and a bright rim (in dark, a quiet edge a few shades lighter than the plate), the same groups as the Glass theme's cards (Section 4.12): on Log, Today and Today by category; on Summary, the categories and Share of spend; on History, each day, holding its date and its expenses, with the same soft shadow all round as the other plates; on Settings, each group, holding its heading; and the lists on Currency and Experimental features. Rows on a plate are parted by engraved lines, and headings and text look engraved into the metal; each screen's title, and the total on Summary, looks embossed, lit from above. The plates are solid metal with only faint brush streaks of their own, like the background's, so the background doesn't show through them: in both light and dark a shade lighter than the background's tone. A plate with nothing in it isn't drawn (Section 4.17) |
 | Main buttons | Glossy blue pills: **Parse**, **Save expense**, **Save**, **Add category**, **Set a budget for…** and the like. With nothing to parse, **Parse** is a chrome pill |
 | Delete and sign out buttons | **Delete expense** and the other red buttons in confirmations are glossy red pills; **Delete** on the edit card and **Sign out** on Settings are chrome pills with red lettering |
 | Other buttons | Chrome pills with a streak of light across them: **Cancel**, **Keep editing**, **Discard**, **CSV**, the month arrows on History, the small buttons and the currency button beside the amount. The clear (×) buttons in the Log box and History's search are small round steel buttons; those on the cards stay grey |
@@ -852,11 +839,9 @@ With **Brushed Metal Theme** turned on, the app looks as if it is made of brushe
 **How it works with the rest of the app**
 
 - **Light and dark** follow the Appearance setting (System, Light or Dark).
-- **Takes effect straight away** when switched on or off, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
-- **Only one theme at a time:** switching Brushed Metal Theme on switches the Glossy, Glass, Mono and Redmond themes off, and switching any of them on switches Brushed Metal Theme off.
+- **Takes effect straight away** when chosen, with no reload; read before the page is drawn, as the other themes are (Section 4.11).
 - **The grain stays behind the content:** it is part of the background, the top band, the tab bar and the sheets, and the plates have a faint grain of their own; nothing is laid over the scrolling content, so scrolling stays smooth.
 - **No movement:** the theme adds no movement; sheets and confirmations slide or fade as in the classic theme, so Reduce Motion needs no change.
-- **With the switch off,** the app looks exactly as it does without the feature.
 
 ---
 
@@ -907,7 +892,7 @@ With **Interactive Spending Breakdown** turned on, the pie chart under **Share o
   - **Largest**.
   - **Days with spending:** the number of different days with an expense, of the days so far (for this month, up to today) or of the whole month (last month). A future-dated expense counts in the total and in **Expenses**, but not in the days.
   - **Largest expenses:** up to three, largest first, in rows divided by lines, each with its merchant (or the text typed, if it has none), date with its weekday, amount, share of the category and a bar of that share, drawn as the theme's budget bars are. Amounts in the details have no currency sign. Equal amounts: the later date first, then the one logged later. For viewing only.
-- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories. It is a centred button only as wide as its words, 36px high like **CSV** (taller if its words need a second line), and can be tapped over at least 44 pixels of height. With no theme it is solid, in the main buttons' colours, like **CSV** (Section 4.5); in the Glass Theme it is blue, like the main buttons (Section 4.12).
+- **"Everything else"** selects like a category, with the number of categories under its percentage, and its details cover all of them together: each of its largest expenses also names its category, and the shares are "of this group". Above the details, **Explore constituent categories** shows the chart of just those categories. It is a centred button only as wide as its words, 36px high like **CSV** (taller if its words need a second line), and can be tapped over at least 44 pixels of height. With no theme it is solid, in the main buttons' colours, like **CSV** (Section 4.5); in the Glass theme it is blue, like the main buttons (Section 4.12).
 - **Inside "Everything else":** the heading is **Everything else**, with a note: "Percentages here are of Everything else, not the whole month." The centre shows the group's total, number of categories and share of the month. **All spending**, centred below the list, goes back. Each category has its own slice and entry, largest first; the first six take the chart's six colours in turn and any more are two alternating greys. Percentages are of the group; the centre of a selected category also gives its share of the month. **All spending**, or Escape with nothing selected, returns with "Everything else" selected.
 - **Which figures:** all come from the month's saved expenses in the default currency (Section 4.6), the same ones for the chart, list and details, so they agree. Last month's expenses are loaded when last month is shown; meanwhile there is a placeholder, and if they can't be loaded, "Couldn't load your expenses" with **Try again** (Section 4.17).
 - **Changing month** or leaving Summary clears the selection.
@@ -953,6 +938,17 @@ Two headline amounts can be hidden from people looking at the screen: the **mont
 - Hiding a total doesn't change its size. When a total and its button (**CSV** or **Add category**) don't fit on one line, the button moves to the next line, on the right. It stays there whether the amount is hidden or shown, so nothing moves under a finger.
 - On a screen narrower than 360 pixels, **Add category** is always on its own line. On the narrowest phones **CSV** is too, for most totals.
 - While the figures are loading, or can't be loaded, Summary shows its placeholder or dash as usual, with the eye beside it.
+
+### 4.24 Appearance
+
+**Settings → Appearance** holds how the app looks, with "‹ Settings" at the top to go back. Both choices are saved on that device only and take effect at once.
+
+- **Mode:** System, Light or Dark. System follows the device's setting. Glossy is always light and Mono always dark, so with either chosen the three buttons are greyed out, with "Glossy is always light." or "Mono is always dark." below them. The mode chosen before is kept and applies again with another theme.
+- **Theme:** Classic (the standard look), Glossy, Glass, Mono, Redmond and Brushed Metal (Sections 4.11 to 4.13, 4.18 and 4.19), each shown as a picture of the Log screen with its name, two to a row on phones and three from 768 pixels. The chosen one has a dark outline and a tick. One theme is chosen at a time, and Classic is chosen until another is.
+- **The pictures** are taken from the app itself, with two made-up expenses (Architecture decision 75). They follow the mode in use, except Glossy's and Mono's. They are taken again when a theme's look changes.
+- **A theme chosen before version 1.37.0**, when themes were experimental features, stays chosen.
+
+---
 
 ## 5. Data Model (Draft)
 

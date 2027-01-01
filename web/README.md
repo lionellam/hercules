@@ -24,6 +24,7 @@ To use the real parser locally, add an Anthropic API key to `.env.local`.
 | Command | Purpose |
 |---|---|
 | `npm test` | Test the calculations (pace, today's budget, alerts, dates, currencies, CSV text, the spending breakdown, the Log box's examples, category matching, Steadier Parsing's dates and totals). Needs no database, key or `.env.local`; the tests are in `tests/` (Architecture decision 60) |
+| `swift scripts/theme-previews.swift` | macOS only, with the app running and the demo account allowed: take the theme pictures for Settings → Appearance again, into `public/theme-previews/` (see the first lines of the script) |
 | `npm run db:migrate` | Apply `db/schema.sql` to `DATABASE_URL` (safe to re-run) |
 | `npm run allow -- add <email>` | Invite someone |
 | `npm run allow -- remove <email>` | Revoke access (their data is kept) |
@@ -46,12 +47,15 @@ Versions follow semantic versioning (Architecture decision 34): **major** for a 
 
 Settings shows the version with the commit and build time, so you can check which version is live.
 
+## Themes
+
+Settings → Appearance offers Classic and the themes (Specification 4.24, Architecture decision 75). To add one: an entry in `THEMES` in `lib/themes.ts` (its id, name, picture name, the attribute its stylesheet applies under, and for a single look `fixed` and a status-bar colour), a stylesheet whose rules apply only under that attribute, its import in `app/layout.tsx`, and its pictures (add it to `scripts/theme-previews.swift` and run it).
+
 ## Experimental features
 
 Settings → Experimental features lists features that are deployed but hidden until switched on, on each device (Specification 4.7, Architecture decision 39). Switches are saved in the browser's local storage, so each device has its own.
 
-1. Add an entry to `EXPERIMENTS` in `lib/experiments.ts`: an `id` (kept the same while the feature is listed), a `name` and a one-line `description`. If it can't be on at the same time as another feature, list that feature's id in `excludes`; switching this one on then switches the other off.
-   - A theme is not added here: add an entry to `THEMES` in `lib/themes.ts` (its switch's id, name and description, the attribute its stylesheet applies under, and a status-bar colour if its look is fixed), a stylesheet whose rules apply only under that attribute, and its import in `app/layout.tsx` (Architecture decision 53). Its switch, the page-head script, `ThemeSync` and the status-bar colour all follow the list, and each theme turns the others off.
+1. Add an entry to `EXPERIMENTS` in `lib/experiments.ts`: an `id` (kept the same while the feature is listed), a `name` and a one-line `description`.
 2. Where the feature appears, check it with `useExperiment("its-id")` from `components/experiments.tsx`, and show the feature only when it's on. Only ids on the list are accepted, so a wrong one fails the type check. Mark each place the feature touches with the comment `Experiment: its-id`, so one search finds them all. If the server needs to know, send a flag in the request only when the switch is on (as Intelligent Merchant Selection does with `knownMerchants` in the parse request, Architecture decision 40). A feature that must take effect before the app has started, as Loading Screen does, is instead read by the script in the page head (`app/layout.tsx`), using the same id.
 3. Ship it as a normal release; it can then be switched on and off without another deploy. A feature needing a database change still needs that change first.
 4. When the feature is kept for everyone, or dropped, remove its entry and its checks in the same release: search for `Experiment: its-id`, and the type check points out any check left behind. Saved switches for features no longer listed are ignored.

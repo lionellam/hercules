@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import type { ExperimentId } from "@/lib/experiments";
 import { THEMES } from "@/lib/themes";
-// Experiment: themes. The experimental themes' looks (lib/themes.ts, Architecture decision 53): each applies only while its attribute is set
+// Themes: their looks (lib/themes.ts, Architecture decision 53): each applies only while its attribute is set
 import "./glossy.css";
 import "./glass.css";
 import "./mono.css";
@@ -37,9 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Experiment: loading-screen. Experiment: themes. Before the first paint: applies a saved theme, so dark mode doesn't flash white, and, with the experimental
+        {/* Experiment: loading-screen. Themes: before the first paint: applies a saved theme, so dark mode doesn't flash white, and, with the
             Loading Screen switched on, shows the loading screen (components/loading-screen.tsx, Architecture decision 47).
-            With an experimental theme switched on, sets its attribute (for example data-glossy) in the app itself, not on the
+            With a theme chosen, sets its attribute (for example data-glossy) in the app itself, not on the
             sign-in page; if more than one was somehow saved, the later one in lib/themes.ts wins (Architecture decision 53) */}
         <script
           dangerouslySetInnerHTML={{

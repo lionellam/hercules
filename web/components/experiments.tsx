@@ -3,6 +3,7 @@
 // Experimental features page and switches (Specification 4.7). Switches are saved on this device only.
 import { useSyncExternalStore } from "react";
 import { EXPERIMENTS, type ExperimentId } from "@/lib/experiments";
+import { THEMES, type ThemeId } from "@/lib/themes";
 
 const STORAGE_KEY = "hercules-experiments";
 const CHANGE_EVENT = "experimentschange";
@@ -36,11 +37,20 @@ function parse(text: string): Record<string, boolean> {
 
 function setSwitch(id: ExperimentId, on: boolean) {
   const next = parse(savedText());
-  if (on) {
-    next[id] = true;
-    // A feature that can't be on with this one is switched off (Architecture decision 50)
-    for (const other of EXPERIMENTS.find((e) => e.id === id)?.excludes ?? []) delete next[other];
-  } else delete next[id];
+  if (on) next[id] = true;
+  else delete next[id];
+  save(next);
+}
+
+// Themes: the chosen theme is saved with the switches, under its own id (Architecture decision 75). None means Classic
+export function setTheme(id: ThemeId | null) {
+  const next = parse(savedText());
+  for (const t of THEMES) delete next[t.id];
+  if (id) next[id] = true;
+  save(next);
+}
+
+function save(next: Record<string, boolean>) {
   try {
     if (Object.keys(next).length) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     else localStorage.removeItem(STORAGE_KEY);
@@ -55,9 +65,10 @@ function useSwitches(): Record<string, boolean> {
   return parse(useSyncExternalStore(subscribe, savedText, () => ""));
 }
 
-// Every switch on this device, for code that weighs several features at once (the themes, Architecture decision 53)
-export function useExperiments(): Record<string, boolean> {
-  return useSwitches();
+// Themes: the chosen one, or none for Classic. If more than one was somehow saved, the later one in lib/themes.ts wins
+export function useTheme() {
+  const switches = useSwitches();
+  return THEMES.findLast((t) => switches[t.id] === true);
 }
 
 // For a feature's own code: whether it's switched on on this device. Only listed ids are accepted (lib/experiments.ts)

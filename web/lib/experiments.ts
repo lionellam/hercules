@@ -6,8 +6,6 @@
 // all. When it's ready for everyone, or dropped, remove its entry and the check in the same release: the type check points
 // out any check left behind. Saved switches for features no longer listed are ignored.
 
-import { THEMES, type ThemeId } from "./themes";
-
 type Feature = {
   id: string; // stays the same for as long as the feature is listed; it's the key its switch is saved under
   name: string;
@@ -63,23 +61,10 @@ const FEATURES = [
   },
 ] as const satisfies readonly Feature[];
 
-// Only the ids of listed features and themes, so a mistyped one, or a check left behind after a feature is removed, fails the
-// type check instead of being silently off
-export type ExperimentId = (typeof FEATURES)[number]["id"] | ThemeId;
+// Only the ids of listed features, so a mistyped one, or a check left behind after a feature is removed, fails the type check
+// instead of being silently off
+export type ExperimentId = (typeof FEATURES)[number]["id"];
 
-export type Experiment = Feature & {
-  id: ExperimentId;
-  // Features that can't be on at the same time as this one: switching this on switches them off (Architecture decision 50)
-  excludes?: readonly ExperimentId[];
-};
+export type Experiment = Feature & { id: ExperimentId };
 
-export const EXPERIMENTS: readonly Experiment[] = [
-  ...FEATURES,
-  // The experimental themes (Architecture decisions 49 to 51), from their one list (decision 53): each turns all the others off
-  ...THEMES.map((t) => ({
-    id: t.id,
-    name: t.name,
-    description: t.description,
-    excludes: THEMES.filter((o) => o.id !== t.id).map((o) => o.id),
-  })),
-];
+export const EXPERIMENTS: readonly Experiment[] = FEATURES;

@@ -1,15 +1,17 @@
 "use client";
 
-// Settings (Specification 4.4): Categories & budgets, Currency, Appearance, Experimental features, Account, and the version running
+// Settings (Specification 4.4): Categories & budgets, Currency, Appearance, Experimental features, Account, and the version running.
+// Categories & budgets, Currency, Appearance and Experimental features each have a page of their own
 import { useState } from "react";
 import { signOutAction } from "@/app/actions";
 import { hasFailed, type ApiCache } from "@/lib/client";
 import type { Category } from "@/lib/types";
 import { ConfirmSheet } from "../confirm";
 import { CurrencyPage, SETTINGS_URL, useHomeCurrency } from "../currency";
-import { ExperimentsPage, useExperimentsSummary } from "../experiments";
+import { ExperimentsPage, useExperimentsSummary, useTheme } from "../experiments";
+import { AppearancePage } from "../appearance";
 import { currencyName } from "@/lib/currencies";
-import { AppearanceChoice } from "../theme";
+import { useMode } from "../theme";
 import CategoriesScreen from "./categories";
 
 // Fixed when the app is built (see next.config.ts)
@@ -47,11 +49,21 @@ const PersonIcon = () => (
   </svg>
 );
 
+// Half filled, for Appearance
+const ContrastIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export default function SettingsScreen({ email, categories, online, cache, onChanged }: { email: string; categories: Category[]; online: boolean; cache: ApiCache; onChanged: () => void }) {
   // Opening the Settings tab always starts on this list
-  const [page, setPage] = useState<"list" | "categories" | "currency" | "experiments">("list");
+  const [page, setPage] = useState<"list" | "categories" | "currency" | "appearance" | "experiments">("list");
   const home = useHomeCurrency();
   const experiments = useExperimentsSummary();
+  const theme = useTheme();
+  const mode = useMode();
   const backToList = () => {
     setPage("list");
     window.scrollTo({ top: 0 });
@@ -78,6 +90,8 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
     return <CurrencyPage online={online} onBack={backToList} onSaved={() => cache.load(SETTINGS_URL, true)} />;
   }
 
+  if (page === "appearance") return <AppearancePage onBack={backToList} />;
+
   if (page === "experiments") return <ExperimentsPage onBack={backToList} />;
 
   const budgeted = categories.filter((c) => c.monthly_budget != null).length;
@@ -89,7 +103,7 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
         <h1>Settings</h1>
       </div>
 
-      {/* Experiment: themes. Each group in a panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49) */}
+      {/* Themes: each group in a panel-group: no box with the Glossy Theme off, a panel with it on (Architecture decision 49) */}
       <div className="panel-group">
       <p className="settings-h">Spending</p>
       <button
@@ -126,8 +140,22 @@ export default function SettingsScreen({ email, categories, online, cache, onCha
       </div>
 
       <div className="panel-group">
-      <p className="settings-h">Appearance</p>
-      <AppearanceChoice />
+      <p className="settings-h">Display</p>
+      <button
+        className="settings-row"
+        onClick={() => {
+          setPage("appearance");
+          window.scrollTo({ top: 0 });
+        }}
+      >
+        <span className="settings-icon"><ContrastIcon /></span>
+        <span className="settings-text">
+          <span className="t">Appearance</span>
+          {/* A theme with one look takes no notice of Light or Dark, so its name says enough */}
+          <span className="d">{theme?.fixed ? theme.name : `${mode.label} · ${theme?.name ?? "Classic"}`}</span>
+        </span>
+        <span className="settings-chev" aria-hidden="true">›</span>
+      </button>
       </div>
 
       <div className="panel-group">

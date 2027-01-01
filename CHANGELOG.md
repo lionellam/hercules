@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org): **major** for a chang
 
 ---
 
+## 1.37.0 — 1 January 2027
+
+**Changed**
+
+- **Appearance** now has its own page in **Settings**, with **System**, **Light** or **Dark** and all the themes, each shown as a picture. Tap a picture to use it.
+- The Glossy, Glass, Mono, Redmond and Brushed Metal themes are no longer experimental. If you had one on, it stays on.
+- Glossy is always light and Mono always dark, so the light and dark buttons are greyed out while one of them is chosen.
+
+---
+
 ## 1.36.0 — 29 December 2026
 
 **Removed**

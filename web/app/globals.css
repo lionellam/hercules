@@ -214,7 +214,7 @@ textarea::placeholder { color: var(--muted); }
 .load-failed .btn { margin-top: 18px; background: var(--soft); color: var(--text); }
 .item mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
 .empty { margin-top: 24px; }
-/* Experiment: themes. Groups rows for the experimental Glossy Theme's panels (Architecture decision 49); with the theme off it adds no box at all */
+/* Themes: Groups rows for the Glossy theme's panels (Architecture decision 49); with the theme off it adds no box at all */
 .panel-group { display: contents; }
 /* Settings (Specification 4.4) */
 .settings-h { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 24px 0 6px; }
@@ -269,6 +269,15 @@ textarea::placeholder { color: var(--muted); }
 .seg { display: flex; background: var(--soft); border-radius: 12px; padding: 3px; margin-top: 18px; }
 .seg button { flex: 1; height: 34px; border: none; background: none; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
 .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.seg button:disabled { opacity: .4; cursor: default; }
+/* Settings → Appearance (Specification 4.24): the themes as pictures, two to a row */
+.mode-note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; margin-top: 4px; }
+@media (min-width: 768px) { .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.theme-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; border: none; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; }
+.theme-tile img { display: block; width: 100%; height: auto; border-radius: 14px; outline: 1px solid var(--line); }
+.theme-tile.on { font-weight: 700; }
+.theme-tile.on img { outline: 3px solid var(--text); }
 .total { margin-top: 16px; }
 .total .big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 /* CSV download beside the month's total (Specification 4.5). Solid, in the main buttons' colours, but smaller (1.22.3) */

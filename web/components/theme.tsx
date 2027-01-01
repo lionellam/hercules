@@ -4,7 +4,7 @@
 // The root layout's inline script applies a saved choice before the first paint.
 import { useEffect, useSyncExternalStore } from "react";
 import { THEMES } from "@/lib/themes";
-import { useExperiments } from "./experiments";
+import { useTheme } from "./experiments";
 
 type Choice = "system" | "light" | "dark";
 
@@ -22,7 +22,7 @@ function subscribe(onChange: () => void) {
 }
 
 const savedChoice = (): Choice => (document.documentElement.dataset.theme as "light" | "dark" | undefined) ?? "system";
-// Experiment: themes. The status-bar colour: an experimental theme with a fixed look sets its own (Glossy white, Mono black); otherwise the
+// Themes: the status-bar colour. A theme with a fixed look sets its own (Glossy white, Mono black); otherwise the
 // light or dark colour, as Appearance or the device says (Architecture decision 53)
 const shownColor = (): string => {
   const root = document.documentElement;
@@ -54,13 +54,12 @@ export function ThemeColorSync() {
   return null;
 }
 
-// Experiment: themes. Keeps the themes' attributes on the page's root element in step with their experimental switches, so switching applies at
+// Themes: keeps the themes' attributes on the page's root element in step with the chosen theme, so choosing applies at
 // once. The page-head script sets them before the first paint; this takes over once the app is running. As there, only one
 // theme is applied: if more than one was somehow saved, the later one in lib/themes.ts (Architecture decision 53).
 // Rendered once by the app shell
 export function ThemeSync() {
-  const switches = useExperiments();
-  const active = THEMES.findLast((t) => switches[t.id] === true)?.attribute;
+  const active = useTheme()?.attribute;
   useEffect(() => {
     const root = document.documentElement;
     let changed = false;
@@ -78,12 +77,20 @@ export function ThemeSync() {
 
 const CHOICES: [Choice, string][] = [["system", "System"], ["light", "Light"], ["dark", "Dark"]];
 
-export function AppearanceChoice() {
-  const current = useSyncExternalStore(subscribe, savedChoice, () => null);
+// "system", "light" or "dark" as chosen, and what that shows now
+export function useMode() {
+  const choice = useSyncExternalStore(subscribe, savedChoice, () => null);
+  const dark = useSyncExternalStore(subscribe, () => (savedChoice() === "system" ? darkQuery().matches : savedChoice() === "dark"), () => false);
+  return { choice, label: CHOICES.find(([value]) => value === choice)?.[1] ?? "", dark };
+}
+
+// Greyed out for a theme with one look (Specification 4.24); the saved choice is kept
+export function AppearanceChoice({ disabled }: { disabled?: boolean }) {
+  const { choice: current } = useMode();
   return (
-    <div className="seg" role="radiogroup" aria-label="Appearance">
+    <div className="seg" role="radiogroup" aria-label="Light or dark">
       {CHOICES.map(([value, label]) => (
-        <button key={value} role="radio" aria-checked={current === value} className={current === value ? "on" : ""} onClick={() => choose(value)}>
+        <button key={value} role="radio" aria-checked={current === value} className={current === value ? "on" : ""} disabled={disabled} onClick={() => choose(value)}>
           {label}
         </button>
       ))}

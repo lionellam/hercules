@@ -4,7 +4,7 @@
 Maintained by: Lionel Lam Song Poh, James Wong
 Purpose: Record of work done, decisions made, challenges encountered, and assumptions held —
 to serve as a lessons learned reference for current and future contributors.
-Last updated: 29 December 2026
+Last updated: 1 January 2027
 ```
 
 ---
@@ -6065,3 +6065,12 @@ Last updated: 29 December 2026
 - **Tests:** 57 passed; type check and build passed; lint shows the one known warning. On the demo account, with the old switch still saved in the browser: the parse request didn't ask for reading without AI, the review card opened, Settings showed 0 of 12 on, and the list had no such switch. Nothing was saved. Not tested on a phone.
 - **Clean-up:** removed the test parse record and the demo account's access, signed out, stopped the servers and removed the temporary launch setting.
 - **Confirmed (29 December 2026):** after the deploy, the owner checked on their phone that Parse Without AI is gone on version 1.36.0.
+
+## 1 January 2027 — 1.37.0: Settings → Appearance, with themes as pictures
+
+- **Asked:** move the themes out of Experimental features to their own page under Settings, with System, Light or Dark.
+- **Options and choices:** a list or tiles (the owner chose tiles, after three mockups: `design/appearance-page-mockup.html`, `appearance-tiles-mockup.html`, `appearance-two-per-row-mockup.html`); three or two to a row (two); whole screens or their tops (whole); pictures captured from the app or miniatures drawn in code (captured); the mode buttons greyed out for a theme with one look (the owner's suggestion). Themes are no longer experimental, and Classic is listed among them.
+- **Done:** new page `web/components/appearance.tsx`; ten pictures in `web/public/theme-previews`, taken by `web/scripts/theme-previews.swift` with made-up expenses; the theme choice is saved under the same key as before, so a theme already on stays on. Documents, Application Screens (new 6.2; theme drawings now 6.3 to 6.7; sign out 6.8), user guide, Expense Flow version, CLAUDE.md and web/README updated. No database change. No change to any theme's stylesheet.
+- **Slips:** the first pictures showed "Loading…": the capture window was off the screen, so the page never drew. It took several tries to find; the script now says why it does what it does.
+- **Tests:** 57 passed; type check and build passed; lint shows the one known warning. On the demo account at phone width: a theme saved the old way showed ticked; all six themes could be chosen and changed the app at once; Glossy and Mono greyed out the mode buttons with their line; the pictures followed Light and Dark; Experimental features listed 7; a chosen theme held after a reload. In a wide window: three to a row. Application Screens: drawings 6.1 to 6.8 are the same height with no broken pictures, and the guide's 6.1 and 6.8 copies match. Not tested on a phone, and the Test Plan's other theme checks weren't re-run.
+- **Clean-up:** signed out, removed the demo account's access, stopped the servers and removed the temporary launch setting. No expenses were saved.
